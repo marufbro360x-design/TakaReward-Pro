@@ -5678,10 +5678,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return chkAndroid && chkIos && chkDesktop;
       }
 
-      // 1. Prepare Games List: Offerwall.GG Games ONLY (TimeWall & Gaintwall excluded from Games section)
-      const owGames = (window.offerwallGGState.games || [])
-        .filter(g => !['timewall', 'gaintwall'].includes(String(g.provider || '').toLowerCase()))
-        .map(g => ({ ...g, provider: g.provider || 'offerwall.gg' }));
+      // 1. Prepare Games List: Offerwall.GG Games ONLY (TimeWall Games completely removed!)
+      const owGames = (window.offerwallGGState.games || []).filter(g => String(g.provider || '').toLowerCase() !== 'timewall').map(g => ({ ...g, provider: g.provider || 'offerwall.gg' }));
 
       let gamesList = [...owGames].filter(g => {
         if (!matchesDeviceFilter(g)) return false;
