@@ -716,7 +716,7 @@ async function handleOffersRequest(params, headers = {}) {
     fetchOfferwallEndpoint("/offers", { appId: OFFERWALL_APP_ID, userId, country, device: "desktop", sort, limit: 150, search }),
     fetchOfferwallEndpoint("/offers", { appId: OFFERWALL_APP_ID, userId, category: "games", sort: "payout", limit: 60 }),
     fetchCointoOffers(userId, country),
-    fetchGaintwallOffers(userId, country),
+    Promise.resolve([]), // Gaintwall API feed paused (Gaintwall remains live in Offer Partners wall)
     fetchOfferwallEndpoint("/surveys", { appId: OFFERWALL_APP_ID, userId, ip: rawIp, country, userAgent, limit: 50 }),
     fetchTimeWallSurveys({ userId, ip: rawIp, country, userAgent }),
     fetchOfferwallEndpoint("/traffic", { appId: OFFERWALL_APP_ID, userId, country, limit: 50 })
