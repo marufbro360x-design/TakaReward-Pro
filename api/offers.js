@@ -13,13 +13,18 @@ const COINTO_API_BASE = "https://cointomedia.com/api/v1/offers";
 const COINTO_COINS_PER_USD = 600000;
 
 // Gaintwall Integration Credentials ($1.00 USD = 600,000 Coins, Placement Rate = 6,000)
-// Offerwall Partner Wall uses the Offerwall placement key; Live API Offers/Games use the dedicated API placement credentials from Vercel Env Vars
-const GAINTWALL_OFFERWALL_KEY = (process.env.GAINTWALL_OFFERWALL_KEY || "VaWkdoWdrn57UEbbm0Fdt2oCAJYXUbRn").trim();
-const GAINTWALL_API_KEY = (process.env.GAINTWALL_API_PLACEMENT_KEY || process.env.GAINTWALL_API_KEY || "").trim();
-const GAINTWALL_API_SECRET = (process.env.GAINTWALL_API_PLACEMENT_SECRET || process.env.GAINTWALL_API_SECRET || "").trim();
-const GAINTWALL_POSTBACK_SECRET = (process.env.GAINTWALL_API_POSTBACK_SECRET || process.env.GAINTWALL_POSTBACK_SECRET || "").trim();
+const GAINTWALL_API_KEY = process.env.GAINTWALL_API_KEY || "VaWkdoWdrn57UEbbm0Fdt2oCAJYXUbRn";
+const GAINTWALL_API_SECRET = process.env.GAINTWALL_API_SECRET || "CV0WXjgiqcoPQ6A1AblP5O6KMgXQe8WA";
+const GAINTWALL_POSTBACK_SECRET = process.env.GAINTWALL_POSTBACK_SECRET || "kBrbjlXlnYfXvzmSwua1J0rr2RfIxcIe";
 const GAINTWALL_API_BASE = "https://gaintwall.com/api/v1/offers";
 const GAINTWALL_COINS_PER_USD = 600000;
+
+// Offerzy Integration Credentials ($1.00 USD = 600,000 Coins, Placement Units per $1 = 600000)
+const OFFERZY_PUBLIC_KEY = process.env.OFFERZY_PUBLIC_KEY || "ofzy_live_98c8b36e8e4e41fad945150cbafa5f23";
+const OFFERZY_PRIVATE_KEY = process.env.OFFERZY_PRIVATE_KEY || "ofzy_sk_e2192dd7edae93b555cc0f7965ca9b46";
+const OFFERZY_API_KEY = process.env.OFFERZY_API_KEY || "";
+const OFFERZY_API_BASE = "https://api.offerzy.io/v1/offers";
+const OFFERZY_COINS_PER_USD = 600000;
 
 // TimeWall Configuration (Bearer Token, Signing Key & Placement OID from TimeWall Siteowner Dashboard)
 const TIMEWALL_SURVEY_API_KEY = process.env.TIMEWALL_SURVEY_API_KEY || "tw_e8c7a7d151ffaa0d9215127d48e95590df925ced577a949f9ea850deb4b1934f";
@@ -170,7 +175,6 @@ function normalizeCointoOffer(offer, userId, idx = 0) {
     isGame: false,
     isSurvey: false,
     clickUrl,
-    stepsRewardMode: rawSteps.length > 1 && !hasPerStepPayout ? "total_summary" : "per_step",
     goals
   };
 
@@ -281,19 +285,17 @@ function normalizeGaintwallOffer(offer, userId, idx = 0) {
   ).trim();
 
   const rawSteps = Array.isArray(offer.steps) ? offer.steps : [];
-  const hasPerStepPayout = rawSteps.some(st => st && typeof st === "object" && (Number(st.payout || 0) > 0 || Number(st.reward || 0) > 0));
   const goals = rawSteps.length > 0
     ? rawSteps.map((st, i) => {
         if (typeof st === "string") {
-          const isSingle = rawSteps.length === 1;
-          const stepCoins = isSingle ? rewardCoins : 0;
+          const stepCoins = i === rawSteps.length - 1 ? rewardCoins : 0;
           return {
             stepNumber: i + 1,
             goalId: String(i + 1),
             description: st,
             rewardCoins: stepCoins,
             rewardTaka: Number((stepCoins / 10000).toFixed(2)),
-            rewardFormatted: isSingle ? `${rewardCoins.toLocaleString()} Coins` : `Step ${i + 1}`,
+            rewardFormatted: stepCoins > 0 ? `${stepCoins.toLocaleString()} Coins` : "Step",
             optional: false
           };
         }
@@ -372,86 +374,241 @@ function normalizeGaintwallOffer(offer, userId, idx = 0) {
   return normalizedObj;
 }
 
-// 60-second in-memory cache for raw Gaintwall offers to stay safely under Gaintwall's 60 req/min rate limit
-let _gaintwallRawCache = { ts: 0, list: [] };
-
 async function fetchGaintwallOffers(userId, country) {
-  if (!GAINTWALL_API_KEY || (!GAINTWALL_API_SECRET && !GAINTWALL_POSTBACK_SECRET)) {
-    return [];
-  }
-
-  const now = Date.now();
-  let rawOffers = null;
-  if (_gaintwallRawCache.list.length > 0 && (now - _gaintwallRawCache.ts) < 60000) {
-    rawOffers = _gaintwallRawCache.list;
-  } else {
-    const fetchWithSecret = async (secretKey) => {
-      if (!secretKey) return null;
-      const url = new URL(GAINTWALL_API_BASE);
-      url.searchParams.set("apiKey", GAINTWALL_API_KEY);
-      url.searchParams.set("apiSecret", secretKey);
-      url.searchParams.set("limit", "100");
-
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 7000);
-      try {
-        const res = await fetch(url.toString(), {
-          method: "GET",
-          headers: {
-            "Accept": "application/json",
-            "User-Agent": "TakaRewardPro-Server/1.0"
-          },
-          signal: controller.signal
-        });
-        clearTimeout(timer);
-        if (!res.ok) return null;
-        const data = await res.json();
-        return Array.isArray(data?.data) ? data.data : (Array.isArray(data?.offers) ? data.offers : []);
-      } catch (err) {
-        clearTimeout(timer);
-        return null;
+  const fetchWithSecret = async (secretKey, queryObj) => {
+    const url = new URL(GAINTWALL_API_BASE);
+    url.searchParams.set("apiKey", GAINTWALL_API_KEY);
+    url.searchParams.set("apiSecret", secretKey);
+    url.searchParams.set("userId", userId || "guest");
+    url.searchParams.set("limit", "100");
+    Object.entries(queryObj).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== "") {
+        url.searchParams.set(k, String(v));
       }
-    };
+    });
 
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7000);
     try {
-      let list = await fetchWithSecret(GAINTWALL_API_SECRET);
-      if ((!list || list.length === 0) && GAINTWALL_POSTBACK_SECRET && GAINTWALL_POSTBACK_SECRET !== GAINTWALL_API_SECRET) {
-        const fallbackList = await fetchWithSecret(GAINTWALL_POSTBACK_SECRET);
-        if (Array.isArray(fallbackList) && fallbackList.length > 0) {
-          list = fallbackList;
-        }
-      }
-      rawOffers = Array.isArray(list) ? list : [];
-      if (rawOffers.length > 0) {
-        _gaintwallRawCache = { ts: now, list: rawOffers };
-      }
+      const res = await fetch(url.toString(), {
+        method: "GET",
+        headers: {
+          "Accept": "application/json",
+          "User-Agent": "TakaRewardPro-Server/1.0"
+        },
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (!res.ok) return null;
+      const data = await res.json();
+      return Array.isArray(data?.data) ? data.data : (Array.isArray(data?.offers) ? data.offers : []);
     } catch (err) {
-      console.warn("[Gaintwall Offers Fetch Notice]", err.message);
-      rawOffers = _gaintwallRawCache.list || [];
+      clearTimeout(timer);
+      return null;
     }
-  }
+  };
+
+  const fetchFromGwUrl = async (queryObj) => {
+    let list = await fetchWithSecret(GAINTWALL_API_SECRET, queryObj);
+    if ((!list || list.length === 0) && GAINTWALL_POSTBACK_SECRET !== GAINTWALL_API_SECRET) {
+      const fallbackList = await fetchWithSecret(GAINTWALL_POSTBACK_SECRET, queryObj);
+      if (Array.isArray(fallbackList) && fallbackList.length > 0) {
+        list = fallbackList;
+      }
+    }
+    return Array.isArray(list) ? list : [];
+  };
 
   try {
-    const reqCountry = String(country || "").toUpperCase().trim();
+    const [countryList, globalList] = await Promise.all([
+      country ? fetchFromGwUrl({ country }) : Promise.resolve([]),
+      fetchFromGwUrl({})
+    ]);
+    const combinedRaw = [...countryList, ...globalList];
     const seenIds = new Set();
     const normalizedList = [];
-    rawOffers.forEach((rawOffer, idx) => {
+    combinedRaw.forEach((rawOffer, idx) => {
       if (!rawOffer) return;
       const key = String(rawOffer.offer_id || rawOffer.id || rawOffer.name || idx);
       if (seenIds.has(key)) return;
       seenIds.add(key);
-      const norm = normalizeGaintwallOffer(rawOffer, userId, idx);
-      // Prioritize country-matching offers if country is known, while still allowing global offers
-      norm._countryMatch = !reqCountry || norm.countries.includes("*") || norm.countries.includes(reqCountry);
-      normalizedList.push(norm);
+      normalizedList.push(normalizeGaintwallOffer(rawOffer, userId, idx));
     });
-    normalizedList.sort((a, b) => {
-      if (a._countryMatch !== b._countryMatch) return a._countryMatch ? -1 : 1;
-      return (b.rewardCoins || 0) - (a.rewardCoins || 0);
-    });
-    return normalizedList.map(({ _countryMatch, ...rest }) => rest);
+    normalizedList.sort((a, b) => (b.rewardCoins || 0) - (a.rewardCoins || 0));
+    return normalizedList;
   } catch (err) {
-    console.warn("[Gaintwall Offers Normalize Notice]", err.message);
+    console.warn("[Gaintwall Offers Fetch Notice]", err.message);
+    return [];
+  }
+}
+
+
+// Fetch live offers from Offerzy API (GET https://api.offerzy.io/v1/offers)
+function normalizeOfferzyOffer(offer, userId, idx = 0) {
+  const uid = encodeURIComponent(userId || "guest");
+  const rawId = offer.id || offer.offer_id || (idx + 1);
+  const payoutUsd = Number(offer.payout || 0);
+  const rawReward = Number(offer.reward || offer.base_reward || 0);
+
+  // Offerzy placement is configured with Units per $1 = 600000
+  const rewardCoins = rawReward > 0
+    ? Math.round(rawReward)
+    : (payoutUsd > 0 ? Math.round(payoutUsd * OFFERZY_COINS_PER_USD) : 60000);
+  const rewardTaka = Number((rewardCoins / 10000).toFixed(2));
+
+  const devices = Array.isArray(offer.devices) && offer.devices.length > 0
+    ? offer.devices.map(d => String(d).toLowerCase().trim())
+    : ["android", "ios", "desktop"];
+
+  const countries = Array.isArray(offer.countries) && offer.countries.length > 0
+    ? offer.countries.map(c => String(c).toUpperCase())
+    : ["*"];
+
+  const name = String(offer.name || offer.title || "Offerzy Offer").trim();
+  const description = String(
+    offer.description ||
+    `Complete "${name}" via Offerzy and earn ${rewardCoins.toLocaleString()} Coins (৳${rewardTaka}) automatically!`
+  ).trim();
+
+  const rawSteps = Array.isArray(offer.steps) ? offer.steps : [];
+  const goals = rawSteps.length > 0
+    ? rawSteps.map((st, i) => {
+        const stCoins = Number(st.reward) > 0
+          ? Math.round(Number(st.reward))
+          : Math.round(Number(st.payout || 0) * OFFERZY_COINS_PER_USD);
+        return {
+          stepNumber: i + 1,
+          goalId: String(st.id || i + 1),
+          description: String(st.name || st.description || `Step ${i + 1}`),
+          rewardCoins: stCoins,
+          rewardTaka: Number((stCoins / 10000).toFixed(2)),
+          rewardFormatted: stCoins > 0 ? `${stCoins.toLocaleString()} Coins` : "Step",
+          optional: false
+        };
+      })
+    : [
+        {
+          stepNumber: 1,
+          goalId: "1",
+          description,
+          rewardCoins,
+          rewardTaka,
+          rewardFormatted: `${rewardCoins.toLocaleString()} Coins`,
+          optional: false
+        }
+      ];
+
+  let clickUrl = `https://offerwall.offerzy.io/?placement_id=${encodeURIComponent(OFFERZY_PUBLIC_KEY)}&user_id=${uid}`;
+  if (offer.click_url && typeof offer.click_url === "string") {
+    clickUrl = offer.click_url.replace(/\{USER_ID\}|USER_ID/gi, uid);
+    if (/[?&]user_id=/i.test(clickUrl)) {
+      clickUrl = clickUrl.replace(/([?&]user_id=)[^&]*/i, `$1${uid}`);
+    } else {
+      clickUrl += (clickUrl.includes("?") ? "&" : "?") + `user_id=${uid}`;
+    }
+  }
+
+  const catRaw = String(offer.category || "offers").toLowerCase();
+  const categories = ["offers", "signups"];
+  if (catRaw.includes("game")) categories.push("games");
+  if (catRaw.includes("survey")) categories.push("surveys");
+
+  const normalizedObj = {
+    id: `ofzy_${rawId}`,
+    externalId: String(rawId),
+    provider: "offerzy",
+    name,
+    title: name,
+    description,
+    requirements: description,
+    image: String(offer.image_url || offer.image || ""),
+    type: goals.length > 1 ? "multistep" : "singlestep",
+    multipleConversions: goals.length > 1,
+    categories,
+    devices,
+    countries,
+    payoutUsd,
+    rewardCoins,
+    rewardTaka,
+    rewardFormatted: `${rewardCoins.toLocaleString()} Coins`,
+    rewardIsVariable: false,
+    featured: true,
+    isGame: categories.includes("games"),
+    isSurvey: categories.includes("surveys"),
+    clickUrl,
+    goals
+  };
+
+  if (isGameOffer(normalizedObj) && !normalizedObj.categories.includes("games")) {
+    normalizedObj.categories.push("games");
+    normalizedObj.isGame = true;
+  }
+
+  return normalizedObj;
+}
+
+async function fetchOfferzyOffers(userId, country) {
+  const keysToTry = [OFFERZY_API_KEY, OFFERZY_PRIVATE_KEY, OFFERZY_PUBLIC_KEY].filter(Boolean);
+  if (keysToTry.length === 0) return [];
+
+  const fetchWithKey = async (apiKey, queryObj) => {
+    const url = new URL(OFFERZY_API_BASE);
+    url.searchParams.set("api_key", apiKey);
+    if (userId) url.searchParams.set("user_id", String(userId).slice(0, 100));
+    Object.entries(queryObj).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== "") {
+        url.searchParams.set(k, String(v));
+      }
+    });
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6500);
+    try {
+      const res = await fetch(url.toString(), {
+        method: "GET",
+        headers: {
+          "Authorization": apiKey,
+          "Accept": "application/json",
+          "User-Agent": "TakaRewardPro-Server/1.0"
+        },
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (!res.ok) return null;
+      const data = await res.json();
+      return Array.isArray(data?.offers) ? data.offers : (Array.isArray(data?.data) ? data.data : []);
+    } catch (err) {
+      clearTimeout(timer);
+      return null;
+    }
+  };
+
+  try {
+    let rawList = [];
+    for (const k of keysToTry) {
+      const [cList, gList] = await Promise.all([
+        country ? fetchWithKey(k, { country }) : Promise.resolve(null),
+        fetchWithKey(k, {})
+      ]);
+      const merged = [...(Array.isArray(cList) ? cList : []), ...(Array.isArray(gList) ? gList : [])];
+      if (merged.length > 0) {
+        rawList = merged;
+        break;
+      }
+    }
+    const seenIds = new Set();
+    const normalizedList = [];
+    rawList.forEach((rawOffer, idx) => {
+      if (!rawOffer) return;
+      const key = String(rawOffer.id || rawOffer.offer_id || rawOffer.name || idx);
+      if (seenIds.has(key)) return;
+      seenIds.add(key);
+      normalizedList.push(normalizeOfferzyOffer(rawOffer, userId, idx));
+    });
+    normalizedList.sort((a, b) => (b.rewardCoins || 0) - (a.rewardCoins || 0));
+    return normalizedList;
+  } catch (err) {
+    console.warn("[Offerzy Offers Fetch Notice]", err.message);
     return [];
   }
 }
@@ -518,7 +675,7 @@ async function fetchTimeWallSurveys(queryParams = {}) {
   return [];
 }
 
-// Classify whether an offer is a Game (checks categories, title, description, requirements & multi-step goals)
+// Classify whether an offer is a Game
 function isGameOffer(offer) {
   const cats = Array.isArray(offer.categories)
     ? offer.categories.map(c => String(c).toLowerCase())
@@ -526,20 +683,13 @@ function isGameOffer(offer) {
   if (cats.some(c => c.includes("game") || c.includes("gaming") || c.includes("casino") || c.includes("puzzle") || c.includes("arcade"))) {
     return true;
   }
-  const goalsText = Array.isArray(offer.goals)
-    ? offer.goals.map(g => `${g.description || g.name || g.title || ""}`).join(" ")
-    : "";
-  const text = `${offer.name || ""} ${offer.title || ""} ${offer.description || ""} ${offer.requirements || ""} ${goalsText}`.toLowerCase();
+  const text = `${offer.name || ""} ${offer.description || ""} ${offer.requirements || ""}`.toLowerCase();
   const gameKeywords = [
-    "game", "play", "level", "stage", "chapter", "castle", "quest", "arena",
-    "puzzle", "solitaire", "casino", "slots", "slot", "jackpot", "whale.io",
-    "originals", "battle", "rpg", "clash", "kingdom", "empire", "tycoon", "merge", "dice",
-    "bingo", "poker", "fish", "shooter", "racing", "farm", "zombie", "dragon", "드래곤", "콜 오브", "레벨",
-    "bubble", "sort", "rocket", "legends", "adventure", "heroes", "hero", "mafia", "monopoly",
-    "tile", "match", "crazy aim", "roller", "pool", "abyss", "slime", "mochi", "unblock",
-    "tower", "defense", "idle", "simulator", "survival", "knight", "monster", "cleaner",
-    "forest", "penguin", "arrow", "potion", "blast", "crush", "mahjong", "sudoku", "trivia",
-    "quiz", "raid", "boss", "wave", "tutorial", "dungeon", "warriors", "warrior"
+    "game", "play", "level", "puzzle", "solitaire", "casino", "slots", "whale.io",
+    "originals", "battle", "rpg", "clash", "kingdom", "tycoon", "merge", "dice",
+    "bingo", "poker", "fish", "shooter", "racing", "farm", "zombie", "dragon",
+    "bubble", "sort", "rocket", "legends", "adventure", "heroes", "mafia", "monopoly",
+    "tile", "match", "crazy aim", "roller", "pool", "abyss", "slime", "mochi", "unblock"
   ];
   return gameKeywords.some(kw => text.includes(kw));
 }
@@ -710,13 +860,14 @@ async function handleOffersRequest(params, headers = {}) {
   ).slice(0, 500);
 
   // Fetch Offerwall.GG Offers, Cointo Live Offers, Surveys, TimeWall Surveys, and Traffic in parallel
-  const [androidRes, iosRes, desktopRes, globalGamesRes, cointoOffers, gaintwallOffers, surveysRes, timewallSurveys, trafficRes] = await Promise.all([
+  const [androidRes, iosRes, desktopRes, globalGamesRes, offerzyOffers, cointoOffers, gaintwallOffers, surveysRes, timewallSurveys, trafficRes] = await Promise.all([
     fetchOfferwallEndpoint("/offers", { appId: OFFERWALL_APP_ID, userId, country, device: "android", sort, limit: 150, search }),
     fetchOfferwallEndpoint("/offers", { appId: OFFERWALL_APP_ID, userId, country, device: "ios", sort, limit: 150, search }),
     fetchOfferwallEndpoint("/offers", { appId: OFFERWALL_APP_ID, userId, country, device: "desktop", sort, limit: 150, search }),
     fetchOfferwallEndpoint("/offers", { appId: OFFERWALL_APP_ID, userId, category: "games", sort: "payout", limit: 60 }),
+    fetchOfferzyOffers(userId, country),
     fetchCointoOffers(userId, country),
-    Promise.resolve([]), // Gaintwall API feed paused (Gaintwall remains live in Offer Partners wall)
+    Promise.resolve([]), // Gaintwall API offers disabled; Gaintwall Partner Offerwall remains active
     fetchOfferwallEndpoint("/surveys", { appId: OFFERWALL_APP_ID, userId, ip: rawIp, country, userAgent, limit: 50 }),
     fetchTimeWallSurveys({ userId, ip: rawIp, country, userAgent }),
     fetchOfferwallEndpoint("/traffic", { appId: OFFERWALL_APP_ID, userId, country, limit: 50 })
@@ -759,32 +910,31 @@ async function handleOffersRequest(params, headers = {}) {
 
   const offerwallGGOffers = Array.from(offersMap.values());
 
-  // Merge Cointo & Gaintwall Live Offers into allOffers and signups
-  let allOffers = [...cointoOffers, ...gaintwallOffers, ...offerwallGGOffers];
+  // Merge Offerzy, Cointo & Gaintwall Live Offers into allOffers and signups
+  let allOffers = [...offerzyOffers, ...cointoOffers, ...gaintwallOffers, ...offerwallGGOffers];
 
   // Sort by highest reward first
   allOffers.sort((a, b) => (b.rewardCoins || 0) - (a.rewardCoins || 0));
 
   // Filter by device if explicitly requested
+  let activeOfferzyOffers = offerzyOffers;
   let activeCointoOffers = cointoOffers;
   let activeGaintwallOffers = gaintwallOffers;
   if (requestedDevice && ["android", "ios", "desktop"].includes(requestedDevice)) {
     allOffers = allOffers.filter(o => o.devices.includes(requestedDevice));
+    activeOfferzyOffers = offerzyOffers.filter(o => o.devices.includes(requestedDevice));
     activeCointoOffers = cointoOffers.filter(o => o.devices.includes(requestedDevice));
     activeGaintwallOffers = gaintwallOffers.filter(o => o.devices.includes(requestedDevice));
   }
 
-  // Separate cleanly into Games vs Non-Game Apps & Offers vs Surveys (no games in Apps & Offers)
-  const gwGames = activeGaintwallOffers.filter(o => o.isGame && !o.isSurvey);
-  const cointoGames = activeCointoOffers.filter(o => o.isGame && !o.isSurvey);
-  const games = [...gwGames, ...cointoGames, ...offerwallGGOffers.filter(o => o.isGame && !o.isSurvey)];
-  const nonGameGaintwall = activeGaintwallOffers.filter(o => !o.isGame && !o.isSurvey);
-  const nonGameCointo = activeCointoOffers.filter(o => !o.isGame && !o.isSurvey);
+  // Separate into Games (Offerwall.GG Games ONLY), Sign-ups/Offers (Offerzy, Cointo & Offerwall.GG), and Surveys
+  const games = [...offerwallGGOffers.filter(o => o.isGame && !o.isSurvey)];
   const nonGameOfferwallGG = offerwallGGOffers.filter(o => !o.isGame && !o.isSurvey);
   const signupsAndOffers = [
-    ...nonGameCointo,
-    ...nonGameGaintwall,
-    ...nonGameOfferwallGG
+    ...activeOfferzyOffers,
+    ...activeCointoOffers,
+    ...activeGaintwallOffers,
+    ...(nonGameOfferwallGG.length > 0 ? [...nonGameOfferwallGG, ...games] : offerwallGGOffers.filter(o => !o.isSurvey))
   ];
   const surveyOffers = allOffers.filter(o => o.isSurvey);
 
@@ -848,16 +998,19 @@ async function handleOffersRequest(params, headers = {}) {
   return {
     success: true,
     appId: OFFERWALL_APP_ID,
+    offerzyKey: OFFERZY_PUBLIC_KEY,
     cointoKey: COINTO_PUBLIC_KEY,
-    gaintwallKey: GAINTWALL_OFFERWALL_KEY,
+    gaintwallKey: GAINTWALL_API_KEY,
     timewallOid: TIMEWALL_PLACEMENT_OID,
     wallUrl: `https://offerwall.gg/wall/${OFFERWALL_APP_ID}?userId=${encodeURIComponent(userId)}`,
+    offerzyUrl: `https://offerwall.offerzy.io/?placement_id=${OFFERZY_PUBLIC_KEY}&user_id=${encodeURIComponent(userId)}`,
     cointoWallUrl: `https://cointomedia.com/offer/${COINTO_PUBLIC_KEY}/${encodeURIComponent(userId)}`,
-    gaintwallUrl: `https://gaintwall.com/offerwall?apiKey=${GAINTWALL_OFFERWALL_KEY}&userId=${encodeURIComponent(userId)}`,
+    gaintwallUrl: `https://gaintwall.com/offerwall?apiKey=${GAINTWALL_API_KEY}&userId=${encodeURIComponent(userId)}`,
     targeting: { country, userId },
     data: {
       offers: filteredOffers,
       allOffers,
+      offerzyOffers: activeOfferzyOffers,
       cointoOffers: activeCointoOffers,
       gaintwallOffers: activeGaintwallOffers,
       games: games.length > 0 ? games : signupsAndOffers,
