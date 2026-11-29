@@ -5544,12 +5544,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "gaintwall");
             window.offerwallGGState.gaintwallOffers = apiGaintwallRaw.map(go => ({ ...go, provider: "gaintwall" }));
 
-            // Merge live non-game Offerwall.GG offers only (games stay strictly in the Games section)
+            // Merge live Offerwall.GG offers (excluding Offerzy, Cointo & Gaintwall so they don't duplicate)
             const seenOfferNames = new Set();
             const mergedOffers = [];
             const nonGameApiOffers = [...apiSignups, ...apiAll].filter(o => !o.isGame && !["offerzy", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
-            for (const o of [...nonGameApiOffers, ...window.DEFAULT_OFFERWALL_GG_OFFERS]) {
-              if (o.isGame) continue;
+            const gameApiOffers = [...apiSignups, ...apiAll].filter(o => o.isGame && !["offerzy", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
+            for (const o of [...nonGameApiOffers, ...window.DEFAULT_OFFERWALL_GG_OFFERS, ...gameApiOffers]) {
               const k = String(o.name || "").toLowerCase().trim();
               if (k && !seenOfferNames.has(k)) {
                 seenOfferNames.add(k);
@@ -5678,36 +5678,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return chkAndroid && chkIos && chkDesktop;
       }
 
-      // 1. Prepare Games List: Offerwall.GG + Gaintwall Games (deduplicated & interleaved so both networks shine up front!)
-      const isGaintwallGameOffer = (o) => {
-        if (!o || o.isSurvey || o.isFirestoreTask) return false;
-        if (o.isGame === true) return true;
-        const cats = Array.isArray(o.categories) ? o.categories.map(c => String(c).toLowerCase()) : [];
-        if (cats.some(c => c.includes('game') || c.includes('gaming') || c.includes('casino') || c.includes('puzzle') || c.includes('arcade'))) return true;
-        const goalsText = Array.isArray(o.goals) ? o.goals.map(g => String(g.description || g.name || g.title || '')).join(' ') : '';
-        const txt = `${o.name || ''} ${o.title || ''} ${o.description || ''} ${o.requirements || ''} ${goalsText}`.toLowerCase();
-        const kws = ['game', 'play ', 'level ', 'stage ', 'chapter ', 'castle', 'quest', 'arena', 'puzzle', 'solitaire', 'casino', 'slots', 'battle', 'rpg', 'clash', 'kingdom', 'empire', 'tycoon', 'merge', 'dice', 'bingo', 'poker', 'shooter', 'racing', 'farm', 'zombie', 'dragon', '드래곤', '콜 오브', '레벨', 'bubble', 'rocket', 'legends', 'adventure', 'heroes', 'mafia', 'monopoly', 'tower', 'defense', 'idle', 'simulator', 'survival', 'knight', 'monster', 'cleaner', 'forest', 'penguin', 'potion', 'mahjong', 'sudoku', 'raid', 'dungeon'];
-        return kws.some(kw => txt.includes(kw));
-      };
-
-      // Clean Offerwall.GG Games Only (exact per-step payouts; Gaintwall stays in Offer Partners wall)
-      const rawOwGames = (window.offerwallGGState.games || [])
+      // 1. Prepare Games List: Offerwall.GG Games ONLY (TimeWall & Gaintwall excluded from Games section)
+      const owGames = (window.offerwallGGState.games || [])
         .filter(g => !['timewall', 'gaintwall'].includes(String(g.provider || '').toLowerCase()))
-        .map(g => ({ ...g, provider: g.provider || 'offerwall.gg', isGame: true }));
+        .map(g => ({ ...g, provider: g.provider || 'offerwall.gg' }));
 
-      const bestGameByName = new Map();
-      rawOwGames.forEach(g => {
-        const key = String(g.name || g.title || '').toLowerCase().trim();
-        if (!key) return;
-        const existing = bestGameByName.get(key);
-        const curCoins = Number(g.rewardCoins) || ((Number(g.rewardTaka) || 0) * 10000);
-        const prevCoins = existing ? (Number(existing.rewardCoins) || ((Number(existing.rewardTaka) || 0) * 10000)) : -1;
-        if (!existing || curCoins > prevCoins) {
-          bestGameByName.set(key, g);
-        }
-      });
-
-      let gamesList = Array.from(bestGameByName.values()).filter(g => {
+      let gamesList = [...owGames].filter(g => {
         if (!matchesDeviceFilter(g)) return false;
         if (searchQ && !String(g.name || '').toLowerCase().includes(searchQ)) return false;
         if (partnerFilter !== 'all' && String(g.provider || '').toLowerCase() !== partnerFilter) return false;
@@ -5742,31 +5718,29 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       unattemptedFirestoreTasks.sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
 
-      const cointoOffersList = (window.offerwallGGState.cointoOffers || window.DEFAULT_COINTO_OFFERS || [])
-        .filter(co => !isGaintwallGameOffer(co))
-        .map(co => ({
-          ...co,
-          provider: 'cointo',
-          isFirestoreTask: false
-        }));
+      const cointoOffersList = (window.offerwallGGState.cointoOffers || window.DEFAULT_COINTO_OFFERS || []).map(co => ({
+        ...co,
+        provider: 'cointo',
+        isFirestoreTask: false
+      }));
 
-      const offerzyOffersList = (window.offerwallGGState.offerzyOffers || [])
-        .filter(ozo => !isGaintwallGameOffer(ozo))
-        .map(ozo => ({
-          ...ozo,
-          provider: 'offerzy',
-          isFirestoreTask: false
-        }));
+      const offerzyOffersList = (window.offerwallGGState.offerzyOffers || []).map(ozo => ({
+        ...ozo,
+        provider: 'offerzy',
+        isFirestoreTask: false
+      }));
 
-      const gaintwallOffersList = []; // Gaintwall remains accessible in Offer Partners wall
+      const gaintwallOffersList = (window.offerwallGGState.gaintwallOffers || []).map(go => ({
+        ...go,
+        provider: 'gaintwall',
+        isFirestoreTask: false
+      }));
 
-      const owOffersList = (window.offerwallGGState.offers || [])
-        .filter(o => !['timewall', 'gaintwall', 'cointo', 'offerzy'].includes(String(o.provider || '').toLowerCase()) && !isGaintwallGameOffer(o))
-        .map(o => ({
-          ...o,
-          provider: 'offerwall.gg',
-          isFirestoreTask: false
-        }));
+      const owOffersList = (window.offerwallGGState.offers || []).filter(o => String(o.provider || '').toLowerCase() !== 'timewall').map(o => ({
+        ...o,
+        provider: 'offerwall.gg',
+        isFirestoreTask: false
+      }));
 
       let combinedOffers = [...unattemptedFirestoreTasks, ...offerzyOffersList, ...gaintwallOffersList, ...cointoOffersList, ...owOffersList].filter(item => {
         if (!matchesDeviceFilter(item)) return false;
@@ -5918,32 +5892,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const finalGoals = (Array.isArray(goals) && goals.length > 0) ? sortGoalsAscending(goals) : buildFallbackGoalsForOffer(offer);
       if (countEl) countEl.innerText = `${finalGoals.length} ${finalGoals.length === 1 ? 'Step' : 'Steps'}`;
 
-      const isTotalSummaryOnly = offer && (offer.stepsRewardMode === 'total_summary' || (finalGoals.length > 1 && finalGoals.every(g => Number(g.rewardCoins || g.reward || g.rewardTaka || 0) <= 0)));
-      const totalCoinsSummary = Number(offer?.rewardCoins || 0) || Math.round((Number(offer?.rewardTaka || 0)) * 10000);
-      const totalSummaryFormatted = totalCoinsSummary > 0 && window.formatAppCurrencyFromCoins
-        ? window.formatAppCurrencyFromCoins(totalCoinsSummary, { exactDecimals: 2 })
-        : '';
-      const summaryBannerHtml = (isTotalSummaryOnly && totalSummaryFormatted)
-        ? `<div class="bg-orange-50/90 dark:bg-orange-950/30 border border-orange-200/80 dark:border-orange-800/40 px-3.5 py-2.5 rounded-xl flex items-center justify-between gap-2 text-[11.5px] mb-1.5">
-            <span class="font-semibold text-orange-800 dark:text-orange-200">Total Reward · Auto-credited per milestone</span>
-            <span class="font-black text-[#f97316] whitespace-nowrap shrink-0">Up to ${totalSummaryFormatted}</span>
-          </div>`
-        : '';
-
-      listEl.innerHTML = summaryBannerHtml + finalGoals.map((g, idx) => {
+      listEl.innerHTML = finalGoals.map((g, idx) => {
         const c = Math.round(Number(g.rewardCoins || g.reward || 0));
         const tk = c > 0 ? (c / 10000) : (Number(g.rewardTaka) || 0);
         const effectiveCoins = c > 0 ? c : Math.round(tk * 10000);
-
-        if (isTotalSummaryOnly && effectiveCoins <= 0) {
-          return `
-            <div class="bg-[#f8fafc] dark:bg-slate-800/70 border border-slate-100 dark:border-slate-800 px-3.5 py-3 rounded-xl flex items-start gap-3 text-xs">
-              <span class="w-5 h-5 rounded-full bg-orange-500/15 text-[#f97316] font-extrabold text-[11px] flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
-              <span class="font-medium text-slate-700 dark:text-slate-200 leading-snug break-words">${g.description || `Milestone ${idx + 1}`}</span>
-            </div>
-          `;
-        }
-
         const stepRewardStr = effectiveCoins > 0 && window.formatAppCurrencyFromCoins
           ? window.formatAppCurrencyFromCoins(effectiveCoins, { exactDecimals: 2 })
           : 'Bonus';
