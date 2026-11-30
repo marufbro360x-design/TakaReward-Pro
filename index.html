@@ -11439,15 +11439,21 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           txid: txid
         };
 
+        const activeAuthUser = auth.currentUser || currentUser;
+        const p2pIdToken = activeAuthUser ? await activeAuthUser.getIdToken() : '';
+        const p2pHeaders = {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + p2pIdToken
+        };
         let res = await fetch('/api/p2p-transfer', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: p2pHeaders,
           body: JSON.stringify(payload)
         });
         if (res.status === 404) {
           res = await fetch('/api/p2p_transfer', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            headers: p2pHeaders,
             body: JSON.stringify(payload)
           });
         }
