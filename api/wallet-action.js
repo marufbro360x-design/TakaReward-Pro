@@ -473,9 +473,7 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
           myInviteCode: { stringValue: myCode },
           referredBy: { nullValue: null },
           referredByUid: { nullValue: null },
-          referralActivated: { booleanValue: false },
           referralCount: { integerValue: "0" },
-          referralCommissionEarned: { integerValue: "0" },
           completedApprovedTasks: { integerValue: "0" },
           lastDailyClaimTime: { integerValue: "0" },
           referralBonusAwarded: { booleanValue: false },
@@ -725,7 +723,7 @@ async function handleBrowsingClaim(uid, body, adminToken, clientIp) {
 }
 
 // =========================================================================
-// ACTION 3: APPLY REFERRAL CODE (Pending until 1st Offerwall/Micro-Task -> Active + 10k & 10% Commission)
+// ACTION 3: APPLY REFERRAL CODE (+30,000 to user, +10,000 to referrer, once ever)
 // =========================================================================
 async function handleApplyReferral(uid, body, adminToken, clientIp) {
   const ipRep = await checkIpReputation(clientIp);
@@ -766,9 +764,6 @@ async function handleApplyReferral(uid, body, adminToken, clientIp) {
     return { status: 403, body: { success: false, error: "একই ডিভাইস থেকে নিজের রেফারেল কোড ব্যবহার করা যাবে না!" } };
   }
 
-  // Targeted Referral Unlock: Referrer gets 0 coins & 0 active count on signup.
-  // Referrer unlocks Active count (+1) + 10,000 coins + 10% lifetime task commission
-  // only when this user completes at least 1 Offerwall or Micro-Task!
   const userPrecondition = userDoc.updateTime ? { updateTime: userDoc.updateTime } : { exists: true };
   await commitWrites(adminToken, [
     {
@@ -776,11 +771,10 @@ async function handleApplyReferral(uid, body, adminToken, clientIp) {
         name: docPath(`users/${uid}`),
         fields: {
           referredBy: { stringValue: code },
-          referredByUid: { stringValue: referrer.id },
-          referralActivated: { booleanValue: false }
+          referredByUid: { stringValue: referrer.id }
         }
       },
-      updateMask: { fieldPaths: ["referredBy", "referredByUid", "referralActivated"] },
+      updateMask: { fieldPaths: ["referredBy", "referredByUid"] },
       currentDocument: userPrecondition
     },
     {
@@ -788,6 +782,15 @@ async function handleApplyReferral(uid, body, adminToken, clientIp) {
         document: docPath(`users/${uid}`),
         fieldTransforms: [
           { fieldPath: "coins", increment: { integerValue: "30000" } }
+        ]
+      }
+    },
+    {
+      transform: {
+        document: docPath(`users/${referrer.id}`),
+        fieldTransforms: [
+          { fieldPath: "coins", increment: { integerValue: "10000" } },
+          { fieldPath: "referralCount", increment: { integerValue: "1" } }
         ]
       }
     }
@@ -799,8 +802,7 @@ async function handleApplyReferral(uid, body, adminToken, clientIp) {
       success: true,
       coinsAdded: 30000,
       referredBy: code,
-      referralActivated: false,
-      message: "🎉 অভিনন্দন! রেফারেল কোড যুক্ত হয়েছে এবং আপনি ৩০,০০০ কয়েন ওয়েলকাম বোনাস পেয়েছেন। আপনার ১ম অফারওয়াল বা মাইক্রো-টাস্ক কমপ্লিট হলেই রেফারার Active বোনাস ও ১০% কমিশন পাবেন!"
+      message: "🎉 অভিনন্দন! আপনার একাউন্টে ৩০,০০০ কয়েন যুক্ত হয়েছে এবং আপনার রেফারার ১০,০০০ কয়েন পেয়েছেন!"
     }
   };
 }
@@ -938,6 +940,339 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   };
 }
 
+
+// =========================================================================
+// AUDIT FIXES: PIN MANAGEMENT, P2P RECEIVER LOOKUP, REFERRALS, LEADERBOARD, TASK SUBMISSION
+// =========================================================================
+function getBdWeekKeyServer(tsMs) {
+  const bd = new Date(tsMs + 6 * 60 * 60 * 1000);
+  const day = bd.getUTCDay(); // 0=Sun, 1=Mon
+  const diffToMon = (day === 0 ? -6 : 1 - day);
+  const mon = new Date(bd.getTime() + diffToMon * 86400000);
+  return mon.toISOString().slice(0, 10);
+}
+
+function sha256Hex(str) {
+  return crypto.createHash("sha256").update(String(str)).digest("hex");
+}
+
+// 1. Set or Change 4-digit Security PIN -> stored in server-only user_secrets/{uid}
+async function handleSetSecurityPin(uid, body, adminToken) {
+  const pin = String(body.pin || "").trim();
+  const currentPin = String(body.currentPin || "").trim();
+  if (!/^\d{4}$/.test(pin)) {
+    return { status: 400, body: { success: false, error: "দয়া করে ঠিক ৪ সংখ্যার একটি সিকিউরিটি পিন দিন (যেমন: 1234)।" } };
+  }
+
+  const [secretDoc, userDoc] = await Promise.all([
+    getFirestoreDoc(adminToken, `user_secrets/${uid}`),
+    getFirestoreDoc(adminToken, `users/${uid}`)
+  ]);
+  if (!userDoc) {
+    return { status: 404, body: { success: false, error: "User account not found." } };
+  }
+
+  const sFields = (secretDoc && secretDoc.fields) || {};
+  const uFields = userDoc.fields || {};
+  const existingHash = getFieldString(sFields, "securityPinHash", "") || getFieldString(uFields, "securityPinHash", "");
+
+  if (existingHash) {
+    if (!/^\d{4}$/.test(currentPin)) {
+      return { status: 400, body: { success: false, error: "পিন পরিবর্তন করতে আপনার বর্তমান ৪ সংখ্যার পিন দিন।" } };
+    }
+    if (sha256Hex(currentPin) !== existingHash) {
+      return { status: 401, body: { success: false, error: "বর্তমান পিনটি সঠিক নয়! আবার চেষ্টা করুন।" } };
+    }
+  }
+
+  const newPinHash = sha256Hex(pin);
+  const nowIso = new Date().toISOString();
+
+  await commitWrites(adminToken, [
+    {
+      update: {
+        name: docPath(`user_secrets/${uid}`),
+        fields: {
+          securityPinHash: { stringValue: newPinHash },
+          failedPinAttempts: { integerValue: "0" },
+          pinLockedUntil: { integerValue: "0" },
+          updatedAt: { timestampValue: nowIso }
+        }
+      }
+    },
+    {
+      update: {
+        name: docPath(`users/${uid}`),
+        fields: {
+          hasSecurityPin: { booleanValue: true }
+        }
+      },
+      updateMask: { fieldPaths: ["hasSecurityPin"] }
+    }
+  ]);
+
+  return {
+    status: 200,
+    body: {
+      success: true,
+      hasSecurityPin: true,
+      message: "✅ আপনার ৪ সংখ্যার সিকিউরিটি পিন সফলভাবে সংরক্ষিত হয়েছে!"
+    }
+  };
+}
+
+// 2. P2P Receiver Lookup -> returns ONLY safe public fields (uid, name)
+async function handleLookupP2PReceiver(uid, body, adminToken) {
+  const input = String(body.query || "").trim();
+  if (!input || input.length > 120) {
+    return { status: 400, body: { success: false, error: "সঠিক User ID, রেফারেল কোড বা ইমেইল দিন।" } };
+  }
+
+  let rUid = null;
+  let rFields = null;
+
+  // 1) Direct UID match
+  if (/^[a-zA-Z0-9_-]{6,64}$/.test(input)) {
+    const directDoc = await getFirestoreDoc(adminToken, `users/${input}`).catch(() => null);
+    if (directDoc && directDoc.fields) {
+      rUid = input;
+      rFields = directDoc.fields;
+    }
+  }
+
+  // 2) Invite Code match
+  if (!rFields) {
+    const cleanCode = input.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
+    if (cleanCode.length >= 3) {
+      const codeHits = await queryFirestoreEq(adminToken, "users", "myInviteCode", cleanCode, 1);
+      if (codeHits.length > 0) {
+        rUid = codeHits[0].id;
+        rFields = codeHits[0].fields;
+      }
+    }
+  }
+
+  // 3) Email match
+  if (!rFields && input.includes("@")) {
+    const emailHits = await queryFirestoreEq(adminToken, "users", "email", input.toLowerCase(), 1);
+    if (emailHits.length > 0) {
+      rUid = emailHits[0].id;
+      rFields = emailHits[0].fields;
+    }
+  }
+
+  if (!rFields || !rUid) {
+    return { status: 404, body: { success: false, error: "⚠️ কোনো ইউজার পাওয়া যায়নি! সঠিক User ID বা রেফারেল কোড দিন।" } };
+  }
+
+  if (rUid === uid) {
+    return { status: 400, body: { success: false, error: "⚠️ আপনি নিজের অ্যাকাউন্টে নিজে ব্যালেন্স ট্রান্সফার করতে পারবেন না!" } };
+  }
+
+  if (getFieldBool(rFields, "isBlocked", false) || getFieldBool(rFields, "isSuspended", false)) {
+    return { status: 403, body: { success: false, error: "⚠️ এই ইউজার অ্যাকাউন্টটি বর্তমানে সাসপেন্ড রয়েছে!" } };
+  }
+
+  return {
+    status: 200,
+    body: {
+      success: true,
+      receiver: {
+        uid: rUid,
+        name: getFieldString(rFields, "name", "User")
+      }
+    }
+  };
+}
+
+// 3. My Referrals List -> returns ONLY safe public referral fields
+async function handleGetMyReferrals(uid, adminToken) {
+  const userDoc = await getFirestoreDoc(adminToken, `users/${uid}`);
+  if (!userDoc || !userDoc.fields) {
+    return { status: 404, body: { success: false, error: "User not found" } };
+  }
+  const myInviteCode = getFieldString(userDoc.fields, "myInviteCode", "").trim();
+  if (!myInviteCode) {
+    return { status: 200, body: { success: true, referrals: [] } };
+  }
+
+  const hits = await queryFirestoreEq(adminToken, "users", "referredBy", myInviteCode, 200);
+  const referrals = hits.map(d => {
+    const f = d.fields || {};
+    const createdAtTs = (f.createdAt && f.createdAt.timestampValue) ? f.createdAt.timestampValue : null;
+    return {
+      id: d.id,
+      name: getFieldString(f, "name", "User"),
+      photoURL: getFieldString(f, "photoURL", ""),
+      referralActivated: getFieldBool(f, "referralActivated", false),
+      referralCommissionEarned: getFieldNumber(f, "referralCommissionEarned", 0),
+      createdAtIso: createdAtTs
+    };
+  });
+
+  return { status: 200, body: { success: true, referrals } };
+}
+
+// 4. Daily & Weekly Challenge Leaderboard -> returns ONLY safe public leaderboard fields
+async function handleGetChallengeLeaderboard(body, adminToken) {
+  const now = Date.now();
+  const todayKey = String(body.todayKey || getBdDateKey(now)).slice(0, 10);
+  const weekKey = String(body.weekKey || getBdWeekKeyServer(now)).slice(0, 10);
+  const ADMIN_EMAIL = "marufbro360x@gmail.com";
+
+  const [dailyHits, weeklyHits] = await Promise.all([
+    queryFirestoreEq(adminToken, "users", "dailyEarnedDate", todayKey, 100),
+    queryFirestoreEq(adminToken, "users", "weeklyChallengeKey", weekKey, 100)
+  ]);
+
+  const daily = [];
+  for (const d of dailyHits) {
+    const f = d.fields || {};
+    if (getFieldString(f, "email", "").toLowerCase() === ADMIN_EMAIL) continue;
+    const coins = getFieldNumber(f, "dailyEarnedCoins", 0);
+    if (coins <= 0) continue;
+    daily.push({
+      uid: d.id,
+      name: getFieldString(f, "name", "Player"),
+      photoURL: getFieldString(f, "photoURL", ""),
+      dailyEarnedCoins: coins
+    });
+  }
+
+  const weekly = [];
+  for (const d of weeklyHits) {
+    const f = d.fields || {};
+    if (getFieldString(f, "email", "").toLowerCase() === ADMIN_EMAIL) continue;
+    const teamCoins = getFieldNumber(f, "weeklyTeamEarnedCoins", 0);
+    const activeRefs = getFieldNumber(f, "weeklyActiveReferrals", 0);
+    if (teamCoins <= 0 && activeRefs <= 0) continue;
+    weekly.push({
+      uid: d.id,
+      name: getFieldString(f, "name", "Affiliate"),
+      photoURL: getFieldString(f, "photoURL", ""),
+      weeklyTeamEarnedCoins: teamCoins,
+      weeklyActiveReferrals: activeRefs
+    });
+  }
+
+  return {
+    status: 200,
+    body: {
+      success: true,
+      todayKey,
+      weekKey,
+      daily,
+      weekly
+    }
+  };
+}
+
+// 5. Server-Verified Manual Task Submission -> reads reward from tasks/{taskId}, prevents fake reward & spam
+async function handleSubmitTask(uid, body, adminToken, clientIp) {
+  const taskId = String(body.taskId || "").trim();
+  const proofNotes = String(body.proofNotes || "").trim();
+  const proofImage = String(body.proofImage || "").trim();
+
+  if (!taskId || taskId.length > 100) {
+    return { status: 400, body: { success: false, error: "Invalid task ID." } };
+  }
+  if (!proofNotes || proofNotes.length > 500) {
+    return { status: 400, body: { success: false, error: "প্রুফ নোটস ১ থেকে ৫০০ অক্ষরের মধ্যে হতে হবে।" } };
+  }
+  if (!proofImage || proofImage.length > 950000) {
+    return { status: 400, body: { success: false, error: "স্ক্রিনশট পাওয়া যায়নি বা সাইজ অনেক বড়।" } };
+  }
+
+  const [userDoc, taskDoc, existingSubs] = await Promise.all([
+    getFirestoreDoc(adminToken, `users/${uid}`),
+    getFirestoreDoc(adminToken, `tasks/${taskId}`),
+    queryFirestoreEq(adminToken, "submissions", "taskId", taskId, 300)
+  ]);
+
+  if (!userDoc || !userDoc.fields) {
+    return { status: 404, body: { success: false, error: "User account not found." } };
+  }
+  const uFields = userDoc.fields;
+  if (getFieldBool(uFields, "isBlocked", false) || getFieldBool(uFields, "isSuspended", false)) {
+    return { status: 403, body: { success: false, error: "আপনার অ্যাকাউন্টটি সাসপেন্ড রয়েছে।" } };
+  }
+
+  if (!taskDoc || !taskDoc.fields) {
+    return { status: 404, body: { success: false, error: "এই টাস্কটি আর সক্রিয় নেই।" } };
+  }
+  const tFields = taskDoc.fields;
+  if (getFieldString(tFields, "status", "Active") === "Paused") {
+    return { status: 400, body: { success: false, error: "এই টাস্কটি বর্তমানে সাময়িকভাবে বন্ধ আছে।" } };
+  }
+
+  // Duplicate proofNotes check & per-user pending spam lock
+  const normNotes = proofNotes.toLowerCase();
+  let userPendingCount = 0;
+  for (const s of existingSubs) {
+    const sf = s.fields || {};
+    if (getFieldString(sf, "proofNotes", "").trim().toLowerCase() === normNotes) {
+      return {
+        status: 409,
+        body: { success: false, error: "⚠️ এই ইমেইল বা নম্বরটি দিয়ে ইতিমধ্যে এই টাস্কে কাজ জমা দেওয়া হয়েছে!\n\nএকই তথ্য দিয়ে ডুপ্লিকেট সাবমিশন সম্পূর্ণ নিষিদ্ধ।" }
+      };
+    }
+    if (getFieldString(sf, "userId", "") === uid && getFieldString(sf, "status", "") === "Pending") {
+      userPendingCount++;
+    }
+  }
+  if (userPendingCount >= 2) {
+    return {
+      status: 429,
+      body: { success: false, error: "⚠️ এই টাস্কে আপনার আগের সাবমিশন এখনও Pending রয়েছে। অনুগ্রহ করে অ্যাডমিন অনুমোদনের জন্য অপেক্ষা করুন।" }
+    };
+  }
+
+  const rewardTaka = getFieldNumber(tFields, "taka", 0);
+  const rewardCoins = Math.round(rewardTaka * 10000);
+  const taskTitle = getFieldString(tFields, "title", "Task");
+
+  const now = new Date();
+  const bdNow = new Date(now.getTime() + 6 * 60 * 60 * 1000);
+  const formattedDate = bdNow.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const formattedTime = bdNow.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true, timeZone: "UTC" });
+  const fullTimestampString = `${formattedDate}, ${formattedTime}`;
+  const subId = `sub_${uid.slice(0, 8)}_${Date.now()}_${Math.floor(100 + Math.random() * 900)}`;
+
+  await commitWrites(adminToken, [
+    {
+      update: {
+        name: docPath(`submissions/${subId}`),
+        fields: {
+          taskId: { stringValue: taskId },
+          taskTitle: { stringValue: taskTitle },
+          userId: { stringValue: uid },
+          userName: { stringValue: getFieldString(uFields, "name", "User") },
+          userEmail: { stringValue: getFieldString(uFields, "email", "") },
+          userInviteCode: { stringValue: getFieldString(uFields, "myInviteCode", "") },
+          rewardTaka: { doubleValue: rewardTaka },
+          rewardCoins: { integerValue: String(rewardCoins) },
+          proofNotes: { stringValue: proofNotes },
+          proofImage: { stringValue: proofImage },
+          submittedTime: { stringValue: fullTimestampString },
+          userIP: { stringValue: clientIp || "Unknown" },
+          verifiedByServer: { booleanValue: true },
+          status: { stringValue: "Pending" },
+          createdAt: { timestampValue: now.toISOString() }
+        }
+      }
+    }
+  ]);
+
+  return {
+    status: 200,
+    body: {
+      success: true,
+      submissionId: subId,
+      message: "আপনার প্রুফ সফলভাবে জমা হয়েছে! অ্যাডমিন অনুমোদন করার সাথে সাথে কয়েন যোগ হবে।"
+    }
+  };
+}
+
 // =========================================================================
 // MAIN SERVERLESS HANDLER (Vercel & Netlify Compatible)
 // =========================================================================
@@ -982,6 +1317,16 @@ const universalHandler = async (req, res) => {
       result = await handleApplyReferral(uid, body, adminToken, clientIp);
     } else if (action === "request_withdraw") {
       result = await handleRequestWithdraw(uid, body, adminToken, clientIp);
+    } else if (action === "set_security_pin") {
+      result = await handleSetSecurityPin(uid, body, adminToken);
+    } else if (action === "lookup_p2p_receiver") {
+      result = await handleLookupP2PReceiver(uid, body, adminToken);
+    } else if (action === "get_my_referrals") {
+      result = await handleGetMyReferrals(uid, adminToken);
+    } else if (action === "get_challenge_leaderboard") {
+      result = await handleGetChallengeLeaderboard(body, adminToken);
+    } else if (action === "submit_task") {
+      result = await handleSubmitTask(uid, body, adminToken, clientIp);
     } else {
       return res.status(400).json({ success: false, error: "Unknown wallet action" });
     }
