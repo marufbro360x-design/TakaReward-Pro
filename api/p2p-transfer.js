@@ -14,6 +14,9 @@ const SERVICE_ACCOUNT = {
 
 // Generates Google OAuth2 Access Token using pure Node built-in crypto
 async function getGoogleAdminToken() {
+  if (!SERVICE_ACCOUNT.client_email || !SERVICE_ACCOUNT.private_key) {
+    throw new Error("Missing FIREBASE_CLIENT_EMAIL or FIREBASE_PRIVATE_KEY environment variables");
+  }
   const now = Math.floor(Date.now() / 1000);
   const header = { alg: "RS256", typ: "JWT" };
   const claimSet = {
@@ -107,6 +110,53 @@ function parseFirestoreFields(fields) {
   return out;
 }
 
+
+// Verify Firebase ID Token (RS256 against Google public X509 certificates)
+let cachedGoogleCertsP2P = null;
+let cachedCertsExpiryP2P = 0;
+
+async function getGooglePublicCertsP2P() {
+  const now = Date.now();
+  if (cachedGoogleCertsP2P && now < cachedCertsExpiryP2P) return cachedGoogleCertsP2P;
+  const res = await fetch("https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com");
+  if (!res.ok) throw new Error("Failed to fetch Google public certificates");
+  const cc = res.headers.get("cache-control") || "";
+  const m = cc.match(/max-age=(\d+)/i);
+  const maxAge = m ? parseInt(m[1], 10) : 3600;
+  cachedGoogleCertsP2P = await res.json();
+  cachedCertsExpiryP2P = now + Math.max(300, maxAge - 60) * 1000;
+  return cachedGoogleCertsP2P;
+}
+
+async function verifyFirebaseIdTokenP2P(idToken) {
+  if (!idToken || typeof idToken !== "string") throw new Error("Missing authentication token");
+  const parts = idToken.split(".");
+  if (parts.length !== 3) throw new Error("Malformed authentication token");
+  const [headerB64, payloadB64, sigB64] = parts;
+  const header = JSON.parse(Buffer.from(headerB64, "base64url").toString("utf8"));
+  const payload = JSON.parse(Buffer.from(payloadB64, "base64url").toString("utf8"));
+  if (header.alg !== "RS256" || !header.kid) throw new Error("Invalid token algorithm");
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (payload.aud !== FIREBASE_PROJECT_ID) throw new Error("Invalid token audience");
+  if (payload.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`) throw new Error("Invalid token issuer");
+  if (!payload.sub || typeof payload.sub !== "string") throw new Error("Missing token subject");
+  if (payload.exp <= nowSec) throw new Error("Authentication token expired");
+  const certs = await getGooglePublicCertsP2P();
+  const cert = certs[header.kid];
+  if (!cert) throw new Error("Unknown token signing key");
+  const verifier = crypto.createVerify("RSA-SHA256");
+  verifier.update(`${headerB64}.${payloadB64}`);
+  verifier.end();
+  if (!verifier.verify(cert, Buffer.from(sigB64, "base64url"))) {
+    throw new Error("Invalid authentication token signature");
+  }
+  return { uid: payload.sub, email: String(payload.email || "").toLowerCase() };
+}
+
+function hashPinSalted(uid, pin) {
+  return crypto.createHash('sha256').update(`${String(uid)}:${String(pin).trim()}`).digest('hex');
+}
+
 // Hash Security PIN with SHA-256
 function hashPin(pin) {
   return crypto.createHash('sha256').update(String(pin).trim()).digest('hex');
@@ -178,75 +228,94 @@ async function processTransfer(body) {
     return { status: 403, data: { success: false, error: "Sender account is suspended from making transfers." } };
   }
 
-  // Security PIN Verification (Audit Fix #2: reads from server-only user_secrets/{senderId} with brute-force lock)
+  // Security PIN Verification (Reads server-only user_secrets/{senderId} with lockout + seamless legacy fallback)
   const secretDoc = await getFirestoreDoc(adminToken, `user_secrets/${senderId}`);
   const secretData = secretDoc ? parseFirestoreFields(secretDoc.fields || {}) : {};
   const nowMs = Date.now();
-  const pinLockedUntil = Number(secretData.pinLockedUntil || 0);
-  if (pinLockedUntil > nowMs) {
-    const minsLeft = Math.max(1, Math.ceil((pinLockedUntil - nowMs) / 60000));
-    return { status: 429, data: { success: false, error: `অনেকবার ভুল পিন দেওয়ায় নিরাপত্তা লক চালু হয়েছে। ${minsLeft} মিনিট পর আবার চেষ্টা করুন।` } };
+  const lockedUntil = Number(secretData.pinLockedUntil || 0);
+  if (lockedUntil > nowMs) {
+    const minsLeft = Math.ceil((lockedUntil - nowMs) / 60000);
+    return { status: 429, data: { success: false, error: `বারবার ভুল পিন দেওয়ায় ${minsLeft} মিনিটের জন্য ট্রান্সফার লক আছে।` } };
   }
 
-  const storedPinHash = secretData.securityPinHash || senderData.securityPinHash || "";
-  const providedPinHash = hashPin(rawPin);
-  if (!storedPinHash) {
+  const secretPinHash = String(secretData.pinHash || "").trim();
+  const pinVersion = Number(secretData.pinVersion || 1);
+  const legacyPinHash = String(senderData.securityPinHash || "").trim();
+  if (!secretPinHash && !legacyPinHash) {
     return { status: 400, data: { success: false, error: "Security PIN is not set yet. Please set your 4-digit PIN first." } };
   }
 
-  if (storedPinHash !== providedPinHash) {
-    const nextFailed = (Number(secretData.failedPinAttempts) || 0) + 1;
-    const nextLockUntil = nextFailed >= 5 ? (nowMs + 15 * 60 * 1000) : 0;
+  const providedSalted = hashPinSalted(senderId, rawPin);
+  const providedLegacy = hashPin(rawPin);
+  const isPinValid = secretPinHash
+    ? (pinVersion >= 2 ? secretPinHash === providedSalted : (secretPinHash === providedSalted || secretPinHash === providedLegacy))
+    : (legacyPinHash === providedLegacy);
+
+  const secretDocPath = `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/user_secrets/${senderId}`;
+  const secretCommitUrl = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents:commit`;
+
+  if (!isPinValid) {
+    const nextFails = (Number(secretData.failedPinAttempts || 0)) + 1;
+    const nextLock = nextFails >= 5 ? (nowMs + 15 * 60 * 1000) : 0;
     try {
-      await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents:commit`, {
+      await fetch(secretCommitUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminToken}` },
         body: JSON.stringify({
           writes: [{
             update: {
-              name: `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/user_secrets/${senderId}`,
+              name: secretDocPath,
               fields: {
-                securityPinHash: { stringValue: storedPinHash },
-                failedPinAttempts: { integerValue: String(nextFailed) },
-                pinLockedUntil: { integerValue: String(nextLockUntil) },
-                updatedAt: { timestampValue: new Date().toISOString() }
+                failedPinAttempts: { integerValue: String(nextFails) },
+                pinLockedUntil: { integerValue: String(nextLock) },
+                updatedAt: { timestampValue: new Date(nowMs).toISOString() }
               }
-            }
+            },
+            updateMask: { fieldPaths: ["failedPinAttempts", "pinLockedUntil", "updatedAt"] }
           }]
         })
       });
     } catch (e) {}
-    return { status: 401, data: { success: false, error: "Incorrect Security PIN. Please try again." } };
+    return {
+      status: 401,
+      data: {
+        success: false,
+        error: nextLock > 0
+          ? "৫ বার ভুল পিন দেওয়ায় ১৫ মিনিটের জন্য লক করা হয়েছে।"
+          : `Incorrect Security PIN (${Math.max(0, 5 - nextFails)} attempts left).`
+      }
+    };
   }
 
   // Reset failed attempts & auto-migrate legacy PIN into user_secrets/{senderId}
-  if (!secretData.securityPinHash || Number(secretData.failedPinAttempts || 0) > 0) {
+  if ((Number(secretData.failedPinAttempts || 0) > 0) || !secretPinHash || pinVersion < 2) {
     try {
-      await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents:commit`, {
+      const migrateWrites = [{
+        update: {
+          name: secretDocPath,
+          fields: {
+            userId: { stringValue: senderId },
+            pinHash: { stringValue: providedSalted },
+            pinVersion: { integerValue: "2" },
+            failedPinAttempts: { integerValue: "0" },
+            pinLockedUntil: { integerValue: "0" },
+            updatedAt: { timestampValue: new Date(nowMs).toISOString() }
+          }
+        }
+      }];
+      if (legacyPinHash) {
+        migrateWrites.push({
+          update: {
+            name: `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/users/${senderId}`,
+            fields: { securityPinHash: { stringValue: "" }, hasSecurityPin: { booleanValue: true } }
+          },
+          updateMask: { fieldPaths: ["securityPinHash", "hasSecurityPin"] }
+        });
+      }
+      await fetch(secretCommitUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminToken}` },
-        body: JSON.stringify({
-          writes: [
-            {
-              update: {
-                name: `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/user_secrets/${senderId}`,
-                fields: {
-                  securityPinHash: { stringValue: storedPinHash },
-                  failedPinAttempts: { integerValue: "0" },
-                  pinLockedUntil: { integerValue: "0" },
-                  updatedAt: { timestampValue: new Date().toISOString() }
-                }
-              }
-            },
-            {
-              update: {
-                name: `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/users/${senderId}`,
-                fields: { hasSecurityPin: { booleanValue: true } }
-              },
-              updateMask: { fieldPaths: ["hasSecurityPin"] }
-            }
-          ]
-        })
+        body: JSON.stringify({ writes: migrateWrites })
       });
     } catch (e) {}
   }
@@ -585,7 +654,12 @@ const universalHandler = async (reqOrEvent, res) => {
     }
 
     try {
+      const authHeader = (reqOrEvent.headers && (reqOrEvent.headers.authorization || reqOrEvent.headers.Authorization)) || "";
+      const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+      const decodedAuth = await verifyFirebaseIdTokenP2P(idToken);
       const body = reqOrEvent.body && typeof reqOrEvent.body === "object" ? reqOrEvent.body : JSON.parse(reqOrEvent.body || "{}");
+      // Always enforce authenticated Firebase UID as senderId (prevents senderId spoofing)
+      body.senderId = decodedAuth.uid;
       const result = await processTransfer(body);
       return res.status(result.status).json(result.data);
     } catch (err) {
