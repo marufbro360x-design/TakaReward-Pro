@@ -14,9 +14,6 @@ const SERVICE_ACCOUNT = {
 
 // Generates Google OAuth2 Access Token using pure Node built-in crypto
 async function getGoogleAdminToken() {
-  if (!SERVICE_ACCOUNT.client_email || !SERVICE_ACCOUNT.private_key) {
-    throw new Error("Missing FIREBASE_CLIENT_EMAIL or FIREBASE_PRIVATE_KEY environment variables");
-  }
   const now = Math.floor(Date.now() / 1000);
   const header = { alg: "RS256", typ: "JWT" };
   const claimSet = {
@@ -181,14 +178,77 @@ async function processTransfer(body) {
     return { status: 403, data: { success: false, error: "Sender account is suspended from making transfers." } };
   }
 
-  // Security PIN Verification
-  const storedPinHash = senderData.securityPinHash || "";
+  // Security PIN Verification (Audit Fix #2: reads from server-only user_secrets/{senderId} with brute-force lock)
+  const secretDoc = await getFirestoreDoc(adminToken, `user_secrets/${senderId}`);
+  const secretData = secretDoc ? parseFirestoreFields(secretDoc.fields || {}) : {};
+  const nowMs = Date.now();
+  const pinLockedUntil = Number(secretData.pinLockedUntil || 0);
+  if (pinLockedUntil > nowMs) {
+    const minsLeft = Math.max(1, Math.ceil((pinLockedUntil - nowMs) / 60000));
+    return { status: 429, data: { success: false, error: `অনেকবার ভুল পিন দেওয়ায় নিরাপত্তা লক চালু হয়েছে। ${minsLeft} মিনিট পর আবার চেষ্টা করুন।` } };
+  }
+
+  const storedPinHash = secretData.securityPinHash || senderData.securityPinHash || "";
   const providedPinHash = hashPin(rawPin);
   if (!storedPinHash) {
     return { status: 400, data: { success: false, error: "Security PIN is not set yet. Please set your 4-digit PIN first." } };
   }
+
   if (storedPinHash !== providedPinHash) {
+    const nextFailed = (Number(secretData.failedPinAttempts) || 0) + 1;
+    const nextLockUntil = nextFailed >= 5 ? (nowMs + 15 * 60 * 1000) : 0;
+    try {
+      await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents:commit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminToken}` },
+        body: JSON.stringify({
+          writes: [{
+            update: {
+              name: `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/user_secrets/${senderId}`,
+              fields: {
+                securityPinHash: { stringValue: storedPinHash },
+                failedPinAttempts: { integerValue: String(nextFailed) },
+                pinLockedUntil: { integerValue: String(nextLockUntil) },
+                updatedAt: { timestampValue: new Date().toISOString() }
+              }
+            }
+          }]
+        })
+      });
+    } catch (e) {}
     return { status: 401, data: { success: false, error: "Incorrect Security PIN. Please try again." } };
+  }
+
+  // Reset failed attempts & auto-migrate legacy PIN into user_secrets/{senderId}
+  if (!secretData.securityPinHash || Number(secretData.failedPinAttempts || 0) > 0) {
+    try {
+      await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents:commit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": `Bearer ${adminToken}` },
+        body: JSON.stringify({
+          writes: [
+            {
+              update: {
+                name: `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/user_secrets/${senderId}`,
+                fields: {
+                  securityPinHash: { stringValue: storedPinHash },
+                  failedPinAttempts: { integerValue: "0" },
+                  pinLockedUntil: { integerValue: "0" },
+                  updatedAt: { timestampValue: new Date().toISOString() }
+                }
+              }
+            },
+            {
+              update: {
+                name: `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/users/${senderId}`,
+                fields: { hasSecurityPin: { booleanValue: true } }
+              },
+              updateMask: { fieldPaths: ["hasSecurityPin"] }
+            }
+          ]
+        })
+      });
+    } catch (e) {}
   }
 
   // 4. Fetch Receiver
