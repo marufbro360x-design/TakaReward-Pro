@@ -6477,7 +6477,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       const fetchAndRenderChallenge = async () => {
         try {
-          const res = await callSecureWalletApi("get_challenge_leaderboard", { todayKey, weekKey });
+          const res = await callSecureWalletAction({ action: "get_challenge_leaderboard", todayKey, weekKey });
           const dailyRaw = Array.isArray(res.daily) ? res.daily : [];
           const weeklyRaw = Array.isArray(res.weekly) ? res.weekly : [];
 
@@ -9067,7 +9067,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const compressedBase64 = await compressImageFile(file, 900, 0.7);
         submitBtn.innerText = 'যাচাই ও আপলোড হচ্ছে...';
 
-        await callSecureWalletApi("submit_task", {
+        await callSecureWalletAction({
+          action: "submit_task",
           taskId: activeModalTask.id,
           proofNotes: notes,
           proofImage: compressedBase64
@@ -10999,7 +11000,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       const loadMyReferrals = async () => {
         try {
-          const res = await callSecureWalletApi("get_my_referrals", {});
+          const res = await callSecureWalletAction({ action: "get_my_referrals" });
           const listContainer = document.getElementById('desk-referral-list-container');
           const activeCountEl = document.getElementById('desk-total-ref-count');
           const pendingCountEl = document.getElementById('desk-pending-ref-count');
@@ -11226,7 +11227,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         let receiver = null;
         let rUid = null;
         try {
-          const lookupRes = await callSecureWalletApi("lookup_p2p_receiver", { query: input });
+          const lookupRes = await callSecureWalletAction({ action: "lookup_p2p_receiver", query: input });
           if (lookupRes && lookupRes.receiver) {
             receiver = lookupRes.receiver;
             rUid = lookupRes.receiver.uid;
@@ -11356,7 +11357,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
 
       try {
-        await callSecureWalletApi("set_security_pin", { pin: p1, currentPin });
+        await callSecureWalletAction({ action: "set_security_pin", pin: p1, currentPin });
         if (userData) userData.hasSecurityPin = true;
         window.closeP2PSetPinModal();
         playCoinChime();
