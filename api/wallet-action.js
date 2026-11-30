@@ -940,137 +940,215 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   };
 }
 
+// =========================================================================
+// MAIN SERVERLESS HANDLER (Vercel & Netlify Compatible)
+// =========================================================================
 
 // =========================================================================
-// AUDIT FIXES: PIN MANAGEMENT, P2P RECEIVER LOOKUP, REFERRALS, LEADERBOARD, TASK SUBMISSION
+// SECURITY V3 ACTIONS: PIN SECRETS, P2P LOOKUP, REFERRALS, LEADERBOARDS, PROOF SUBMIT
 // =========================================================================
-function getBdWeekKeyServer(tsMs) {
-  const bd = new Date(tsMs + 6 * 60 * 60 * 1000);
-  const day = bd.getUTCDay(); // 0=Sun, 1=Mon
-  const diffToMon = (day === 0 ? -6 : 1 - day);
-  const mon = new Date(bd.getTime() + diffToMon * 86400000);
-  return mon.toISOString().slice(0, 10);
+const MASTER_ADMIN_EMAIL_WA = "marufbro360x@gmail.com";
+
+function hashPinLegacyWa(pin) {
+  return crypto.createHash("sha256").update(String(pin).trim()).digest("hex");
 }
 
-function sha256Hex(str) {
-  return crypto.createHash("sha256").update(String(str)).digest("hex");
+function hashPinSaltedWa(uid, pin) {
+  return crypto.createHash("sha256").update(`${String(uid)}:${String(pin).trim()}`).digest("hex");
 }
 
-// 1. Set or Change 4-digit Security PIN -> stored in server-only user_secrets/{uid}
+function getBdDateKeyWa(ms = Date.now()) {
+  const bd = new Date(ms + 6 * 3600 * 1000);
+  return bd.toISOString().slice(0, 10);
+}
+
+function getBdWeekKeyWa(ms = Date.now()) {
+  const bd = new Date(ms + 6 * 3600 * 1000);
+  const d = new Date(Date.UTC(bd.getUTCFullYear(), bd.getUTCMonth(), bd.getUTCDate()));
+  const dayNum = d.getUTCDay() || 7;
+  d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+  const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, "0")}`;
+}
+
+function fsTimestampMs(field) {
+  if (!field) return 0;
+  if (field.timestampValue) {
+    const t = Date.parse(field.timestampValue);
+    return Number.isFinite(t) ? t : 0;
+  }
+  if (field.integerValue !== undefined) return Number(field.integerValue) || 0;
+  return 0;
+}
+
+// 1. Set / Change 4-Digit Security PIN (Stored in Server-Only user_secrets/{uid})
 async function handleSetSecurityPin(uid, body, adminToken) {
-  const pin = String(body.pin || "").trim();
+  const newPin = String(body.newPin || "").trim();
   const currentPin = String(body.currentPin || "").trim();
-  if (!/^\d{4}$/.test(pin)) {
-    return { status: 400, body: { success: false, error: "দয়া করে ঠিক ৪ সংখ্যার একটি সিকিউরিটি পিন দিন (যেমন: 1234)।" } };
+
+  if (!/^\d{4}$/.test(newPin)) {
+    return { status: 400, body: { success: false, error: "দয়া করে ঠিক ৪ সংখ্যার নতুন সিকিউরিটি পিন দিন (যেমন: 1234)।" } };
   }
 
-  const [secretDoc, userDoc] = await Promise.all([
-    getFirestoreDoc(adminToken, `user_secrets/${uid}`),
-    getFirestoreDoc(adminToken, `users/${uid}`)
-  ]);
+  const userDoc = await getFirestoreDoc(adminToken, `users/${encodeURIComponent(uid)}`);
   if (!userDoc) {
-    return { status: 404, body: { success: false, error: "User account not found." } };
+    return { status: 404, body: { success: false, error: "ইউজার অ্যাকাউন্ট পাওয়া যায়নি।" } };
   }
-
-  const sFields = (secretDoc && secretDoc.fields) || {};
   const uFields = userDoc.fields || {};
-  const existingHash = getFieldString(sFields, "securityPinHash", "") || getFieldString(uFields, "securityPinHash", "");
+  if (fsVal(uFields.isBlocked, false) || fsVal(uFields.isSuspended, false)) {
+    return { status: 403, body: { success: false, error: "আপনার অ্যাকাউন্টটি সাসপেন্ড করা হয়েছে।" } };
+  }
 
-  if (existingHash) {
+  const secretDoc = await getFirestoreDoc(adminToken, `user_secrets/${encodeURIComponent(uid)}`);
+  const sFields = secretDoc ? (secretDoc.fields || {}) : {};
+  const existingSecretHash = String(fsVal(sFields.pinHash, "") || "").trim();
+  const existingPinVersion = Number(fsVal(sFields.pinVersion, 1)) || 1;
+  const legacyHash = String(fsVal(uFields.securityPinHash, "") || "").trim();
+  const hasExistingPin = Boolean(existingSecretHash || legacyHash);
+
+  const nowMs = Date.now();
+  const lockedUntil = Number(fsVal(sFields.pinLockedUntil, 0)) || 0;
+  if (lockedUntil > nowMs) {
+    const minsLeft = Math.ceil((lockedUntil - nowMs) / 60000);
+    return { status: 429, body: { success: false, error: `বারবার ভুল পিন দেওয়ায় ${minsLeft} মিনিটের জন্য পিন পরিবর্তন লক আছে।` } };
+  }
+
+  if (hasExistingPin) {
     if (!/^\d{4}$/.test(currentPin)) {
-      return { status: 400, body: { success: false, error: "পিন পরিবর্তন করতে আপনার বর্তমান ৪ সংখ্যার পিন দিন।" } };
+      return { status: 400, body: { success: false, error: "পিন পরিবর্তন করতে আপনার বর্তমান ৪ সংখ্যার পিন (Current PIN) দিন।" } };
     }
-    if (sha256Hex(currentPin) !== existingHash) {
-      return { status: 401, body: { success: false, error: "বর্তমান পিনটি সঠিক নয়! আবার চেষ্টা করুন।" } };
+    const providedSalted = hashPinSaltedWa(uid, currentPin);
+    const providedLegacy = hashPinLegacyWa(currentPin);
+    const isMatch = existingSecretHash
+      ? (existingPinVersion >= 2 ? existingSecretHash === providedSalted : (existingSecretHash === providedSalted || existingSecretHash === providedLegacy))
+      : (legacyHash === providedLegacy);
+
+    if (!isMatch) {
+      const nextFails = (Number(fsVal(sFields.failedPinAttempts, 0)) || 0) + 1;
+      const nextLockUntil = nextFails >= 5 ? (nowMs + 15 * 60 * 1000) : 0;
+      const secretPath = `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/user_secrets/${uid}`;
+      await commitWrites(adminToken, [{
+        update: {
+          name: secretPath,
+          fields: {
+            failedPinAttempts: { integerValue: String(nextFails) },
+            pinLockedUntil: { integerValue: String(nextLockUntil) },
+            updatedAt: { timestampValue: new Date(nowMs).toISOString() }
+          }
+        },
+        updateMask: { fieldPaths: ["failedPinAttempts", "pinLockedUntil", "updatedAt"] }
+      }]);
+      const remTries = Math.max(0, 5 - nextFails);
+      return {
+        status: 401,
+        body: {
+          success: false,
+          error: nextLockUntil > 0
+            ? "৫ বার ভুল পিন দেওয়ায় ১৫ মিনিটের জন্য লক করা হয়েছে।"
+            : `বর্তমান পিনটি সঠিক নয়! আর ${remTries} বার চেষ্টা করতে পারবেন।`
+        }
+      };
     }
   }
 
-  const newPinHash = sha256Hex(pin);
-  const nowIso = new Date().toISOString();
+  const newSaltedHash = hashPinSaltedWa(uid, newPin);
+  const nowIso = new Date(nowMs).toISOString();
+  const secretPath = `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/user_secrets/${uid}`;
+  const userPath = `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/users/${uid}`;
 
-  await commitWrites(adminToken, [
-    {
-      update: {
-        name: docPath(`user_secrets/${uid}`),
-        fields: {
-          securityPinHash: { stringValue: newPinHash },
-          failedPinAttempts: { integerValue: "0" },
-          pinLockedUntil: { integerValue: "0" },
-          updatedAt: { timestampValue: nowIso }
-        }
+  const writes = [{
+    update: {
+      name: secretPath,
+      fields: {
+        userId: { stringValue: uid },
+        pinHash: { stringValue: newSaltedHash },
+        pinVersion: { integerValue: "2" },
+        failedPinAttempts: { integerValue: "0" },
+        pinLockedUntil: { integerValue: "0" },
+        updatedAt: { timestampValue: nowIso }
       }
-    },
-    {
+    }
+  }];
+
+  // Clear legacy securityPinHash from users doc if present so no hash ever remains on users/{uid}
+  if (legacyHash) {
+    writes.push({
       update: {
-        name: docPath(`users/${uid}`),
+        name: userPath,
+        fields: {
+          securityPinHash: { stringValue: "" },
+          hasSecurityPin: { booleanValue: true }
+        }
+      },
+      updateMask: { fieldPaths: ["securityPinHash", "hasSecurityPin"] }
+    });
+  } else {
+    writes.push({
+      update: {
+        name: userPath,
         fields: {
           hasSecurityPin: { booleanValue: true }
         }
       },
       updateMask: { fieldPaths: ["hasSecurityPin"] }
-    }
-  ]);
+    });
+  }
 
+  await commitWrites(adminToken, writes);
   return {
     status: 200,
     body: {
       success: true,
       hasSecurityPin: true,
-      message: "✅ আপনার ৪ সংখ্যার সিকিউরিটি পিন সফলভাবে সংরক্ষিত হয়েছে!"
+      message: hasExistingPin ? "✅ আপনার সিকিউরিটি পিন সফলভাবে পরিবর্তন করা হয়েছে!" : "✅ আপনার ৪ সংখ্যার সিকিউরিটি পিন সফলভাবে সেট করা হয়েছে!"
     }
   };
 }
 
-// 2. P2P Receiver Lookup -> returns ONLY safe public fields (uid, name)
+// 2. P2P Receiver Lookup (Returns ONLY public name, uid, photoURL & inviteCode)
 async function handleLookupP2PReceiver(uid, body, adminToken) {
-  const input = String(body.query || "").trim();
+  const input = String(body.receiverInput || "").trim();
   if (!input || input.length > 120) {
     return { status: 400, body: { success: false, error: "সঠিক User ID, রেফারেল কোড বা ইমেইল দিন।" } };
   }
 
+  let receiverFields = null;
   let rUid = null;
-  let rFields = null;
 
-  // 1) Direct UID match
-  if (/^[a-zA-Z0-9_-]{6,64}$/.test(input)) {
-    const directDoc = await getFirestoreDoc(adminToken, `users/${input}`).catch(() => null);
-    if (directDoc && directDoc.fields) {
-      rUid = input;
-      rFields = directDoc.fields;
-    }
+  const directDoc = await getFirestoreDoc(adminToken, `users/${encodeURIComponent(input)}`);
+  if (directDoc && directDoc.fields) {
+    receiverFields = directDoc.fields;
+    rUid = input;
   }
 
-  // 2) Invite Code match
-  if (!rFields) {
+  if (!receiverFields) {
     const cleanCode = input.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
-    if (cleanCode.length >= 3) {
-      const codeHits = await queryFirestoreEq(adminToken, "users", "myInviteCode", cleanCode, 1);
-      if (codeHits.length > 0) {
-        rUid = codeHits[0].id;
-        rFields = codeHits[0].fields;
+    if (cleanCode.length >= 4) {
+      const codeRows = await queryFirestoreEq(adminToken, "users", "myInviteCode", cleanCode, 1);
+      if (codeRows.length > 0) {
+        receiverFields = codeRows[0].fields;
+        rUid = codeRows[0].id;
       }
     }
   }
 
-  // 3) Email match
-  if (!rFields && input.includes("@")) {
-    const emailHits = await queryFirestoreEq(adminToken, "users", "email", input.toLowerCase(), 1);
-    if (emailHits.length > 0) {
-      rUid = emailHits[0].id;
-      rFields = emailHits[0].fields;
+  if (!receiverFields && input.includes("@")) {
+    const emailRows = await queryFirestoreEq(adminToken, "users", "email", input.toLowerCase(), 1);
+    if (emailRows.length > 0) {
+      receiverFields = emailRows[0].fields;
+      rUid = emailRows[0].id;
     }
   }
 
-  if (!rFields || !rUid) {
-    return { status: 404, body: { success: false, error: "⚠️ কোনো ইউজার পাওয়া যায়নি! সঠিক User ID বা রেফারেল কোড দিন।" } };
+  if (!receiverFields || !rUid) {
+    return { status: 404, body: { success: false, error: "⚠️ কোনো ইউজার পাওয়া যায়নি! সঠিক User ID, রেফারেল কোড বা ইমেইল দিন।" } };
   }
-
   if (rUid === uid) {
     return { status: 400, body: { success: false, error: "⚠️ আপনি নিজের অ্যাকাউন্টে নিজে ব্যালেন্স ট্রান্সফার করতে পারবেন না!" } };
   }
-
-  if (getFieldBool(rFields, "isBlocked", false) || getFieldBool(rFields, "isSuspended", false)) {
-    return { status: 403, body: { success: false, error: "⚠️ এই ইউজার অ্যাকাউন্টটি বর্তমানে সাসপেন্ড রয়েছে!" } };
+  if (fsVal(receiverFields.isBlocked, false) || fsVal(receiverFields.isSuspended, false)) {
+    return { status: 403, body: { success: false, error: "⚠️ এই ইউজারের অ্যাকাউন্টটি বর্তমানে সাসপেন্ডেড, ট্রান্সফার গ্রহণ সম্ভব নয়।" } };
   }
 
   return {
@@ -1079,79 +1157,98 @@ async function handleLookupP2PReceiver(uid, body, adminToken) {
       success: true,
       receiver: {
         uid: rUid,
-        name: getFieldString(rFields, "name", "User")
+        name: String(fsVal(receiverFields.name, "User")),
+        photoURL: String(fsVal(receiverFields.photoURL, "") || `https://api.dicebear.com/7.x/avataaars/svg?seed=${rUid}`),
+        myInviteCode: String(fsVal(receiverFields.myInviteCode, ""))
       }
     }
   };
 }
 
-// 3. My Referrals List -> returns ONLY safe public referral fields
+// 3. Get Current User's Referrals (Returns ONLY public safe fields)
 async function handleGetMyReferrals(uid, adminToken) {
-  const userDoc = await getFirestoreDoc(adminToken, `users/${uid}`);
+  const userDoc = await getFirestoreDoc(adminToken, `users/${encodeURIComponent(uid)}`);
   if (!userDoc || !userDoc.fields) {
-    return { status: 404, body: { success: false, error: "User not found" } };
+    return { status: 200, body: { success: true, referrals: [], activeCount: 0, pendingCount: 0 } };
   }
-  const myInviteCode = getFieldString(userDoc.fields, "myInviteCode", "").trim();
+  const myInviteCode = String(fsVal(userDoc.fields.myInviteCode, "") || "").trim();
   if (!myInviteCode) {
-    return { status: 200, body: { success: true, referrals: [] } };
+    return { status: 200, body: { success: true, referrals: [], activeCount: 0, pendingCount: 0 } };
   }
 
-  const hits = await queryFirestoreEq(adminToken, "users", "referredBy", myInviteCode, 200);
-  const referrals = hits.map(d => {
-    const f = d.fields || {};
-    const createdAtTs = (f.createdAt && f.createdAt.timestampValue) ? f.createdAt.timestampValue : null;
-    return {
-      id: d.id,
-      name: getFieldString(f, "name", "User"),
-      photoURL: getFieldString(f, "photoURL", ""),
-      referralActivated: getFieldBool(f, "referralActivated", false),
-      referralCommissionEarned: getFieldNumber(f, "referralCommissionEarned", 0),
-      createdAtIso: createdAtTs
-    };
+  const rows = await queryFirestoreEq(adminToken, "users", "referredBy", myInviteCode, 200);
+  const referrals = rows
+    .filter(r => r.id !== uid)
+    .map(r => {
+      const f = r.fields || {};
+      return {
+        id: r.id,
+        name: String(fsVal(f.name, "ইউজার")),
+        photoURL: String(fsVal(f.photoURL, "") || `https://api.dicebear.com/7.x/avataaars/svg?seed=${r.id}`),
+        referralActivated: Boolean(fsVal(f.referralActivated, false)),
+        createdAtMs: fsTimestampMs(f.createdAt)
+      };
+    });
+
+  referrals.sort((a, b) => {
+    if (a.referralActivated !== b.referralActivated) return a.referralActivated ? -1 : 1;
+    return (b.createdAtMs || 0) - (a.createdAtMs || 0);
   });
 
-  return { status: 200, body: { success: true, referrals } };
+  const activeCount = referrals.filter(r => r.referralActivated).length;
+  const pendingCount = referrals.length - activeCount;
+
+  return {
+    status: 200,
+    body: {
+      success: true,
+      referrals,
+      activeCount,
+      pendingCount
+    }
+  };
 }
 
-// 4. Daily & Weekly Challenge Leaderboard -> returns ONLY safe public leaderboard fields
-async function handleGetChallengeLeaderboard(body, adminToken) {
-  const now = Date.now();
-  const todayKey = String(body.todayKey || getBdDateKey(now)).slice(0, 10);
-  const weekKey = String(body.weekKey || getBdWeekKeyServer(now)).slice(0, 10);
-  const ADMIN_EMAIL = "marufbro360x@gmail.com";
+// 4. Get Real-Time Challenge Leaderboards (Returns ONLY public name, avatar & scores)
+async function handleGetChallengeLeaderboards(adminToken) {
+  const todayKey = getBdDateKeyWa();
+  const weekKey = getBdWeekKeyWa();
 
-  const [dailyHits, weeklyHits] = await Promise.all([
+  const [dailyRows, weeklyRows] = await Promise.all([
     queryFirestoreEq(adminToken, "users", "dailyEarnedDate", todayKey, 100),
     queryFirestoreEq(adminToken, "users", "weeklyChallengeKey", weekKey, 100)
   ]);
 
   const daily = [];
-  for (const d of dailyHits) {
-    const f = d.fields || {};
-    if (getFieldString(f, "email", "").toLowerCase() === ADMIN_EMAIL) continue;
-    const coins = getFieldNumber(f, "dailyEarnedCoins", 0);
+  for (const r of dailyRows) {
+    const f = r.fields || {};
+    const email = String(fsVal(f.email, "")).toLowerCase();
+    if (email === MASTER_ADMIN_EMAIL_WA) continue;
+    const coins = Number(fsVal(f.dailyEarnedCoins, 0)) || 0;
     if (coins <= 0) continue;
     daily.push({
-      uid: d.id,
-      name: getFieldString(f, "name", "Player"),
-      photoURL: getFieldString(f, "photoURL", ""),
-      dailyEarnedCoins: coins
+      uid: r.id,
+      name: String(fsVal(f.name, "Player")),
+      photoURL: String(fsVal(f.photoURL, "")),
+      earnedCoins: coins
     });
   }
+  daily.sort((a, b) => b.earnedCoins - a.earnedCoins);
 
   const weekly = [];
-  for (const d of weeklyHits) {
-    const f = d.fields || {};
-    if (getFieldString(f, "email", "").toLowerCase() === ADMIN_EMAIL) continue;
-    const teamCoins = getFieldNumber(f, "weeklyTeamEarnedCoins", 0);
-    const activeRefs = getFieldNumber(f, "weeklyActiveReferrals", 0);
+  for (const r of weeklyRows) {
+    const f = r.fields || {};
+    const email = String(fsVal(f.email, "")).toLowerCase();
+    if (email === MASTER_ADMIN_EMAIL_WA) continue;
+    const teamCoins = Number(fsVal(f.weeklyTeamEarnedCoins, 0)) || 0;
+    const activeRefs = Number(fsVal(f.weeklyActiveReferrals, 0)) || 0;
     if (teamCoins <= 0 && activeRefs <= 0) continue;
     weekly.push({
-      uid: d.id,
-      name: getFieldString(f, "name", "Affiliate"),
-      photoURL: getFieldString(f, "photoURL", ""),
-      weeklyTeamEarnedCoins: teamCoins,
-      weeklyActiveReferrals: activeRefs
+      uid: r.id,
+      name: String(fsVal(f.name, "Affiliate")),
+      photoURL: String(fsVal(f.photoURL, "")),
+      teamCoins,
+      activeRefs
     });
   }
 
@@ -1161,121 +1258,120 @@ async function handleGetChallengeLeaderboard(body, adminToken) {
       success: true,
       todayKey,
       weekKey,
-      daily,
-      weekly
+      daily: daily.slice(0, 50),
+      weekly: weekly.slice(0, 50)
     }
   };
 }
 
-// 5. Server-Verified Manual Task Submission -> reads reward from tasks/{taskId}, prevents fake reward & spam
-async function handleSubmitTask(uid, body, adminToken, clientIp) {
+// 5. Server-Verified Manual Task Proof Submission (Authoritative reward from tasks/{taskId}, anti-spam & duplicate lock)
+async function handleSubmitTaskProof(uid, decodedEmail, body, adminToken, clientIp) {
   const taskId = String(body.taskId || "").trim();
   const proofNotes = String(body.proofNotes || "").trim();
   const proofImage = String(body.proofImage || "").trim();
 
   if (!taskId || taskId.length > 100) {
-    return { status: 400, body: { success: false, error: "Invalid task ID." } };
+    return { status: 400, body: { success: false, error: "সঠিক টাস্ক আইডি পাওয়া যায়নি।" } };
   }
-  if (!proofNotes || proofNotes.length > 500) {
-    return { status: 400, body: { success: false, error: "প্রুফ নোটস ১ থেকে ৫০০ অক্ষরের মধ্যে হতে হবে।" } };
+  if (!proofNotes || proofNotes.length > 300) {
+    return { status: 400, body: { success: false, error: "প্রুফ নোট ১ থেকে ৩০০ অক্ষরের মধ্যে হতে হবে।" } };
   }
-  if (!proofImage || proofImage.length > 950000) {
-    return { status: 400, body: { success: false, error: "স্ক্রিনশট পাওয়া যায়নি বা সাইজ অনেক বড়।" } };
+  if (!proofImage || !proofImage.startsWith("data:image/") || proofImage.length > 1500000) {
+    return { status: 400, body: { success: false, error: "সঠিক স্ক্রিনশট ছবি সিলেক্ট করুন (সর্বোচ্চ 1.5MB)।" } };
   }
 
-  const [userDoc, taskDoc, existingSubs] = await Promise.all([
-    getFirestoreDoc(adminToken, `users/${uid}`),
-    getFirestoreDoc(adminToken, `tasks/${taskId}`),
-    queryFirestoreEq(adminToken, "submissions", "taskId", taskId, 300)
+  const [userDoc, taskDoc] = await Promise.all([
+    getFirestoreDoc(adminToken, `users/${encodeURIComponent(uid)}`),
+    getFirestoreDoc(adminToken, `tasks/${encodeURIComponent(taskId)}`)
   ]);
 
   if (!userDoc || !userDoc.fields) {
-    return { status: 404, body: { success: false, error: "User account not found." } };
+    return { status: 404, body: { success: false, error: "ইউজার অ্যাকাউন্ট পাওয়া যায়নি।" } };
   }
   const uFields = userDoc.fields;
-  if (getFieldBool(uFields, "isBlocked", false) || getFieldBool(uFields, "isSuspended", false)) {
-    return { status: 403, body: { success: false, error: "আপনার অ্যাকাউন্টটি সাসপেন্ড রয়েছে।" } };
+  if (fsVal(uFields.isBlocked, false) || fsVal(uFields.isSuspended, false)) {
+    return { status: 403, body: { success: false, error: "আপনার অ্যাকাউন্টটি সাসপেন্ড করা হয়েছে।" } };
   }
 
   if (!taskDoc || !taskDoc.fields) {
-    return { status: 404, body: { success: false, error: "এই টাস্কটি আর সক্রিয় নেই।" } };
+    return { status: 404, body: { success: false, error: "এই টাস্কটি আর চালু নেই।" } };
   }
   const tFields = taskDoc.fields;
-  if (getFieldString(tFields, "status", "Active") === "Paused") {
-    return { status: 400, body: { success: false, error: "এই টাস্কটি বর্তমানে সাময়িকভাবে বন্ধ আছে।" } };
-  }
-
-  // Duplicate proofNotes check & per-user pending spam lock
-  const normNotes = proofNotes.toLowerCase();
-  let userPendingCount = 0;
-  for (const s of existingSubs) {
-    const sf = s.fields || {};
-    if (getFieldString(sf, "proofNotes", "").trim().toLowerCase() === normNotes) {
-      return {
-        status: 409,
-        body: { success: false, error: "⚠️ এই ইমেইল বা নম্বরটি দিয়ে ইতিমধ্যে এই টাস্কে কাজ জমা দেওয়া হয়েছে!\n\nএকই তথ্য দিয়ে ডুপ্লিকেট সাবমিশন সম্পূর্ণ নিষিদ্ধ।" }
-      };
-    }
-    if (getFieldString(sf, "userId", "") === uid && getFieldString(sf, "status", "") === "Pending") {
-      userPendingCount++;
-    }
-  }
-  if (userPendingCount >= 2) {
-    return {
-      status: 429,
-      body: { success: false, error: "⚠️ এই টাস্কে আপনার আগের সাবমিশন এখনও Pending রয়েছে। অনুগ্রহ করে অ্যাডমিন অনুমোদনের জন্য অপেক্ষা করুন।" }
-    };
-  }
-
-  const rewardTaka = getFieldNumber(tFields, "taka", 0);
+  const taskTitle = String(fsVal(tFields.title, "Task"));
+  const rewardTaka = Number(fsVal(tFields.rewardTaka, 0)) || 0;
   const rewardCoins = Math.round(rewardTaka * 10000);
-  const taskTitle = getFieldString(tFields, "title", "Task");
+  const workerLimit = Number(fsVal(tFields.workerLimit, 0)) || 0;
+
+  if (rewardCoins <= 0) {
+    return { status: 400, body: { success: false, error: "এই টাস্কের রিওয়ার্ড কনফিগার করা নেই।" } };
+  }
+
+  // Check existing submissions for this task (duplicate user, duplicate proofNotes & worker limit)
+  const taskSubs = await queryFirestoreEq(adminToken, "submissions", "taskId", taskId, 300);
+  let approvedCount = 0;
+  for (const s of taskSubs) {
+    const sf = s.fields || {};
+    const sUid = String(fsVal(sf.userId, ""));
+    const sNotes = String(fsVal(sf.proofNotes, "")).trim().toLowerCase();
+    const sStatus = String(fsVal(sf.status, ""));
+    if (sStatus === "Approved") approvedCount++;
+    if (sUid === uid) {
+      return { status: 409, body: { success: false, error: "⚠️ আপনি ইতিমধ্যে এই কাজটি জমা দিয়েছেন!" } };
+    }
+    if (sNotes && sNotes === proofNotes.toLowerCase()) {
+      return { status: 409, body: { success: false, error: "⚠️ এই ইমেইল বা নম্বরটি দিয়ে ইতিমধ্যে এই টাস্কে কাজ জমা দেওয়া হয়েছে!" } };
+    }
+  }
+  if (workerLimit > 0 && approvedCount >= workerLimit) {
+    return { status: 400, body: { success: false, error: "⚠️ দুঃখিত, এই টাস্কটির জন্য নির্ধারিত ইউজার লিমিট পূর্ণ হয়ে গেছে!" } };
+  }
 
   const now = new Date();
-  const bdNow = new Date(now.getTime() + 6 * 60 * 60 * 1000);
-  const formattedDate = bdNow.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
-  const formattedTime = bdNow.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true, timeZone: "UTC" });
-  const fullTimestampString = `${formattedDate}, ${formattedTime}`;
-  const subId = `sub_${uid.slice(0, 8)}_${Date.now()}_${Math.floor(100 + Math.random() * 900)}`;
+  const nowIso = now.toISOString();
+  const bdDate = new Date(now.getTime() + 6 * 3600 * 1000);
+  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const h24 = bdDate.getUTCHours();
+  const h12 = String(h24 % 12 || 12).padStart(2, "0");
+  const mins = String(bdDate.getUTCMinutes()).padStart(2, "0");
+  const ampm = h24 >= 12 ? "PM" : "AM";
+  const submittedTime = `${bdDate.getUTCDate()} ${months[bdDate.getUTCMonth()]} ${bdDate.getUTCFullYear()}, ${h12}:${mins} ${ampm}`;
 
-  await commitWrites(adminToken, [
-    {
-      update: {
-        name: docPath(`submissions/${subId}`),
-        fields: {
-          taskId: { stringValue: taskId },
-          taskTitle: { stringValue: taskTitle },
-          userId: { stringValue: uid },
-          userName: { stringValue: getFieldString(uFields, "name", "User") },
-          userEmail: { stringValue: getFieldString(uFields, "email", "") },
-          userInviteCode: { stringValue: getFieldString(uFields, "myInviteCode", "") },
-          rewardTaka: { doubleValue: rewardTaka },
-          rewardCoins: { integerValue: String(rewardCoins) },
-          proofNotes: { stringValue: proofNotes },
-          proofImage: { stringValue: proofImage },
-          submittedTime: { stringValue: fullTimestampString },
-          userIP: { stringValue: clientIp || "Unknown" },
-          verifiedByServer: { booleanValue: true },
-          status: { stringValue: "Pending" },
-          createdAt: { timestampValue: now.toISOString() }
-        }
+  const subId = `sub_${uid.slice(0, 8)}_${taskId.slice(0, 8)}_${Date.now()}`;
+  const subPath = `projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents/submissions/${subId}`;
+
+  await commitWrites(adminToken, [{
+    update: {
+      name: subPath,
+      fields: {
+        taskId: { stringValue: taskId },
+        taskTitle: { stringValue: taskTitle },
+        userId: { stringValue: uid },
+        userName: { stringValue: String(fsVal(uFields.name, "User")) },
+        userEmail: { stringValue: String(fsVal(uFields.email, decodedEmail || "")) },
+        userInviteCode: { stringValue: String(fsVal(uFields.myInviteCode, "")) },
+        rewardTaka: { doubleValue: rewardTaka },
+        rewardCoins: { integerValue: String(rewardCoins) },
+        proofNotes: { stringValue: proofNotes },
+        proofImage: { stringValue: proofImage },
+        submittedTime: { stringValue: submittedTime },
+        userIP: { stringValue: clientIp || "Unknown" },
+        submissionType: { stringValue: "manual" },
+        status: { stringValue: "Pending" },
+        createdAt: { timestampValue: nowIso }
       }
     }
-  ]);
+  }]);
 
   return {
     status: 200,
     body: {
       success: true,
-      submissionId: subId,
-      message: "আপনার প্রুফ সফলভাবে জমা হয়েছে! অ্যাডমিন অনুমোদন করার সাথে সাথে কয়েন যোগ হবে।"
+      subId,
+      message: "আপনার প্রুফ সফলভাবে জমা হয়েছে! অ্যাডমিন অনুমোদন করার সাথে সাথে কয়েন যোগ হবে।"
     }
   };
 }
 
-// =========================================================================
-// MAIN SERVERLESS HANDLER (Vercel & Netlify Compatible)
-// =========================================================================
 const universalHandler = async (req, res) => {
   if (res && typeof res.setHeader === "function") {
     res.setHeader("Access-Control-Allow-Origin", "*");
@@ -1323,10 +1419,10 @@ const universalHandler = async (req, res) => {
       result = await handleLookupP2PReceiver(uid, body, adminToken);
     } else if (action === "get_my_referrals") {
       result = await handleGetMyReferrals(uid, adminToken);
-    } else if (action === "get_challenge_leaderboard") {
-      result = await handleGetChallengeLeaderboard(body, adminToken);
-    } else if (action === "submit_task") {
-      result = await handleSubmitTask(uid, body, adminToken, clientIp);
+    } else if (action === "get_challenge_leaderboards") {
+      result = await handleGetChallengeLeaderboards(adminToken);
+    } else if (action === "submit_task_proof") {
+      result = await handleSubmitTaskProof(uid, decoded.email, body, adminToken, clientIp);
     } else {
       return res.status(400).json({ success: false, error: "Unknown wallet action" });
     }
