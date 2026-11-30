@@ -6475,62 +6475,62 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (_unsubWeeklyChallenge) { try { _unsubWeeklyChallenge(); } catch(e) {} }
       _challengeListenersStartedKey = combinedKey;
 
-      const fetchChallengeLeaderboardsViaApi = async () => {
+      const fetchAndRenderChallenge = async () => {
         try {
-          const resData = await callSecureWalletAction({ action: "get_challenge_leaderboards" });
-          const dailyRows = (resData.daily || []).map((r, i) => {
-            const earnedUsd = (Number(r.earnedCoins) || 0) / CHALLENGE_COINS_PER_USDT;
-            const rank = i + 1;
-            const prizeUsd = window.getQualifiedDailyPrizeUsd(rank, earnedUsd);
+          const res = await callSecureWalletAction({ action: "get_challenge_leaderboard", todayKey, weekKey });
+          const dailyRaw = Array.isArray(res.daily) ? res.daily : [];
+          const weeklyRaw = Array.isArray(res.weekly) ? res.weekly : [];
+
+          const dRows = dailyRaw.map(u => {
+            const coins = Number(u.dailyEarnedCoins) || 0;
             return {
-              uid: r.uid,
-              name: r.name || 'Player',
-              photoURL: r.photoURL || '',
-              earnedCoins: Number(r.earnedCoins) || 0,
-              earnedUsd,
-              rank,
-              prizeUsd,
-              prizeCoins: Math.round(prizeUsd * CHALLENGE_COINS_PER_USDT)
+              uid: u.uid,
+              name: u.name || 'Player',
+              photoURL: u.photoURL || '',
+              earnedCoins: coins,
+              earnedUsd: coins / CHALLENGE_COINS_PER_USDT
             };
           });
-          window.liveDailyLeaderboard = dailyRows;
+          dRows.sort((a, b) => b.earnedCoins - a.earnedCoins);
+          dRows.forEach((r, i) => {
+            r.rank = i + 1;
+            r.prizeUsd = window.getQualifiedDailyPrizeUsd(r.rank, r.earnedUsd);
+            r.prizeCoins = Math.round(r.prizeUsd * CHALLENGE_COINS_PER_USDT);
+          });
+          window.liveDailyLeaderboard = dRows;
           renderDailyChallengeUI();
 
-          const weeklyRows = (resData.weekly || []).map(r => {
-            const teamCoins = Number(r.teamCoins) || 0;
-            const activeRefs = Number(r.activeRefs) || 0;
+          const wRows = weeklyRaw.map(u => {
+            const teamCoins = Number(u.weeklyTeamEarnedCoins) || 0;
+            const activeRefs = Number(u.weeklyActiveReferrals) || 0;
             const teamUsd = teamCoins / CHALLENGE_COINS_PER_USDT;
             const score = (activeRefs * 10) + (teamUsd * 5);
             return {
-              uid: r.uid,
-              name: r.name || 'Affiliate',
-              photoURL: r.photoURL || '',
+              uid: u.uid,
+              name: u.name || 'Affiliate',
+              photoURL: u.photoURL || '',
               teamCoins,
               teamUsd,
               activeRefs,
               score
             };
           });
-          weeklyRows.sort((a, b) => b.score - a.score);
-          weeklyRows.forEach((r, i) => {
+          wRows.sort((a, b) => b.score - a.score);
+          wRows.forEach((r, i) => {
             r.rank = i + 1;
             r.bonus = window.getQualifiedWeeklyAffiliateBonus(r.rank, r.activeRefs, r.teamCoins);
           });
-          window.liveWeeklyAffLeaderboard = weeklyRows;
+          window.liveWeeklyAffLeaderboard = wRows;
           renderWeeklyAffiliateChallengeUI();
           if (window.renderAdminChallengePreview) window.renderAdminChallengePreview();
         } catch (err) {
-          console.warn("Challenge leaderboard API notice:", err);
+          console.warn("Challenge leaderboard fetch notice:", err);
         }
       };
 
-      fetchChallengeLeaderboardsViaApi();
-      const pollId = setInterval(() => {
-        if (window.desktopActiveTab === 'challenge' || !document.getElementById('admin-modal')?.classList.contains('hidden')) {
-          fetchChallengeLeaderboardsViaApi();
-        }
-      }, 30000);
-      _unsubDailyChallenge = () => clearInterval(pollId);
+      fetchAndRenderChallenge();
+      const chalTimer = setInterval(fetchAndRenderChallenge, 30000);
+      _unsubDailyChallenge = () => clearInterval(chalTimer);
       _unsubWeeklyChallenge = () => {};
     };
 
@@ -9065,10 +9065,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       try {
         const compressedBase64 = await compressImageFile(file, 900, 0.7);
-        submitBtn.innerText = 'সার্ভারে যাচাই ও আপলোড হচ্ছে...';
+        submitBtn.innerText = 'যাচাই ও আপলোড হচ্ছে...';
 
-        const resData = await callSecureWalletAction({
-          action: "submit_task_proof",
+        await callSecureWalletAction({
+          action: "submit_task",
           taskId: activeModalTask.id,
           proofNotes: notes,
           proofImage: compressedBase64
@@ -9080,9 +9080,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
         playCoinChime();
         triggerConfettiBlast();
-        alert(resData.message || "আপনার প্রুফ সফলভাবে জমা হয়েছে! অ্যাডমিন অনুমোদন করার সাথে সাথে কয়েন যোগ হবে।");
+        alert("আপনার প্রুফ সফলভাবে জমা হয়েছে! অ্যাডমিন অনুমোদন করার সাথে সাথে কয়েন যোগ হবে।");
       } catch (err) {
-        alert("প্রুফ আপলোডে সমস্যা: " + (err.message || err));
+        alert("প্রুফ আপলোডে সমস্যা: " + err.message);
         submitBtn.innerText = 'প্রুফ জমা দিন (Submit Proof)';
         submitBtn.disabled = false;
       }
@@ -9198,24 +9198,23 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     window.approveSubmission = async function(subId, userId, coins) {
       if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
       if (confirm("টাস্কটি অনুমোদন করে ইউজারের অ্যাকাউন্টে কয়েন যোগ করতে চান?")) {
-        // Security Audit Fix #3: Always read authoritative reward from tasks/{taskId} (never trust client-submitted rewardCoins)
-        let numericCoins = Number(coins) || 0;
-        try {
-          const subSnap = await getDoc(doc(db, "submissions", subId));
-          if (subSnap.exists()) {
-            const subData = subSnap.data() || {};
-            if (subData.taskId) {
-              const taskSnap = await getDoc(doc(db, "tasks", subData.taskId));
-              if (taskSnap.exists()) {
-                const tRewardTaka = Number(taskSnap.data()?.rewardTaka) || 0;
-                if (tRewardTaka > 0) numericCoins = Math.round(tRewardTaka * 10000);
-              }
+        const subRef = doc(db, "submissions", subId);
+        const subSnap = await getDoc(subRef);
+        if (!subSnap.exists()) { alert("সাবমিশন পাওয়া যায়নি!"); return; }
+        const subData = subSnap.data() || {};
+        if (subData.status !== "Pending") { alert("এই সাবমিশনটি ইতিমধ্যে প্রসেস করা হয়েছে!"); return; }
+
+        let numericCoins = Number(subData.rewardCoins) || Number(coins) || 0;
+        if (subData.taskId) {
+          try {
+            const tSnap = await getDoc(doc(db, "tasks", subData.taskId));
+            if (tSnap.exists()) {
+              const tTaka = Number(tSnap.data().taka) || 0;
+              if (tTaka > 0) numericCoins = Math.round(tTaka * 10000);
             }
-          }
-        } catch (tErr) {
-          console.warn("Authoritative task reward lookup notice:", tErr);
+          } catch (e) {}
         }
-        await updateDoc(doc(db, "submissions", subId), { status: "Approved", verifiedRewardCoins: numericCoins });
+        await updateDoc(subRef, { status: "Approved", rewardCoins: numericCoins });
 
         const uRef = doc(db, "users", userId);
         const uSnapBefore = await getDoc(uRef);
@@ -10999,73 +10998,86 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (unsubMyReferrals) unsubMyReferrals();
       activeReferralListenerCode = myInviteCode;
 
-      const fetchMyReferralsViaApi = async () => {
+      const loadMyReferrals = async () => {
         try {
-          const resData = await callSecureWalletAction({ action: "get_my_referrals" });
-          const referrals = Array.isArray(resData.referrals) ? resData.referrals : [];
-          const activeCount = Number(resData.activeCount) || 0;
-          const pendingCount = Number(resData.pendingCount) || 0;
-
+          const res = await callSecureWalletAction({ action: "get_my_referrals" });
           const listContainer = document.getElementById('desk-referral-list-container');
           const activeCountEl = document.getElementById('desk-total-ref-count');
           const pendingCountEl = document.getElementById('desk-pending-ref-count');
+          const referrals = Array.isArray(res.referrals) ? res.referrals : [];
 
-          if (activeCountEl) activeCountEl.innerText = `${activeCount} জন`;
-          if (pendingCountEl) pendingCountEl.innerText = `${pendingCount} জন`;
-          if (!listContainer) return;
+        let activeCount = 0;
+        let pendingCount = 0;
+        referrals.forEach((r) => {
+          if (r.referralActivated === true) activeCount++;
+          else pendingCount++;
+        });
 
-          if (referrals.length === 0) {
-            listContainer.innerHTML = `
-              <div class="text-center py-6 px-4 bg-[var(--surface-2)] rounded-2xl border border-dashed border-[var(--border)]">
-                <span class="text-3xl block mb-2">👥</span>
-                <p class="text-xs font-bold text-[var(--text)]">এখনও কোনো রেফার্ড বন্ধু নেই</p>
-                <p class="text-[11px] text-[var(--text-3)] mt-1">বন্ধুকে লিংক শেয়ার করুন — সে ১টি অফারওয়াল বা মাইক্রো-টাস্ক কমপ্লিট করলেই Active হবে এবং আপনি পাবেন ১০,০০০ কয়েন + আজীবন ১০% কমিশন!</p>
-              </div>
-            `;
-            return;
+        if (activeCountEl) activeCountEl.innerText = `${activeCount} জন`;
+        if (pendingCountEl) pendingCountEl.innerText = `${pendingCount} জন`;
+
+        if (!listContainer) return;
+
+        if (referrals.length === 0) {
+          listContainer.innerHTML = `
+            <div class="text-center py-6 px-4 bg-[var(--surface-2)] rounded-2xl border border-dashed border-[var(--border)]">
+              <span class="text-3xl block mb-2">👥</span>
+              <p class="text-xs font-bold text-[var(--text)]">এখনও কোনো রেফার্ড বন্ধু নেই</p>
+              <p class="text-[11px] text-[var(--text-3)] mt-1">বন্ধুকে লিংক শেয়ার করুন — সে ১টি অফারওয়াল বা মাইক্রো-টাস্ক কমপ্লিট করলেই Active হবে এবং আপনি পাবেন ১০,০০০ কয়েন + আজীবন ১০% কমিশন!</p>
+            </div>
+          `;
+          return;
+        }
+
+        // Sort Active first, then latest joined
+        referrals.sort((a, b) => {
+          if (Boolean(a.referralActivated) !== Boolean(b.referralActivated)) {
+            return a.referralActivated ? -1 : 1;
           }
+          const tA = a.createdAt?.seconds || 0;
+          const tB = b.createdAt?.seconds || 0;
+          return tB - tA;
+        });
 
-          listContainer.innerHTML = referrals.map((r) => {
-            const name = r.name || 'ইউজার';
-            const avatar = r.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${r.id}`;
-            let dateStr = 'সম্প্রতি';
-            if (r.createdAtMs) {
-              const d = new Date(r.createdAtMs);
-              dateStr = d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' });
-            }
-            const isActive = r.referralActivated === true;
+        listContainer.innerHTML = referrals.map((r) => {
+          const name = r.name || 'ইউজার';
+          const avatar = r.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${r.id}`;
+          let dateStr = 'সম্প্রতি';
+          if (r.createdAt && r.createdAt.seconds) {
+            const d = new Date(r.createdAt.seconds * 1000);
+            dateStr = d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' });
+          }
+          const isActive = r.referralActivated === true;
 
-            return `
-              <div class="bg-[var(--surface-2)] p-3 rounded-2xl border border-[var(--border)] flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <img src="${avatar}" class="w-10 h-10 rounded-full border ${isActive ? 'border-emerald-400' : 'border-amber-300'} object-cover flex-shrink-0" />
-                  <div class="truncate">
-                    <div class="font-bold text-xs text-[var(--text)] truncate">${name}</div>
-                    <div class="text-[10px] text-[var(--text-3)]">জয়েন: ${dateStr}</div>
-                  </div>
-                </div>
-                <div class="text-right flex-shrink-0">
-                  ${isActive
-                    ? `<span class="inline-block bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">✓ Active (+১০k &amp; ১০%)</span>`
-                    : `<span class="inline-block bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">⏳ Pending (১ম কাজ বাকি)</span>`
-                  }
-                  <div class="text-[10px] font-bold ${isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--text-3)]'}">
-                    ${isActive ? 'প্রতিটি কাজে ১০% কমিশন চালু' : '১টি টাস্ক করলেই আনলক হবে'}
-                  </div>
+          return `
+            <div class="bg-[var(--surface-2)] p-3 rounded-2xl border border-[var(--border)] flex items-center justify-between gap-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="${avatar}" class="w-10 h-10 rounded-full border ${isActive ? 'border-emerald-400' : 'border-amber-300'} object-cover flex-shrink-0" />
+                <div class="truncate">
+                  <div class="font-bold text-xs text-[var(--text)] truncate">${name}</div>
+                  <div class="text-[10px] text-[var(--text-3)]">জয়েন: ${dateStr}</div>
                 </div>
               </div>
-            `;
-          }).join('');
+              <div class="text-right flex-shrink-0">
+                ${isActive
+                  ? `<span class="inline-block bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">✓ Active (+১০k &amp; ১০%)</span>`
+                  : `<span class="inline-block bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">⏳ Pending (১ম কাজ বাকি)</span>`
+                }
+                <div class="text-[10px] font-bold ${isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--text-3)]'}">
+                  ${isActive ? 'প্রতিটি কাজে ১০% কমিশন চালু' : '১টি টাস্ক করলেই আনলক হবে'}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
         } catch (err) {
-          console.warn("My Referrals API notice:", err);
+          console.warn("My Referrals fetch error:", err);
         }
       };
 
-      fetchMyReferralsViaApi();
-      const refPollId = setInterval(() => {
-        if (window.desktopActiveTab === 'affiliate') fetchMyReferralsViaApi();
-      }, 45000);
-      unsubMyReferrals = () => clearInterval(refPollId);
+      loadMyReferrals();
+      const refTimer = setInterval(loadMyReferrals, 45000);
+      unsubMyReferrals = () => clearInterval(refTimer);
     }
 
     window.toggleAdminModal = function() {
@@ -11212,25 +11224,43 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
 
       try {
-        const resData = await callSecureWalletAction({
-          action: "lookup_p2p_receiver",
-          receiverInput: input
-        });
-        const r = resData.receiver;
+        let receiver = null;
+        let rUid = null;
+        try {
+          const lookupRes = await callSecureWalletAction({ action: "lookup_p2p_receiver", query: input });
+          if (lookupRes && lookupRes.receiver) {
+            receiver = lookupRes.receiver;
+            rUid = lookupRes.receiver.uid;
+          }
+        } catch (lookupErr) {
+          window.p2pVerifiedReceiver = null;
+          if (card) card.classList.add('hidden');
+          alert(lookupErr.message || "⚠️ কোনো ইউজার পাওয়া যায়নি!");
+          return;
+        }
+
+        if (!receiver || !rUid) {
+          window.p2pVerifiedReceiver = null;
+          if (card) card.classList.add('hidden');
+          alert("⚠️ কোনো ইউজার পাওয়া যায়নি! সঠিক User ID বা রেফারেল কোড দিন।");
+          return;
+        }
+
         window.p2pVerifiedReceiver = {
-          uid: r.uid,
-          name: r.name || "User",
-          photoURL: r.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${r.uid}`
+          uid: rUid,
+          name: receiver.name || "User",
+          email: receiver.email || "",
+          photoURL: receiver.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${rUid}`
         };
 
         if (nameEl) nameEl.innerText = window.p2pVerifiedReceiver.name;
-        if (uidEl) uidEl.innerText = `UID: ${r.uid.slice(0, 8)}... (${r.myInviteCode || 'Verified'})`;
+        if (uidEl) uidEl.innerText = `UID: ${rUid.slice(0, 8)}...`;
         if (avatarEl) avatarEl.src = window.p2pVerifiedReceiver.photoURL;
         if (card) card.classList.remove('hidden');
+
       } catch (err) {
-        window.p2pVerifiedReceiver = null;
-        if (card) card.classList.add('hidden');
-        alert(err.message || "⚠️ কোনো ইউজার পাওয়া যায়নি!");
+        console.error("Receiver verification error:", err);
+        alert("ইউজার যাচাই করতে সমস্যা: " + err.message);
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -11288,9 +11318,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (coinsEl) coinsEl.innerText = totalCoins.toLocaleString();
     };
 
-    // PIN Management
+    // PIN Management (Audit Fix #2: Server-only user_secrets/{uid})
     window.openP2PSetPinModal = function() {
       const m = document.getElementById('p2p-set-pin-modal');
+      const curWrap = document.getElementById('p2p-current-pin-wrap');
+      const hasPin = Boolean(userData && (userData.hasSecurityPin || userData.securityPinHash));
+      if (curWrap) curWrap.classList.toggle('hidden', !hasPin);
       if (m) m.classList.remove('hidden');
     };
 
@@ -11305,10 +11338,15 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
     window.saveUserSecurityPin = async function() {
       if (!currentUser) return;
-      const curPin = (document.getElementById('p2p-current-pin-input')?.value || '').trim();
+      const hasPin = Boolean(userData && (userData.hasSecurityPin || userData.securityPinHash));
+      const currentPin = (document.getElementById('p2p-current-pin-input')?.value || '').trim();
       const p1 = (document.getElementById('p2p-new-pin-input')?.value || '').trim();
       const p2 = (document.getElementById('p2p-confirm-pin-input')?.value || '').trim();
 
+      if (hasPin && (!currentPin || !/^\d{4}$/.test(currentPin))) {
+        alert("পিন পরিবর্তন করতে অনুগ্রহ করে আপনার বর্তমান ৪ সংখ্যার পিন দিন!");
+        return;
+      }
       if (!p1 || p1.length !== 4 || !/^\d{4}$/.test(p1)) {
         alert("দয়া করে ঠিক ৪ সংখ্যার একটি সিকিউরিটি পিন দিন (যেমন: 1234)!");
         return;
@@ -11319,18 +11357,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
 
       try {
-        const resData = await callSecureWalletAction({
-          action: "set_security_pin",
-          currentPin: curPin,
-          newPin: p1
-        });
+        await callSecureWalletAction({ action: "set_security_pin", pin: p1, currentPin });
         if (userData) userData.hasSecurityPin = true;
         window.closeP2PSetPinModal();
         playCoinChime();
-        alert(resData.message || "✅ আপনার ৪ সংখ্যার সিকিউরিটি পিন সফলভাবে সংরক্ষিত হয়েছে!");
+        alert("✅ আপনার ৪ সংখ্যার সিকিউরিটি পিন সফলভাবে সংরক্ষিত হয়েছে!");
       } catch (err) {
         console.error("PIN save error:", err);
-        alert(err.message || "পিন সংরক্ষণ করতে সমস্যা হয়েছে।");
+        alert("পিন সংরক্ষণ করতে সমস্যা হয়েছে: " + err.message);
       }
     };
 
@@ -11405,20 +11439,15 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           txid: txid
         };
 
-        const idToken = await (auth.currentUser || currentUser).getIdToken();
-        const authHeaders = {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + idToken
-        };
         let res = await fetch('/api/p2p-transfer', {
           method: 'POST',
-          headers: authHeaders,
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
         if (res.status === 404) {
           res = await fetch('/api/p2p_transfer', {
             method: 'POST',
-            headers: authHeaders,
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
         }
@@ -11828,9 +11857,9 @@ TxID: ${txid}`);
       </p>
 
       <div class="space-y-3">
-        <div id="p2p-current-pin-wrap">
-          <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">বর্তমান পিন (আগে সেট করা থাকলে দিন, নতুন হলে খালি রাখুন):</label>
-          <input id="p2p-current-pin-input" type="password" maxlength="4" placeholder="••••" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 text-center text-xl font-black tracking-widest outline-none focus:border-[#f97316]" />
+        <div id="p2p-current-pin-wrap" class="hidden mb-3">
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">বর্তমান পিন (Current 4-Digit PIN)</label>
+          <input type="password" id="p2p-current-pin-input" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center text-lg font-black tracking-[0.5em] focus:outline-none focus:ring-2 focus:ring-orange-500">
         </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">নতুন ৪-ডিজিট পিন (New PIN):</label>
