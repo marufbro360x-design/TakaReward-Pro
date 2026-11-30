@@ -6475,67 +6475,63 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (_unsubWeeklyChallenge) { try { _unsubWeeklyChallenge(); } catch(e) {} }
       _challengeListenersStartedKey = combinedKey;
 
-      const qDaily = query(collection(db, "users"), where("dailyEarnedDate", "==", todayKey));
-      _unsubDailyChallenge = onSnapshot(qDaily, (snap) => {
-        const rows = [];
-        snap.forEach(d => {
-          const u = d.data() || {};
-          if ((u.email || '').toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase()) return;
-          const coins = Number(u.dailyEarnedCoins) || 0;
-          if (coins <= 0) return;
-          rows.push({
-            uid: d.id,
-            name: u.name || 'Player',
-            photoURL: u.photoURL || '',
-            earnedCoins: coins,
-            earnedUsd: coins / CHALLENGE_COINS_PER_USDT
-          });
-        });
-        rows.sort((a, b) => b.earnedCoins - a.earnedCoins);
-        rows.forEach((r, i) => {
-          r.rank = i + 1;
-          r.prizeUsd = window.getQualifiedDailyPrizeUsd(r.rank, r.earnedUsd);
-          r.prizeCoins = Math.round(r.prizeUsd * CHALLENGE_COINS_PER_USDT);
-        });
-        window.liveDailyLeaderboard = rows;
-        renderDailyChallengeUI();
-        if (window.renderAdminChallengePreview) window.renderAdminChallengePreview();
-      }, (err) => {
-        console.warn("Daily challenge listener notice:", err);
-      });
+      const fetchAndRenderChallenge = async () => {
+        try {
+          const res = await callSecureWalletApi("get_challenge_leaderboard", { todayKey, weekKey });
+          const dailyRaw = Array.isArray(res.daily) ? res.daily : [];
+          const weeklyRaw = Array.isArray(res.weekly) ? res.weekly : [];
 
-      const qWeekly = query(collection(db, "users"), where("weeklyChallengeKey", "==", weekKey));
-      _unsubWeeklyChallenge = onSnapshot(qWeekly, (snap) => {
-        const rows = [];
-        snap.forEach(d => {
-          const u = d.data() || {};
-          if ((u.email || '').toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase()) return;
-          const teamCoins = Number(u.weeklyTeamEarnedCoins) || 0;
-          const activeRefs = Number(u.weeklyActiveReferrals) || 0;
-          if (teamCoins <= 0 && activeRefs <= 0) return;
-          const teamUsd = teamCoins / CHALLENGE_COINS_PER_USDT;
-          const score = (activeRefs * 10) + (teamUsd * 5);
-          rows.push({
-            uid: d.id,
-            name: u.name || 'Affiliate',
-            photoURL: u.photoURL || '',
-            teamCoins,
-            teamUsd,
-            activeRefs,
-            score
+          const dRows = dailyRaw.map(u => {
+            const coins = Number(u.dailyEarnedCoins) || 0;
+            return {
+              uid: u.uid,
+              name: u.name || 'Player',
+              photoURL: u.photoURL || '',
+              earnedCoins: coins,
+              earnedUsd: coins / CHALLENGE_COINS_PER_USDT
+            };
           });
-        });
-        rows.sort((a, b) => b.score - a.score);
-        rows.forEach((r, i) => {
-          r.rank = i + 1;
-          r.bonus = window.getQualifiedWeeklyAffiliateBonus(r.rank, r.activeRefs, r.teamCoins);
-        });
-        window.liveWeeklyAffLeaderboard = rows;
-        renderWeeklyAffiliateChallengeUI();
-        if (window.renderAdminChallengePreview) window.renderAdminChallengePreview();
-      }, (err) => {
-        console.warn("Weekly affiliate challenge listener notice:", err);
-      });
+          dRows.sort((a, b) => b.earnedCoins - a.earnedCoins);
+          dRows.forEach((r, i) => {
+            r.rank = i + 1;
+            r.prizeUsd = window.getQualifiedDailyPrizeUsd(r.rank, r.earnedUsd);
+            r.prizeCoins = Math.round(r.prizeUsd * CHALLENGE_COINS_PER_USDT);
+          });
+          window.liveDailyLeaderboard = dRows;
+          renderDailyChallengeUI();
+
+          const wRows = weeklyRaw.map(u => {
+            const teamCoins = Number(u.weeklyTeamEarnedCoins) || 0;
+            const activeRefs = Number(u.weeklyActiveReferrals) || 0;
+            const teamUsd = teamCoins / CHALLENGE_COINS_PER_USDT;
+            const score = (activeRefs * 10) + (teamUsd * 5);
+            return {
+              uid: u.uid,
+              name: u.name || 'Affiliate',
+              photoURL: u.photoURL || '',
+              teamCoins,
+              teamUsd,
+              activeRefs,
+              score
+            };
+          });
+          wRows.sort((a, b) => b.score - a.score);
+          wRows.forEach((r, i) => {
+            r.rank = i + 1;
+            r.bonus = window.getQualifiedWeeklyAffiliateBonus(r.rank, r.activeRefs, r.teamCoins);
+          });
+          window.liveWeeklyAffLeaderboard = wRows;
+          renderWeeklyAffiliateChallengeUI();
+          if (window.renderAdminChallengePreview) window.renderAdminChallengePreview();
+        } catch (err) {
+          console.warn("Challenge leaderboard fetch notice:", err);
+        }
+      };
+
+      fetchAndRenderChallenge();
+      const chalTimer = setInterval(fetchAndRenderChallenge, 30000);
+      _unsubDailyChallenge = () => clearInterval(chalTimer);
+      _unsubWeeklyChallenge = () => {};
     };
 
     window.renderAdminChallengePreview = function() {
@@ -9064,52 +9060,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       submitBtn.innerText = 'যাচাই হচ্ছে...';
       submitBtn.disabled = true;
 
-      // Duplicate Task Submission Lock: একই কাজের জন্য একই নম্বর/ইমেইল ২ বার জমা দেওয়া যাবে না
-      try {
-        const dupQuery = query(
-          collection(db, "submissions"),
-          where("taskId", "==", activeModalTask.id),
-          where("proofNotes", "==", notes)
-        );
-        const dupSnap = await getDocs(dupQuery);
-        if (!dupSnap.empty) {
-          alert("⚠️ এই ইমেইল বা নম্বরটি দিয়ে ইতিমধ্যে এই টাস্কে কাজ জমা দেওয়া হয়েছে!\n\nএকই তথ্য দিয়ে ডুপ্লিকেট সাবমিশন সম্পূর্ণ নিষিদ্ধ।");
-          submitBtn.innerText = 'প্রুফ জমা দিন (Submit Proof)';
-          submitBtn.disabled = false;
-          return;
-        }
-      } catch (e) {
-        console.warn("Duplicate check note:", e);
-      }
-
       const file = fileInput.files[0];
       submitBtn.innerText = 'ছবি কমপ্রেস ও প্রসেস হচ্ছে...';
 
       try {
         const compressedBase64 = await compressImageFile(file, 900, 0.7);
+        submitBtn.innerText = 'যাচাই ও আপলোড হচ্ছে...';
 
-        const now = new Date();
-        const formattedDate = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-        const formattedTime = now.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
-        const fullTimestampString = `${formattedDate}, ${formattedTime}`;
-
-        submitBtn.innerText = 'আপলোড হচ্ছে...';
-
-        await addDoc(collection(db, "submissions"), {
+        await callSecureWalletApi("submit_task", {
           taskId: activeModalTask.id,
-          taskTitle: activeModalTask.title,
-          userId: currentUser.uid,
-          userName: userData?.name || currentUser?.displayName || 'User',
-          userEmail: userData?.email || currentUser?.email || '',
-          userInviteCode: userData?.myInviteCode || '',
-          rewardTaka: activeModalTask.taka,
-          rewardCoins: activeModalTask.taka * 10000,
           proofNotes: notes,
-          proofImage: compressedBase64,
-          submittedTime: fullTimestampString,
-          userIP: clientIP || "Unknown",
-          status: "Pending",
-          createdAt: serverTimestamp()
+          proofImage: compressedBase64
         });
 
         submitBtn.innerText = 'প্রুফ জমা দিন (Submit Proof)';
@@ -9236,8 +9197,23 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     window.approveSubmission = async function(subId, userId, coins) {
       if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
       if (confirm("টাস্কটি অনুমোদন করে ইউজারের অ্যাকাউন্টে কয়েন যোগ করতে চান?")) {
-        const numericCoins = Number(coins) || 0;
-        await updateDoc(doc(db, "submissions", subId), { status: "Approved" });
+        const subRef = doc(db, "submissions", subId);
+        const subSnap = await getDoc(subRef);
+        if (!subSnap.exists()) { alert("সাবমিশন পাওয়া যায়নি!"); return; }
+        const subData = subSnap.data() || {};
+        if (subData.status !== "Pending") { alert("এই সাবমিশনটি ইতিমধ্যে প্রসেস করা হয়েছে!"); return; }
+
+        let numericCoins = Number(subData.rewardCoins) || Number(coins) || 0;
+        if (subData.taskId) {
+          try {
+            const tSnap = await getDoc(doc(db, "tasks", subData.taskId));
+            if (tSnap.exists()) {
+              const tTaka = Number(tSnap.data().taka) || 0;
+              if (tTaka > 0) numericCoins = Math.round(tTaka * 10000);
+            }
+          } catch (e) {}
+        }
+        await updateDoc(subRef, { status: "Approved", rewardCoins: numericCoins });
 
         const uRef = doc(db, "users", userId);
         const uSnapBefore = await getDoc(uRef);
@@ -11021,20 +10997,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (unsubMyReferrals) unsubMyReferrals();
       activeReferralListenerCode = myInviteCode;
 
-      const q = query(
-        collection(db, "users"),
-        where("referredBy", "==", myInviteCode)
-      );
-
-      unsubMyReferrals = onSnapshot(q, (snapshot) => {
-        const listContainer = document.getElementById('desk-referral-list-container');
-        const activeCountEl = document.getElementById('desk-total-ref-count');
-        const pendingCountEl = document.getElementById('desk-pending-ref-count');
-
-        const referrals = [];
-        snapshot.forEach((docSnap) => {
-          referrals.push({ id: docSnap.id, ...docSnap.data() });
-        });
+      const loadMyReferrals = async () => {
+        try {
+          const res = await callSecureWalletApi("get_my_referrals", {});
+          const listContainer = document.getElementById('desk-referral-list-container');
+          const activeCountEl = document.getElementById('desk-total-ref-count');
+          const pendingCountEl = document.getElementById('desk-pending-ref-count');
+          const referrals = Array.isArray(res.referrals) ? res.referrals : [];
 
         let activeCount = 0;
         let pendingCount = 0;
@@ -11100,9 +11069,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           `;
         }).join('');
-      }, (err) => {
-        console.warn("My Referrals listen error:", err);
-      });
+        } catch (err) {
+          console.warn("My Referrals fetch error:", err);
+        }
+      };
+
+      loadMyReferrals();
+      const refTimer = setInterval(loadMyReferrals, 45000);
+      unsubMyReferrals = () => clearInterval(refTimer);
     }
 
     window.toggleAdminModal = function() {
@@ -11251,56 +11225,23 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       try {
         let receiver = null;
         let rUid = null;
-
-        // Try direct UID match
         try {
-          const directDoc = await getDoc(doc(db, "users", input));
-          if (directDoc.exists()) {
-            receiver = directDoc.data();
-            rUid = directDoc.id;
+          const lookupRes = await callSecureWalletApi("lookup_p2p_receiver", { query: input });
+          if (lookupRes && lookupRes.receiver) {
+            receiver = lookupRes.receiver;
+            rUid = lookupRes.receiver.uid;
           }
-        } catch(e) {}
-
-        // Try invite code match
-        if (!receiver) {
-          const cleanCode = input.replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
-          const qCode = query(collection(db, "users"), where("myInviteCode", "==", cleanCode), limit(1));
-          const snapCode = await getDocs(qCode);
-          if (!snapCode.empty) {
-            receiver = snapCode.docs[0].data();
-            rUid = snapCode.docs[0].id;
-          }
-        }
-
-        // Try email match
-        if (!receiver && input.includes('@')) {
-          const qEmail = query(collection(db, "users"), where("email", "==", input.toLowerCase()), limit(1));
-          const snapEmail = await getDocs(qEmail);
-          if (!snapEmail.empty) {
-            receiver = snapEmail.docs[0].data();
-            rUid = snapEmail.docs[0].id;
-          }
+        } catch (lookupErr) {
+          window.p2pVerifiedReceiver = null;
+          if (card) card.classList.add('hidden');
+          alert(lookupErr.message || "⚠️ কোনো ইউজার পাওয়া যায়নি!");
+          return;
         }
 
         if (!receiver || !rUid) {
           window.p2pVerifiedReceiver = null;
           if (card) card.classList.add('hidden');
           alert("⚠️ কোনো ইউজার পাওয়া যায়নি! সঠিক User ID বা রেফারেল কোড দিন।");
-          return;
-        }
-
-        // Block Self-Transfer
-        if (rUid === currentUser.uid) {
-          window.p2pVerifiedReceiver = null;
-          if (card) card.classList.add('hidden');
-          alert("⚠️ আপনি নিজের অ্যাকাউন্টে নিজে ব্যালেন্স ট্রান্সফার করতে পারবেন না!");
-          return;
-        }
-
-        if (receiver.isBlocked || receiver.isSuspended) {
-          window.p2pVerifiedReceiver = null;
-          if (card) card.classList.add('hidden');
-          alert("⚠️ এই ইউজারের অ্যাকাউন্টটি বর্তমানে সাসপেন্ডেড, ট্রান্সফার গ্রহণ সম্ভব নয়।");
           return;
         }
 
@@ -11312,7 +11253,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         };
 
         if (nameEl) nameEl.innerText = window.p2pVerifiedReceiver.name;
-        if (uidEl) uidEl.innerText = `UID: ${rUid.slice(0, 8)}... (${receiver.myInviteCode || 'No Code'})`;
+        if (uidEl) uidEl.innerText = `UID: ${rUid.slice(0, 8)}...`;
         if (avatarEl) avatarEl.src = window.p2pVerifiedReceiver.photoURL;
         if (card) card.classList.remove('hidden');
 
@@ -11376,24 +11317,35 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (coinsEl) coinsEl.innerText = totalCoins.toLocaleString();
     };
 
-    // PIN Management
+    // PIN Management (Audit Fix #2: Server-only user_secrets/{uid})
     window.openP2PSetPinModal = function() {
       const m = document.getElementById('p2p-set-pin-modal');
+      const curWrap = document.getElementById('p2p-current-pin-wrap');
+      const hasPin = Boolean(userData && (userData.hasSecurityPin || userData.securityPinHash));
+      if (curWrap) curWrap.classList.toggle('hidden', !hasPin);
       if (m) m.classList.remove('hidden');
     };
 
     window.closeP2PSetPinModal = function() {
       const m = document.getElementById('p2p-set-pin-modal');
       if (m) m.classList.add('hidden');
+      const curEl = document.getElementById('p2p-current-pin-input');
+      if (curEl) curEl.value = '';
       document.getElementById('p2p-new-pin-input').value = '';
       document.getElementById('p2p-confirm-pin-input').value = '';
     };
 
     window.saveUserSecurityPin = async function() {
       if (!currentUser) return;
+      const hasPin = Boolean(userData && (userData.hasSecurityPin || userData.securityPinHash));
+      const currentPin = (document.getElementById('p2p-current-pin-input')?.value || '').trim();
       const p1 = (document.getElementById('p2p-new-pin-input')?.value || '').trim();
       const p2 = (document.getElementById('p2p-confirm-pin-input')?.value || '').trim();
 
+      if (hasPin && (!currentPin || !/^\d{4}$/.test(currentPin))) {
+        alert("পিন পরিবর্তন করতে অনুগ্রহ করে আপনার বর্তমান ৪ সংখ্যার পিন দিন!");
+        return;
+      }
       if (!p1 || p1.length !== 4 || !/^\d{4}$/.test(p1)) {
         alert("দয়া করে ঠিক ৪ সংখ্যার একটি সিকিউরিটি পিন দিন (যেমন: 1234)!");
         return;
@@ -11403,17 +11355,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return;
       }
 
-      // Hash PIN using Web Crypto SHA-256
-      const enc = new TextEncoder();
-      const hashBuf = await crypto.subtle.digest('SHA-256', enc.encode(p1));
-      const hashArr = Array.from(new Uint8Array(hashBuf));
-      const pinHash = hashArr.map(b => b.toString(16).padStart(2, '0')).join('');
-
       try {
-        await updateDoc(doc(db, "users", currentUser.uid), {
-          securityPinHash: pinHash
-        });
-        if (userData) userData.securityPinHash = pinHash;
+        await callSecureWalletApi("set_security_pin", { pin: p1, currentPin });
+        if (userData) userData.hasSecurityPin = true;
         window.closeP2PSetPinModal();
         playCoinChime();
         alert("✅ আপনার ৪ সংখ্যার সিকিউরিটি পিন সফলভাবে সংরক্ষিত হয়েছে!");
@@ -11912,6 +11856,10 @@ TxID: ${txid}`);
       </p>
 
       <div class="space-y-3">
+        <div id="p2p-current-pin-wrap" class="hidden mb-3">
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">বর্তমান পিন (Current 4-Digit PIN)</label>
+          <input type="password" id="p2p-current-pin-input" maxlength="4" inputmode="numeric" placeholder="••••" class="w-full px-4 py-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center text-lg font-black tracking-[0.5em] focus:outline-none focus:ring-2 focus:ring-orange-500">
+        </div>
         <div>
           <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">নতুন ৪-ডিজিট পিন (New PIN):</label>
           <input id="p2p-new-pin-input" type="password" maxlength="4" placeholder="••••" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2 text-center text-xl font-black tracking-widest outline-none focus:border-[#f97316]" />
