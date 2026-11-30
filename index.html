@@ -11502,13 +11502,28 @@ TxID: ${txid}`);
       let sentRecords = [];
       let recvRecords = [];
 
+      const parseP2PDate = (val) => {
+        if (!val) return null;
+        if (typeof val.toDate === 'function') {
+          const d = val.toDate();
+          return isNaN(d.getTime()) ? null : d;
+        }
+        if (typeof val.seconds === 'number') {
+          const d = new Date(val.seconds * 1000);
+          return isNaN(d.getTime()) ? null : d;
+        }
+        const d = new Date(val);
+        return isNaN(d.getTime()) ? null : d;
+      };
+      window._parseP2PDate = parseP2PDate;
+
       const renderMergedHistory = () => {
         const combined = [...sentRecords, ...recvRecords];
         // Deduplicate
         const map = new Map();
         combined.forEach(item => map.set(item.id, item));
         window.userP2PTransfersList = Array.from(map.values());
-        window.userP2PTransfersList.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+        window.userP2PTransfersList.sort((a, b) => ((parseP2PDate(b.createdAt)?.getTime() || 0) - (parseP2PDate(a.createdAt)?.getTime() || 0)));
 
         const badge = document.getElementById('p2p-history-count-badge');
         if (badge) badge.innerText = `${window.userP2PTransfersList.length}টি`;
@@ -11563,7 +11578,10 @@ TxID: ${txid}`);
         let dateStr = "Just now";
         if (tx.createdAt) {
           try {
-            dateStr = new Date(tx.createdAt).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            const parsedD = window._parseP2PDate ? window._parseP2PDate(tx.createdAt) : (typeof tx.createdAt.toDate === 'function' ? tx.createdAt.toDate() : new Date(tx.createdAt));
+            if (parsedD && !isNaN(parsedD.getTime())) {
+              dateStr = parsedD.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            }
           } catch(e) {}
         }
 
@@ -11607,7 +11625,8 @@ TxID: ${txid}`);
           window.adminP2PTransfersList.push({ id: d.id, ...tx });
           totalVolume += (Number(tx.amountTaka) || 0);
           totalFees += (Number(tx.feeTaka) || 0);
-          if (tx.createdAt && String(tx.createdAt).startsWith(todayIso)) {
+          const txD = window._parseP2PDate ? window._parseP2PDate(tx.createdAt) : (tx.createdAt && typeof tx.createdAt.toDate === 'function' ? tx.createdAt.toDate() : new Date(tx.createdAt || 0));
+          if (txD && !isNaN(txD.getTime()) && txD.toISOString().split('T')[0] === todayIso) {
             todayCount++;
           }
         });
@@ -11642,7 +11661,10 @@ TxID: ${txid}`);
         let dateStr = "Just now";
         if (tx.createdAt) {
           try {
-            dateStr = new Date(tx.createdAt).toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            const parsedD = window._parseP2PDate ? window._parseP2PDate(tx.createdAt) : (typeof tx.createdAt.toDate === 'function' ? tx.createdAt.toDate() : new Date(tx.createdAt));
+            if (parsedD && !isNaN(parsedD.getTime())) {
+              dateStr = parsedD.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+            }
           } catch(e) {}
         }
 
