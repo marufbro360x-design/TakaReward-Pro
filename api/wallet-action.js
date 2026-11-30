@@ -1079,7 +1079,8 @@ async function handleLookupP2PReceiver(uid, body, adminToken) {
       success: true,
       receiver: {
         uid: rUid,
-        name: getFieldString(rFields, "name", "User")
+        name: getFieldString(rFields, "name", "User"),
+        photoURL: getFieldString(rFields, "photoURL", "")
       }
     }
   };
