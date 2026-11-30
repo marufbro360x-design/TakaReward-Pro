@@ -107,6 +107,73 @@ function parseFirestoreFields(fields) {
   return out;
 }
 
+
+// Verify Firebase ID Token (RS256 against Google public X509 certificates)
+let cachedGoogleCertsP2P = null;
+let cachedCertsExpiryP2P = 0;
+
+async function getGooglePublicCertsP2P() {
+  const now = Date.now();
+  if (cachedGoogleCertsP2P && now < cachedCertsExpiryP2P) return cachedGoogleCertsP2P;
+  const res = await fetch("https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com");
+  if (!res.ok) throw new Error("Failed to fetch Google public certificates");
+  const cc = res.headers.get("cache-control") || "";
+  const m = cc.match(/max-age=(\d+)/i);
+  const maxAge = m ? parseInt(m[1], 10) : 3600;
+  cachedGoogleCertsP2P = await res.json();
+  cachedCertsExpiryP2P = now + Math.max(300, maxAge - 60) * 1000;
+  return cachedGoogleCertsP2P;
+}
+
+async function verifyFirebaseIdTokenP2P(idToken) {
+  if (!idToken || typeof idToken !== "string") {
+    const e = new Error("Authentication required. Please sign in again.");
+    e.statusCode = 401;
+    throw e;
+  }
+  const parts = idToken.split(".");
+  if (parts.length !== 3) {
+    const e = new Error("Malformed authentication token");
+    e.statusCode = 401;
+    throw e;
+  }
+  const [headerB64, payloadB64, sigB64] = parts;
+  const header = JSON.parse(Buffer.from(headerB64, "base64url").toString("utf8"));
+  const payload = JSON.parse(Buffer.from(payloadB64, "base64url").toString("utf8"));
+  if (header.alg !== "RS256" || !header.kid) {
+    const e = new Error("Invalid token algorithm");
+    e.statusCode = 401;
+    throw e;
+  }
+  const nowSec = Math.floor(Date.now() / 1000);
+  if (payload.aud !== FIREBASE_PROJECT_ID || payload.iss !== `https://securetoken.google.com/${FIREBASE_PROJECT_ID}`) {
+    const e = new Error("Invalid token audience or issuer");
+    e.statusCode = 401;
+    throw e;
+  }
+  if (!payload.sub || typeof payload.sub !== "string" || payload.exp <= nowSec) {
+    const e = new Error("Authentication token expired. Please refresh.");
+    e.statusCode = 401;
+    throw e;
+  }
+  const certs = await getGooglePublicCertsP2P();
+  const cert = certs[header.kid];
+  if (!cert) {
+    const e = new Error("Unknown token signing key");
+    e.statusCode = 401;
+    throw e;
+  }
+  const verifier = crypto.createVerify("RSA-SHA256");
+  verifier.update(`${headerB64}.${payloadB64}`);
+  verifier.end();
+  if (!verifier.verify(cert, Buffer.from(sigB64, "base64url"))) {
+    const e = new Error("Invalid authentication token signature");
+    e.statusCode = 401;
+    throw e;
+  }
+  return { uid: payload.sub, email: String(payload.email || "").toLowerCase() };
+}
+
 // Hash Security PIN with SHA-256
 function hashPin(pin) {
   return crypto.createHash('sha256').update(String(pin).trim()).digest('hex');
@@ -585,12 +652,18 @@ const universalHandler = async (reqOrEvent, res) => {
     }
 
     try {
+      const authHeader = (reqOrEvent.headers && (reqOrEvent.headers.authorization || reqOrEvent.headers.Authorization)) || "";
+      const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+      const decodedAuth = await verifyFirebaseIdTokenP2P(idToken);
       const body = reqOrEvent.body && typeof reqOrEvent.body === "object" ? reqOrEvent.body : JSON.parse(reqOrEvent.body || "{}");
+      // Always enforce authenticated Firebase UID as senderId (blocks senderId spoofing)
+      body.senderId = decodedAuth.uid;
       const result = await processTransfer(body);
       return res.status(result.status).json(result.data);
     } catch (err) {
       console.error("[P2P API Error]", err);
-      return res.status(500).json({ success: false, error: err.message || "Internal server error" });
+      const st = err && err.statusCode ? err.statusCode : 500;
+      return res.status(st).json({ success: false, error: err.message || "Internal server error" });
     }
   }
 
@@ -606,11 +679,16 @@ const universalHandler = async (reqOrEvent, res) => {
   }
 
   try {
+    const authHeader = (reqOrEvent.headers && (reqOrEvent.headers.authorization || reqOrEvent.headers.Authorization)) || "";
+    const idToken = authHeader.startsWith("Bearer ") ? authHeader.slice(7).trim() : "";
+    const decodedAuth = await verifyFirebaseIdTokenP2P(idToken);
     const body = reqOrEvent.body ? JSON.parse(reqOrEvent.body) : {};
+    body.senderId = decodedAuth.uid;
     const result = await processTransfer(body);
     return { statusCode: result.status, headers: corsHeaders, body: JSON.stringify(result.data) };
   } catch (err) {
-    return { statusCode: 500, headers: corsHeaders, body: JSON.stringify({ success: false, error: err.message }) };
+    const st = err && err.statusCode ? err.statusCode : 500;
+    return { statusCode: st, headers: corsHeaders, body: JSON.stringify({ success: false, error: err.message }) };
   }
 };
 
