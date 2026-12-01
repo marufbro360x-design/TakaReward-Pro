@@ -2765,7 +2765,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
                         ২. ট্রান্সফার পরিমাণ (টাকা):
                       </label>
-                      <span class="text-[11px] font-bold text-slate-400">মিনিমাম ৳২০ · ম্যাক্সিমাম ৳৫,০০০</span>
+                      <span id="p2p-minmax-label" class="text-[11px] font-bold text-slate-400">মিনিমাম ৳20 · ম্যাক্সিমাম ৳5,000</span>
                     </div>
                     <div class="relative">
                       <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-black text-sm">৳</span>
@@ -2790,7 +2790,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       <strong class="text-slate-900 dark:text-white font-extrabold">৳ <span id="p2p-calc-receiver-gets">0.00</span></strong>
                     </div>
                     <div class="flex items-center justify-between text-slate-600 dark:text-slate-300">
-                      <span>ট্রান্সফার ফি (২%, সর্বনিম্ন ৳২):</span>
+                      <span id="p2p-fee-label">ট্রান্সফার ফি (2%):</span>
                       <strong class="text-amber-600 font-bold">৳ <span id="p2p-calc-fee">0.00</span></strong>
                     </div>
                     <div class="h-px bg-slate-200 dark:bg-slate-700"></div>
@@ -11109,12 +11109,27 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       minTransferTaka: 20,
       maxTransferTaka: 5000,
       feePercent: 2.0,
-      minFeeTaka: 2.0
+      minFeeTaka: 0
     };
     window.userP2PTransfersList = [];
     window.adminP2PTransfersList = [];
     let unsubP2PHistory = null;
     let unsubAdminTransfers = null;
+
+    window.syncP2PSettingsUI = function() {
+      const s = window.p2pTransferSettings || {};
+      const minT = (s.minTransferTaka !== undefined && !isNaN(Number(s.minTransferTaka))) ? Number(s.minTransferTaka) : 20;
+      const maxT = (s.maxTransferTaka !== undefined && !isNaN(Number(s.maxTransferTaka))) ? Number(s.maxTransferTaka) : 5000;
+      const feeP = (s.feePercent !== undefined && !isNaN(Number(s.feePercent))) ? Math.max(0, Number(s.feePercent)) : 2.0;
+
+      const minmaxEl = document.getElementById('p2p-minmax-label');
+      if (minmaxEl) minmaxEl.innerText = `মিনিমাম ৳${minT.toLocaleString()} · ম্যাক্সিমাম ৳${maxT.toLocaleString()}`;
+
+      const feeLabelEl = document.getElementById('p2p-fee-label');
+      if (feeLabelEl) feeLabelEl.innerText = `ট্রান্সফার ফি (${feeP}%):`;
+
+      if (typeof window.updateP2PCalculations === 'function') window.updateP2PCalculations();
+    };
 
     // Load P2P Configuration Settings
     window.loadP2PTransferSettings = async function() {
@@ -11125,10 +11140,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           const d = snap.data();
           window.p2pTransferSettings = {
             enabled: d.enabled !== false,
-            minTransferTaka: parseFloat(d.minTransferTaka || 20),
-            maxTransferTaka: parseFloat(d.maxTransferTaka || 5000),
-            feePercent: parseFloat(d.feePercent || 2.0),
-            minFeeTaka: parseFloat(d.minFeeTaka || 2.0)
+            minTransferTaka: (d.minTransferTaka !== undefined && d.minTransferTaka !== null && !isNaN(Number(d.minTransferTaka))) ? Number(d.minTransferTaka) : 20,
+            maxTransferTaka: (d.maxTransferTaka !== undefined && d.maxTransferTaka !== null && !isNaN(Number(d.maxTransferTaka))) ? Number(d.maxTransferTaka) : 5000,
+            feePercent: (d.feePercent !== undefined && d.feePercent !== null && !isNaN(Number(d.feePercent))) ? Math.max(0, Number(d.feePercent)) : 2.0,
+            minFeeTaka: 0
           };
           const statusEl = document.getElementById('admin-p2p-status-toggle');
           const minEl = document.getElementById('admin-p2p-min-amount');
@@ -11139,6 +11154,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           if (maxEl) maxEl.value = window.p2pTransferSettings.maxTransferTaka;
           if (feeEl) feeEl.value = window.p2pTransferSettings.feePercent;
         }
+        window.syncP2PSettingsUI();
       } catch (e) {
         console.warn("P2P Settings load notice:", e);
       }
@@ -11280,15 +11296,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
     window.setP2PMaxAmount = function() {
       const availCoins = window.loadUserP2PTransferableBalance();
-      const feePercent = window.p2pTransferSettings.feePercent || 2.0;
-      // availCoins = (amountTaka * 10000) + max(20000, amountTaka * 10000 * (feePercent/100))
-      // approximate maxTaka = (availCoins - 20000) / (10000 * (1 + feePercent/100))
-      let maxTaka = Math.floor((availCoins - 20000) / (10000 * (1 + feePercent / 100)));
-      if (maxTaka < 20) maxTaka = 0;
+      const feePercent = (window.p2pTransferSettings.feePercent !== undefined && !isNaN(Number(window.p2pTransferSettings.feePercent))) ? Math.max(0, Number(window.p2pTransferSettings.feePercent)) : 2.0;
+      const minLimit = Number(window.p2pTransferSettings.minTransferTaka) || 20;
+      const maxLimit = Number(window.p2pTransferSettings.maxTransferTaka) || 5000;
+      let maxTaka = Math.floor(availCoins / (10000 * (1 + feePercent / 100)));
+      if (maxTaka > maxLimit) maxTaka = maxLimit;
+      if (maxTaka < minLimit) maxTaka = 0;
       window.setP2PAmount(maxTaka);
     };
 
-    // Dynamic Fee & Deduction Calculations
+    // Dynamic Fee & Deduction Calculations (Pure percentage based on Admin Settings)
     window.updateP2PCalculations = function() {
       const input = document.getElementById('p2p-amount-taka-input');
       const getsEl = document.getElementById('p2p-calc-receiver-gets');
@@ -11305,9 +11322,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return;
       }
 
-      const feePercent = window.p2pTransferSettings.feePercent || 2.0;
-      const minFee = window.p2pTransferSettings.minFeeTaka || 2.0;
-      const calcFee = Math.max(minFee, (rawTaka * feePercent) / 100);
+      const feePercent = (window.p2pTransferSettings.feePercent !== undefined && !isNaN(Number(window.p2pTransferSettings.feePercent))) ? Math.max(0, Number(window.p2pTransferSettings.feePercent)) : 2.0;
+      const calcFee = (rawTaka * feePercent) / 100;
       const feeTaka = parseFloat(calcFee.toFixed(2));
       const totalTaka = parseFloat((rawTaka + feeTaka).toFixed(2));
       const totalCoins = Math.round(totalTaka * 10000);
@@ -11399,9 +11415,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
 
       const availTransferableCoins = window.loadUserP2PTransferableBalance();
-      const feePercent = window.p2pTransferSettings.feePercent || 2.0;
-      const minFee = window.p2pTransferSettings.minFeeTaka || 2.0;
-      const feeTaka = Math.max(minFee, (rawAmount * feePercent) / 100);
+      const feePercent = (window.p2pTransferSettings.feePercent !== undefined && !isNaN(Number(window.p2pTransferSettings.feePercent))) ? Math.max(0, Number(window.p2pTransferSettings.feePercent)) : 2.0;
+      const feeTaka = parseFloat(((rawAmount * feePercent) / 100).toFixed(2));
       const totalDeductionTaka = parseFloat((rawAmount + feeTaka).toFixed(2));
       const totalDeductionCoins = Math.round(totalDeductionTaka * 10000);
 
@@ -11417,7 +11432,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const confMsg = `আপনি কি নিশ্চিত যে @${receiver.name}-কে ৳${rawAmount} ট্রান্সফার করতে চান?
 
 • ট্রান্সফার পরিমাণ: ৳${rawAmount}
-• ট্রান্সফার ফি (২%): ৳${feeTaka.toFixed(2)}
+• ট্রান্সফার ফি (${feePercent}%): ৳${feeTaka.toFixed(2)}
 • আপনার মোট কাটা হবে: ৳${totalDeductionTaka}
 • প্রাপক পাবে: ৳${rawAmount}`;
       if (!confirm(confMsg)) return;
@@ -11709,9 +11724,12 @@ TxID: ${txid}`);
     window.saveAdminTransferSettings = async function() {
       if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
       const isEnabled = document.getElementById('admin-p2p-status-toggle')?.value === 'true';
-      const minAmount = parseFloat(document.getElementById('admin-p2p-min-amount')?.value || '20');
-      const maxAmount = parseFloat(document.getElementById('admin-p2p-max-amount')?.value || '5000');
-      const feePercent = parseFloat(document.getElementById('admin-p2p-fee-percent')?.value || '2');
+      const minRaw = parseFloat(document.getElementById('admin-p2p-min-amount')?.value);
+      const maxRaw = parseFloat(document.getElementById('admin-p2p-max-amount')?.value);
+      const feeRaw = parseFloat(document.getElementById('admin-p2p-fee-percent')?.value);
+      const minAmount = isNaN(minRaw) ? 20 : Math.max(1, minRaw);
+      const maxAmount = isNaN(maxRaw) ? 5000 : Math.max(minAmount, maxRaw);
+      const feePercent = isNaN(feeRaw) ? 2.0 : Math.max(0, feeRaw);
 
       try {
         await setDoc(doc(db, "transfer_settings", "config"), {
@@ -11719,7 +11737,7 @@ TxID: ${txid}`);
           minTransferTaka: minAmount,
           maxTransferTaka: maxAmount,
           feePercent: feePercent,
-          minFeeTaka: 2.0,
+          minFeeTaka: 0,
           updatedAt: serverTimestamp()
         }, { merge: true });
 
@@ -11728,8 +11746,9 @@ TxID: ${txid}`);
           minTransferTaka: minAmount,
           maxTransferTaka: maxAmount,
           feePercent: feePercent,
-          minFeeTaka: 2.0
+          minFeeTaka: 0
         };
+        if (typeof window.syncP2PSettingsUI === 'function') window.syncP2PSettingsUI();
 
         alert("✅ P2P ট্রান্সফার সেটিংস সফলভাবে সেভ করা হয়েছে!");
       } catch (err) {
