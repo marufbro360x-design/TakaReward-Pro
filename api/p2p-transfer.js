@@ -223,10 +223,9 @@ async function processTransfer(body) {
     return { status: 403, data: { success: false, error: "P2P Balance Transfer system is temporarily disabled by admin." } };
   }
 
-  const minTransferTaka = parseFloat(settings.minTransferTaka || 20);
-  const maxTransferTaka = parseFloat(settings.maxTransferTaka || 5000);
-  const feePercent = parseFloat(settings.feePercent || 2.0);
-  const minFeeTaka = parseFloat(settings.minFeeTaka || 2.0);
+  const minTransferTaka = (settings.minTransferTaka !== undefined && settings.minTransferTaka !== null && !isNaN(Number(settings.minTransferTaka))) ? Number(settings.minTransferTaka) : 20;
+  const maxTransferTaka = (settings.maxTransferTaka !== undefined && settings.maxTransferTaka !== null && !isNaN(Number(settings.maxTransferTaka))) ? Number(settings.maxTransferTaka) : 5000;
+  const feePercent = (settings.feePercent !== undefined && settings.feePercent !== null && !isNaN(Number(settings.feePercent))) ? Math.max(0, Number(settings.feePercent)) : 2.0;
 
   if (rawAmountTaka < minTransferTaka) {
     return { status: 400, data: { success: false, error: `Minimum transfer amount is ৳${minTransferTaka}` } };
@@ -435,7 +434,7 @@ async function processTransfer(body) {
 
   // 6. Fee Calculation & Deductions
   const amountCoins = Math.round(rawAmountTaka * 10000);
-  const calculatedFeeTaka = Math.max(minFeeTaka, (rawAmountTaka * feePercent) / 100);
+  const calculatedFeeTaka = (rawAmountTaka * feePercent) / 100;
   const feeTaka = parseFloat(calculatedFeeTaka.toFixed(2));
   const feeCoins = Math.round(feeTaka * 10000);
   const totalDeductionCoins = amountCoins + feeCoins;
