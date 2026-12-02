@@ -26,6 +26,12 @@ const OFFERZY_API_KEY = process.env.OFFERZY_API_KEY || "";
 const OFFERZY_API_BASE = "https://api.offerzy.io/v1/offers";
 const OFFERZY_COINS_PER_USD = 600000;
 
+// NoTik Offerwall Integration Credentials ($1.00 USD = 600,000 Coins = ৳60 BDT)
+const NOTIK_APP_ID = process.env.NOTIK_APP_ID || "CID5mMhWxN";
+const NOTIK_PUB_ID = process.env.NOTIK_PUB_ID || "CuAPUx";
+const NOTIK_API_KEY = process.env.NOTIK_API_KEY || "";
+const NOTIK_COINS_PER_USD = 600000;
+
 // TimeWall Configuration (Bearer Token, Signing Key & Placement OID from TimeWall Siteowner Dashboard)
 const TIMEWALL_SURVEY_API_KEY = process.env.TIMEWALL_SURVEY_API_KEY || "tw_e8c7a7d151ffaa0d9215127d48e95590df925ced577a949f9ea850deb4b1934f";
 const TIMEWALL_SIGNING_KEY = process.env.TIMEWALL_SIGNING_KEY || "9e7fe018b4c712d8c54fc5b384b849e730eefd4611de7a51b1bc6283fbd7b03";
@@ -801,6 +807,159 @@ function normalizeOffer(raw, userId) {
   };
 }
 
+
+// Fetch Live Offers from NoTik Filtered Offers API (v1) with Live User Offers fallback
+// Prioritizes App Install & Sign-up offers per TakaReward Pro catalog design
+async function fetchNotikOffers({ userId = "guest", country = "BD", ip = "103.152.100.1", userAgent = "" }) {
+  if (!NOTIK_API_KEY || !NOTIK_PUB_ID || !NOTIK_APP_ID) return [];
+
+  const uaLower = String(userAgent || "").toLowerCase();
+  const isIos = /iphone|ipad|ipod/.test(uaLower);
+  const isAndroid = /android/.test(uaLower);
+  const isMobile = isIos || isAndroid || /mobile/.test(uaLower);
+  const deviceOs = isAndroid ? "android" : (isIos ? "ios" : (/macintosh|mac os/.test(uaLower) ? "macosx" : (/linux/.test(uaLower) ? "linux" : "windows")));
+  const deviceType = /ipad|tablet/.test(uaLower) ? "tablet" : (isMobile ? "mobile" : "desktop");
+
+  async function callNotikEndpoint(endpointUrl) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 7000);
+    try {
+      const res = await fetch(endpointUrl, {
+        method: "GET",
+        headers: { "Accept": "application/json", "User-Agent": "TakaRewardPro/2.0" },
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (!res.ok) return [];
+      const json = await res.json();
+      if (json && json.offers && Array.isArray(json.offers.data)) return json.offers.data;
+      if (json && Array.isArray(json.data)) return json.data;
+      if (json && json.data && Array.isArray(json.data.offers)) return json.data.offers;
+      if (Array.isArray(json)) return json;
+      return [];
+    } catch (e) {
+      clearTimeout(timer);
+      return [];
+    }
+  }
+
+  const filteredUrl = new URL("https://notik.me/api/v1/get-offers/filtered");
+  filteredUrl.searchParams.set("api_key", NOTIK_API_KEY);
+  filteredUrl.searchParams.set("pub_id", NOTIK_PUB_ID);
+  filteredUrl.searchParams.set("app_id", NOTIK_APP_ID);
+  filteredUrl.searchParams.set("user_id", String(userId || "guest"));
+  filteredUrl.searchParams.set("device_os", deviceOs);
+  filteredUrl.searchParams.set("device_type", deviceType);
+  filteredUrl.searchParams.set("country_code", String(country || "BD").toUpperCase());
+  filteredUrl.searchParams.set("ip", String(ip || "103.152.100.1"));
+  filteredUrl.searchParams.set("user_agent", String(userAgent || "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/126.0 Mobile Safari/537.36"));
+
+  let rawList = await callNotikEndpoint(filteredUrl.toString());
+
+  if (!rawList || rawList.length === 0) {
+    const liveUrl = new URL("https://notik.me/api/v1/live-campaigns-for-user");
+    liveUrl.searchParams.set("api_key", NOTIK_API_KEY);
+    liveUrl.searchParams.set("pub_id", NOTIK_PUB_ID);
+    liveUrl.searchParams.set("app_id", NOTIK_APP_ID);
+    liveUrl.searchParams.set("user_id", String(userId || "guest"));
+    liveUrl.searchParams.set("duration", "30d");
+    liveUrl.searchParams.set("page", "1");
+    rawList = await callNotikEndpoint(liveUrl.toString());
+  }
+
+  const normalized = [];
+  const uid = encodeURIComponent(userId || "guest");
+
+  for (const item of rawList) {
+    if (!item) continue;
+    const id = String(item.offer_id || item.id || "").trim();
+    const name = String(item.name || item.title || "").trim();
+    if (!id || !name) continue;
+
+    const rawCats = Array.isArray(item.categories)
+      ? item.categories.map(c => String(c || "").toLowerCase())
+      : (item.category ? [String(item.category).toLowerCase()] : []);
+    const catJoined = rawCats.join(" ");
+    const nameLower = name.toLowerCase();
+
+    const isSurvey = catJoined.includes("survey") || nameLower.includes("survey");
+    const isGame = !isSurvey && (catJoined.includes("game") || catJoined.includes("gaming"));
+
+    // Prioritize App Install & Sign-up offers (skip pure games in homepage Apps & Offers feed; games still accessible in NoTik Offerwall)
+    if (isGame) continue;
+
+    // Parse multi-step events if provided by NoTik
+    const rawEvents = Array.isArray(item.events) ? item.events : [];
+    const goals = [];
+    let eventsCoinSum = 0;
+
+    rawEvents.forEach((ev, idx) => {
+      const evPayoutUsd = parseFloat(ev.payout || ev.usd || 0) || 0;
+      const evCoins = evPayoutUsd > 0 ? Math.round(evPayoutUsd * NOTIK_COINS_PER_USD) : 0;
+      if (evCoins > 0) eventsCoinSum += evCoins;
+      goals.push({
+        stepNumber: idx + 1,
+        description: String(ev.name || ev.event_name || ev.description || `Step ${idx + 1}`).trim(),
+        rewardCoins: evCoins,
+        rewardTaka: Number((evCoins / 10000).toFixed(2)),
+        optional: false
+      });
+    });
+
+    const payoutUsd = parseFloat(item.payout || item.total_payout || 0) || 0;
+    const payoutCoins = payoutUsd > 0 ? Math.round(payoutUsd * NOTIK_COINS_PER_USD) : 0;
+    const rewardCoins = Math.max(payoutCoins, eventsCoinSum);
+    if (rewardCoins <= 0) continue;
+
+    const rewardTaka = Number((rewardCoins / 10000).toFixed(2));
+    const descParts = [item.description1, item.description2, item.description3, item.description].filter(Boolean).map(s => String(s).trim());
+    const description = descParts[0] || "Install the app or complete sign-up to earn instant coins.";
+    const requirements = descParts.slice(1).join(" ") || description;
+
+    // Detect supported devices from item.os / item.devices
+    const devices = [];
+    const osList = Array.isArray(item.os) ? item.os.map(x => String(x).toLowerCase()) : [];
+    if (osList.some(o => o.includes("android"))) devices.push("android");
+    if (osList.some(o => o.includes("ios") || o.includes("iphone") || o.includes("ipad"))) devices.push("ios");
+    if (osList.some(o => o.includes("win") || o.includes("mac") || o.includes("web") || o.includes("desktop"))) devices.push("desktop");
+    if (devices.length === 0) devices.push("android", "ios", "desktop");
+
+    let clickUrl = String(item.click_url || item.url || "").trim();
+    if (clickUrl) {
+      clickUrl = clickUrl.replace(/\{user_id\}|\[user_id\]/gi, uid);
+    } else {
+      clickUrl = `https://notik.me/coins?api_key=${encodeURIComponent(NOTIK_API_KEY)}&pub_id=${encodeURIComponent(NOTIK_PUB_ID)}&app_id=${encodeURIComponent(NOTIK_APP_ID)}&user_id=${uid}`;
+    }
+
+    const categories = ["offers", "signups"];
+    if (isSurvey) categories.push("surveys");
+    if (catJoined.includes("app") || catJoined.includes("install")) categories.push("apps");
+    if (catJoined.includes("deposit") || catJoined.includes("finance")) categories.push("deposits");
+
+    normalized.push({
+      id: `notik_${id}`,
+      externalId: id,
+      provider: "notik",
+      name,
+      description,
+      requirements,
+      image: String(item.image_url || item.icon || item.image || ""),
+      categories,
+      devices,
+      rewardCoins,
+      rewardTaka,
+      payoutUsd: Number(payoutUsd.toFixed(4)),
+      goals,
+      isGame: false,
+      isSurvey,
+      clickUrl
+    });
+  }
+
+  normalized.sort((a, b) => (b.rewardCoins || 0) - (a.rewardCoins || 0));
+  return normalized.slice(0, 60);
+}
+
 async function handleOffersRequest(params, headers = {}) {
   const userId = String(params.userId || params.uid || params.user || "guest").trim();
   const singleOfferId = String(params.offerId || params.offer || params.id || "").trim();
@@ -860,12 +1019,13 @@ async function handleOffersRequest(params, headers = {}) {
   ).slice(0, 500);
 
   // Fetch Offerwall.GG Offers, Cointo Live Offers, Surveys, TimeWall Surveys, and Traffic in parallel
-  const [androidRes, iosRes, desktopRes, globalGamesRes, offerzyOffers, cointoOffers, gaintwallOffers, surveysRes, timewallSurveys, trafficRes] = await Promise.all([
+  const [androidRes, iosRes, desktopRes, globalGamesRes, offerzyOffers, notikOffers, cointoOffers, gaintwallOffers, surveysRes, timewallSurveys, trafficRes] = await Promise.all([
     fetchOfferwallEndpoint("/offers", { appId: OFFERWALL_APP_ID, userId, country, device: "android", sort, limit: 150, search }),
     fetchOfferwallEndpoint("/offers", { appId: OFFERWALL_APP_ID, userId, country, device: "ios", sort, limit: 150, search }),
     fetchOfferwallEndpoint("/offers", { appId: OFFERWALL_APP_ID, userId, country, device: "desktop", sort, limit: 150, search }),
     fetchOfferwallEndpoint("/offers", { appId: OFFERWALL_APP_ID, userId, category: "games", sort: "payout", limit: 60 }),
     fetchOfferzyOffers(userId, country),
+    fetchNotikOffers({ userId, country, ip: rawIp, userAgent }),
     fetchCointoOffers(userId, country),
     Promise.resolve([]), // Gaintwall API offers disabled; Gaintwall Partner Offerwall remains active
     fetchOfferwallEndpoint("/surveys", { appId: OFFERWALL_APP_ID, userId, ip: rawIp, country, userAgent, limit: 50 }),
@@ -911,18 +1071,20 @@ async function handleOffersRequest(params, headers = {}) {
   const offerwallGGOffers = Array.from(offersMap.values());
 
   // Merge Offerzy, Cointo & Gaintwall Live Offers into allOffers and signups
-  let allOffers = [...offerzyOffers, ...cointoOffers, ...gaintwallOffers, ...offerwallGGOffers];
+  let allOffers = [...offerzyOffers, ...notikOffers, ...cointoOffers, ...gaintwallOffers, ...offerwallGGOffers];
 
   // Sort by highest reward first
   allOffers.sort((a, b) => (b.rewardCoins || 0) - (a.rewardCoins || 0));
 
   // Filter by device if explicitly requested
   let activeOfferzyOffers = offerzyOffers;
+  let activeNotikOffers = notikOffers;
   let activeCointoOffers = cointoOffers;
   let activeGaintwallOffers = gaintwallOffers;
   if (requestedDevice && ["android", "ios", "desktop"].includes(requestedDevice)) {
     allOffers = allOffers.filter(o => o.devices.includes(requestedDevice));
     activeOfferzyOffers = offerzyOffers.filter(o => o.devices.includes(requestedDevice));
+    activeNotikOffers = notikOffers.filter(o => o.devices.includes(requestedDevice));
     activeCointoOffers = cointoOffers.filter(o => o.devices.includes(requestedDevice));
     activeGaintwallOffers = gaintwallOffers.filter(o => o.devices.includes(requestedDevice));
   }
@@ -932,6 +1094,7 @@ async function handleOffersRequest(params, headers = {}) {
   const nonGameOfferwallGG = offerwallGGOffers.filter(o => !o.isGame && !o.isSurvey);
   const signupsAndOffers = [
     ...activeOfferzyOffers,
+    ...activeNotikOffers,
     ...activeCointoOffers,
     ...activeGaintwallOffers,
     ...(nonGameOfferwallGG.length > 0 ? [...nonGameOfferwallGG, ...games] : offerwallGGOffers.filter(o => !o.isSurvey))
@@ -1011,6 +1174,7 @@ async function handleOffersRequest(params, headers = {}) {
       offers: filteredOffers,
       allOffers,
       offerzyOffers: activeOfferzyOffers,
+      notikOffers: activeNotikOffers,
       cointoOffers: activeCointoOffers,
       gaintwallOffers: activeGaintwallOffers,
       games: games.length > 0 ? games : signupsAndOffers,
