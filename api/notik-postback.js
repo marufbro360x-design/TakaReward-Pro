@@ -9,7 +9,7 @@ const crypto = require('crypto');
 const FIREBASE_PROJECT_ID = "takareward-bd";
 const NOTIK_APP_ID = process.env.NOTIK_APP_ID || "CID5mMhWxN";
 const NOTIK_PUB_ID = process.env.NOTIK_PUB_ID || "CuAPUx";
-const NOTIK_API_SECRET = process.env.NOTIK_API_SECRET || "";
+const NOTIK_API_SECRET = (process.env.NOTIK_API_SECRET || process.env.NOTIK_APP_SECRET || "").trim();
 
 // TakaReward Pro Standard: $1.00 USD = 600,000 Coins = ৳60 BDT (10,000 Coins = ৳1 BDT)
 // On NoTik App Settings, Payout Ratio is set to 600000 with Round-off ON.
@@ -106,15 +106,52 @@ function verifyNotikSignature(rawReqUrl, headers, providedHash, secret) {
     pathWithoutHash = rawPath.replace(/([&?])hash=[^&]*/i, (m, p1) => (p1 === "?" ? "?" : "")).replace(/\?&/, "?").replace(/[?&]$/, "");
   }
 
+  // Build RFC 1738 (+ for spaces) & %20 path variants because Vercel edge may normalize %20 vs +
+  const pathVariants = new Set([
+    pathWithoutHash,
+    pathWithoutHash.replace(/%20/gi, "+"),
+    pathWithoutHash.replace(/\+/g, "%20")
+  ]);
+  try {
+    // Also test RFC 1738 re-encoded query params while preserving exact key order
+    const qIdx = pathWithoutHash.indexOf("?");
+    if (qIdx !== -1) {
+      const baseP = pathWithoutHash.slice(0, qIdx);
+      const qStr = pathWithoutHash.slice(qIdx + 1);
+      const rfc1738Query = qStr.split("&").map(part => {
+        const eq = part.indexOf("=");
+        if (eq === -1) return part;
+        const k = part.slice(0, eq);
+        const v = part.slice(eq + 1);
+        const decoded = decodeURIComponent(v.replace(/\+/g, " "));
+        const enc = encodeURIComponent(decoded).replace(/%20/g, "+").replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+        return `${k}=${enc}`;
+      }).join("&");
+      pathVariants.add(`${baseP}?${rfc1738Query}`);
+    }
+  } catch (e) {}
+
   const proto = String((headers && (headers["x-forwarded-proto"] || headers["X-Forwarded-Proto"])) || "https").split(",")[0].trim();
   const host = String((headers && (headers["x-forwarded-host"] || headers["host"] || headers["Host"])) || "www.takarewardpro.com").split(",")[0].trim();
 
-  const candidateUrls = new Set([
-    `${proto}://${host}${pathWithoutHash}`,
-    `https://${host}${pathWithoutHash}`,
-    `https://www.takarewardpro.com${pathWithoutHash}`,
-    `https://takarewardpro.com${pathWithoutHash}`
-  ]);
+  const origins = [
+    `${proto}://${host}`,
+    `https://${host}`,
+    `https://www.takarewardpro.com`,
+    `https://takarewardpro.com`,
+    `http://${host}`
+  ];
+
+  const candidateUrls = new Set();
+  for (const pv of pathVariants) {
+    if (/^https?:\/\//i.test(pv)) {
+      candidateUrls.add(pv);
+    } else {
+      for (const orig of origins) {
+        candidateUrls.add(`${orig}${pv}`);
+      }
+    }
+  }
 
   for (const urlCandidate of candidateUrls) {
     const expected = hmacSha1Hex(urlCandidate, secret);
@@ -122,6 +159,7 @@ function verifyNotikSignature(rawReqUrl, headers, providedHash, secret) {
       return true;
     }
   }
+  console.warn(`[NoTik Hash Debug] rawPath=${rawPath} | host=${host} | proto=${proto} | provided=${providedHash.slice(0, 10)}... | secretLen=${secret.length}`);
   return false;
 }
 
