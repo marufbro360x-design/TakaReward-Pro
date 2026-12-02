@@ -1677,16 +1677,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </button>
 
                 <div id="desk-offerwall-partners-scroll" class="flex gap-3 sm:gap-4 overflow-x-auto pb-2 pt-1 snap-x hide-scrollbar scroll-smooth">
-                  <!-- 0. Offerzy (FIRST PARTNER - LIVE OFFICIAL ARTWORK) -->
-                  <div onclick="openOfferzy()" class="min-w-[115px] sm:min-w-[180px] h-36 sm:h-48 rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border-2 border-[#f97316]/80 dark:border-orange-500/60 bg-gradient-to-b from-white via-white to-[#fff3eb] dark:from-slate-900 dark:to-orange-950/40 shadow-xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
-                    <span class="absolute top-2.5 right-2.5 bg-[#f97316] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
-                    <div class="flex-1 flex flex-col items-center justify-center w-full px-1">
-                      <img src="https://cdn.offerzy.io/brand/offerwall-light.png" alt="Offerzy" class="w-24 sm:w-32 h-auto object-contain dark:hidden drop-shadow-2xs"  loading="lazy" decoding="async" />
-                      <img src="https://cdn.offerzy.io/brand/offerwall-dark.png" onerror="this.onerror=null;this.src='https://cdn.offerzy.io/brand/offerwall-light.png';" alt="Offerzy" class="w-24 sm:w-32 h-auto object-contain hidden dark:block drop-shadow-2xs"  loading="lazy" decoding="async" />
-                    </div>
-                    <span class="text-[11px] sm:text-xs font-extrabold text-[#ea580c] dark:text-orange-400">Offerzy</span>
-                  </div>
-
                   <!-- 0B. PubScale (LIVE) -->
                   <div onclick="openPubscale()" class="min-w-[115px] sm:min-w-[180px] h-36 sm:h-48 rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-teal-300/80 dark:border-teal-800/60 bg-gradient-to-b from-white via-white to-[#e6fffa] dark:from-slate-900 dark:to-teal-950/40 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
                     <span class="absolute top-2.5 right-2.5 bg-[#14b8a6] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
@@ -1736,15 +1726,31 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-300">Offerwall.GG</span>
                   </div>
 
-                  <!-- 2. Timewall (LIVE) -->
-                  <div onclick="openTimeWall()" class="min-w-[115px] sm:min-w-[180px] h-36 sm:h-48 rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-slate-200/80 dark:border-emerald-900/40 bg-gradient-to-b from-white via-white to-[#e6f9f0] dark:from-slate-900 dark:to-emerald-950/30 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start">
-                    <div class="flex-1 flex items-center justify-center">
-                      <div class="flex items-center font-black text-lg sm:text-2xl tracking-tight">
-                        <span class="text-[#4a3f35] dark:text-slate-200 italic mr-1">time</span>
-                        <span class="bg-[#2eb85c] text-white px-1.5 sm:px-2 py-0.5 rounded-md not-italic shadow-2xs">wall</span>
+                  <!-- 2C. Gaintwall (LIVE) -->
+                  <div onclick="openGaintwall()" class="min-w-[115px] sm:min-w-[180px] h-36 sm:h-48 rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-rose-400/80 dark:border-rose-800/60 bg-gradient-to-b from-white via-white to-[#ffe4e6] dark:from-slate-900 dark:to-rose-950/40 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
+                    <span class="absolute top-2.5 right-2.5 bg-rose-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
+                    <div class="flex-1 flex flex-col items-center justify-center gap-1.5">
+                      <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#e11d48] to-[#be123c] text-white flex items-center justify-center font-black text-base sm:text-xl shadow-sm shrink-0">
+                          G
+                        </div>
+                        <div class="text-left leading-tight">
+                          <span class="font-black text-sm sm:text-lg text-slate-900 dark:text-white tracking-tight block">Gaintwall</span>
+                          <span class="text-[9px] sm:text-[10px] font-extrabold text-rose-600 dark:text-rose-400 uppercase tracking-widest block">Offerwall</span>
+                        </div>
                       </div>
                     </div>
-                    <span class="text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-300">Timewall</span>
+                    <span class="text-[11px] sm:text-xs font-bold text-rose-700 dark:text-rose-300">Gaintwall</span>
+                  </div>
+
+                  <!-- 0. Offerzy (FIRST PARTNER - LIVE OFFICIAL ARTWORK) -->
+                  <div onclick="openOfferzy()" class="min-w-[115px] sm:min-w-[180px] h-36 sm:h-48 rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border-2 border-[#f97316]/80 dark:border-orange-500/60 bg-gradient-to-b from-white via-white to-[#fff3eb] dark:from-slate-900 dark:to-orange-950/40 shadow-xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
+                    <span class="absolute top-2.5 right-2.5 bg-[#f97316] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
+                    <div class="flex-1 flex flex-col items-center justify-center w-full px-1">
+                      <img src="https://cdn.offerzy.io/brand/offerwall-light.png" alt="Offerzy" class="w-24 sm:w-32 h-auto object-contain dark:hidden drop-shadow-2xs"  loading="lazy" decoding="async" />
+                      <img src="https://cdn.offerzy.io/brand/offerwall-dark.png" onerror="this.onerror=null;this.src='https://cdn.offerzy.io/brand/offerwall-light.png';" alt="Offerzy" class="w-24 sm:w-32 h-auto object-contain hidden dark:block drop-shadow-2xs"  loading="lazy" decoding="async" />
+                    </div>
+                    <span class="text-[11px] sm:text-xs font-extrabold text-[#ea580c] dark:text-orange-400">Offerzy</span>
                   </div>
 
                   <!-- 2B. Cointo Media (LIVE) -->
@@ -1764,21 +1770,15 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-bold text-emerald-700 dark:text-emerald-300">Cointo Media</span>
                   </div>
 
-                  <!-- 2C. Gaintwall (LIVE) -->
-                  <div onclick="openGaintwall()" class="min-w-[115px] sm:min-w-[180px] h-36 sm:h-48 rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-rose-400/80 dark:border-rose-800/60 bg-gradient-to-b from-white via-white to-[#ffe4e6] dark:from-slate-900 dark:to-rose-950/40 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
-                    <span class="absolute top-2.5 right-2.5 bg-rose-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
-                    <div class="flex-1 flex flex-col items-center justify-center gap-1.5">
-                      <div class="flex items-center gap-2">
-                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#e11d48] to-[#be123c] text-white flex items-center justify-center font-black text-base sm:text-xl shadow-sm shrink-0">
-                          G
-                        </div>
-                        <div class="text-left leading-tight">
-                          <span class="font-black text-sm sm:text-lg text-slate-900 dark:text-white tracking-tight block">Gaintwall</span>
-                          <span class="text-[9px] sm:text-[10px] font-extrabold text-rose-600 dark:text-rose-400 uppercase tracking-widest block">Offerwall</span>
-                        </div>
+                  <!-- 2. Timewall (LIVE) -->
+                  <div onclick="openTimeWall()" class="min-w-[115px] sm:min-w-[180px] h-36 sm:h-48 rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-slate-200/80 dark:border-emerald-900/40 bg-gradient-to-b from-white via-white to-[#e6f9f0] dark:from-slate-900 dark:to-emerald-950/30 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start">
+                    <div class="flex-1 flex items-center justify-center">
+                      <div class="flex items-center font-black text-lg sm:text-2xl tracking-tight">
+                        <span class="text-[#4a3f35] dark:text-slate-200 italic mr-1">time</span>
+                        <span class="bg-[#2eb85c] text-white px-1.5 sm:px-2 py-0.5 rounded-md not-italic shadow-2xs">wall</span>
                       </div>
                     </div>
-                    <span class="text-[11px] sm:text-xs font-bold text-rose-700 dark:text-rose-300">Gaintwall</span>
+                    <span class="text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-300">Timewall</span>
                   </div>
 
                   <!-- 3. Torox -->
