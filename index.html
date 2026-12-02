@@ -1563,6 +1563,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <option value="all">Partners: All</option>
                   <option value="offerzy">Offerzy</option>
                   <option value="pubscale">PubScale</option>
+                  <option value="notik">NoTik</option>
                   <option value="offerwall.gg">Offerwall.GG</option>
                   <option value="timewall">TimeWall</option>
                   <option value="cointo">Cointo Media</option>
@@ -1697,6 +1698,23 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       </svg>
                     </div>
                     <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 dark:text-teal-300">PubScale</span>
+                  </div>
+
+                  <!-- 0C. NoTik (LIVE) -->
+                  <div onclick="openNotik()" class="min-w-[115px] sm:min-w-[180px] h-36 sm:h-48 rounded-2xl p-3.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border-2 border-teal-400/80 dark:border-teal-700/60 bg-gradient-to-b from-white via-white to-[#e6f9f6] dark:from-slate-900 dark:to-teal-950/40 shadow-xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
+                    <span class="absolute top-2.5 right-2.5 bg-[#0d9488] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
+                    <div class="flex-1 flex flex-col items-center justify-center gap-1.5">
+                      <div class="flex items-center gap-2">
+                        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#0f766e] to-[#14b8a6] text-white flex items-center justify-center font-black text-base sm:text-xl shadow-sm shrink-0">
+                          N!
+                        </div>
+                        <div class="text-left leading-tight">
+                          <span class="font-black text-sm sm:text-lg text-slate-900 dark:text-white tracking-tight block">NoTik</span>
+                          <span class="text-[9px] sm:text-[10px] font-extrabold text-teal-600 dark:text-teal-400 uppercase tracking-widest block">Offerwall</span>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="text-[11px] sm:text-xs font-extrabold text-teal-700 dark:text-teal-300">NoTik</span>
                   </div>
 
                   <!-- 1. Offerwall.GG (LIVE OFFICIAL LOGO) -->
@@ -1915,6 +1933,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <img src="https://cdn.offerzy.io/brand/offerwall-dark.png" onerror="this.onerror=null;this.src='https://cdn.offerzy.io/brand/offerwall-light.png';" alt="Offerzy" class="w-24 sm:w-28 h-auto object-contain hidden dark:block"  loading="lazy" decoding="async" />
                   </div>
                   <span class="text-xs font-extrabold text-[#ea580c] dark:text-orange-400">Offerzy Surveys</span>
+                </div>
+
+                <!-- NoTik Surveys & Offers (LIVE) -->
+                <div onclick="openNotik()" class="min-w-[125px] sm:min-w-[175px] h-40 sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-teal-400/80 bg-gradient-to-b from-white via-white to-[#e6f9f6] dark:from-slate-900 dark:to-teal-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start relative">
+                  <span class="bg-[#0d9488] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider self-end">LIVE</span>
+                  <div class="flex-1 flex items-center justify-center gap-1.5">
+                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#0f766e] to-[#14b8a6] text-white font-black text-sm flex items-center justify-center shadow-xs">N!</span>
+                    <span class="font-black text-base sm:text-lg text-slate-900 dark:text-white tracking-tight">NoTik</span>
+                  </div>
+                  <span class="text-xs font-bold text-teal-700 dark:text-teal-400">NoTik Wall</span>
                 </div>
 
                 <!-- Timewall Surveys (API Connected) -->
@@ -3842,6 +3870,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       <option value="Sponsored">Sponsored</option>
                       <option value="Offerzy">Offerzy</option>
                       <option value="PubScale">PubScale</option>
+                      <option value="NoTik">NoTik</option>
                       <option value="Offerwall.GG">Offerwall.GG</option>
                       <option value="Cointo Media">Cointo Media</option>
                       <option value="Gaintwall">Gaintwall</option>
@@ -4335,6 +4364,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     window.OFFERZY_PUBLIC_KEY = OFFERZY_PUBLIC_KEY;
     const PUBSCALE_APP_ID = "73908721";
     window.PUBSCALE_APP_ID = PUBSCALE_APP_ID;
+    const NOTIK_APP_ID = "CID5mMhWxN";
+    const NOTIK_PUB_ID = "CuAPUx";
+    const NOTIK_API_KEY = "TlhbWNUrVKVnmWUIF1Rim3Sc6CunTh7m";
+    window.NOTIK_APP_ID = NOTIK_APP_ID;
     let isClaimingDailyAd = false;
     let manualSubmissionsList = [];
     let timewallCompletionsList = [];
@@ -4343,6 +4376,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     let gaintwallCompletionsList = [];
     let offerzyCompletionsList = [];
     let pubscaleCompletionsList = [];
+    let notikCompletionsList = [];
     let knownOfferwallGGLogIds = new Set();
     let isFirstOfferwallGGSnapshot = true;
     let knownTimeWallLogIds = new Set();
@@ -4355,6 +4389,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     let isFirstOfferzySnapshot = true;
     let knownPubscaleLogIds = new Set();
     let isFirstPubscaleSnapshot = true;
+    let knownNotikLogIds = new Set();
+    let isFirstNotikSnapshot = true;
     let adminAllUsersList = [];
     let adminTaskStatsMap = {}; // taskId -> { approved: 0, rejected: 0, pending: 0, total: 0 }
     let adminDailySubmissionsMap = {}; // 'YYYY-MM-DD' -> count
@@ -5413,6 +5449,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       timewallGames: [],
       timewallTasks: [],
       offerzyOffers: [],
+      notikOffers: [],
       cointoOffers: [...window.DEFAULT_COINTO_OFFERS],
       gaintwallOffers: [],
       offers: [...window.DEFAULT_OFFERWALL_GG_OFFERS],
@@ -5434,6 +5471,18 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
     window.getOfferwallGGUrlForOffer = function(offer) {
       const uid = encodeURIComponent(currentUser?.uid || "guest");
+      if (offer && String(offer.provider || "").toLowerCase() === "notik") {
+        if (offer.clickUrl && typeof offer.clickUrl === "string") {
+          let ntUrl = offer.clickUrl.replace(/\{user_id\}|\[user_id\]/gi, uid);
+          if (/[?&]user_id=/i.test(ntUrl)) {
+            ntUrl = ntUrl.replace(/([?&]user_id=)[^&]*/i, "$1" + uid);
+          } else {
+            ntUrl += (ntUrl.includes("?") ? "&" : "?") + "user_id=" + uid;
+          }
+          return ntUrl;
+        }
+        return `https://notik.me/coins?api_key=${encodeURIComponent(NOTIK_API_KEY)}&pub_id=${encodeURIComponent(NOTIK_PUB_ID)}&app_id=${encodeURIComponent(NOTIK_APP_ID)}&user_id=${uid}`;
+      }
       if (offer && String(offer.provider || "").toLowerCase() === "offerzy") {
         if (offer.clickUrl && typeof offer.clickUrl === "string") {
           let ozUrl = offer.clickUrl.replace(/USER_ID|\{USER_ID\}/gi, uid);
@@ -5538,6 +5587,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "offerzy");
             window.offerwallGGState.offerzyOffers = apiOfferzyRaw.map(ozo => ({ ...ozo, provider: "offerzy" }));
 
+            // Separate live NoTik offers (App Install & Sign-up priority)
+            const apiNotikRaw = Array.isArray(json.data.notikOffers)
+              ? json.data.notikOffers
+              : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "notik");
+            window.offerwallGGState.notikOffers = apiNotikRaw.map(nto => ({ ...nto, provider: "notik" }));
+
             // Separate live Gaintwall offers
             const apiGaintwallRaw = Array.isArray(json.data.gaintwallOffers)
               ? json.data.gaintwallOffers
@@ -5547,8 +5602,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             // Merge live Offerwall.GG offers (excluding Offerzy, Cointo & Gaintwall so they don't duplicate)
             const seenOfferNames = new Set();
             const mergedOffers = [];
-            const nonGameApiOffers = [...apiSignups, ...apiAll].filter(o => !o.isGame && !["offerzy", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
-            const gameApiOffers = [...apiSignups, ...apiAll].filter(o => o.isGame && !["offerzy", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
+            const nonGameApiOffers = [...apiSignups, ...apiAll].filter(o => !o.isGame && !["offerzy", "notik", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
+            const gameApiOffers = [...apiSignups, ...apiAll].filter(o => o.isGame && !["offerzy", "notik", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
             for (const o of [...nonGameApiOffers, ...window.DEFAULT_OFFERWALL_GG_OFFERS, ...gameApiOffers]) {
               const k = String(o.name || "").toLowerCase().trim();
               if (k && !seenOfferNames.has(k)) {
@@ -5728,6 +5783,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         isFirestoreTask: false
       }));
 
+      const notikOffersList = (window.offerwallGGState.notikOffers || []).map(nto => ({
+        ...nto,
+        provider: 'notik',
+        isFirestoreTask: false
+      }));
+
       const gaintwallOffersList = (window.offerwallGGState.gaintwallOffers || []).map(go => ({
         ...go,
         provider: 'gaintwall',
@@ -5740,7 +5801,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         isFirestoreTask: false
       }));
 
-      let combinedOffers = [...unattemptedFirestoreTasks, ...offerzyOffersList, ...gaintwallOffersList, ...cointoOffersList, ...owOffersList].filter(item => {
+      let combinedOffers = [...unattemptedFirestoreTasks, ...offerzyOffersList, ...notikOffersList, ...gaintwallOffersList, ...cointoOffersList, ...owOffersList].filter(item => {
         if (!matchesDeviceFilter(item)) return false;
         if (searchQ && !String(item.name || item.title || '').toLowerCase().includes(searchQ)) return false;
         if (partnerFilter !== 'all' && String(item.provider || '').toLowerCase() !== partnerFilter) return false;
@@ -5988,7 +6049,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       const provLower = String(found.provider || '').toLowerCase();
       if (providerBadgeEl) {
-        if (provLower === 'offerzy') {
+        if (provLower === 'notik') {
+          providerBadgeEl.innerHTML = `<span class="w-4 h-4 rounded-full bg-teal-100 text-teal-700 inline-flex items-center justify-center text-[10px] font-black">N!</span><span>NoTik</span>`;
+        } else if (provLower === 'offerzy') {
           providerBadgeEl.innerHTML = `<img src="https://cdn.offerzy.io/brand/offerwall-icon.png" class="w-4 h-4 rounded-full object-cover inline-block" alt="Offerzy" /><span>Offerzy</span>`;
         } else if (provLower === 'gaintwall') {
           providerBadgeEl.innerHTML = `<span class="w-4 h-4 rounded-full bg-rose-100 text-rose-600 inline-flex items-center justify-center text-[10px] font-black">G</span><span>Gaintwall</span>`;
@@ -6963,6 +7026,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
       const uid = encodeURIComponent(currentUser.uid);
       const url = `https://offerwall.offerzy.io/?placement_id=${OFFERZY_PUBLIC_KEY}&user_id=${uid}`;
+      window.open(url, '_blank');
+    };
+
+    window.openNotik = function() {
+      if (window.guardAgainstVpn && !window.guardAgainstVpn()) return;
+      if (!currentUser) {
+        window.openAuthModal('login');
+        return;
+      }
+      const uid = encodeURIComponent(currentUser.uid);
+      const url = `https://notik.me/coins?api_key=${encodeURIComponent(NOTIK_API_KEY)}&pub_id=${encodeURIComponent(NOTIK_PUB_ID)}&app_id=${encodeURIComponent(NOTIK_APP_ID)}&user_id=${uid}`;
       window.open(url, '_blank');
     };
 
@@ -8147,7 +8221,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const myOffersBox = document.getElementById('my-offers-container');
       const deskMyOffersBox = document.getElementById('desk-myoffers-list-container');
 
-      const combined = [...pubscaleCompletionsList, ...offerzyCompletionsList, ...gaintwallCompletionsList, ...cointoCompletionsList, ...offerwallGGCompletionsList, ...timewallCompletionsList, ...manualSubmissionsList];
+      const combined = [...notikCompletionsList, ...pubscaleCompletionsList, ...offerzyCompletionsList, ...gaintwallCompletionsList, ...cointoCompletionsList, ...offerwallGGCompletionsList, ...timewallCompletionsList, ...manualSubmissionsList];
       const totalCount = combined.length;
 
       const badgeEl = document.getElementById('myoffers-badge');
@@ -8499,11 +8573,56 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       });
     }
 
+    function listenNotikLogs(uid) {
+      const q = query(collection(db, "notik_logs"), where("userId", "==", uid));
+      onSnapshot(q, (snapshot) => {
+        notikCompletionsList = [];
+        snapshot.forEach((docItem) => {
+          const log = docItem.data();
+          const coinsAdded = Number(log.coins) || Math.round(Number(log.currencyAmount) || 0);
+          const takaAdded = Number((Math.abs(coinsAdded) / 10000).toFixed(2));
+          const title = log.offerName ? `NoTik: ${log.offerName}` : 'NoTik Offer';
+          const isReversed = String(log.status || '').toLowerCase() === 'reversed' || String(log.type || '') === '2' || coinsAdded < 0;
+
+          let timeStr = 'NoTik Verified';
+          if (log.createdAt) {
+            try {
+              const d = typeof log.createdAt.toDate === 'function' ? log.createdAt.toDate() : new Date(log.createdAt);
+              if (!isNaN(d.getTime())) {
+                timeStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+              }
+            } catch(e) {}
+          }
+
+          notikCompletionsList.push({
+            taskId: docItem.id,
+            taskTitle: title,
+            rewardTaka: takaAdded,
+            rewardCoins: Math.abs(coinsAdded),
+            submittedTime: timeStr,
+            status: isReversed ? 'Rejected' : 'Approved',
+            isAutoPostback: true
+          });
+
+          if (!isFirstNotikSnapshot && !knownNotikLogIds.has(docItem.id) && !isReversed) {
+            playCoinChime();
+            triggerConfettiBlast();
+          }
+          knownNotikLogIds.add(docItem.id);
+        });
+        isFirstNotikSnapshot = false;
+        renderCombinedMyOffersHistory();
+      }, (err) => {
+        console.warn("NoTik logs listen notice:", err);
+      });
+    }
+
     let _offerwallLogsStartedUid = null;
     window.ensureOfferwallLogListenersStarted = function(uidArg) {
       const targetUid = uidArg || currentUser?.uid;
       if (!targetUid || _offerwallLogsStartedUid === targetUid) return;
       _offerwallLogsStartedUid = targetUid;
+      listenNotikLogs(targetUid);
       listenPubscaleLogs(targetUid);
       listenOfferzyLogs(targetUid);
       listenOfferwallGGLogs(targetUid);
@@ -9632,6 +9751,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       logsByNetwork: {
         offerzy: [],
         pubscale: [],
+        notik: [],
         cointo: [],
         gaintwall: [],
         timewall: [],
@@ -9643,6 +9763,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     const ADMIN_PROFIT_NETWORKS = [
       { key: 'offerzy', col: 'offerzy_logs', label: 'Offerzy', badge: 'bg-purple-100 text-purple-700' },
       { key: 'pubscale', col: 'pubscale_logs', label: 'PubScale', badge: 'bg-blue-100 text-blue-700' },
+      { key: 'notik', col: 'notik_logs', label: 'NoTik', badge: 'bg-teal-100 text-teal-700' },
       { key: 'cointo', col: 'cointo_logs', label: 'Cointo Media', badge: 'bg-emerald-100 text-emerald-700' },
       { key: 'gaintwall', col: 'gaintwall_logs', label: 'Gaintwall', badge: 'bg-amber-100 text-amber-700' },
       { key: 'timewall', col: 'timewall_logs', label: 'TimeWall', badge: 'bg-cyan-100 text-cyan-700' },
@@ -11183,7 +11304,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const surfCoins = parseInt(userData.totalSurfEarnings, 10) || 0;
       const baseOfferwallCoins = Math.max(
         parseInt(userData.totalOfferwallEarnings, 10) || 0,
-        (parseInt(userData.totalPubscaleEarnings, 10) || 0) + (parseInt(userData.totalOfferzyEarnings, 10) || 0) + (parseInt(userData.totalCointoEarnings, 10) || 0) + (parseInt(userData.totalGaintwallEarnings, 10) || 0)
+        (parseInt(userData.totalNotikEarnings, 10) || 0) + (parseInt(userData.totalPubscaleEarnings, 10) || 0) + (parseInt(userData.totalOfferzyEarnings, 10) || 0) + (parseInt(userData.totalCointoEarnings, 10) || 0) + (parseInt(userData.totalGaintwallEarnings, 10) || 0)
       );
       const offerwallCoins = (parseInt(userData.totalTimeWallEarnings, 10) || 0) +
                              baseOfferwallCoins +
