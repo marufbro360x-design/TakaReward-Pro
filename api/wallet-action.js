@@ -813,7 +813,7 @@ async function handleApplyReferral(uid, body, adminToken, clientIp) {
 async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   const method = String(body.method || "bKash").trim();
   const isCrypto = (method === "USDT" || method === "USDC");
-  const network = isCrypto ? String(body.network || "BEP20").trim() : "";
+  const network = isCrypto ? String(body.network || "Polygon").trim() : "";
   const phone = String(body.phone || "").trim();
   const contactPhone = String(body.contactPhone || (isCrypto ? "" : phone)).trim();
   const coinsToWithdraw = parseInt(body.coins, 10) || 0;
@@ -822,6 +822,35 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   if (!["bKash", "Nagad", "USDT", "USDC"].includes(method)) {
     return { status: 400, body: { success: false, error: "এটি এখন বন্ধ আছে, অনুগ্রহ করে bKash, USDT অথবা USDC ব্যবহার করুন।" } };
   }
+
+  // Load live Admin Payout & USDT Rate config from Firestore (transfer_settings/payout_config)
+  const [userDoc, payoutCfgDoc] = await Promise.all([
+    getFirestoreDoc(adminToken, `users/${uid}`),
+    getFirestoreDoc(adminToken, "transfer_settings/payout_config").catch(() => null)
+  ]);
+  const cfgFields = (payoutCfgDoc && payoutCfgDoc.fields) || {};
+  const usdtRateBdt = Math.max(80, Math.min(300, getFieldNumber(cfgFields, "usdtRateBdt", 120)));
+  const minCryptoUsd = Math.max(0.5, getFieldNumber(cfgFields, "minCryptoUsd", 2));
+  const minBkashBdtCfg = Math.max(50, getFieldNumber(cfgFields, "minBkashBdt", 200));
+  const bkashFeeBdt = Math.max(0, getFieldNumber(cfgFields, "bkashFeeBdt", 0));
+  const polygonFeeUsd = Math.max(0, getFieldNumber(cfgFields, "polygonFeeUsd", 0));
+  const bep20FeeUsd = Math.max(0, getFieldNumber(cfgFields, "bep20FeeUsd", 0));
+  const binancePayFeeUsd = Math.max(0, getFieldNumber(cfgFields, "binancePayFeeUsd", 0));
+  const bkashEnabled = cfgFields.bkashEnabled !== undefined ? getFieldBool(cfgFields, "bkashEnabled") : true;
+  const usdtEnabled = cfgFields.usdtEnabled !== undefined ? getFieldBool(cfgFields, "usdtEnabled") : true;
+  const usdcEnabled = cfgFields.usdcEnabled !== undefined ? getFieldBool(cfgFields, "usdcEnabled") : true;
+
+  if (method === "bKash" && !bkashEnabled) {
+    return { status: 400, body: { success: false, error: "বিকাশ (bKash) উইথড্র সাময়িকভাবে বন্ধ আছে।" } };
+  }
+  if (method === "USDT" && !usdtEnabled) {
+    return { status: 400, body: { success: false, error: "USDT উইথড্র সাময়িকভাবে বন্ধ আছে।" } };
+  }
+  if (method === "USDC" && !usdcEnabled) {
+    return { status: 400, body: { success: false, error: "USDC উইথড্র সাময়িকভাবে বন্ধ আছে।" } };
+  }
+
+  const coinsPerUsd = Math.round(usdtRateBdt * 10000);
 
   if (isCrypto) {
     if (!["BEP20", "Polygon", "Binance Pay"].includes(network)) {
@@ -835,22 +864,20 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
     } else if (!/^0x[a-fA-F0-9]{40}$/.test(phone)) {
       return { status: 400, body: { success: false, error: `সঠিক ${method} (${network}) ওয়ালেট অ্যাড্রেস দিন (0x দিয়ে শুরু ৪২ ক্যারেক্টার)।` } };
     }
-    const minCryptoCoins = 2400000; // $2.00 USDT/USDC ($1 = 1,200,000 Coins)
+    const minCryptoCoins = Math.round(minCryptoUsd * coinsPerUsd);
     if (coinsToWithdraw < minCryptoCoins || coinsToWithdraw > 500000000) {
-      return { status: 400, body: { success: false, error: `সর্বনিম্ন ক্রিপ্টো উইথড্র $2.00 ${method} (${minCryptoCoins.toLocaleString()} coins)!` } };
+      return { status: 400, body: { success: false, error: `সর্বনিম্ন ক্রিপ্টো উইথড্র $${minCryptoUsd.toFixed(2)} ${method} (${minCryptoCoins.toLocaleString()} coins)!` } };
     }
   } else {
     if (!/^01[3-9]\d{8}$/.test(phone)) {
       return { status: 400, body: { success: false, error: "সঠিক ১১ ডিজিটের পার্সোনাল মোবাইল নম্বর দিন (013-019 দিয়ে শুরু)।" } };
     }
-    const minCoins = source === "mobile" ? 1050000 : 2000000;
-    const minTaka = source === "mobile" ? 105 : 200;
+    const minTaka = source === "mobile" ? Math.min(105, minBkashBdtCfg) : minBkashBdtCfg;
+    const minCoins = Math.round(minTaka * 10000);
     if (coinsToWithdraw < minCoins || coinsToWithdraw > 500000000) {
       return { status: 400, body: { success: false, error: `সর্বনিম্ন উইথড্র ${minTaka} টাকা (${minCoins.toLocaleString()} coins)!` } };
     }
   }
-
-  const userDoc = await getFirestoreDoc(adminToken, `users/${uid}`);
   if (!userDoc || !userDoc.fields) {
     return { status: 404, body: { success: false, error: "User profile not found" } };
   }
@@ -870,8 +897,17 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
     };
   }
 
-  const takaAmount = Number((coinsToWithdraw / 10000).toFixed(2));
-  const usdAmount = Number((coinsToWithdraw / 1200000).toFixed(2));
+  const grossTaka = Number((coinsToWithdraw / 10000).toFixed(2));
+  const grossUsd = Number((coinsToWithdraw / coinsPerUsd).toFixed(2));
+  const feeUsd = isCrypto
+    ? (network === "Polygon" ? polygonFeeUsd : (network === "BEP20" ? bep20FeeUsd : binancePayFeeUsd))
+    : 0;
+  const feeBdt = isCrypto ? Number((feeUsd * usdtRateBdt).toFixed(2)) : bkashFeeBdt;
+  const usdAmount = Number(Math.max(0, grossUsd - feeUsd).toFixed(2));
+  const takaAmount = Number(Math.max(0, grossTaka - feeBdt).toFixed(2));
+  if ((isCrypto && usdAmount <= 0) || (!isCrypto && takaAmount <= 0)) {
+    return { status: 400, body: { success: false, error: "উইথড্র অ্যামাউন্ট ফি-এর চেয়ে বেশি হতে হবে।" } };
+  }
   const holderName = String(body.holderName || getFieldString(uFields, "walletHolderName", "") || getFieldString(uFields, "name", "User")).trim();
   const userEmail = getFieldString(uFields, "email", "");
   const deviceId = getFieldString(uFields, "deviceId", "") || String(body.deviceId || "").trim();
@@ -933,6 +969,10 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
           method: { stringValue: method },
           network: { stringValue: network },
           currency: { stringValue: isCrypto ? method : "BDT" },
+          usdtRateBdt: { doubleValue: usdtRateBdt },
+          grossUsd: { doubleValue: grossUsd },
+          feeUsd: { doubleValue: feeUsd },
+          feeBdt: { doubleValue: feeBdt },
           usdAmount: { doubleValue: usdAmount },
           taka: { doubleValue: takaAmount },
           coins: { integerValue: String(coinsToWithdraw) },
