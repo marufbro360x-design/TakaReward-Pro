@@ -812,32 +812,32 @@ async function handleApplyReferral(uid, body, adminToken, clientIp) {
 // =========================================================================
 async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   const method = String(body.method || "bKash").trim();
+  const isCrypto = (method === "USDT" || method === "USDC");
+  const network = isCrypto ? String(body.network || "BEP20").trim() : "";
   const phone = String(body.phone || "").trim();
-  const contactPhone = String(body.contactPhone || phone).trim();
+  const contactPhone = String(body.contactPhone || (isCrypto ? "" : phone)).trim();
   const coinsToWithdraw = parseInt(body.coins, 10) || 0;
   const source = String(body.source || "web").trim();
 
-  const isCrypto = method === "USDT" || method === "USDC";
-  const rawNetwork = isCrypto ? String(body.network || "BSC").trim() : "";
-  const network = rawNetwork === "BEP-20 (BSC)" || rawNetwork === "BSC (BEP-20)" ? "BSC" : rawNetwork;
-
   if (!["bKash", "Nagad", "USDT", "USDC"].includes(method)) {
-    return { status: 400, body: { success: false, error: "এটি এখন বন্ধ আছে, অনুগ্রহ করে bKash, USDT বা USDC ব্যবহার করুন।" } };
+    return { status: 400, body: { success: false, error: "এটি এখন বন্ধ আছে, অনুগ্রহ করে bKash, USDT অথবা USDC ব্যবহার করুন।" } };
   }
 
   if (isCrypto) {
-    if (!["BSC", "Polygon", "Binance Pay"].includes(network)) {
-      return { status: 400, body: { success: false, error: "শুধুমাত্র BSC (BEP-20), Polygon অথবা Binance Pay সাপোর্টেড।" } };
+    if (!["BEP20", "Polygon", "Binance Pay"].includes(network)) {
+      return { status: 400, body: { success: false, error: "শুধুমাত্র BEP20 (BSC), Polygon অথবা Binance Pay সিলেক্ট করুন।" } };
     }
     if (network === "Binance Pay") {
-      if (!/^\d{6,15}$/.test(phone) && !/^\S+@\S+\.\S+$/.test(phone)) {
-        return { status: 400, body: { success: false, error: "সঠিক Binance Pay ID (৬–১৫ ডিজিট) অথবা Binance ইমেইল দিন।" } };
+      const isValidBinancePay = /^\d{6,20}$/.test(phone) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(phone);
+      if (!isValidBinancePay) {
+        return { status: 400, body: { success: false, error: `সঠিক Binance Pay ID (UID) অথবা Binance ইমেইল দিন।` } };
       }
     } else if (!/^0x[a-fA-F0-9]{40}$/.test(phone)) {
-      return { status: 400, body: { success: false, error: `সঠিক ${network} ওয়ালেট অ্যাড্রেস দিন (0x দিয়ে শুরু, ৪২ অক্ষরের)।` } };
+      return { status: 400, body: { success: false, error: `সঠিক ${method} (${network}) ওয়ালেট অ্যাড্রেস দিন (0x দিয়ে শুরু ৪২ ক্যারেক্টার)।` } };
     }
-    if (coinsToWithdraw < 2400000 || coinsToWithdraw > 600000000) {
-      return { status: 400, body: { success: false, error: `সর্বনিম্ন ${method} উইথড্র $2.00 (2,400,000 coins)!` } };
+    const minCryptoCoins = 2400000; // $2.00 USDT/USDC ($1 = 1,200,000 Coins)
+    if (coinsToWithdraw < minCryptoCoins || coinsToWithdraw > 500000000) {
+      return { status: 400, body: { success: false, error: `সর্বনিম্ন ক্রিপ্টো উইথড্র $2.00 ${method} (${minCryptoCoins.toLocaleString()} coins)!` } };
     }
   } else {
     if (!/^01[3-9]\d{8}$/.test(phone)) {
@@ -871,8 +871,7 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   }
 
   const takaAmount = Number((coinsToWithdraw / 10000).toFixed(2));
-  const usdAmount = isCrypto ? Number((coinsToWithdraw / 1200000).toFixed(2)) : 0;
-  const displayMethod = isCrypto ? `${method} (${network})` : method;
+  const usdAmount = Number((coinsToWithdraw / 1200000).toFixed(2));
   const holderName = String(body.holderName || getFieldString(uFields, "walletHolderName", "") || getFieldString(uFields, "name", "User")).trim();
   const userEmail = getFieldString(uFields, "email", "");
   const deviceId = getFieldString(uFields, "deviceId", "") || String(body.deviceId || "").trim();
@@ -895,8 +894,8 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   const fraudFlags = [];
   const fraudReasons = [];
   if (otherPhoneUsers.length > 0) {
-    fraudFlags.push("DUPLICATE_PHONE");
-    fraudReasons.push(`একই ${method} নম্বর আগে আরও ${otherPhoneUsers.length}টি ভিন্ন অ্যাকাউন্টে ব্যবহৃত হয়েছে`);
+    fraudFlags.push(isCrypto ? "DUPLICATE_WALLET" : "DUPLICATE_PHONE");
+    fraudReasons.push(`একই ${method} ${isCrypto ? "ওয়ালেট অ্যাড্রেস" : "নম্বর"} আগে আরও ${otherPhoneUsers.length}টি ভিন্ন অ্যাকাউন্টে ব্যবহৃত হয়েছে`);
   }
   if (otherDeviceUsers.length > 0) {
     fraudFlags.push("DUPLICATE_DEVICE");
@@ -931,12 +930,10 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
           userId: { stringValue: uid },
           userName: { stringValue: holderName },
           email: { stringValue: userEmail },
-          method: { stringValue: displayMethod },
-          ...(isCrypto ? {
-            cryptoCoin: { stringValue: method },
-            cryptoNetwork: { stringValue: network },
-            usdAmount: { doubleValue: usdAmount }
-          } : {}),
+          method: { stringValue: method },
+          network: { stringValue: network },
+          currency: { stringValue: isCrypto ? method : "BDT" },
+          usdAmount: { doubleValue: usdAmount },
           taka: { doubleValue: takaAmount },
           coins: { integerValue: String(coinsToWithdraw) },
           phone: { stringValue: phone },
@@ -961,10 +958,11 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
       success: true,
       withdrawalId: wDocId,
       taka: takaAmount,
-      ...(isCrypto ? { usdAmount, cryptoCoin: method, cryptoNetwork: network } : {}),
+      usdAmount: usdAmount,
+      network: network,
       coinsDeducted: coinsToWithdraw,
       message: isCrypto
-        ? `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে $${usdAmount.toFixed(2)} ${method} (${network}) আপনার ওয়ালেটে (${phone}) পাঠানো হবে।`
+        ? `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে $${usdAmount.toFixed(2)} ${method} (${network}) আপনার অ্যাকাউন্টে (${phone.length > 16 ? phone.slice(0, 6) + "..." + phone.slice(-4) : phone}) পাঠানো হবে।`
         : `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে ৳${takaAmount} আপনার ${method} একাউন্টে (${phone}) পাঠানো হবে।`
     }
   };
