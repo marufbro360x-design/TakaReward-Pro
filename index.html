@@ -3980,14 +3980,87 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- TAB 5: WITHDRAWAL REQUESTS -->
-            <div id="admin-view-withdraw" class="space-y-3 hidden">
-              <div class="flex items-center justify-between">
+            <!-- TAB 5: WITHDRAWAL REQUESTS & PAYOUT SETTINGS -->
+            <div id="admin-view-withdraw" class="space-y-4 hidden">
+              <!-- Live Payout Method, USDT Rate & Fee Control Panel -->
+              <div class="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                  <div>
+                    <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
+                      <span>⚙️</span> পেমেন্ট মেথড, USDT রেট ও উইথড্র ফি কন্ট্রোল
+                    </h4>
+                    <p class="text-[11px] text-slate-500">এখান থেকে লাইভ USDT/USDC রেট, নেটওয়ার্ক ফি, মিনিমাম লিমিট ও মেথড ON/OFF কন্ট্রোল করুন</p>
+                  </div>
+                  <span id="admin-payout-rate-badge" class="bg-teal-50 text-teal-700 border border-teal-200 text-[10px] font-black px-2.5 py-1 rounded-full">$1 = ৳120 (1,200,000 Coins)</span>
+                </div>
+
+                <!-- Method ON/OFF Switches -->
+                <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-slate-700 bg-slate-50 p-2.5 rounded-2xl border border-slate-100">
+                  <span class="text-[11px] text-slate-500">চালু মেথড:</span>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                    <input id="cfg-bkash-enabled" type="checkbox" checked class="w-4 h-4 accent-[#f97316] rounded" />
+                    <span>bKash</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                    <input id="cfg-usdt-enabled" type="checkbox" checked class="w-4 h-4 accent-teal-600 rounded" />
+                    <span>USDT</span>
+                  </label>
+                  <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                    <input id="cfg-usdc-enabled" type="checkbox" checked class="w-4 h-4 accent-blue-600 rounded" />
+                    <span>USDC</span>
+                  </label>
+                </div>
+
+                <!-- Rate & Minimums -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div class="space-y-1">
+                    <label class="block text-[11px] font-bold text-slate-600">USDT / USDC রেট ($1 = ৳)</label>
+                    <input id="cfg-usdt-rate-bdt" type="number" step="0.5" min="80" max="300" value="120" oninput="previewAdminPayoutRate()" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-slate-900 outline-none focus:border-[#f97316]" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="block text-[11px] font-bold text-slate-600">মিনিমাম ক্রিপ্টো উইথড্র ($)</label>
+                    <input id="cfg-min-crypto-usd" type="number" step="0.5" min="0.5" value="2" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-slate-900 outline-none focus:border-[#f97316]" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="block text-[11px] font-bold text-slate-600">মিনিমাম bKash উইথড্র (৳)</label>
+                    <input id="cfg-min-bkash-bdt" type="number" step="10" min="50" value="200" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-slate-900 outline-none focus:border-[#f97316]" />
+                  </div>
+                </div>
+
+                <!-- Network & Method Fees -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  <div class="space-y-1">
+                    <label class="block text-[11px] font-bold text-slate-600">Polygon ফি ($)</label>
+                    <input id="cfg-fee-polygon" type="number" step="0.01" min="0" value="0" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-slate-900 outline-none focus:border-[#f97316]" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="block text-[11px] font-bold text-slate-600">BEP20 (BSC) ফি ($)</label>
+                    <input id="cfg-fee-bep20" type="number" step="0.01" min="0" value="0" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-slate-900 outline-none focus:border-[#f97316]" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="block text-[11px] font-bold text-slate-600">Binance Pay ফি ($)</label>
+                    <input id="cfg-fee-binance" type="number" step="0.01" min="0" value="0" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-slate-900 outline-none focus:border-[#f97316]" />
+                  </div>
+                  <div class="space-y-1">
+                    <label class="block text-[11px] font-bold text-slate-600">bKash ফি (৳)</label>
+                    <input id="cfg-fee-bkash" type="number" step="1" min="0" value="0" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs font-extrabold text-slate-900 outline-none focus:border-[#f97316]" />
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-1">
+                  <span id="admin-payout-save-status" class="text-[11px] font-bold text-emerald-600"></span>
+                  <button type="button" onclick="saveAdminPayoutConfig()" class="bg-[#f97316] hover:bg-orange-600 text-white font-black text-xs px-5 py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+                    💾 সেটিংস সেভ করুন
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-1">
                 <div>
                   <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
-                    <img src="https://i.ibb.co.com/Txwq04pQ/Cashout.jpg" class="w-5 h-5 rounded-lg object-contain inline-block shrink-0" alt="Cashout"  loading="lazy" decoding="async" /> ক্যাশআউট রিকোয়েস্ট
+                    <img src="https://i.ibb.co.com/Txwq04pQ/Cashout.jpg" class="w-5 h-5 rounded-lg object-contain inline-block shrink-0" alt="Cashout"  loading="lazy" decoding="async" /> পেন্ডিং ক্যাশআউট রিকোয়েস্ট
                   </h4>
-                  <p class="text-[11px] text-slate-400">বিকাশ ও নগদ পেমেন্ট সম্পন্ন করে অনুমোদন করুন</p>
+                  <p class="text-[11px] text-slate-400">bKash, USDT ও USDC পেমেন্ট সম্পন্ন করে অনুমোদন করুন</p>
                 </div>
               </div>
               <div id="admin-withdraw-list" class="space-y-2.5 text-xs"></div>
@@ -7406,8 +7479,108 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
     window.currentRjCryptoNetwork = 'Polygon';
     const RJ_ALLOWED_METHODS = ['bKash', 'USDT', 'USDC'];
-    const RJ_CRYPTO_COINS_PER_USD = 1200000; // $1.00 USDT/USDC = 1,200,000 Coins = ৳120 BDT
-    const RJ_CRYPTO_MIN_COINS = 2400000;     // $2.00 minimum for BEP20 / Polygon
+    window.TR_PAYOUT_CONFIG = {
+      usdtRateBdt: 120,
+      minCryptoUsd: 2,
+      minBkashBdt: 200,
+      bkashFeeBdt: 0,
+      polygonFeeUsd: 0,
+      bep20FeeUsd: 0,
+      binancePayFeeUsd: 0,
+      bkashEnabled: true,
+      usdtEnabled: true,
+      usdcEnabled: true
+    };
+
+    window.getPayoutCoinsPerUsd = function() {
+      const rate = Number(window.TR_PAYOUT_CONFIG?.usdtRateBdt) || 120;
+      return Math.round(rate * 10000);
+    };
+
+    window.getSelectedCryptoFeeUsd = function(net) {
+      const cfg = window.TR_PAYOUT_CONFIG || {};
+      const n = net || window.currentRjCryptoNetwork || 'Polygon';
+      if (n === 'Polygon') return Math.max(0, Number(cfg.polygonFeeUsd) || 0);
+      if (n === 'BEP20') return Math.max(0, Number(cfg.bep20FeeUsd) || 0);
+      return Math.max(0, Number(cfg.binancePayFeeUsd) || 0);
+    };
+
+    window.isRjMethodLiveEnabled = function(methodId) {
+      const cfg = window.TR_PAYOUT_CONFIG || {};
+      if (methodId === 'bKash') return cfg.bkashEnabled !== false;
+      if (methodId === 'USDT') return cfg.usdtEnabled !== false;
+      if (methodId === 'USDC') return cfg.usdcEnabled !== false;
+      return false;
+    };
+
+    window.previewAdminPayoutRate = function() {
+      const rateVal = Math.max(80, Math.min(300, Number(document.getElementById('cfg-usdt-rate-bdt')?.value) || 120));
+      const badge = document.getElementById('admin-payout-rate-badge');
+      if (badge) badge.innerText = `$1 = ৳${rateVal} (${Math.round(rateVal * 10000).toLocaleString()} Coins)`;
+    };
+
+    window.syncAdminPayoutInputs = function() {
+      const c = window.TR_PAYOUT_CONFIG || {};
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+      const setC = (id, v) => { const el = document.getElementById(id); if (el) el.checked = Boolean(v); };
+      setV('cfg-usdt-rate-bdt', c.usdtRateBdt ?? 120);
+      setV('cfg-min-crypto-usd', c.minCryptoUsd ?? 2);
+      setV('cfg-min-bkash-bdt', c.minBkashBdt ?? 200);
+      setV('cfg-fee-polygon', c.polygonFeeUsd ?? 0);
+      setV('cfg-fee-bep20', c.bep20FeeUsd ?? 0);
+      setV('cfg-fee-binance', c.binancePayFeeUsd ?? 0);
+      setV('cfg-fee-bkash', c.bkashFeeBdt ?? 0);
+      setC('cfg-bkash-enabled', c.bkashEnabled !== false);
+      setC('cfg-usdt-enabled', c.usdtEnabled !== false);
+      setC('cfg-usdc-enabled', c.usdcEnabled !== false);
+      window.previewAdminPayoutRate();
+    };
+
+    window.saveAdminPayoutConfig = async function() {
+      const statusEl = document.getElementById('admin-payout-save-status');
+      const payload = {
+        usdtRateBdt: Math.max(80, Math.min(300, Number(document.getElementById('cfg-usdt-rate-bdt')?.value) || 120)),
+        minCryptoUsd: Math.max(0.5, Number(document.getElementById('cfg-min-crypto-usd')?.value) || 2),
+        minBkashBdt: Math.max(50, Number(document.getElementById('cfg-min-bkash-bdt')?.value) || 200),
+        polygonFeeUsd: Math.max(0, Number(document.getElementById('cfg-fee-polygon')?.value) || 0),
+        bep20FeeUsd: Math.max(0, Number(document.getElementById('cfg-fee-bep20')?.value) || 0),
+        binancePayFeeUsd: Math.max(0, Number(document.getElementById('cfg-fee-binance')?.value) || 0),
+        bkashFeeBdt: Math.max(0, Number(document.getElementById('cfg-fee-bkash')?.value) || 0),
+        bkashEnabled: Boolean(document.getElementById('cfg-bkash-enabled')?.checked),
+        usdtEnabled: Boolean(document.getElementById('cfg-usdt-enabled')?.checked),
+        usdcEnabled: Boolean(document.getElementById('cfg-usdc-enabled')?.checked),
+        updatedAt: new Date().toISOString()
+      };
+      try {
+        if (statusEl) statusEl.innerText = 'সেভ হচ্ছে...';
+        await setDoc(doc(db, "transfer_settings", "payout_config"), payload, { merge: true });
+        if (statusEl) {
+          statusEl.innerText = '✅ সেটিংস লাইভ আপডেট হয়েছে!';
+          setTimeout(() => { if (statusEl) statusEl.innerText = ''; }, 4000);
+        }
+      } catch (err) {
+        console.error("Save payout config error:", err);
+        alert("সেটিংস সেভ করতে সমস্যা হয়েছে: " + (err.message || err));
+      }
+    };
+
+    // Real-time Firestore listener for transfer_settings/payout_config
+    try {
+      onSnapshot(doc(db, "transfer_settings", "payout_config"), (snap) => {
+        if (snap.exists()) {
+          window.TR_PAYOUT_CONFIG = Object.assign({}, window.TR_PAYOUT_CONFIG, snap.data());
+        }
+        (window.RJ_WITHDRAW_METHODS || []).forEach(m => {
+          if (RJ_ALLOWED_METHODS.includes(m.id)) {
+            m.isEnabled = window.isRjMethodLiveEnabled(m.id);
+          }
+        });
+        window.syncAdminPayoutInputs();
+        if (!document.getElementById('rj-withdraw-step-form')?.classList.contains('hidden')) {
+          window.syncRjWithdrawFormUI();
+        }
+      });
+    } catch (e) { console.warn("Payout config listener notice:", e); }
 
     window.getRjCryptoAccountKey = function(methodId, net) {
       return (net === 'Binance Pay') ? `${methodId}_BinancePay` : methodId;
@@ -7464,7 +7637,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
     window.openRjWithdrawForm = function(methodId) {
-      if (!RJ_ALLOWED_METHODS.includes(methodId)) {
+      if (!window.isRjMethodLiveEnabled(methodId)) {
         window.showRjErrorToast("এটি এখন বন্ধ আছে, অনুগ্রহ করে bKash, USDT অথবা USDC ব্যবহার করুন।");
         return;
       }
@@ -7527,33 +7700,43 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const feeEl = document.getElementById('rj-form-fee-val');
       const feeInfo = document.getElementById('rj-form-fee-info');
 
+      const pCfg = window.TR_PAYOUT_CONFIG || {};
+      const coinsPerUsd = window.getPayoutCoinsPerUsd();
+      const rateBdt = Number(pCfg.usdtRateBdt) || 120;
+      const minCryptoUsd = Math.max(0.5, Number(pCfg.minCryptoUsd) || 2);
+      const minCryptoCoins = Math.round(minCryptoUsd * coinsPerUsd);
+      const minBkashBdt = Math.max(50, Number(pCfg.minBkashBdt) || 200);
+      const minBkashCoins = Math.round(minBkashBdt * 10000);
+      const bkashFee = Math.max(0, Number(pCfg.bkashFeeBdt) || 0);
+
       if (isCrypto) {
+        const netFee = window.getSelectedCryptoFeeUsd();
+        const maxUsd = (500000000 / coinsPerUsd).toFixed(2);
+        const p1 = Math.max(2, Math.ceil(minCryptoUsd));
+        const presets = Array.from(new Set([p1, Math.max(5, p1), 10, 25])).slice(0, 4);
         if (presetsEl) {
-          presetsEl.innerHTML = `
-            <button type="button" onclick="setRjCoinAmount(2400000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">$2</button>
-            <button type="button" onclick="setRjCoinAmount(6000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">$5</button>
-            <button type="button" onclick="setRjCoinAmount(12000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">$10</button>
-            <button type="button" onclick="setRjCoinAmount(30000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">$25</button>
-          `;
+          presetsEl.innerHTML = presets.map(u => `
+            <button type="button" onclick="setRjCoinAmount(${Math.round(u * coinsPerUsd)})" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">$${u}</button>
+          `).join('');
         }
-        if (coinsInp) coinsInp.placeholder = `Minimum withdrawal 2400000 coins ($2.00 ${m.name})`;
-        if (rangeHint) rangeHint.innerText = `Range: $2.00 - $416.67 ${m.name} • 1,200,000 Coins = $1.00`;
+        if (coinsInp) coinsInp.placeholder = `Minimum withdrawal ${minCryptoCoins.toLocaleString()} coins ($${minCryptoUsd.toFixed(2)} ${m.name})`;
+        if (rangeHint) rangeHint.innerText = `Range: $${minCryptoUsd.toFixed(2)} - $${maxUsd} ${m.name} • ${coinsPerUsd.toLocaleString()} Coins = $1.00 (৳${rateBdt})`;
         if (feeLabel) feeLabel.innerText = "Network Fee:";
-        if (feeEl) feeEl.innerText = `0 ${m.name}`;
+        if (feeEl) feeEl.innerText = `${netFee} ${m.name}`;
         if (feeInfo) feeInfo.classList.remove('hidden');
       } else {
         if (presetsEl) {
           presetsEl.innerHTML = `
-            <button type="button" onclick="setRjCoinAmount(2000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">৳200</button>
+            <button type="button" onclick="setRjCoinAmount(${minBkashCoins})" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">৳${minBkashBdt}</button>
             <button type="button" onclick="setRjCoinAmount(3000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">৳300</button>
             <button type="button" onclick="setRjCoinAmount(5000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">৳500</button>
             <button type="button" onclick="setRjCoinAmount(10000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">৳1000</button>
           `;
         }
-        if (coinsInp) coinsInp.placeholder = "Minimum withdrawal 2000000 coins (৳200)";
-        if (rangeHint) rangeHint.innerText = "Range: 200.00-50000.00 BDT";
+        if (coinsInp) coinsInp.placeholder = `Minimum withdrawal ${minBkashCoins.toLocaleString()} coins (৳${minBkashBdt})`;
+        if (rangeHint) rangeHint.innerText = `Range: ${minBkashBdt.toFixed(2)}-50000.00 BDT`;
         if (feeLabel) feeLabel.innerText = "Transaction Fee:";
-        if (feeEl) feeEl.innerText = "0 BDT";
+        if (feeEl) feeEl.innerText = `${bkashFee} BDT`;
         if (feeInfo) feeInfo.classList.add('hidden');
       }
 
@@ -7595,22 +7778,36 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const inp = document.getElementById('rj-form-coins-input');
       const outEl = document.getElementById('rj-form-bdt-output');
       const getEl = document.getElementById('rj-form-you-will-get');
+      const feeEl = document.getElementById('rj-form-fee-val');
       const rawCoins = parseInt(inp?.value || '0', 10);
-      if (!rawCoins || rawCoins <= 0) {
-        if (outEl) outEl.innerText = '0';
-        if (getEl) getEl.innerText = isCrypto ? `0 ${m.name}` : '0 BDT';
+      if (isCrypto) {
+        const coinsPerUsd = window.getPayoutCoinsPerUsd();
+        const netFee = window.getSelectedCryptoFeeUsd();
+        if (feeEl) feeEl.innerText = `${netFee} ${m.name}`;
+        if (!rawCoins || rawCoins <= 0) {
+          if (outEl) outEl.innerText = '0';
+          if (getEl) getEl.innerText = `0 ${m.name}`;
+          return;
+        }
+        const grossUsd = rawCoins / coinsPerUsd;
+        const netUsd = Math.max(0, grossUsd - netFee);
+        if (outEl) outEl.innerText = grossUsd.toFixed(2);
+        if (getEl) getEl.innerText = `${netUsd.toFixed(2)} ${m.name}`;
         return;
       }
-      if (isCrypto) {
-        const usd = (rawCoins / RJ_CRYPTO_COINS_PER_USD).toFixed(2);
-        if (outEl) outEl.innerText = usd;
-        if (getEl) getEl.innerText = `${usd} ${m.name}`;
+      const bkashFee = Math.max(0, Number(window.TR_PAYOUT_CONFIG?.bkashFeeBdt) || 0);
+      if (feeEl) feeEl.innerText = `${bkashFee} BDT`;
+      if (!rawCoins || rawCoins <= 0) {
+        if (outEl) outEl.innerText = '0';
+        if (getEl) getEl.innerText = '0 BDT';
         return;
       }
       const bdt = (rawCoins / 10000);
+      const netBdt = Math.max(0, bdt - bkashFee);
       const bdtFormatted = Number.isInteger(bdt) ? bdt.toString() : bdt.toFixed(2);
+      const netFormatted = Number.isInteger(netBdt) ? netBdt.toString() : netBdt.toFixed(2);
       if (outEl) outEl.innerText = bdtFormatted;
-      if (getEl) getEl.innerText = bdtFormatted + ' BDT';
+      if (getEl) getEl.innerText = netFormatted + ' BDT';
     };
 
     window.openRjMethodPickerModal = function(fromWalletModal = false) {
@@ -7662,7 +7859,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
     window.selectRjMethodFromPicker = function(methodId) {
-      if (!RJ_ALLOWED_METHODS.includes(methodId)) {
+      if (!window.isRjMethodLiveEnabled(methodId)) {
         window.showRjErrorToast("এটি এখন বন্ধ আছে, অনুগ্রহ করে bKash, USDT অথবা USDC ব্যবহার করুন।");
         return;
       }
@@ -7854,8 +8051,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
       const m = window.getRjMethodObj(window.currentRjMethod);
       const isCrypto = Boolean(m.isCrypto);
-      if (!RJ_ALLOWED_METHODS.includes(m.id)) {
-        window.showRjErrorToast("এটি এখন বন্ধ আছে, অনুগ্রহ করে bKash, USDT অথবা USDC ব্যবহার করুন।");
+      if (!window.isRjMethodLiveEnabled(m.id)) {
+        window.showRjErrorToast("এটি এখন বন্ধ আছে, অনুগ্রহ করে চালু থাকা পেমেন্ট মেথড ব্যবহার করুন।");
         return;
       }
 
@@ -7886,15 +8083,21 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const coinsInput = document.getElementById('rj-form-coins-input');
       const coinsToWithdraw = parseInt(coinsInput?.value || '0', 10);
 
+      const pCfg = window.TR_PAYOUT_CONFIG || {};
+      const coinsPerUsd = window.getPayoutCoinsPerUsd();
+      const minCryptoUsd = Math.max(0.5, Number(pCfg.minCryptoUsd) || 2);
+      const minCryptoCoins = Math.round(minCryptoUsd * coinsPerUsd);
+      const minBkashBdt = Math.max(50, Number(pCfg.minBkashBdt) || 200);
+      const minBkashCoins = Math.round(minBkashBdt * 10000);
+
       if (isCrypto) {
-        if (!coinsToWithdraw || coinsToWithdraw < RJ_CRYPTO_MIN_COINS) {
-          window.showRjErrorToast(`সর্বনিম্ন ক্রিপ্টো উইথড্র $2.00 ${m.name} (${RJ_CRYPTO_MIN_COINS.toLocaleString()} coins)!`);
+        if (!coinsToWithdraw || coinsToWithdraw < minCryptoCoins) {
+          window.showRjErrorToast(`সর্বনিম্ন ক্রিপ্টো উইথড্র $${minCryptoUsd.toFixed(2)} ${m.name} (${minCryptoCoins.toLocaleString()} coins)!`);
           return;
         }
       } else {
-        // Web minimum withdrawal is 200 TK (2,000,000 coins)
-        if (!coinsToWithdraw || coinsToWithdraw < 2000000) {
-          window.showRjErrorToast("সর্বনিম্ন উইথড্র ২০০ টাকা (2,000,000 coins)!");
+        if (!coinsToWithdraw || coinsToWithdraw < minBkashCoins) {
+          window.showRjErrorToast(`সর্বনিম্ন উইথড্র ${minBkashBdt} টাকা (${minBkashCoins.toLocaleString()} coins)!`);
           return;
         }
       }
@@ -7905,8 +8108,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return;
       }
 
-      const takaAmount = Number((coinsToWithdraw / 10000).toFixed(2));
-      const usdAmount = Number((coinsToWithdraw / RJ_CRYPTO_COINS_PER_USD).toFixed(2));
+      const takaAmount = Number(Math.max(0, (coinsToWithdraw / 10000) - (Number(pCfg.bkashFeeBdt) || 0)).toFixed(2));
+      const usdAmount = Number(Math.max(0, (coinsToWithdraw / coinsPerUsd) - window.getSelectedCryptoFeeUsd()).toFixed(2));
 
       try {
         const resData = await callSecureWalletAction({
@@ -10586,9 +10789,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           const adminNetBadge = isCryptoWd && w.network
             ? `<span class="${w.network === 'Polygon' ? 'bg-purple-100 text-purple-800 border-purple-200' : (w.network === 'Binance Pay' ? 'bg-yellow-100 text-yellow-900 border-yellow-300' : 'bg-amber-100 text-amber-800 border-amber-200')} border text-[9px] font-black px-1.5 py-0.5 rounded-full">${w.network}</span>`
             : '';
+          const adminFeeTag = (isCryptoWd && Number(w.feeUsd) > 0)
+            ? ` <span class="text-[10px] font-bold text-slate-400">(Fee: $${Number(w.feeUsd).toFixed(2)})</span>`
+            : ((!isCryptoWd && Number(w.feeBdt) > 0) ? ` <span class="text-[10px] font-bold text-slate-400">(Fee: ৳${w.feeBdt})</span>` : '');
           const adminAmtText = isCryptoWd
-            ? `$${adminUsd} ${w.method} (৳${w.taka})`
-            : `৳${w.taka} • ${w.method}`;
+            ? `$${adminUsd} ${w.method} (৳${w.taka})${adminFeeTag}`
+            : `৳${w.taka} • ${w.method}${adminFeeTag}`;
           const refundCoins = w.coins || (w.taka * 10000);
 
           // Combine server-side fraud flags with live client cross-check across users & pending withdrawals
