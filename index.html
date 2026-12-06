@@ -2642,7 +2642,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Choose Withdraw Method</label>
                 <div onclick="openRjMethodPickerModal()" class="w-full border border-slate-200 dark:border-[var(--border)] rounded-lg px-4 py-3 flex items-center justify-between cursor-pointer hover:border-slate-300 transition bg-white dark:bg-[var(--surface-2)]">
                   <div class="flex items-center gap-2.5" id="rj-form-method-display">
-                    <img src="https://i.ibb.co.com/21JhfMRj/BKash-Icon-Logo-wine.jpg" class="w-6 h-6 rounded-full object-cover" alt="bKash"  loading="lazy" decoding="async" />
+                    <img src="https://www.rewardjoy.com/static/img/coins/bkash.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="bKash" loading="lazy" decoding="async" />
                     <span class="text-xs font-semibold text-slate-800 dark:text-white">bKash</span>
                     <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-pink-100 text-[#e2136e]">BDT</span>
                   </div>
@@ -2650,31 +2650,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Crypto Network Selector (BEP20 / Polygon — shown only for USDT & USDC) -->
-              <div id="rj-form-network-wrap" class="hidden space-y-2">
-                <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Select Network (নেটওয়ার্ক সিলেক্ট করুন)</label>
-                <div class="grid grid-cols-2 gap-2.5">
-                  <button type="button" id="rj-net-btn-BEP20" onclick="selectRjCryptoNetwork('BEP20')" class="px-3.5 py-2.5 rounded-xl border-2 border-[#f97316] bg-orange-50 dark:bg-orange-950/30 text-left transition cursor-pointer">
-                    <div class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center justify-between">
-                      <span>BEP20 (BSC)</span>
-                      <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">BNB Chain</span>
-                    </div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Low Fee • Fast</div>
-                  </button>
-                  <button type="button" id="rj-net-btn-Polygon" onclick="selectRjCryptoNetwork('Polygon')" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 text-left transition cursor-pointer hover:border-slate-300">
-                    <div class="text-xs font-extrabold text-slate-900 dark:text-white flex items-center justify-between">
-                      <span>Polygon</span>
-                      <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-purple-100 text-purple-800">POL</span>
-                    </div>
-                    <div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5">Low Fee • Fast</div>
-                  </button>
-                </div>
-                <div class="rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/40 px-3 py-2 text-[11px] text-amber-900 dark:text-amber-200 leading-snug">
-                  ⚠️ শুধুমাত্র <strong>BEP20 (BSC)</strong> অথবা <strong>Polygon</strong> নেটওয়ার্কের <code>0x...</code> অ্যাড্রেস দিন। ভুল অ্যাড্রেস বা নেটওয়ার্কে পেমেন্ট সেন্ড হলে তা ফেরত আনা সম্ভব নয়।
-                </div>
-              </div>
-
-              <!-- Phone Number (Read-only box with Pencil icon -> opens Wallet Setup Modal) -->
+              <!-- Phone Number (Fiat Only) -->
               <div id="rj-form-phone-wrap" class="space-y-2">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Phone Number</label>
                 <div onclick="openRjWalletModal()" class="w-full bg-[#f4f5f7] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between cursor-pointer hover:border-slate-300 transition">
@@ -2683,8 +2659,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Account Holder Name -->
-              <div class="space-y-2">
+              <!-- Account Holder Name (Fiat Only) -->
+              <div id="rj-form-holder-wrap" class="space-y-2">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Account Holder Name</label>
                 <div onclick="openRjWalletModal()" class="w-full bg-[#f4f5f7] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between cursor-pointer hover:border-slate-300 transition">
                   <span id="rj-form-holder-val" class="text-xs font-medium text-slate-700 dark:text-slate-200">--</span>
@@ -2692,17 +2668,45 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- bKash mobile number / Method Account -->
+              <!-- Address (Crypto) / bKash mobile number (Fiat) -->
               <div class="space-y-2">
                 <label id="rj-form-account-label" class="block text-xs font-bold text-slate-700 dark:text-slate-200">bKash mobile number</label>
-                <div onclick="openRjWalletModal()" class="w-full bg-[#f4f5f7] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between cursor-pointer hover:border-slate-300 transition">
-                  <span id="rj-form-account-val" class="text-xs font-medium text-slate-700 dark:text-slate-200">--</span>
-                  <svg class="w-4 h-4 text-slate-500 hover:text-slate-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                <div onclick="openRjWalletModal()" class="w-full bg-[#f4f5f7] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between gap-2 cursor-pointer hover:border-slate-300 transition">
+                  <span id="rj-form-account-val" class="text-xs font-medium text-slate-700 dark:text-slate-200 font-mono truncate">--</span>
+                  <svg class="w-4 h-4 text-slate-500 hover:text-slate-800 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                 </div>
               </div>
 
-              <!-- Email -->
-              <div class="space-y-2">
+              <!-- Crypto Network Selector (RewardJoy Exact Replica: Polygon & BEP20 (BSC) pill cards below Address) -->
+              <div id="rj-form-network-wrap" class="hidden space-y-2">
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Network</label>
+                <div class="flex flex-wrap items-center gap-3">
+                  <button type="button" id="rj-net-btn-Polygon" onclick="selectRjCryptoNetwork('Polygon')" class="min-w-[168px] px-3.5 py-2.5 rounded-xl border border-[#f97316] bg-[#fff7ed] dark:bg-orange-950/30 flex items-center justify-between gap-3 transition cursor-pointer">
+                    <span class="flex items-center gap-2.5">
+                      <img src="https://www.rewardjoy.com/static/img/coins/polygon.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="Polygon" />
+                      <span class="text-xs font-semibold text-slate-800 dark:text-white">Polygon</span>
+                    </span>
+                    <svg id="rj-net-chk-Polygon" class="w-4 h-4 text-[#f97316] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                  <button type="button" id="rj-net-btn-BEP20" onclick="selectRjCryptoNetwork('BEP20')" class="min-w-[168px] px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 flex items-center justify-between gap-3 transition cursor-pointer hover:border-slate-300">
+                    <span class="flex items-center gap-2.5">
+                      <img src="https://www.rewardjoy.com/static/img/coins/binance.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="Binance" />
+                      <span class="text-xs font-semibold text-slate-800 dark:text-white">BEP20 (BSC)</span>
+                    </span>
+                    <svg id="rj-net-chk-BEP20" class="w-4 h-4 text-[#f97316] shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                  <button type="button" id="rj-net-btn-BinancePay" onclick="selectRjCryptoNetwork('Binance Pay')" class="min-w-[168px] px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 flex items-center justify-between gap-3 transition cursor-pointer hover:border-slate-300">
+                    <span class="flex items-center gap-2.5">
+                      <img src="https://www.rewardjoy.com/static/img/coins/binance.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="Binance" />
+                      <span class="text-xs font-semibold text-slate-800 dark:text-white">Binance Pay</span>
+                    </span>
+                    <svg id="rj-net-chk-BinancePay" class="w-4 h-4 text-[#f97316] shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Email (Fiat Only) -->
+              <div id="rj-form-email-wrap" class="space-y-2">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Email</label>
                 <div onclick="openRjWalletModal()" class="w-full bg-[#f4f5f7] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between cursor-pointer hover:border-slate-300 transition">
                   <span id="rj-form-email-val" class="text-xs font-medium text-slate-700 dark:text-slate-200">--</span>
@@ -2735,9 +2739,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <div id="rj-form-range-hint" class="text-[11px] text-slate-400 font-medium pt-0.5">Range: 200.00-50000.00 BDT</div>
               </div>
 
-              <!-- Transaction Fee & You Will Get -->
-              <div class="space-y-1 pt-2 text-xs">
-                <div class="text-slate-600 dark:text-slate-300">Transaction Fee: <strong id="rj-form-fee-val" class="text-slate-900 dark:text-white font-extrabold">0 BDT</strong></div>
+              <!-- Transaction / Network Fee & You Will Get -->
+              <div class="space-y-1.5 pt-2 text-xs">
+                <div class="text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
+                  <span id="rj-form-fee-label">Transaction Fee:</span>
+                  <strong id="rj-form-fee-val" class="text-slate-900 dark:text-white font-extrabold">0 BDT</strong>
+                  <span id="rj-form-fee-info" title="BEP20 (BSC) &amp; Polygon low-fee transfer — 0 fee charged by TakaReward Pro" class="hidden w-4 h-4 rounded-full bg-slate-400 text-white text-[10px] font-bold inline-flex items-center justify-center cursor-help">i</span>
+                </div>
                 <div class="text-slate-600 dark:text-slate-300">You Will Get: <strong id="rj-form-you-will-get" class="text-slate-900 dark:text-white font-extrabold">0 BDT</strong></div>
               </div>
 
@@ -3062,7 +3070,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Wallet</label>
         <div onclick="closeRjWalletModal(); openRjMethodPickerModal(true);" class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:border-slate-300 bg-white dark:bg-slate-800">
           <div class="flex items-center gap-2" id="rj-wallet-modal-method-badge">
-            <span class="w-5 h-5 rounded-full bg-[#e2136e] text-white inline-flex items-center justify-center text-[10px] font-bold">🦅</span>
+            <img src="https://www.rewardjoy.com/static/img/coins/bkash.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="bKash" />
             <span class="text-xs font-semibold text-slate-800 dark:text-white">bKash</span>
             <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-pink-100 text-[#e2136e]">BDT</span>
           </div>
@@ -3070,22 +3078,44 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
       </div>
 
-      <!-- Crypto Network Selector inside Wallet Modal (shown only for USDT & USDC) -->
-      <div id="rj-wallet-modal-network-wrap" class="hidden space-y-1.5">
-        <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Network (BEP20 / Polygon)</label>
-        <select id="rj-wallet-modal-network-select" class="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg px-3.5 py-2.5 text-xs font-semibold text-slate-800 dark:text-white outline-none focus:border-[#f97316]">
-          <option value="BEP20">BEP20 (BNB Smart Chain)</option>
-          <option value="Polygon">Polygon (POL / MATIC)</option>
-        </select>
+      <!-- Crypto Network Selector inside Wallet Modal (RewardJoy Exact Replica: Polygon & BEP20 pill cards) -->
+      <div id="rj-wallet-modal-network-wrap" class="hidden space-y-2">
+        <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Network</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="rj-modal-net-btn-Polygon" onclick="selectRjCryptoNetwork('Polygon')" class="px-3.5 py-2.5 rounded-xl border border-[#f97316] bg-[#fff7ed] dark:bg-orange-950/30 flex items-center justify-between gap-2 transition cursor-pointer">
+            <span class="flex items-center gap-2">
+              <img src="https://www.rewardjoy.com/static/img/coins/polygon.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="Polygon" />
+              <span class="text-xs font-semibold text-slate-800 dark:text-white">Polygon</span>
+            </span>
+            <svg id="rj-modal-net-chk-Polygon" class="w-4 h-4 text-[#f97316] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button type="button" id="rj-modal-net-btn-BEP20" onclick="selectRjCryptoNetwork('BEP20')" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 flex items-center justify-between gap-2 transition cursor-pointer hover:border-slate-300">
+            <span class="flex items-center gap-2">
+              <img src="https://www.rewardjoy.com/static/img/coins/binance.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="Binance" />
+              <span class="text-xs font-semibold text-slate-800 dark:text-white">BEP20 (BSC)</span>
+            </span>
+            <svg id="rj-modal-net-chk-BEP20" class="w-4 h-4 text-[#f97316] shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+          <button type="button" id="rj-modal-net-btn-BinancePay" onclick="selectRjCryptoNetwork('Binance Pay')" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 flex items-center justify-between gap-2 transition cursor-pointer hover:border-slate-300">
+            <span class="flex items-center gap-2">
+              <img src="https://www.rewardjoy.com/static/img/coins/binance.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="Binance" />
+              <span class="text-xs font-semibold text-slate-800 dark:text-white">Binance Pay</span>
+            </span>
+            <svg id="rj-modal-net-chk-BinancePay" class="w-4 h-4 text-[#f97316] shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        </div>
       </div>
 
-      <!-- bKash mobile number / Account Input -->
+      <!-- Address (Crypto) / bKash mobile number (Fiat) -->
       <div class="space-y-1.5">
-        <label id="rj-wallet-modal-acc-label" class="block text-xs font-bold text-slate-700 dark:text-slate-200">bKash mobile number</label>
+        <div class="flex items-center gap-1.5">
+          <label id="rj-wallet-modal-acc-label" class="block text-xs font-bold text-slate-700 dark:text-slate-200">bKash mobile number</label>
+          <span id="rj-wallet-modal-addr-info" title="শুধুমাত্র BEP20 (BSC) বা Polygon নেটওয়ার্কের 0x... অ্যাড্রেস দিন। ভুল অ্যাড্রেসে পেমেন্ট গেলে ফেরত আনা যাবে না।" class="hidden w-4 h-4 rounded-full bg-slate-400 text-white text-[10px] font-bold inline-flex items-center justify-center cursor-help">i</span>
+        </div>
         <input id="rj-wallet-modal-acc-input" type="text" placeholder="Fill your bKash Account" class="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg px-3.5 py-2.5 text-xs font-medium text-slate-800 dark:text-white outline-none focus:border-[#f97316]" />
       </div>
 
-      <!-- Phone Number with Country Prefix -->
+      <!-- Phone Number with Country Prefix (Fiat Only) -->
       <div id="rj-wallet-modal-phone-wrap" class="space-y-1.5">
         <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Phone Number</label>
         <div class="grid grid-cols-[180px_1fr] gap-2.5">
@@ -3100,20 +3130,20 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
       </div>
 
-      <!-- Email -->
-      <div class="space-y-1.5">
+      <!-- Email (Fiat Only) -->
+      <div id="rj-wallet-modal-email-wrap" class="space-y-1.5">
         <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Email</label>
         <input id="rj-wallet-modal-email-input" type="email" placeholder="Email address" class="w-full border border-slate-200 dark:border-slate-700 bg-[#eff6ff]/60 dark:bg-slate-800 rounded-lg px-3.5 py-2.5 text-xs font-medium text-slate-800 dark:text-white outline-none focus:border-[#f97316]" />
       </div>
 
-      <!-- Account Holder Name -->
-      <div class="space-y-1.5">
+      <!-- Account Holder Name (Fiat Only) -->
+      <div id="rj-wallet-modal-holder-wrap" class="space-y-1.5">
         <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Account Holder Name</label>
         <input id="rj-wallet-modal-holder-input" type="text" placeholder="Full Name" class="w-full border border-slate-200 dark:border-slate-700 bg-[#eff6ff]/60 dark:bg-slate-800 rounded-lg px-3.5 py-2.5 text-xs font-medium text-slate-800 dark:text-white outline-none focus:border-[#f97316]" />
       </div>
 
-      <!-- Ownership Confirmation Checkbox -->
-      <label class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
+      <!-- Ownership Confirmation Checkbox (Fiat Only) -->
+      <label id="rj-wallet-modal-confirm-wrap" class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
         <input id="rj-wallet-modal-confirm-chk" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-[#f97316] rounded cursor-pointer shrink-0" />
         <span id="rj-wallet-modal-confirm-text" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
           I hereby confirm that the provided details of the above bKash account are real and that I am its sole owner.
@@ -7277,14 +7307,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     // REWARDJOY 1:1 DESKTOP WITHDRAW & WALLET ENGINE
     // ==========================================
     window.RJ_WITHDRAW_METHODS = [
-      { id: 'bKash', name: 'bKash', tag: 'BDT', tagBg: 'bg-pink-100 text-[#e2136e]', iconHtml: `<img src="https://i.ibb.co.com/21JhfMRj/BKash-Icon-Logo-wine.jpg" class="w-6 h-6 rounded-full object-cover shrink-0" alt="bKash" />`, label: 'bKash mobile number', placeholder: 'Fill your bKash Account', isBdMobile: true, isEnabled: true },
-      { id: 'Bank Transfer', name: 'Bank Transfer', tag: 'BDT', tagBg: 'bg-rose-100 text-rose-600', iconHtml: `<span class="w-6 h-6 rounded-full bg-rose-500 text-white inline-flex items-center justify-center text-[11px] font-bold shrink-0">🏛</span>`, label: 'Bank Account Number & Bank Name', placeholder: 'Enter Bank Name & Account Number', isBdMobile: false, isEnabled: false },
-      { id: 'Bitcoin', name: 'Bitcoin', tag: 'BTC', tagBg: 'bg-amber-100 text-amber-600', iconHtml: `<span class="w-6 h-6 rounded-full bg-amber-500 text-white inline-flex items-center justify-center text-xs font-bold shrink-0">₿</span>`, label: 'Bitcoin (BTC) Wallet Address', placeholder: 'Enter your BTC Address', isBdMobile: false, isEnabled: false },
-      { id: 'Ethereum', name: 'Ethereum', tag: 'ETH', tagBg: 'bg-indigo-100 text-indigo-600', iconHtml: `<span class="w-6 h-6 rounded-full bg-indigo-500 text-white inline-flex items-center justify-center text-xs font-bold shrink-0">♦</span>`, label: 'Ethereum (ETH) Wallet Address', placeholder: 'Enter your ETH Address', isBdMobile: false, isEnabled: false },
-      { id: 'USDT', name: 'USDT', tag: 'BEP20 / Polygon', tagBg: 'bg-teal-100 text-teal-700', iconHtml: `<span class="w-6 h-6 rounded-full bg-teal-500 text-white inline-flex items-center justify-center text-xs font-bold shrink-0">₮</span>`, label: 'USDT (BEP20 / Polygon) Wallet Address', placeholder: '0x... (Enter BEP20 or Polygon Address)', isBdMobile: false, isCrypto: true, isEnabled: true },
-      { id: 'USDC', name: 'USDC', tag: 'BEP20 / Polygon', tagBg: 'bg-sky-100 text-sky-700', iconHtml: `<span class="w-6 h-6 rounded-full bg-sky-500 text-white inline-flex items-center justify-center text-xs font-bold shrink-0">$</span>`, label: 'USDC (BEP20 / Polygon) Wallet Address', placeholder: '0x... (Enter BEP20 or Polygon Address)', isBdMobile: false, isCrypto: true, isEnabled: true },
-      { id: 'FaucetPay', name: 'FaucetPay', tag: 'FP', tagBg: 'bg-indigo-100 text-indigo-600', iconHtml: `<span class="w-6 h-6 rounded-full bg-indigo-600 text-white inline-flex items-center justify-center text-[10px] font-bold shrink-0">FP</span>`, label: 'FaucetPay Email / Address', placeholder: 'Enter your FaucetPay Email', isBdMobile: false, isEnabled: false },
-      { id: 'Litecoin', name: 'Litecoin', tag: 'LTC', tagBg: 'bg-slate-200 text-slate-700', iconHtml: `<span class="w-6 h-6 rounded-full bg-slate-500 text-white inline-flex items-center justify-center text-xs font-bold shrink-0">Ł</span>`, label: 'Litecoin (LTC) Wallet Address', placeholder: 'Enter your LTC Address', isBdMobile: false, isEnabled: false }
+      { id: 'bKash', name: 'bKash', tag: 'BDT', tagBg: 'bg-pink-100 text-[#e2136e]', iconHtml: `<img src="https://www.rewardjoy.com/static/img/coins/bkash.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="bKash" />`, label: 'bKash mobile number', placeholder: 'Fill your bKash Account', isBdMobile: true, isEnabled: true },
+      { id: 'Bank Transfer', name: 'Bank Transfer', tag: 'BDT', tagBg: 'bg-rose-100 text-rose-600', iconHtml: `<img src="https://www.rewardjoy.com/static/img/coins/bank-tr.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="Bank Transfer" />`, label: 'Bank Account Number & Bank Name', placeholder: 'Enter Bank Name & Account Number', isBdMobile: false, isEnabled: false },
+      { id: 'USDT', name: 'USDT', tag: 'BSC • Polygon • Binance Pay', tagBg: 'bg-teal-100 text-teal-700', iconHtml: `<img src="https://www.rewardjoy.com/static/img/coins/tether.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="USDT" />`, label: 'USDT (BEP20 / Polygon) Wallet Address', placeholder: 'Enter your USDT address', isBdMobile: false, isCrypto: true, isEnabled: true },
+      { id: 'Bitcoin', name: 'Bitcoin', tag: 'BTC', tagBg: 'bg-amber-100 text-amber-600', iconHtml: `<img src="https://www.rewardjoy.com/static/img/coins/bitcoin.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="Bitcoin" />`, label: 'Bitcoin (BTC) Wallet Address', placeholder: 'Enter your BTC Address', isBdMobile: false, isEnabled: false },
+      { id: 'Ethereum', name: 'Ethereum', tag: 'ETH', tagBg: 'bg-indigo-100 text-indigo-600', iconHtml: `<img src="https://www.rewardjoy.com/static/img/coins/ethereum.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="Ethereum" />`, label: 'Ethereum (ETH) Wallet Address', placeholder: 'Enter your ETH Address', isBdMobile: false, isEnabled: false },
+      { id: 'USDC', name: 'USDC', tag: 'BSC • Polygon • Binance Pay', tagBg: 'bg-sky-100 text-sky-700', iconHtml: `<img src="https://www.rewardjoy.com/static/img/deposit/usdc.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="USDC" />`, label: 'USDC (BEP20 / Polygon) Wallet Address', placeholder: 'Enter your USDC address', isBdMobile: false, isCrypto: true, isEnabled: true },
+      { id: 'FaucetPay', name: 'FaucetPay', tag: 'FP', tagBg: 'bg-indigo-100 text-indigo-600', iconHtml: `<img src="https://www.rewardjoy.com/static/img/coins/faucetpay.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="FaucetPay" />`, label: 'FaucetPay Email / Address', placeholder: 'Enter your FaucetPay Email', isBdMobile: false, isEnabled: false },
+      { id: 'Litecoin', name: 'Litecoin', tag: 'LTC', tagBg: 'bg-slate-200 text-slate-700', iconHtml: `<img src="https://www.rewardjoy.com/static/img/coins/litecoin.svg" class="w-6 h-6 rounded-full object-contain shrink-0" alt="Litecoin" />`, label: 'Litecoin (LTC) Wallet Address', placeholder: 'Enter your LTC Address', isBdMobile: false, isEnabled: false }
     ];
 
     window.currentRjMethod = 'bKash';
@@ -7374,26 +7404,62 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
     };
 
-    window.currentRjCryptoNetwork = 'BEP20';
+    window.currentRjCryptoNetwork = 'Polygon';
     const RJ_ALLOWED_METHODS = ['bKash', 'USDT', 'USDC'];
     const RJ_CRYPTO_COINS_PER_USD = 1200000; // $1.00 USDT/USDC = 1,200,000 Coins = ৳120 BDT
     const RJ_CRYPTO_MIN_COINS = 2400000;     // $2.00 minimum for BEP20 / Polygon
 
+    window.getRjCryptoAccountKey = function(methodId, net) {
+      return (net === 'Binance Pay') ? `${methodId}_BinancePay` : methodId;
+    };
+
     window.selectRjCryptoNetwork = function(net) {
-      window.currentRjCryptoNetwork = (net === 'Polygon') ? 'Polygon' : 'BEP20';
-      const bepBtn = document.getElementById('rj-net-btn-BEP20');
-      const polBtn = document.getElementById('rj-net-btn-Polygon');
-      const activeCls = "px-3.5 py-2.5 rounded-xl border-2 border-[#f97316] bg-orange-50 dark:bg-orange-950/30 text-left transition cursor-pointer";
-      const idleCls = "px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 text-left transition cursor-pointer hover:border-slate-300";
-      if (bepBtn) bepBtn.className = window.currentRjCryptoNetwork === 'BEP20' ? activeCls : idleCls;
-      if (polBtn) polBtn.className = window.currentRjCryptoNetwork === 'Polygon' ? activeCls : idleCls;
-      const modalSel = document.getElementById('rj-wallet-modal-network-select');
-      if (modalSel) modalSel.value = window.currentRjCryptoNetwork;
+      const validNet = (net === 'BEP20' || net === 'Binance Pay') ? net : 'Polygon';
+      window.currentRjCryptoNetwork = validNet;
+      const isPol = validNet === 'Polygon';
+      const isBep = validNet === 'BEP20';
+      const isBin = validNet === 'Binance Pay';
+
+      const formActive = "min-w-[168px] px-3.5 py-2.5 rounded-xl border border-[#f97316] bg-[#fff7ed] dark:bg-orange-950/30 flex items-center justify-between gap-3 transition cursor-pointer";
+      const formIdle   = "min-w-[168px] px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 flex items-center justify-between gap-3 transition cursor-pointer hover:border-slate-300";
+      const modalActive = "px-3.5 py-2.5 rounded-xl border border-[#f97316] bg-[#fff7ed] dark:bg-orange-950/30 flex items-center justify-between gap-2 transition cursor-pointer";
+      const modalIdle   = "px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/70 flex items-center justify-between gap-2 transition cursor-pointer hover:border-slate-300";
+
+      const pairs = [
+        ['Polygon', isPol],
+        ['BEP20', isBep],
+        ['BinancePay', isBin]
+      ];
+      pairs.forEach(([key, active]) => {
+        const fb = document.getElementById('rj-net-btn-' + key);
+        const mb = document.getElementById('rj-modal-net-btn-' + key);
+        if (fb) fb.className = active ? formActive : formIdle;
+        if (mb) mb.className = active ? modalActive : modalIdle;
+        document.getElementById('rj-net-chk-' + key)?.classList.toggle('hidden', !active);
+        document.getElementById('rj-modal-net-chk-' + key)?.classList.toggle('hidden', !active);
+      });
+
       const m = window.getRjMethodObj(window.currentRjMethod);
-      const bdtLabel = document.getElementById('rj-form-bdt-label');
-      if (bdtLabel && m.isCrypto) {
-        bdtLabel.innerHTML = `${m.name} <span class="text-[10px] font-semibold text-teal-600 dark:text-teal-400">(${window.currentRjCryptoNetwork})</span>`;
+      if (m && m.isCrypto) {
+        const accKey = window.getRjCryptoAccountKey(m.id, validNet);
+        let savedWallet = {};
+        try { savedWallet = JSON.parse(localStorage.getItem('tr_saved_wallet_' + (currentUser?.uid || 'guest')) || '{}'); } catch (e) {}
+        const savedVal = (userData?.walletAccounts && userData.walletAccounts[accKey]) || (savedWallet.accounts && savedWallet.accounts[accKey]) || '';
+
+        const formAccLbl = document.getElementById('rj-form-account-label');
+        const formAccVal = document.getElementById('rj-form-account-val');
+        const modalAccLbl = document.getElementById('rj-wallet-modal-acc-label');
+        const modalAccInp = document.getElementById('rj-wallet-modal-acc-input');
+
+        if (formAccLbl) formAccLbl.innerText = isBin ? 'Binance Pay ID / Email' : 'Address';
+        if (formAccVal) formAccVal.innerText = savedVal || '--';
+        if (modalAccLbl) modalAccLbl.innerText = isBin ? 'Binance Pay ID / Email' : 'Address';
+        if (modalAccInp) {
+          modalAccInp.placeholder = isBin ? 'Enter your Binance Pay ID (UID) or Email' : `Enter your ${m.name} address`;
+          modalAccInp.value = savedVal;
+        }
       }
+
       window.updateRjCalculatedBdt();
     };
 
@@ -7429,13 +7495,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         `;
       }
 
-      const netWrap = document.getElementById('rj-form-network-wrap');
-      const phoneWrap = document.getElementById('rj-form-phone-wrap');
-      if (netWrap) netWrap.classList.toggle('hidden', !isCrypto);
-      if (phoneWrap) phoneWrap.classList.toggle('hidden', isCrypto);
+      document.getElementById('rj-form-network-wrap')?.classList.toggle('hidden', !isCrypto);
+      document.getElementById('rj-form-phone-wrap')?.classList.toggle('hidden', isCrypto);
+      document.getElementById('rj-form-holder-wrap')?.classList.toggle('hidden', isCrypto);
+      document.getElementById('rj-form-email-wrap')?.classList.toggle('hidden', isCrypto);
 
       const accLabel = document.getElementById('rj-form-account-label');
-      if (accLabel) accLabel.innerText = m.label;
+      if (accLabel) accLabel.innerText = isCrypto ? 'Address' : m.label;
 
       let savedWallet = {};
       try {
@@ -7443,34 +7509,38 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       } catch (e) {}
 
       if (isCrypto) {
-        const savedNet = (userData?.walletNetworks && userData.walletNetworks[m.id]) || (savedWallet.networks && savedWallet.networks[m.id]) || window.currentRjCryptoNetwork || 'BEP20';
+        const savedNet = (userData?.walletNetworks && userData.walletNetworks[m.id]) || (savedWallet.networks && savedWallet.networks[m.id]) || window.currentRjCryptoNetwork || 'Polygon';
         window.selectRjCryptoNetwork(savedNet);
       }
 
       const bdtLabel = document.getElementById('rj-form-bdt-label');
       if (bdtLabel) {
         bdtLabel.innerHTML = isCrypto
-          ? `${m.name} <span class="text-[10px] font-semibold text-teal-600 dark:text-teal-400">(${window.currentRjCryptoNetwork})</span>`
+          ? `${m.name} <span class="text-[10px] font-normal text-slate-500">(${m.name})</span>`
           : `${m.name} <span class="text-[10px] font-normal text-slate-500">(BDT)</span>`;
       }
 
       const presetsEl = document.getElementById('rj-form-presets');
       const coinsInp = document.getElementById('rj-form-coins-input');
       const rangeHint = document.getElementById('rj-form-range-hint');
+      const feeLabel = document.getElementById('rj-form-fee-label');
       const feeEl = document.getElementById('rj-form-fee-val');
+      const feeInfo = document.getElementById('rj-form-fee-info');
 
       if (isCrypto) {
         if (presetsEl) {
           presetsEl.innerHTML = `
-            <button type="button" onclick="setRjCoinAmount(2400000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 cursor-pointer">$2</button>
-            <button type="button" onclick="setRjCoinAmount(6000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 cursor-pointer">$5</button>
-            <button type="button" onclick="setRjCoinAmount(12000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 cursor-pointer">$10</button>
-            <button type="button" onclick="setRjCoinAmount(30000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100 cursor-pointer">$25</button>
+            <button type="button" onclick="setRjCoinAmount(2400000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">$2</button>
+            <button type="button" onclick="setRjCoinAmount(6000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">$5</button>
+            <button type="button" onclick="setRjCoinAmount(12000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">$10</button>
+            <button type="button" onclick="setRjCoinAmount(30000000)" class="text-[10px] font-bold px-2.5 py-0.5 rounded bg-orange-50 text-[#f97316] border border-orange-200 hover:bg-orange-100 cursor-pointer">$25</button>
           `;
         }
         if (coinsInp) coinsInp.placeholder = `Minimum withdrawal 2400000 coins ($2.00 ${m.name})`;
-        if (rangeHint) rangeHint.innerText = `Range: $2.00 - $416.67 ${m.name} • Rate: 1,200,000 Coins = $1.00`;
+        if (rangeHint) rangeHint.innerText = `Range: $2.00 - $416.67 ${m.name} • 1,200,000 Coins = $1.00`;
+        if (feeLabel) feeLabel.innerText = "Network Fee:";
         if (feeEl) feeEl.innerText = `0 ${m.name}`;
+        if (feeInfo) feeInfo.classList.remove('hidden');
       } else {
         if (presetsEl) {
           presetsEl.innerHTML = `
@@ -7482,13 +7552,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         }
         if (coinsInp) coinsInp.placeholder = "Minimum withdrawal 2000000 coins (৳200)";
         if (rangeHint) rangeHint.innerText = "Range: 200.00-50000.00 BDT";
+        if (feeLabel) feeLabel.innerText = "Transaction Fee:";
         if (feeEl) feeEl.innerText = "0 BDT";
+        if (feeInfo) feeInfo.classList.add('hidden');
       }
 
       const phoneVal = userData?.walletPhone || savedWallet.phone || '--';
       const holderVal = userData?.walletHolderName || savedWallet.holderName || '--';
+      const cryptoAccKey = isCrypto ? window.getRjCryptoAccountKey(m.id, window.currentRjCryptoNetwork) : m.id;
       const accVal = isCrypto
-        ? ((userData?.walletAccounts && userData.walletAccounts[m.id]) || (savedWallet.accounts && savedWallet.accounts[m.id]) || '--')
+        ? ((userData?.walletAccounts && userData.walletAccounts[cryptoAccKey]) || (savedWallet.accounts && savedWallet.accounts[cryptoAccKey]) || '--')
         : ((userData?.walletAccounts && userData.walletAccounts[m.id]) || (savedWallet.accounts && savedWallet.accounts[m.id]) || userData?.walletAccount || savedWallet.account || '--');
       const emailVal = userData?.walletEmail || savedWallet.email || currentUser?.email || '--';
 
@@ -7524,14 +7597,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const getEl = document.getElementById('rj-form-you-will-get');
       const rawCoins = parseInt(inp?.value || '0', 10);
       if (!rawCoins || rawCoins <= 0) {
-        if (outEl) outEl.innerText = isCrypto ? `$0.00 ${m.name}` : '0';
-        if (getEl) getEl.innerText = isCrypto ? `$0.00 ${m.name} (${window.currentRjCryptoNetwork})` : '0 BDT';
+        if (outEl) outEl.innerText = '0';
+        if (getEl) getEl.innerText = isCrypto ? `0 ${m.name}` : '0 BDT';
         return;
       }
       if (isCrypto) {
         const usd = (rawCoins / RJ_CRYPTO_COINS_PER_USD).toFixed(2);
-        if (outEl) outEl.innerText = `$${usd} ${m.name}`;
-        if (getEl) getEl.innerText = `$${usd} ${m.name} (${window.currentRjCryptoNetwork})`;
+        if (outEl) outEl.innerText = usd;
+        if (getEl) getEl.innerText = `${usd} ${m.name}`;
         return;
       }
       const bdt = (rawCoins / 10000);
@@ -7611,21 +7684,20 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         `;
       }
 
-      const netWrap = document.getElementById('rj-wallet-modal-network-wrap');
-      const netSel = document.getElementById('rj-wallet-modal-network-select');
-      const phoneWrap = document.getElementById('rj-wallet-modal-phone-wrap');
-      if (netWrap) netWrap.classList.toggle('hidden', !isCrypto);
-      if (phoneWrap) phoneWrap.classList.toggle('hidden', isCrypto);
+      document.getElementById('rj-wallet-modal-network-wrap')?.classList.toggle('hidden', !isCrypto);
+      document.getElementById('rj-wallet-modal-addr-info')?.classList.toggle('hidden', !isCrypto);
+      document.getElementById('rj-wallet-modal-phone-wrap')?.classList.toggle('hidden', isCrypto);
+      document.getElementById('rj-wallet-modal-email-wrap')?.classList.toggle('hidden', isCrypto);
+      document.getElementById('rj-wallet-modal-holder-wrap')?.classList.toggle('hidden', isCrypto);
+      document.getElementById('rj-wallet-modal-confirm-wrap')?.classList.toggle('hidden', isCrypto);
 
       const accLbl = document.getElementById('rj-wallet-modal-acc-label');
       const accInp = document.getElementById('rj-wallet-modal-acc-input');
       const confirmTxt = document.getElementById('rj-wallet-modal-confirm-text');
-      if (accLbl) accLbl.innerText = m.label;
-      if (accInp) accInp.placeholder = m.placeholder;
+      if (accLbl) accLbl.innerText = isCrypto ? 'Address' : m.label;
+      if (accInp) accInp.placeholder = isCrypto ? `Enter your ${m.name} address` : m.placeholder;
       if (confirmTxt) {
-        confirmTxt.innerText = isCrypto
-          ? `I hereby confirm that the above ${m.name} wallet address is a valid BEP20 (BSC) or Polygon address and that I am its sole owner.`
-          : `I hereby confirm that the provided details of the above ${m.name} account are real and that I am its sole owner.`;
+        confirmTxt.innerText = `I hereby confirm that the provided details of the above ${m.name} account are real and that I am its sole owner.`;
       }
 
       let savedWallet = {};
@@ -7633,9 +7705,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         savedWallet = JSON.parse(localStorage.getItem('tr_saved_wallet_' + (currentUser?.uid || 'guest')) || '{}');
       } catch (e) {}
 
-      if (isCrypto && netSel) {
-        const savedNet = (userData?.walletNetworks && userData.walletNetworks[m.id]) || (savedWallet.networks && savedWallet.networks[m.id]) || window.currentRjCryptoNetwork || 'BEP20';
-        netSel.value = (savedNet === 'Polygon') ? 'Polygon' : 'BEP20';
+      if (isCrypto) {
+        const savedNet = (userData?.walletNetworks && userData.walletNetworks[m.id]) || (savedWallet.networks && savedWallet.networks[m.id]) || window.currentRjCryptoNetwork || 'Polygon';
+        window.selectRjCryptoNetwork(savedNet);
       }
 
       const existingAcc = (userData?.walletAccounts && userData.walletAccounts[m.id]) || (savedWallet.accounts && savedWallet.accounts[m.id]) || '';
@@ -7674,7 +7746,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const phoneVal = (document.getElementById('rj-wallet-modal-phone-input')?.value || '').trim();
       const emailVal = (document.getElementById('rj-wallet-modal-email-input')?.value || '').trim();
       const holderVal = (document.getElementById('rj-wallet-modal-holder-input')?.value || '').trim();
-      const selectedNet = document.getElementById('rj-wallet-modal-network-select')?.value === 'Polygon' ? 'Polygon' : 'BEP20';
+      const selectedNet = (window.currentRjCryptoNetwork === 'BEP20' || window.currentRjCryptoNetwork === 'Binance Pay') ? window.currentRjCryptoNetwork : 'Polygon';
       const isConfirmed = document.getElementById('rj-wallet-modal-confirm-chk')?.checked;
 
       if (m.isBdMobile) {
@@ -7687,27 +7759,34 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           window.showRjErrorToast("Please enter a valid Phone Number.");
           return;
         }
-      } else if (isCrypto) {
-        const evmRegex = /^0x[a-fA-F0-9]{40}$/;
-        if (!evmRegex.test(accVal)) {
-          window.showRjErrorToast(`সঠিক ${m.name} (${selectedNet}) ওয়ালেট অ্যাড্রেস দিন (0x দিয়ে শুরু ৪২ ক্যারেক্টার)।`);
+        if (!emailVal || !emailVal.includes('@')) {
+          window.showRjErrorToast("Please enter a valid Email address.");
           return;
+        }
+        if (!holderVal) {
+          window.showRjErrorToast("Please enter the Account Holder Name.");
+          return;
+        }
+        if (!isConfirmed) {
+          window.showRjErrorToast(`Please confirm that you are the sole owner of this ${m.name} account.`);
+          return;
+        }
+      } else if (isCrypto) {
+        if (selectedNet === 'Binance Pay') {
+          const isValidBin = /^\d{6,20}$/.test(accVal) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(accVal);
+          if (!isValidBin) {
+            window.showRjErrorToast("সঠিক Binance Pay ID (UID) অথবা Binance ইমেইল দিন।");
+            return;
+          }
+        } else {
+          const evmRegex = /^0x[a-fA-F0-9]{40}$/;
+          if (!evmRegex.test(accVal)) {
+            window.showRjErrorToast(`সঠিক ${m.name} (${selectedNet}) ওয়ালেট অ্যাড্রেস দিন (0x দিয়ে শুরু ৪২ ক্যারেক্টার)।`);
+            return;
+          }
         }
       } else if (!accVal || accVal.length < 5) {
         window.showRjErrorToast(`Please enter a valid ${m.name} account / wallet address.`);
-        return;
-      }
-
-      if (!emailVal || !emailVal.includes('@')) {
-        window.showRjErrorToast("Please enter a valid Email address.");
-        return;
-      }
-      if (!holderVal) {
-        window.showRjErrorToast("Please enter the Account Holder Name.");
-        return;
-      }
-      if (!isConfirmed) {
-        window.showRjErrorToast(`Please confirm that you are the sole owner of this ${m.name} account.`);
         return;
       }
 
@@ -7724,8 +7803,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       savedWallet.email = emailVal;
       savedWallet.holderName = holderVal;
       if (!isCrypto) savedWallet.account = accVal;
+      const saveAccKey = isCrypto ? window.getRjCryptoAccountKey(m.id, selectedNet) : m.id;
       savedWallet.accounts = savedWallet.accounts || {};
-      savedWallet.accounts[m.id] = accVal;
+      savedWallet.accounts[saveAccKey] = accVal;
       if (isCrypto) {
         savedWallet.networks = savedWallet.networks || {};
         savedWallet.networks[m.id] = selectedNet;
@@ -7734,11 +7814,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       if (userData) {
         if (phoneVal) userData.walletPhone = phoneVal;
-        userData.walletEmail = emailVal;
-        userData.walletHolderName = holderVal;
+        if (emailVal) userData.walletEmail = emailVal;
+        if (holderVal) userData.walletHolderName = holderVal;
         if (!isCrypto) userData.walletAccount = accVal;
         userData.walletAccounts = userData.walletAccounts || {};
-        userData.walletAccounts[m.id] = accVal;
+        userData.walletAccounts[saveAccKey] = accVal;
         if (isCrypto) {
           userData.walletNetworks = userData.walletNetworks || {};
           userData.walletNetworks[m.id] = selectedNet;
@@ -7748,10 +7828,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (currentUser?.uid) {
         try {
           const updatePayload = {
-            walletEmail: emailVal,
-            walletHolderName: holderVal,
-            [`walletAccounts.${m.id}`]: accVal
+            [`walletAccounts.${saveAccKey}`]: accVal
           };
+          if (emailVal) updatePayload.walletEmail = emailVal;
+          if (holderVal) updatePayload.walletHolderName = holderVal;
           if (phoneVal) updatePayload.walletPhone = phoneVal;
           if (!isCrypto) updatePayload.walletAccount = accVal;
           if (isCrypto) updatePayload[`walletNetworks.${m.id}`] = selectedNet;
@@ -7788,10 +7868,18 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return;
       }
 
-      if (isCrypto && !/^0x[a-fA-F0-9]{40}$/.test(accVal)) {
-        window.showRjErrorToast(`সঠিক ${m.name} (${window.currentRjCryptoNetwork}) ওয়ালেট অ্যাড্রেস সেট করুন (0x দিয়ে শুরু ৪২ ক্যারেক্টার)।`);
-        window.openRjWalletModal();
-        return;
+      if (isCrypto) {
+        if (window.currentRjCryptoNetwork === 'Binance Pay') {
+          if (!(/^\d{6,20}$/.test(accVal) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(accVal))) {
+            window.showRjErrorToast("সঠিক Binance Pay ID (UID) অথবা Binance ইমেইল সেট করুন।");
+            window.openRjWalletModal();
+            return;
+          }
+        } else if (!/^0x[a-fA-F0-9]{40}$/.test(accVal)) {
+          window.showRjErrorToast(`সঠিক ${m.name} (${window.currentRjCryptoNetwork}) ওয়ালেট অ্যাড্রেস সেট করুন (0x দিয়ে শুরু ৪২ ক্যারেক্টার)।`);
+          window.openRjWalletModal();
+          return;
+        }
       }
 
       const coinsInput = document.getElementById('rj-form-coins-input');
@@ -9303,10 +9391,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           const isUsdc = w.method === 'USDC';
           const isCryptoWd = isUsdt || isUsdc;
           const logoHtml = isUsdt
-            ? `<div class="w-8 h-8 rounded-full bg-teal-500 text-white flex items-center justify-center font-black text-sm shadow-xs shrink-0">₮</div>`
+            ? `<img src="https://www.rewardjoy.com/static/img/coins/tether.svg" class="w-8 h-8 rounded-full object-contain shadow-xs shrink-0" alt="USDT" />`
             : isUsdc
-              ? `<div class="w-8 h-8 rounded-full bg-blue-500 text-white flex items-center justify-center font-black text-sm shadow-xs shrink-0">$</div>`
-              : `<img src="${isBkash ? BKASH_LOGO : NAGAD_LOGO}" class="w-8 h-8 rounded-full object-cover shadow-xs shrink-0" />`;
+              ? `<img src="https://www.rewardjoy.com/static/img/deposit/usdc.svg" class="w-8 h-8 rounded-full object-contain shadow-xs shrink-0" alt="USDC" />`
+              : `<img src="${isBkash ? 'https://www.rewardjoy.com/static/img/coins/bkash.svg' : NAGAD_LOGO}" class="w-8 h-8 rounded-full object-contain shadow-xs shrink-0" />`;
           const wdUsd = Number(w.usdAmount || ((w.coins || (w.taka * 10000)) / 1200000)).toFixed(2);
           const wdTitle = isCryptoWd
             ? `$${wdUsd} ${w.method}${w.network ? ' (' + w.network + ')' : ''}`
@@ -10489,13 +10577,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           const isUsdc = w.method === 'USDC';
           const isCryptoWd = isUsdt || isUsdc;
           const adminLogoHtml = isUsdt
-            ? `<div class="w-10 h-10 rounded-2xl bg-teal-500 text-white flex items-center justify-center font-black text-lg border border-teal-400 shadow-xs shrink-0">₮</div>`
+            ? `<img src="https://www.rewardjoy.com/static/img/coins/tether.svg" class="w-10 h-10 rounded-2xl object-contain p-1 bg-white border shadow-xs shrink-0" alt="USDT" />`
             : isUsdc
-              ? `<div class="w-10 h-10 rounded-2xl bg-blue-500 text-white flex items-center justify-center font-black text-lg border border-blue-400 shadow-xs shrink-0">$</div>`
-              : `<img src="${isBkash ? BKASH_LOGO : NAGAD_LOGO}" class="w-10 h-10 rounded-2xl object-cover border shadow-xs shrink-0" />`;
+              ? `<img src="https://www.rewardjoy.com/static/img/deposit/usdc.svg" class="w-10 h-10 rounded-2xl object-contain p-1 bg-white border shadow-xs shrink-0" alt="USDC" />`
+              : `<img src="${isBkash ? 'https://www.rewardjoy.com/static/img/coins/bkash.svg' : NAGAD_LOGO}" class="w-10 h-10 rounded-2xl object-contain p-1 bg-white border shadow-xs shrink-0" />`;
           const adminUsd = Number(w.usdAmount || ((w.coins || (w.taka * 10000)) / 1200000)).toFixed(2);
           const adminNetBadge = isCryptoWd && w.network
-            ? `<span class="${w.network === 'Polygon' ? 'bg-purple-100 text-purple-800 border-purple-200' : 'bg-amber-100 text-amber-800 border-amber-200'} border text-[9px] font-black px-1.5 py-0.5 rounded-full">${w.network}</span>`
+            ? `<span class="${w.network === 'Polygon' ? 'bg-purple-100 text-purple-800 border-purple-200' : (w.network === 'Binance Pay' ? 'bg-yellow-100 text-yellow-900 border-yellow-300' : 'bg-amber-100 text-amber-800 border-amber-200')} border text-[9px] font-black px-1.5 py-0.5 rounded-full">${w.network}</span>`
             : '';
           const adminAmtText = isCryptoWd
             ? `$${adminUsd} ${w.method} (৳${w.taka})`
