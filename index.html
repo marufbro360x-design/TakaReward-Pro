@@ -7706,11 +7706,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       } catch (e) {}
 
       if (isCrypto) {
-        const savedNet = (userData?.walletNetworks && userData.walletNetworks[m.id]) || (savedWallet.networks && savedWallet.networks[m.id]) || window.currentRjCryptoNetwork || 'Polygon';
-        window.selectRjCryptoNetwork(savedNet);
+        const activeNet = window.currentRjCryptoNetwork || (userData?.walletNetworks && userData.walletNetworks[m.id]) || (savedWallet.networks && savedWallet.networks[m.id]) || 'Polygon';
+        window.selectRjCryptoNetwork(activeNet);
       }
 
-      const existingAcc = (userData?.walletAccounts && userData.walletAccounts[m.id]) || (savedWallet.accounts && savedWallet.accounts[m.id]) || '';
+      const accKey = isCrypto ? window.getRjCryptoAccountKey(m.id, window.currentRjCryptoNetwork) : m.id;
+      const existingAcc = (userData?.walletAccounts && userData.walletAccounts[accKey]) || (savedWallet.accounts && savedWallet.accounts[accKey]) || '';
       const existingPhone = userData?.walletPhone || savedWallet.phone || '';
       const existingEmail = userData?.walletEmail || savedWallet.email || currentUser?.email || '';
       const existingHolder = userData?.walletHolderName || savedWallet.holderName || userData?.name || currentUser?.displayName || '';
