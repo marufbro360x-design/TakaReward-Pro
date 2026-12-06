@@ -810,10 +810,56 @@ async function handleApplyReferral(uid, body, adminToken, clientIp) {
 // =========================================================================
 // ACTION 4: SECURE WITHDRAWAL REQUEST (atomic server coin deduction + withdrawal record)
 // =========================================================================
+async function getWithdrawConfig(adminToken) {
+  const defaults = {
+    usdtBdtRate: 120,
+    bkashFeePercent: 0,
+    polygonFeeUsd: 0,
+    bep20FeeUsd: 0,
+    binancePayFeeUsd: 0,
+    bkashMinBdt: 200,
+    cryptoMinUsd: 2,
+    bkashEnabled: true,
+    usdtEnabled: true,
+    usdcEnabled: true,
+    polygonEnabled: true,
+    bep20Enabled: true,
+    binancePayEnabled: true
+  };
+  try {
+    const doc = await getFirestoreDoc(adminToken, "withdraw_settings/config");
+    if (!doc || !doc.fields) return defaults;
+    const f = doc.fields;
+    const num = (k, def, min, max) => {
+      const v = getFieldNumber(f, k, def);
+      if (!Number.isFinite(v)) return def;
+      return Math.min(max, Math.max(min, v));
+    };
+    const boolVal = (k, def) => (f[k] && f[k].booleanValue !== undefined) ? Boolean(f[k].booleanValue) : def;
+    return {
+      usdtBdtRate: num("usdtBdtRate", 120, 50, 500),
+      bkashFeePercent: num("bkashFeePercent", 0, 0, 50),
+      polygonFeeUsd: num("polygonFeeUsd", 0, 0, 50),
+      bep20FeeUsd: num("bep20FeeUsd", 0, 0, 50),
+      binancePayFeeUsd: num("binancePayFeeUsd", 0, 0, 50),
+      bkashMinBdt: num("bkashMinBdt", 200, 10, 50000),
+      cryptoMinUsd: num("cryptoMinUsd", 2, 0.5, 500),
+      bkashEnabled: boolVal("bkashEnabled", true),
+      usdtEnabled: boolVal("usdtEnabled", true),
+      usdcEnabled: boolVal("usdcEnabled", true),
+      polygonEnabled: boolVal("polygonEnabled", true),
+      bep20Enabled: boolVal("bep20Enabled", true),
+      binancePayEnabled: boolVal("binancePayEnabled", true)
+    };
+  } catch (_) {
+    return defaults;
+  }
+}
+
 async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   const method = String(body.method || "bKash").trim();
   const isCrypto = (method === "USDT" || method === "USDC");
-  const network = isCrypto ? String(body.network || "Polygon").trim() : "";
+  const network = isCrypto ? String(body.network || "BEP20").trim() : "";
   const phone = String(body.phone || "").trim();
   const contactPhone = String(body.contactPhone || (isCrypto ? "" : phone)).trim();
   const coinsToWithdraw = parseInt(body.coins, 10) || 0;
@@ -823,38 +869,28 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
     return { status: 400, body: { success: false, error: "এটি এখন বন্ধ আছে, অনুগ্রহ করে bKash, USDT অথবা USDC ব্যবহার করুন।" } };
   }
 
-  // Load live Admin Payout & USDT Rate config from Firestore (transfer_settings/payout_config)
-  const [userDoc, payoutCfgDoc] = await Promise.all([
-    getFirestoreDoc(adminToken, `users/${uid}`),
-    getFirestoreDoc(adminToken, "transfer_settings/payout_config").catch(() => null)
-  ]);
-  const cfgFields = (payoutCfgDoc && payoutCfgDoc.fields) || {};
-  const usdtRateBdt = Math.max(80, Math.min(300, getFieldNumber(cfgFields, "usdtRateBdt", 120)));
-  const minCryptoUsd = Math.max(0.5, getFieldNumber(cfgFields, "minCryptoUsd", 2));
-  const minBkashBdtCfg = Math.max(50, getFieldNumber(cfgFields, "minBkashBdt", 200));
-  const bkashFeeBdt = Math.max(0, getFieldNumber(cfgFields, "bkashFeeBdt", 0));
-  const polygonFeeUsd = Math.max(0, getFieldNumber(cfgFields, "polygonFeeUsd", 0));
-  const bep20FeeUsd = Math.max(0, getFieldNumber(cfgFields, "bep20FeeUsd", 0));
-  const binancePayFeeUsd = Math.max(0, getFieldNumber(cfgFields, "binancePayFeeUsd", 0));
-  const bkashEnabled = cfgFields.bkashEnabled !== undefined ? getFieldBool(cfgFields, "bkashEnabled") : true;
-  const usdtEnabled = cfgFields.usdtEnabled !== undefined ? getFieldBool(cfgFields, "usdtEnabled") : true;
-  const usdcEnabled = cfgFields.usdcEnabled !== undefined ? getFieldBool(cfgFields, "usdcEnabled") : true;
+  // Load authoritative Admin Payment & Withdraw Settings from Firestore
+  const cfg = await getWithdrawConfig(adminToken);
+  const coinsPerUsd = Math.round(cfg.usdtBdtRate * 10000);
 
-  if (method === "bKash" && !bkashEnabled) {
-    return { status: 400, body: { success: false, error: "বিকাশ (bKash) উইথড্র সাময়িকভাবে বন্ধ আছে।" } };
+  if (method === "bKash" && !cfg.bkashEnabled) {
+    return { status: 400, body: { success: false, error: "bKash উইথড্র সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে পরে চেষ্টা করুন।" } };
   }
-  if (method === "USDT" && !usdtEnabled) {
-    return { status: 400, body: { success: false, error: "USDT উইথড্র সাময়িকভাবে বন্ধ আছে।" } };
+  if (method === "USDT" && !cfg.usdtEnabled) {
+    return { status: 400, body: { success: false, error: "USDT উইথড্র সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে অন্য মেথড ব্যবহার করুন।" } };
   }
-  if (method === "USDC" && !usdcEnabled) {
-    return { status: 400, body: { success: false, error: "USDC উইথড্র সাময়িকভাবে বন্ধ আছে।" } };
+  if (method === "USDC" && !cfg.usdcEnabled) {
+    return { status: 400, body: { success: false, error: "USDC উইথড্র সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে অন্য মেথড ব্যবহার করুন।" } };
   }
-
-  const coinsPerUsd = Math.round(usdtRateBdt * 10000);
 
   if (isCrypto) {
     if (!["BEP20", "Polygon", "Binance Pay"].includes(network)) {
       return { status: 400, body: { success: false, error: "শুধুমাত্র BEP20 (BSC), Polygon অথবা Binance Pay সিলেক্ট করুন।" } };
+    }
+    if ((network === "Polygon" && !cfg.polygonEnabled) ||
+        (network === "BEP20" && !cfg.bep20Enabled) ||
+        (network === "Binance Pay" && !cfg.binancePayEnabled)) {
+      return { status: 400, body: { success: false, error: `${network} নেটওয়ার্ক সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে অন্য নেটওয়ার্ক সিলেক্ট করুন।` } };
     }
     if (network === "Binance Pay") {
       const isValidBinancePay = /^\d{6,20}$/.test(phone) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(phone);
@@ -864,20 +900,22 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
     } else if (!/^0x[a-fA-F0-9]{40}$/.test(phone)) {
       return { status: 400, body: { success: false, error: `সঠিক ${method} (${network}) ওয়ালেট অ্যাড্রেস দিন (0x দিয়ে শুরু ৪২ ক্যারেক্টার)।` } };
     }
-    const minCryptoCoins = Math.round(minCryptoUsd * coinsPerUsd);
+    const minCryptoCoins = Math.round(cfg.cryptoMinUsd * coinsPerUsd);
     if (coinsToWithdraw < minCryptoCoins || coinsToWithdraw > 500000000) {
-      return { status: 400, body: { success: false, error: `সর্বনিম্ন ক্রিপ্টো উইথড্র $${minCryptoUsd.toFixed(2)} ${method} (${minCryptoCoins.toLocaleString()} coins)!` } };
+      return { status: 400, body: { success: false, error: `সর্বনিম্ন ক্রিপ্টো উইথড্র $${cfg.cryptoMinUsd.toFixed(2)} ${method} (${minCryptoCoins.toLocaleString()} coins)!` } };
     }
   } else {
     if (!/^01[3-9]\d{8}$/.test(phone)) {
       return { status: 400, body: { success: false, error: "সঠিক ১১ ডিজিটের পার্সোনাল মোবাইল নম্বর দিন (013-019 দিয়ে শুরু)।" } };
     }
-    const minTaka = source === "mobile" ? Math.min(105, minBkashBdtCfg) : minBkashBdtCfg;
+    const minTaka = source === "mobile" ? Math.min(105, cfg.bkashMinBdt) : cfg.bkashMinBdt;
     const minCoins = Math.round(minTaka * 10000);
     if (coinsToWithdraw < minCoins || coinsToWithdraw > 500000000) {
       return { status: 400, body: { success: false, error: `সর্বনিম্ন উইথড্র ${minTaka} টাকা (${minCoins.toLocaleString()} coins)!` } };
     }
   }
+
+  const userDoc = await getFirestoreDoc(adminToken, `users/${uid}`);
   if (!userDoc || !userDoc.fields) {
     return { status: 404, body: { success: false, error: "User profile not found" } };
   }
@@ -897,17 +935,29 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
     };
   }
 
-  const grossTaka = Number((coinsToWithdraw / 10000).toFixed(2));
-  const grossUsd = Number((coinsToWithdraw / coinsPerUsd).toFixed(2));
-  const feeUsd = isCrypto
-    ? (network === "Polygon" ? polygonFeeUsd : (network === "BEP20" ? bep20FeeUsd : binancePayFeeUsd))
-    : 0;
-  const feeBdt = isCrypto ? Number((feeUsd * usdtRateBdt).toFixed(2)) : bkashFeeBdt;
-  const usdAmount = Number(Math.max(0, grossUsd - feeUsd).toFixed(2));
-  const takaAmount = Number(Math.max(0, grossTaka - feeBdt).toFixed(2));
-  if ((isCrypto && usdAmount <= 0) || (!isCrypto && takaAmount <= 0)) {
-    return { status: 400, body: { success: false, error: "উইথড্র অ্যামাউন্ট ফি-এর চেয়ে বেশি হতে হবে।" } };
+  const takaAmount = Number((coinsToWithdraw / 10000).toFixed(2));
+  const usdAmount = Number((coinsToWithdraw / coinsPerUsd).toFixed(2));
+  let feeAmount = 0;
+  let netUsdAmount = usdAmount;
+  let netTakaAmount = takaAmount;
+
+  if (isCrypto) {
+    feeAmount = network === "Polygon"
+      ? cfg.polygonFeeUsd
+      : (network === "BEP20" ? cfg.bep20FeeUsd : cfg.binancePayFeeUsd);
+    feeAmount = Number(feeAmount.toFixed(2));
+    netUsdAmount = Number((usdAmount - feeAmount).toFixed(2));
+    if (netUsdAmount <= 0) {
+      return { status: 400, body: { success: false, error: `উইথড্র অ্যামাউন্ট নেটওয়ার্ক ফি ($${feeAmount.toFixed(2)}) এর চেয়ে বেশি হতে হবে।` } };
+    }
+  } else {
+    feeAmount = Number(((takaAmount * cfg.bkashFeePercent) / 100).toFixed(2));
+    netTakaAmount = Number((takaAmount - feeAmount).toFixed(2));
+    if (netTakaAmount <= 0) {
+      return { status: 400, body: { success: false, error: `উইথড্র অ্যামাউন্ট ট্রানজেকশন ফি এর চেয়ে বেশি হতে হবে।` } };
+    }
   }
+
   const holderName = String(body.holderName || getFieldString(uFields, "walletHolderName", "") || getFieldString(uFields, "name", "User")).trim();
   const userEmail = getFieldString(uFields, "email", "");
   const deviceId = getFieldString(uFields, "deviceId", "") || String(body.deviceId || "").trim();
@@ -969,12 +1019,13 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
           method: { stringValue: method },
           network: { stringValue: network },
           currency: { stringValue: isCrypto ? method : "BDT" },
-          usdtRateBdt: { doubleValue: usdtRateBdt },
-          grossUsd: { doubleValue: grossUsd },
-          feeUsd: { doubleValue: feeUsd },
-          feeBdt: { doubleValue: feeBdt },
+          usdRateBdt: { doubleValue: cfg.usdtBdtRate },
           usdAmount: { doubleValue: usdAmount },
+          netUsdAmount: { doubleValue: netUsdAmount },
           taka: { doubleValue: takaAmount },
+          netTaka: { doubleValue: netTakaAmount },
+          feeAmount: { doubleValue: feeAmount },
+          feeCurrency: { stringValue: isCrypto ? method : "BDT" },
           coins: { integerValue: String(coinsToWithdraw) },
           phone: { stringValue: phone },
           contactPhone: { stringValue: contactPhone },
@@ -992,18 +1043,25 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
     }
   ]);
 
+  const cryptoFeeNote = feeAmount > 0 ? ` (ফি $${feeAmount.toFixed(2)} বাদে)` : "";
+  const bkashFeeNote = feeAmount > 0 ? ` (ফি ৳${feeAmount} বাদে)` : "";
+
   return {
     status: 200,
     body: {
       success: true,
       withdrawalId: wDocId,
       taka: takaAmount,
+      netTaka: netTakaAmount,
       usdAmount: usdAmount,
+      netUsdAmount: netUsdAmount,
+      feeAmount: feeAmount,
+      usdRateBdt: cfg.usdtBdtRate,
       network: network,
       coinsDeducted: coinsToWithdraw,
       message: isCrypto
-        ? `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে $${usdAmount.toFixed(2)} ${method} (${network}) আপনার অ্যাকাউন্টে (${phone.length > 16 ? phone.slice(0, 6) + "..." + phone.slice(-4) : phone}) পাঠানো হবে।`
-        : `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে ৳${takaAmount} আপনার ${method} একাউন্টে (${phone}) পাঠানো হবে।`
+        ? `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে $${netUsdAmount.toFixed(2)} ${method}${cryptoFeeNote} (${network}) আপনার অ্যাকাউন্টে (${phone.length > 16 ? phone.slice(0, 6) + "..." + phone.slice(-4) : phone}) পাঠানো হবে।`
+        : `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে ৳${netTakaAmount}${bkashFeeNote} আপনার ${method} একাউন্টে (${phone}) পাঠানো হবে।`
     }
   };
 }
