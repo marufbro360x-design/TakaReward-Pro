@@ -817,17 +817,37 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   const coinsToWithdraw = parseInt(body.coins, 10) || 0;
   const source = String(body.source || "web").trim();
 
-  if (!["bKash", "Nagad"].includes(method)) {
-    return { status: 400, body: { success: false, error: "এটি এখন বন্ধ আছে, অনুগ্রহ করে বিকাশ (bKash) ব্যবহার করুন।" } };
-  }
-  if (!/^01[3-9]\d{8}$/.test(phone)) {
-    return { status: 400, body: { success: false, error: "সঠিক ১১ ডিজিটের পার্সোনাল মোবাইল নম্বর দিন (013-019 দিয়ে শুরু)।" } };
+  const isCrypto = method === "USDT" || method === "USDC";
+  const rawNetwork = isCrypto ? String(body.network || "BSC").trim() : "";
+  const network = rawNetwork === "BEP-20 (BSC)" || rawNetwork === "BSC (BEP-20)" ? "BSC" : rawNetwork;
+
+  if (!["bKash", "Nagad", "USDT", "USDC"].includes(method)) {
+    return { status: 400, body: { success: false, error: "এটি এখন বন্ধ আছে, অনুগ্রহ করে bKash, USDT বা USDC ব্যবহার করুন।" } };
   }
 
-  const minCoins = source === "mobile" ? 1050000 : 2000000;
-  const minTaka = source === "mobile" ? 105 : 200;
-  if (coinsToWithdraw < minCoins || coinsToWithdraw > 500000000) {
-    return { status: 400, body: { success: false, error: `সর্বনিম্ন উইথড্র ${minTaka} টাকা (${minCoins.toLocaleString()} coins)!` } };
+  if (isCrypto) {
+    if (!["BSC", "Polygon", "Binance Pay"].includes(network)) {
+      return { status: 400, body: { success: false, error: "শুধুমাত্র BSC (BEP-20), Polygon অথবা Binance Pay সাপোর্টেড।" } };
+    }
+    if (network === "Binance Pay") {
+      if (!/^\d{6,15}$/.test(phone) && !/^\S+@\S+\.\S+$/.test(phone)) {
+        return { status: 400, body: { success: false, error: "সঠিক Binance Pay ID (৬–১৫ ডিজিট) অথবা Binance ইমেইল দিন।" } };
+      }
+    } else if (!/^0x[a-fA-F0-9]{40}$/.test(phone)) {
+      return { status: 400, body: { success: false, error: `সঠিক ${network} ওয়ালেট অ্যাড্রেস দিন (0x দিয়ে শুরু, ৪২ অক্ষরের)।` } };
+    }
+    if (coinsToWithdraw < 2400000 || coinsToWithdraw > 600000000) {
+      return { status: 400, body: { success: false, error: `সর্বনিম্ন ${method} উইথড্র $2.00 (2,400,000 coins)!` } };
+    }
+  } else {
+    if (!/^01[3-9]\d{8}$/.test(phone)) {
+      return { status: 400, body: { success: false, error: "সঠিক ১১ ডিজিটের পার্সোনাল মোবাইল নম্বর দিন (013-019 দিয়ে শুরু)।" } };
+    }
+    const minCoins = source === "mobile" ? 1050000 : 2000000;
+    const minTaka = source === "mobile" ? 105 : 200;
+    if (coinsToWithdraw < minCoins || coinsToWithdraw > 500000000) {
+      return { status: 400, body: { success: false, error: `সর্বনিম্ন উইথড্র ${minTaka} টাকা (${minCoins.toLocaleString()} coins)!` } };
+    }
   }
 
   const userDoc = await getFirestoreDoc(adminToken, `users/${uid}`);
@@ -851,6 +871,8 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   }
 
   const takaAmount = Number((coinsToWithdraw / 10000).toFixed(2));
+  const usdAmount = isCrypto ? Number((coinsToWithdraw / 1200000).toFixed(2)) : 0;
+  const displayMethod = isCrypto ? `${method} (${network})` : method;
   const holderName = String(body.holderName || getFieldString(uFields, "walletHolderName", "") || getFieldString(uFields, "name", "User")).trim();
   const userEmail = getFieldString(uFields, "email", "");
   const deviceId = getFieldString(uFields, "deviceId", "") || String(body.deviceId || "").trim();
@@ -909,7 +931,12 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
           userId: { stringValue: uid },
           userName: { stringValue: holderName },
           email: { stringValue: userEmail },
-          method: { stringValue: method },
+          method: { stringValue: displayMethod },
+          ...(isCrypto ? {
+            cryptoCoin: { stringValue: method },
+            cryptoNetwork: { stringValue: network },
+            usdAmount: { doubleValue: usdAmount }
+          } : {}),
           taka: { doubleValue: takaAmount },
           coins: { integerValue: String(coinsToWithdraw) },
           phone: { stringValue: phone },
@@ -934,8 +961,11 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
       success: true,
       withdrawalId: wDocId,
       taka: takaAmount,
+      ...(isCrypto ? { usdAmount, cryptoCoin: method, cryptoNetwork: network } : {}),
       coinsDeducted: coinsToWithdraw,
-      message: `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে ৳${takaAmount} আপনার ${method} একাউন্টে (${phone}) পাঠানো হবে।`
+      message: isCrypto
+        ? `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে $${usdAmount.toFixed(2)} ${method} (${network}) আপনার ওয়ালেটে (${phone}) পাঠানো হবে।`
+        : `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে ৳${takaAmount} আপনার ${method} একাউন্টে (${phone}) পাঠানো হবে।`
     }
   };
 }
