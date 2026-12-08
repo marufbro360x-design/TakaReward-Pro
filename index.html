@@ -10693,31 +10693,41 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           const subId = docItem.id;
           adminSubmissionsMap[subId] = sub;
 
+          const escSubName = escapeHtmlSafe(sub.userName || 'User');
+          const escSubUid = escapeHtmlSafe(sub.userId || '');
+          const escSubEmail = escapeHtmlSafe(sub.userEmail || 'N/A');
+          const escSubTitle = escapeHtmlSafe(sub.taskTitle || 'Task');
+          const escSubTime = escapeHtmlSafe(sub.submittedTime || 'N/A');
+          const escSubIp = escapeHtmlSafe(sub.userIP || 'N/A');
+          const escSubNotes = escapeHtmlSafe(sub.proofNotes || '');
+          const escSubId = escapeHtmlSafe(subId);
+          const safeRewardCoins = Number(sub.rewardCoins) || 0;
+
           box.innerHTML += `
             <div class="bg-white border border-slate-200 p-4 rounded-3xl space-y-3 shadow-xs">
               <div class="flex justify-between items-start gap-2">
                 <div class="min-w-0">
                   <div class="flex items-center gap-2 flex-wrap">
-                    <strong class="text-slate-900 text-xs font-black">${sub.userName}</strong>
+                    <strong class="text-slate-900 text-xs font-black">${escSubName}</strong>
                     <span class="text-[10px] bg-sky-50 border border-sky-200 text-sky-800 font-bold px-2 py-0.5 rounded-lg font-mono select-all">
-                      UID: ${sub.userId || 'N/A'}
+                      UID: ${escSubUid || 'N/A'}
                     </span>
-                    <button type="button" onclick="navigator.clipboard.writeText('${sub.userId || ''}').then(() => alert('UID কপি হয়েছে: ${sub.userId}'))" class="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-2 py-0.5 rounded-md cursor-pointer transition">
+                    <button type="button" data-copy="${escSubUid}" onclick="navigator.clipboard.writeText(this.dataset.copy).then(() => alert('UID কপি হয়েছে: ' + this.dataset.copy))" class="text-[10px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-2 py-0.5 rounded-md cursor-pointer transition">
                       📋 কপি
                     </button>
                   </div>
-                  <span class="text-emerald-700 font-black text-xs block mt-1">${sub.taskTitle} (রিওয়ার্ড: ৳${sub.rewardTaka})</span>
+                  <span class="text-emerald-700 font-black text-xs block mt-1">${escSubTitle} (রিওয়ার্ড: ৳${Number(sub.rewardTaka) || 0})</span>
                   <div class="text-[11px] text-slate-500 flex flex-wrap gap-x-3 gap-y-1 mt-1 font-medium">
-                    <span>📧 <strong>ইমেইল:</strong> ${sub.userEmail || 'N/A'}</span>
-                    <span>📅 <strong>সময়:</strong> ${sub.submittedTime || 'N/A'}</span>
-                    <span>🌐 <strong>IP:</strong> <code class="text-slate-800 bg-slate-100 px-1.5 py-0.2 rounded border font-mono font-bold">${sub.userIP || 'N/A'}</code></span>
+                    <span>📧 <strong>ইমেইল:</strong> ${escSubEmail}</span>
+                    <span>📅 <strong>সময়:</strong> ${escSubTime}</span>
+                    <span>🌐 <strong>IP:</strong> <code class="text-slate-800 bg-slate-100 px-1.5 py-0.2 rounded border font-mono font-bold">${escSubIp}</code></span>
                   </div>
                 </div>
                 <span class="bg-amber-100 text-amber-800 text-[10px] px-2.5 py-1 rounded-full font-black shrink-0">পেন্ডিং</span>
               </div>
 
               <div class="text-xs bg-slate-50 p-2.5 rounded-2xl border text-slate-800 break-all">
-                <strong class="text-slate-900">প্রুফ নোট:</strong> ${sub.proofNotes}
+                <strong class="text-slate-900">প্রুফ নোট:</strong> ${escSubNotes}
               </div>
 
               ${sub.proofImage ? `
@@ -10725,20 +10735,20 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span class="text-xs text-emerald-800 font-bold flex items-center gap-1.5">
                     <span>🖼️</span> স্ক্রিনশট অ্যাটাচ করা আছে
                   </span>
-                  <button type="button" onclick="previewAdminImage('${docItem.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] px-3 py-1.5 rounded-xl shadow-xs transition cursor-pointer">
+                  <button type="button" data-docid="${escapeHtmlSafe(docItem.id)}" onclick="previewAdminImage(this.dataset.docid)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] px-3 py-1.5 rounded-xl shadow-xs transition cursor-pointer">
                     🔍 বড় করে দেখুন
                   </button>
                 </div>
               ` : ''}
 
               <div class="flex gap-2 pt-2 border-t border-slate-100">
-                <button type="button" onclick="approveSubmission('${subId}', '${sub.userId}', ${sub.rewardCoins})" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2.5 rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1">
+                <button type="button" data-subid="${escSubId}" data-uid="${escSubUid}" data-coins="${safeRewardCoins}" onclick="approveSubmission(this.dataset.subid, this.dataset.uid, Number(this.dataset.coins))" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2.5 rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1">
                   <span>✓</span> Approve
                 </button>
-                <button type="button" onclick="rejectSubmission('${subId}')" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-black text-xs py-2.5 rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1">
+                <button type="button" data-subid="${escSubId}" onclick="rejectSubmission(this.dataset.subid)" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-black text-xs py-2.5 rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1">
                   <span>✕</span> Reject
                 </button>
-                <button type="button" onclick="inspectUserHistory('${sub.userId}', '${sub.userName}', '${sub.userEmail || ''}', '')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-extrabold text-xs px-3 py-2.5 rounded-xl transition cursor-pointer">
+                <button type="button" data-uid="${escSubUid}" data-name="${escSubName}" data-email="${escapeHtmlSafe(sub.userEmail || '')}" onclick="inspectUserHistory(this.dataset.uid, this.dataset.name, this.dataset.email, '')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-extrabold text-xs px-3 py-2.5 rounded-xl transition cursor-pointer">
                   🔍 অডিট
                 </button>
               </div>
@@ -10832,9 +10842,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           ` : '';
 
-          const ipDisplay = w.userIP || matchedUser?.lastIP || 'N/A';
-          const devDisplay = (w.deviceId || matchedUser?.deviceId || 'N/A').slice(0, 14);
-          const safeUserName = String(w.userName || 'User').replace(/'/g, "");
+          const ipDisplay = escapeHtmlSafe(w.userIP || matchedUser?.lastIP || 'N/A');
+          const devDisplay = escapeHtmlSafe((w.deviceId || matchedUser?.deviceId || 'N/A').slice(0, 14));
+          const escWName = escapeHtmlSafe(w.userName || 'User');
+          const escWPhone = escapeHtmlSafe(w.phone || '');
+          const escWEmail = escapeHtmlSafe(w.email || '');
+          const escWUid = escapeHtmlSafe(w.userId || '');
+          const escWId = escapeHtmlSafe(wId);
+          const copyLabelText = isCryptoWd ? 'ওয়ালেট অ্যাড্রেস' : 'নম্বর';
           const isBanned = Boolean(matchedUser?.isBlocked || matchedUser?.isSuspended);
 
           box.innerHTML += `
@@ -10845,14 +10860,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   ${adminLogoHtml}
                   <div class="min-w-0">
                     <div class="flex items-center gap-1.5 flex-wrap">
-                      <strong class="text-slate-900 text-xs font-black truncate">${w.userName}</strong>
+                      <strong class="text-slate-900 text-xs font-black truncate">${escWName}</strong>
                       ${adminNetBadge}
                       ${isBanned ? '<span class="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full">🚫 BANNED</span>' : ''}
                     </div>
                     <div class="text-emerald-700 font-black text-sm mt-0.5">${adminAmtText}</div>
                     <div class="flex items-center gap-1.5 mt-0.5 flex-wrap">
-                      <span class="text-[11px] font-mono text-slate-700 font-bold break-all">${isCryptoWd ? 'অ্যাড্রেস' : 'নম্বর'}: ${w.phone}</span>
-                      <button type="button" onclick="navigator.clipboard.writeText('${w.phone}').then(() => alert('${isCryptoWd ? 'ওয়ালেট অ্যাড্রেস' : 'নম্বর'} কপি হয়েছে: ${w.phone}'))" class="text-[9px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-1.5 py-0.5 rounded cursor-pointer">
+                      <span class="text-[11px] font-mono text-slate-700 font-bold break-all">${isCryptoWd ? 'অ্যাড্রেস' : 'নম্বর'}: ${escWPhone}</span>
+                      <button type="button" data-copy="${escWPhone}" data-label="${copyLabelText}" onclick="navigator.clipboard.writeText(this.dataset.copy).then(() => alert(this.dataset.label + ' কপি হয়েছে: ' + this.dataset.copy))" class="text-[9px] bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-1.5 py-0.5 rounded cursor-pointer">
                         📋 কপি
                       </button>
                     </div>
@@ -10863,19 +10878,19 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
                 <div class="flex flex-col gap-1.5 shrink-0">
-                  <button onclick="inspectUserHistory('${w.userId}', '${safeUserName}', '${w.email || ''}', '${w.phone}')" class="bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold px-3 py-1.5 rounded-xl text-xs flex items-center justify-center gap-1 shadow-xs transition cursor-pointer">
+                  <button type="button" data-uid="${escWUid}" data-name="${escWName}" data-email="${escWEmail}" data-phone="${escWPhone}" onclick="inspectUserHistory(this.dataset.uid, this.dataset.name, this.dataset.email, this.dataset.phone)" class="bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold px-3 py-1.5 rounded-xl text-xs flex items-center justify-center gap-1 shadow-xs transition cursor-pointer">
                     🔍 অডিট
                   </button>
-                  <button onclick="adminToggleUserBlock('${w.userId}', '${safeUserName}', ${isBanned})" class="${isBanned ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'} border font-bold px-3 py-1 rounded-xl text-[10px] cursor-pointer transition">
+                  <button type="button" data-uid="${escWUid}" data-name="${escWName}" data-banned="${isBanned ? '1' : '0'}" onclick="adminToggleUserBlock(this.dataset.uid, this.dataset.name, this.dataset.banned === '1')" class="${isBanned ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'} border font-bold px-3 py-1 rounded-xl text-[10px] cursor-pointer transition">
                     ${isBanned ? '✓ আনব্যান' : '🚫 ব্যান'}
                   </button>
                 </div>
               </div>
               <div class="flex gap-2 pt-2 border-t border-slate-100">
-                <button onclick="adminMarkPaid('${wId}', '${w.userId}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+                <button type="button" data-wid="${escWId}" data-uid="${escWUid}" onclick="adminMarkPaid(this.dataset.wid, this.dataset.uid)" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2.5 rounded-xl shadow-xs transition cursor-pointer">
                   পেমেন্ট সম্পন্ন ✓
                 </button>
-                <button onclick="adminRejectWithdraw('${wId}', '${w.userId}', ${refundCoins})" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-black text-xs py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+                <button type="button" data-wid="${escWId}" data-uid="${escWUid}" data-refund="${Number(refundCoins) || 0}" onclick="adminRejectWithdraw(this.dataset.wid, this.dataset.uid, Number(this.dataset.refund))" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-black text-xs py-2.5 rounded-xl shadow-xs transition cursor-pointer">
                   ✕ বাতিল ও রিফান্ড
                 </button>
               </div>
@@ -11218,28 +11233,32 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const coins = u.coins || 0;
         const taka = (coins / 10000).toFixed(1);
         const isBanned = Boolean(u.isBlocked || u.isSuspended);
-        const safeName = String(u.name || 'User').replace(/'/g, "");
+        const escUName = escapeHtmlSafe(u.name || 'User');
+        const escUEmail = escapeHtmlSafe(u.email || 'No email');
+        const escUEmailRaw = escapeHtmlSafe(u.email || '');
+        const escUId = escapeHtmlSafe(u.id || '');
+        const escAvatar = escapeHtmlSafe(avatar);
 
         return `
           <tr class="hover:bg-slate-50/80 transition ${isBanned ? 'bg-red-50/40' : ''}">
             <td class="p-3">
               <div class="flex items-center gap-2.5">
-                <img src="${avatar}" class="w-8 h-8 rounded-full border border-slate-200 object-cover shrink-0" />
+                <img src="${escAvatar}" class="w-8 h-8 rounded-full border border-slate-200 object-cover shrink-0" />
                 <div class="truncate max-w-[160px]">
                   <div class="flex items-center gap-1 flex-wrap">
-                    <strong class="text-slate-900 text-xs truncate">${u.name || 'User'}</strong>
+                    <strong class="text-slate-900 text-xs truncate">${escUName}</strong>
                     ${isBanned ? '<span class="bg-red-600 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">🚫 BAN</span>' : ''}
                     ${u.vpnDetected ? '<span class="bg-amber-500 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">🛡️ VPN</span>' : ''}
                     ${u.multiAccountFlag ? '<span class="bg-rose-500 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">👥 MULTI</span>' : ''}
                   </div>
-                  <span class="text-[10px] text-slate-400 truncate block">${u.email || 'No email'}</span>
+                  <span class="text-[10px] text-slate-400 truncate block">${escUEmail}</span>
                 </div>
               </div>
             </td>
             <td class="p-3 font-mono text-[10px] text-slate-600">
               <div class="flex items-center gap-1">
-                <span class="truncate max-w-[80px]">${u.id}</span>
-                <button type="button" onclick="navigator.clipboard.writeText('${u.id}').then(() => alert('UID কপি হয়েছে'))" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-1 py-0.5 rounded text-[9px] font-bold cursor-pointer">কপি</button>
+                <span class="truncate max-w-[80px]">${escUId}</span>
+                <button type="button" data-copy="${escUId}" onclick="navigator.clipboard.writeText(this.dataset.copy).then(() => alert('UID কপি হয়েছে'))" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-1 py-0.5 rounded text-[9px] font-bold cursor-pointer">কপি</button>
               </div>
             </td>
             <td class="p-3 font-black text-amber-600 text-xs">🪙 ${coins.toLocaleString()}</td>
@@ -11248,13 +11267,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             <td class="p-3 text-slate-700 font-bold">${u.completedApprovedTasks || 0}টি</td>
             <td class="p-3 text-right">
               <div class="flex items-center justify-end gap-1.5">
-                <button onclick="adminAdjustUserCoins('${u.id}', '${safeName}', ${coins})" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer">
+                <button type="button" data-uid="${escUId}" data-name="${escUName}" data-coins="${Number(coins) || 0}" onclick="adminAdjustUserCoins(this.dataset.uid, this.dataset.name, Number(this.dataset.coins))" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer">
                   💰 কয়েন
                 </button>
-                <button onclick="adminToggleUserBlock('${u.id}', '${safeName}', ${isBanned})" class="${isBanned ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-red-50 hover:bg-red-100 text-red-700 border-red-200'} border px-2 py-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer">
+                <button type="button" data-uid="${escUId}" data-name="${escUName}" data-banned="${isBanned ? '1' : '0'}" onclick="adminToggleUserBlock(this.dataset.uid, this.dataset.name, this.dataset.banned === '1')" class="${isBanned ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-red-50 hover:bg-red-100 text-red-700 border-red-200'} border px-2 py-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer">
                   ${isBanned ? '✓ আনব্যান' : '🚫 ব্যান'}
                 </button>
-                <button onclick="inspectUserHistory('${u.id}', '${safeName}', '${u.email || ''}', '')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2 py-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer">
+                <button type="button" data-uid="${escUId}" data-name="${escUName}" data-email="${escUEmailRaw}" onclick="inspectUserHistory(this.dataset.uid, this.dataset.name, this.dataset.email, '')" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-2 py-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer">
                   🔍 অডিট
                 </button>
               </div>
@@ -12468,6 +12487,8 @@ TxID: ${txid}`);
         console.warn("Withdraw settings init notice:", e);
       }
     };
+    // Auto-start live withdraw_settings listener for ALL users immediately on page load
+    window.loadWithdrawSettings();
 
     window.saveAdminWithdrawSettings = async function() {
       if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) {
@@ -12512,9 +12533,6 @@ TxID: ${txid}`);
         if (btn) { btn.disabled = false; btn.innerText = 'সেটিংস সেভ করুন'; }
       }
     };
-
-    // Auto-start live withdraw_settings/config listener for all users immediately on load
-    window.loadWithdrawSettings();
 
     window.executeAdminDirectTransfer = async function() {
       if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) {
