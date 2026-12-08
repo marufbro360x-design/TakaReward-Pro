@@ -2889,7 +2889,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </div>
                     <p class="text-[10px]">
                       • <strong>অফারওয়াল ও ভেরিফায়েড টাস্ক আর্নিং:</strong> ট্রান্সফার ও উইথড্র দুটোই করা যায়।<br/>
-                      • <strong>সাইন-আপ বোনাস (৳৩) ও রেফারেল কমিশন:</strong> শুধুমাত্র ক্যাশআউট করা যায়, ট্রান্সফার করা যায় না।<br/>
+                      • <strong>সাইন-আপ বোনাস (৳৩) ও রেফারেল বোনাস:</strong> শুধুমাত্র ক্যাশআউট করা যায়, ট্রান্সফার করা যায় না।<br/>
                       • <strong>প্রাপ্ত P2P ব্যালেন্স:</strong> একবার রিসিভ করলে সরাসরি বিকাশ/নগদে ক্যাশআউট করা যাবে, কিন্তু পুনরায় অন্যকে ট্রান্সফার করা যাবে না।
                     </p>
                   </div>
@@ -3216,71 +3216,47 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </div>
 
-    <!-- ================= 4. USER PROFILE & VIP EDIT MODAL (Feature 5) ================= -->
+    <!-- ================= 4. CLEAN AVATAR & PHOTO UPLOAD MODAL ================= -->
     <div id="profile-edit-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-xs">
-      <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-3.5 shadow-2xl text-slate-900 max-h-[90vh] flex flex-col justify-between">
-        <div class="flex items-center justify-between border-b pb-2">
+      <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl text-slate-900">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
           <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
-            <span>👤</span> প্রোফাইল ও ভিআইপি লেভেল
+            <span>📷</span> প্রোফাইল ছবি পরিবর্তন
           </h3>
-          <button onclick="closeProfileEditModal()" class="text-slate-400 hover:text-slate-800 text-lg font-bold cursor-pointer">✕</button>
+          <button type="button" onclick="closeProfileEditModal()" class="text-slate-400 hover:text-slate-800 text-lg font-bold cursor-pointer">✕</button>
         </div>
 
-        <div class="flex-1 overflow-y-auto space-y-3.5 text-xs hide-scrollbar pr-1">
-          <!-- Active Preview & VIP Status (Feature 5) -->
-          <div class="flex flex-col items-center gap-2 py-1 bg-slate-50 p-3 rounded-2xl border">
-            <img id="edit-avatar-preview" src="" class="w-20 h-20 rounded-full border-4 border-emerald-400 object-cover shadow-md"  loading="lazy" decoding="async" />
-            <div id="profile-vip-tier-badge" class="bg-amber-100 border border-amber-300 text-amber-900 text-xs font-black px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1 shadow-xs">
-              <span>🥉</span> BRONZE EARNER
-            </div>
-            <p id="vip-progress-text" class="text-[10px] text-slate-500 font-medium">সিলভার লেভেলে যেতে আর ৫টি কাজ সম্পন্ন করুন</p>
+        <div class="space-y-4 text-xs">
+          <!-- Live Avatar Preview -->
+          <div class="flex justify-center py-1">
+            <img id="edit-avatar-preview" src="" class="w-20 h-20 rounded-full border-4 border-[#f97316] object-cover shadow-md bg-slate-100" loading="lazy" decoding="async" alt="Avatar Preview" />
           </div>
 
-          <!-- Name Input -->
-          <div class="space-y-1">
-            <label class="font-bold text-slate-700 block">আপনার নাম (Display Name):</label>
-            <input id="edit-profile-name" type="text" placeholder="আপনার নাম লিখুন..." class="w-full bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-xs font-bold outline-none focus:border-emerald-500" />
-          </div>
-
-          <!-- App Download Section in Profile (Circular Logo) -->
-          <div class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 p-3 rounded-2xl flex items-center justify-between shadow-xs">
-            <div class="flex items-center gap-2.5">
-              <img src="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg" alt="App Logo" class="w-10 h-10 rounded-full border-2 border-emerald-400 object-cover shadow-xs shrink-0"  loading="lazy" decoding="async" />
-              <div>
-                <strong class="text-xs text-slate-900 block leading-tight">TakaReward Pro App</strong>
-                <span class="text-[10px] text-emerald-700 font-bold">অফিসিয়াল অ্যান্ড্রয়েড অ্যাপ</span>
-              </div>
-            </div>
-            <button type="button" onclick="installAppDirect()" class="emerald-primary text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-xs hover:scale-105 active:scale-95 transition cursor-pointer shrink-0">
-              📲 ডাউনলোড
-            </button>
-          </div>
-
-          <!-- Preset 3D Avatars -->
+          <!-- Preset Avatars -->
           <div class="space-y-1.5">
-            <label class="font-bold text-slate-700 block">পছন্দের ৩ডি অবতার সিলেক্ট করুন:</label>
+            <label class="font-bold text-slate-700 block">পছন্দের অবতার সিলেক্ট করুন:</label>
             <div class="grid grid-cols-6 gap-2 pt-1">
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/bottts/svg?seed=Lucky1')" src="https://api.dicebear.com/7.x/bottts/svg?seed=Lucky1" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-emerald-500 p-0.5 bg-slate-50"  loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=TigerBoss')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=TigerBoss" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-emerald-500 p-0.5 bg-slate-50"  loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=RubyQueen')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=RubyQueen" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-emerald-500 p-0.5 bg-slate-50"  loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=CyberHero')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=CyberHero" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-emerald-500 p-0.5 bg-slate-50"  loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=SmartPro')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SmartPro" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-emerald-500 p-0.5 bg-slate-50"  loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/bottts/svg?seed=GoldBot')" src="https://api.dicebear.com/7.x/bottts/svg?seed=GoldBot" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-emerald-500 p-0.5 bg-slate-50"  loading="lazy" decoding="async" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/bottts/svg?seed=Lucky1')" src="https://api.dicebear.com/7.x/bottts/svg?seed=Lucky1" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 1" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=TigerBoss')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=TigerBoss" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 2" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=RubyQueen')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=RubyQueen" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 3" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=CyberHero')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=CyberHero" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 4" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=SmartPro')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SmartPro" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 5" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/bottts/svg?seed=GoldBot')" src="https://api.dicebear.com/7.x/bottts/svg?seed=GoldBot" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 6" />
             </div>
           </div>
 
           <!-- Custom Photo Upload -->
-          <div class="space-y-1 pt-1 border-t">
+          <div class="space-y-1.5 pt-2 border-t border-slate-100">
             <label class="font-bold text-slate-700 block">অথবা নিজের ছবি আপলোড করুন:</label>
-            <input id="edit-custom-file" type="file" accept="image/*" class="w-full border rounded-xl p-2 text-xs file:mr-2 file:py-1 file:px-2 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700" />
+            <input id="edit-custom-file" type="file" accept="image/*" class="w-full border border-slate-200 rounded-xl p-2 text-xs file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-50 file:text-[#f97316] hover:file:bg-orange-100 cursor-pointer" />
           </div>
         </div>
 
-        <div class="pt-2 flex gap-2">
-          <button onclick="saveUserProfile()" id="btn-save-profile" class="flex-1 emerald-primary text-white font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow cursor-pointer">
+        <div class="pt-1 flex gap-2">
+          <button type="button" onclick="saveUserProfile()" id="btn-save-profile" class="flex-1 bg-[#f97316] hover:bg-orange-600 text-white font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-xs transition cursor-pointer">
             সংরক্ষণ করুন (Save)
           </button>
-          <button onclick="closeProfileEditModal()" class="bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer">
+          <button type="button" onclick="closeProfileEditModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs transition cursor-pointer">
             বাতিল
           </button>
         </div>
@@ -8513,60 +8489,68 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       closeNotificationModal();
     };
 
-    // User Profile Customization
+    // User Avatar & Profile Picture Customization
     window.openProfileEditModal = function() {
       if (!userData) return;
-      document.getElementById('edit-profile-name').value = userData.name || "";
       selectedAvatarUrl = userData.photoURL || document.getElementById('desk-user-avatar')?.src || '';
-      document.getElementById('edit-avatar-preview').src = selectedAvatarUrl;
-      document.getElementById('edit-custom-file').value = "";
-      document.getElementById('profile-edit-modal').classList.remove('hidden');
+      const previewEl = document.getElementById('edit-avatar-preview');
+      if (previewEl) previewEl.src = selectedAvatarUrl;
+      const fileEl = document.getElementById('edit-custom-file');
+      if (fileEl) fileEl.value = "";
+      document.getElementById('profile-edit-modal')?.classList.remove('hidden');
     };
 
     window.closeProfileEditModal = function() {
-      document.getElementById('profile-edit-modal').classList.add('hidden');
+      document.getElementById('profile-edit-modal')?.classList.add('hidden');
     };
 
     window.selectPresetAvatar = function(url) {
       selectedAvatarUrl = url;
-      document.getElementById('edit-avatar-preview').src = url;
+      const previewEl = document.getElementById('edit-avatar-preview');
+      if (previewEl) previewEl.src = url;
     };
 
     document.getElementById('edit-custom-file')?.addEventListener('change', async function(e) {
       if (e.target.files && e.target.files[0]) {
         const compressed = await compressImageFile(e.target.files[0], 300, 0.8);
         selectedAvatarUrl = compressed;
-        document.getElementById('edit-avatar-preview').src = compressed;
+        const previewEl = document.getElementById('edit-avatar-preview');
+        if (previewEl) previewEl.src = compressed;
       }
     });
 
     window.saveUserProfile = async function() {
       if (!currentUser) return;
-      const newName = document.getElementById('edit-profile-name').value.trim();
-      if (!newName) {
-        alert("দয়া করে আপনার নাম লিখুন!");
+      const nextPhoto = selectedAvatarUrl || userData?.photoURL;
+      if (!nextPhoto) {
+        alert("দয়া করে একটি অবতার বা ছবি সিলেক্ট করুন!");
         return;
       }
 
       const saveBtn = document.getElementById('btn-save-profile');
-      saveBtn.innerText = 'সংরক্ষণ হচ্ছে...';
-      saveBtn.disabled = true;
+      if (saveBtn) {
+        saveBtn.innerText = 'সংরক্ষণ হচ্ছে...';
+        saveBtn.disabled = true;
+      }
 
       try {
         await updateDoc(doc(db, "users", currentUser.uid), {
-          name: newName,
-          photoURL: selectedAvatarUrl || userData.photoURL
+          photoURL: nextPhoto
         });
-        saveBtn.innerText = 'সংরক্ষণ করুন (Save)';
-        saveBtn.disabled = false;
+        if (saveBtn) {
+          saveBtn.innerText = 'সংরক্ষণ করুন (Save)';
+          saveBtn.disabled = false;
+        }
         closeProfileEditModal();
         playCoinChime();
         triggerConfettiBlast();
-        alert("প্রোফাইল সফলভাবে আপডেট করা হয়েছে!");
+        alert("প্রোফাইল ছবি সফলভাবে আপডেট করা হয়েছে!");
       } catch (err) {
-        alert("প্রোফাইল আপডেট করতে সমস্যা: " + err.message);
-        saveBtn.innerText = 'সংরক্ষণ করুন (Save)';
-        saveBtn.disabled = false;
+        alert("প্রোফাইল ছবি আপডেট করতে সমস্যা: " + err.message);
+        if (saveBtn) {
+          saveBtn.innerText = 'সংরক্ষণ করুন (Save)';
+          saveBtn.disabled = false;
+        }
       }
     };
 
@@ -9912,7 +9896,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           paidAt: serverTimestamp()
         });
 
-        // First-withdrawal ৳10 referral bonus disabled (10% lifetime commission active)
+        // First-withdrawal ৳10 referral bonus disabled (10% lifetime referral commission remains active)
 
         // Notify User
         try {
