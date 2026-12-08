@@ -1272,7 +1272,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           <!-- User Profile Avatar + RewardJoy Dropdown Menu (Exact Match to frame_106.jpg) -->
           <div class="relative" id="desk-user-menu-wrap">
             <div onclick="toggleDeskUserDropdown(event)" class="flex items-center gap-2 p-0.5 sm:px-2.5 sm:py-1.5 rounded-full sm:rounded-2xl cursor-pointer bg-[var(--surface-2)] border border-[var(--border)] hover:border-brand-500/40 transition">
-              <img id="desk-user-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=User" class="w-8 h-8 sm:w-8 sm:h-8 rounded-full border border-orange-400 object-cover" alt="User"  loading="lazy" decoding="async" />
+              <img id="desk-user-avatar" src="/assets/avatars/avatar-1.webp" class="w-8 h-8 sm:w-8 sm:h-8 rounded-full border border-orange-400 object-cover" alt="User"  loading="lazy" decoding="async" />
               <div class="text-left hidden lg:block">
                 <div id="desk-user-name" class="font-bold text-xs truncate max-w-[100px]">User</div>
                 <div id="desk-user-level" class="text-[10px] font-bold text-brand-500">Lv. 0</div>
@@ -1282,7 +1282,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             <!-- Dropdown Card (frame_106.jpg Exact Replica) -->
             <div id="desk-user-dropdown" class="hidden absolute right-0 mt-3 w-64 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl shadow-2xl p-5 z-50 text-slate-800 dark:text-slate-100">
               <div class="flex flex-col items-center pb-4 border-b border-slate-100 dark:border-slate-800">
-                <img id="desk-dropdown-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=User" class="w-16 h-16 rounded-full object-cover shadow-sm border border-slate-200" alt="User"  loading="lazy" decoding="async" />
+                <img id="desk-dropdown-avatar" src="/assets/avatars/avatar-1.webp" class="w-16 h-16 rounded-full object-cover shadow-sm border border-slate-200" alt="User"  loading="lazy" decoding="async" />
                 <div id="desk-dropdown-name" class="font-bold text-sm text-slate-800 dark:text-white mt-2.5 truncate max-w-[200px]">User</div>
               </div>
 
@@ -2366,7 +2366,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6 w-full">
                 <div class="flex items-center gap-3.5 sm:gap-6 w-full md:w-auto min-w-0">
                   <div class="relative shrink-0">
-                    <img id="desk-profile-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=User" class="w-20 h-20 sm:w-28 sm:h-28 rounded-full border-2 border-slate-100 dark:border-slate-700 object-cover bg-slate-900 shadow-sm" alt="Avatar"  loading="lazy" decoding="async" />
+                    <img id="desk-profile-avatar" src="/assets/avatars/avatar-1.webp" class="w-20 h-20 sm:w-28 sm:h-28 rounded-full border-2 border-slate-100 dark:border-slate-700 object-cover bg-slate-900 shadow-sm" alt="Avatar"  loading="lazy" decoding="async" />
                     <button type="button" onclick="openProfileEditModal()" class="absolute bottom-0 right-0 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-slate-200/90 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center justify-center shadow-sm hover:bg-orange-500 hover:text-white transition cursor-pointer" title="Change Avatar & Name">
                       <i data-lucide="camera" class="w-4 h-4"></i>
                     </button>
@@ -2810,7 +2810,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <!-- Verified Receiver Card (Dynamic) -->
                     <div id="p2p-verified-receiver-card" class="hidden bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-2xs animate-[viewEnter_0.2s_ease-out]">
                       <div class="flex items-center gap-2.5 min-w-0">
-                        <img id="p2p-receiver-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Receiver" class="w-10 h-10 rounded-full border border-emerald-400 object-cover shrink-0 bg-white" alt="Receiver"  loading="lazy" decoding="async" />
+                        <img id="p2p-receiver-avatar" src="/assets/avatars/avatar-1.webp" class="w-10 h-10 rounded-full border border-emerald-400 object-cover shrink-0 bg-white" alt="Receiver"  loading="lazy" decoding="async" />
                         <div class="min-w-0 truncate">
                           <strong id="p2p-receiver-name" class="text-xs font-black text-slate-900 dark:text-white block truncate">Receiver Name</strong>
                           <span id="p2p-receiver-uid-display" class="text-[10px] text-emerald-700 dark:text-emerald-400 font-mono block truncate">UID: ---</span>
@@ -4493,6 +4493,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     const provider = new GoogleAuthProvider();
 
     const MASTER_ADMIN_EMAIL = "marufbro360x@gmail.com";
+    window.getCustomDefaultAvatar = function(seed) {
+      const s = String(seed || Math.random());
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+      const idx = (Math.abs(h) % 8) + 1;
+      return `/assets/avatars/avatar-${idx}.webp`;
+    };
 
     const BKASH_LOGO = "https://i.ibb.co.com/21JhfMRj/BKash-Icon-Logo-wine.jpg";
     const NAGAD_LOGO = "https://i.ibb.co.com/27TBZKn1/Whats-App-Image-2026-09-08-at-7-23-31-AM.jpg";
@@ -4903,7 +4910,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               action: "register_user",
               name: user.displayName || "User",
               email: user.email || "",
-              photoURL: user.photoURL || "",
+              photoURL: user.photoURL || (window.getCustomDefaultAvatar ? window.getCustomDefaultAvatar(user.uid) : '/assets/avatars/avatar-1.webp'),
               deviceId: getDeviceId(),
               hardwareFingerprint: hwFp,
               inviteCode: pendingCode
@@ -8245,7 +8252,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       if (dTaka) dTaka.innerText = taka;
       if (typeof window.syncCurrencyMenuUI === 'function') window.syncCurrencyMenuUI();
-      const effectivePhoto = uData?.photoURL || user?.photoURL || '';
+      if (!window.getCustomDefaultAvatar) {
+        window.getCustomDefaultAvatar = function(seed) {
+          const s = String(seed || Math.random());
+          let h = 0;
+          for (let i = 0; i < s.length; i++) h = ((h << 5) - h + s.charCodeAt(i)) | 0;
+          const idx = (Math.abs(h) % 8) + 1;
+          return `/assets/avatars/avatar-${idx}.webp`;
+        };
+      }
+      const effectivePhoto = uData?.photoURL || user?.photoURL || window.getCustomDefaultAvatar(user?.uid);
       if (dAvatar && effectivePhoto) dAvatar.src = effectivePhoto;
       if (dName) dName.innerText = (uData?.name || user.displayName || 'User');
 
@@ -8366,7 +8382,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         onSnapshot(doc(db, "users", user.uid), (s) => {
           if (s.exists()) {
             userData = s.data();
-            const avatarImg = userData.photoURL || "https://api.dicebear.com/7.x/avataaars/svg?seed=" + user.uid;
+            const avatarImg = userData.photoURL || user.photoURL || window.getCustomDefaultAvatar(user.uid);
             const avatarEl = document.getElementById('user-avatar');
             if (avatarEl) avatarEl.src = avatarImg;
 
@@ -11203,7 +11219,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
 
       tbody.innerHTML = usersList.map(u => {
-        const avatar = u.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${u.id}`;
+        const avatar = u.photoURL || window.getCustomDefaultAvatar(u.id);
         const coins = u.coins || 0;
         const taka = (coins / 10000).toFixed(1);
         const isBanned = Boolean(u.isBlocked || u.isSuspended);
@@ -11653,7 +11669,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
         listContainer.innerHTML = referrals.map((r) => {
           const name = r.name || 'ইউজার';
-          const avatar = r.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${r.id}`;
+          const avatar = r.photoURL || window.getCustomDefaultAvatar(r.id);
           let dateStr = 'সম্প্রতি';
           if (r.createdAt && r.createdAt.seconds) {
             const d = new Date(r.createdAt.seconds * 1000);
@@ -11879,7 +11895,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           uid: rUid,
           name: receiver.name || "User",
           email: receiver.email || "",
-          photoURL: receiver.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${rUid}`
+          photoURL: receiver.photoURL || window.getCustomDefaultAvatar(rUid)
         };
 
         if (nameEl) nameEl.innerText = window.p2pVerifiedReceiver.name;
