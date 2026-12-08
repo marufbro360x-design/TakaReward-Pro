@@ -8245,7 +8245,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       if (dTaka) dTaka.innerText = taka;
       if (typeof window.syncCurrencyMenuUI === 'function') window.syncCurrencyMenuUI();
-      if (dAvatar && user.photoURL) dAvatar.src = user.photoURL;
+      const effectivePhoto = uData?.photoURL || user?.photoURL || '';
+      if (dAvatar && effectivePhoto) dAvatar.src = effectivePhoto;
       if (dName) dName.innerText = (uData?.name || user.displayName || 'User');
 
       // Dashboard Tab Sync
@@ -8263,7 +8264,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const pTaka = document.getElementById('desk-profile-taka');
       const pUid = document.getElementById('desk-profile-uid');
 
-      if (pAvatar && user.photoURL) pAvatar.src = user.photoURL;
+      if (pAvatar && effectivePhoto) pAvatar.src = effectivePhoto;
       if (pName) pName.innerText = (uData?.name || user.displayName || 'User');
       if (pEmail) pEmail.innerText = user.email || 'N/A';
       if (pTaka) pTaka.innerText = taka;
@@ -8275,7 +8276,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       const ddAvatar = document.getElementById('desk-dropdown-avatar');
       const ddName = document.getElementById('desk-dropdown-name');
-      if (ddAvatar && user.photoURL) ddAvatar.src = user.photoURL;
+      if (ddAvatar && effectivePhoto) ddAvatar.src = effectivePhoto;
       if (ddName) ddName.innerText = (uData?.name || user.displayName || 'User');
 
       // Referral Link Sync
@@ -8554,6 +8555,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         await updateDoc(doc(db, "users", currentUser.uid), {
           photoURL: finalPhoto
         });
+        if (userData) userData.photoURL = finalPhoto;
+        const mAv = document.getElementById('user-avatar');
+        if (mAv) mAv.src = finalPhoto;
+        if (typeof syncDesktopUI === 'function') syncDesktopUI(userData, currentUser);
         if (saveBtn) { saveBtn.innerText = 'সংরক্ষণ করুন (Save)'; saveBtn.disabled = false; }
         closeProfileEditModal();
         playCoinChime();
