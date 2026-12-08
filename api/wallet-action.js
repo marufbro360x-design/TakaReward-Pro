@@ -1403,9 +1403,21 @@ async function handleSubmitTask(uid, body, adminToken, clientIp) {
 // =========================================================================
 // MAIN SERVERLESS HANDLER (Vercel & Netlify Compatible)
 // =========================================================================
+const ALLOWED_CORS_ORIGINS = new Set([
+  "https://www.takarewardpro.com",
+  "https://takarewardpro.com",
+  "https://takareward-pro.vercel.app"
+]);
+function getAllowedCorsOrigin(reqObj) {
+  const hdrs = (reqObj && reqObj.headers) || {};
+  const origin = String(hdrs.origin || hdrs.Origin || "").trim();
+  if (ALLOWED_CORS_ORIGINS.has(origin)) return origin;
+  return "https://www.takarewardpro.com";
+}
 const universalHandler = async (req, res) => {
   if (res && typeof res.setHeader === "function") {
-    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Origin", getAllowedCorsOrigin(req));
+    res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   }

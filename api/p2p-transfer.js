@@ -634,9 +634,21 @@ async function processTransfer(body) {
 }
 
 // Universal Handler Export (Works on both Vercel and Netlify)
+const ALLOWED_CORS_ORIGINS = new Set([
+  "https://www.takarewardpro.com",
+  "https://takarewardpro.com",
+  "https://takareward-pro.vercel.app"
+]);
+function getAllowedCorsOrigin(reqObj) {
+  const hdrs = (reqObj && reqObj.headers) || {};
+  const origin = String(hdrs.origin || hdrs.Origin || "").trim();
+  if (ALLOWED_CORS_ORIGINS.has(origin)) return origin;
+  return "https://www.takarewardpro.com";
+}
 const universalHandler = async (reqOrEvent, res) => {
   if (res && typeof res.status === "function") {
-    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Access-Control-Allow-Origin", getAllowedCorsOrigin(reqOrEvent));
+    res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
     res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
     res.setHeader("Content-Type", "application/json");
@@ -668,7 +680,8 @@ const universalHandler = async (reqOrEvent, res) => {
 
   // Netlify fallback
   const corsHeaders = {
-    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Origin": getAllowedCorsOrigin(reqOrEvent),
+    "Vary": "Origin",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Content-Type": "application/json"
   };
