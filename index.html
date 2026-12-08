@@ -7627,6 +7627,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
     window.openRjWithdrawForm = function(methodId) {
+      if (typeof window.loadWithdrawSettings === 'function') window.loadWithdrawSettings();
       if (!window.isRjMethodEnabled(methodId)) {
         window.showRjErrorToast(`${methodId} এখন সাময়িকভাবে বন্ধ আছে, অনুগ্রহ করে চালু থাকা মেথড ব্যবহার করুন।`);
         return;
@@ -11566,6 +11567,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (window.renderAdminBrowsingTasks) window.renderAdminBrowsingTasks();
       } else if (tab === 'withdraw') {
         loadAdminWithdrawals();
+        if (typeof window.loadWithdrawSettings === 'function') window.loadWithdrawSettings();
       } else if (tab === 'transfers') {
         loadAdminTransfers();
         if (typeof window.loadP2PTransferSettings === 'function') window.loadP2PTransferSettings();
@@ -12510,6 +12512,9 @@ TxID: ${txid}`);
         if (btn) { btn.disabled = false; btn.innerText = 'সেটিংস সেভ করুন'; }
       }
     };
+
+    // Auto-start live withdraw_settings/config listener for all users immediately on load
+    window.loadWithdrawSettings();
 
     window.executeAdminDirectTransfer = async function() {
       if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) {
