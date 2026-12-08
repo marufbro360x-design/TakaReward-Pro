@@ -2889,7 +2889,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </div>
                     <p class="text-[10px]">
                       • <strong>অফারওয়াল ও ভেরিফায়েড টাস্ক আর্নিং:</strong> ট্রান্সফার ও উইথড্র দুটোই করা যায়।<br/>
-                      • <strong>সাইন-আপ বোনাস (৳৩) ও রেফারেল বোনাস:</strong> শুধুমাত্র ক্যাশআউট করা যায়, ট্রান্সফার করা যায় না।<br/>
+                      • <strong>সাইন-আপ বোনাস (৳৩) ও রেফারেল কমিশন:</strong> শুধুমাত্র ক্যাশআউট করা যায়, ট্রান্সফার করা যায় না।<br/>
                       • <strong>প্রাপ্ত P2P ব্যালেন্স:</strong> একবার রিসিভ করলে সরাসরি বিকাশ/নগদে ক্যাশআউট করা যাবে, কিন্তু পুনরায় অন্যকে ট্রান্সফার করা যাবে না।
                     </p>
                   </div>
@@ -3216,32 +3216,32 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </div>
 
-    <!-- ================= 4. CLEAN AVATAR & PHOTO UPLOAD MODAL ================= -->
+    <!-- ================= 4. PROFILE PHOTO & AVATAR MODAL ================= -->
     <div id="profile-edit-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-xs">
       <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl text-slate-900">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
           <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
-            <span>📷</span> প্রোফাইল ছবি পরিবর্তন
+            <span>📷</span> প্রোফাইল ছবি পরিবর্তন করুন
           </h3>
           <button type="button" onclick="closeProfileEditModal()" class="text-slate-400 hover:text-slate-800 text-lg font-bold cursor-pointer">✕</button>
         </div>
 
         <div class="space-y-4 text-xs">
-          <!-- Live Avatar Preview -->
+          <!-- Clean Avatar Preview -->
           <div class="flex justify-center py-1">
-            <img id="edit-avatar-preview" src="" class="w-20 h-20 rounded-full border-4 border-[#f97316] object-cover shadow-md bg-slate-100" loading="lazy" decoding="async" alt="Avatar Preview" />
+            <img id="edit-avatar-preview" src="" alt="Avatar Preview" class="w-24 h-24 rounded-full border-4 border-[#f97316]/80 object-cover shadow-md bg-slate-50" loading="lazy" decoding="async" />
           </div>
 
           <!-- Preset Avatars -->
-          <div class="space-y-1.5">
-            <label class="font-bold text-slate-700 block">পছন্দের অবতার সিলেক্ট করুন:</label>
-            <div class="grid grid-cols-6 gap-2 pt-1">
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/bottts/svg?seed=Lucky1')" src="https://api.dicebear.com/7.x/bottts/svg?seed=Lucky1" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 1" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=TigerBoss')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=TigerBoss" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 2" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=RubyQueen')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=RubyQueen" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 3" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=CyberHero')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=CyberHero" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 4" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=SmartPro')" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SmartPro" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 5" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/bottts/svg?seed=GoldBot')" src="https://api.dicebear.com/7.x/bottts/svg?seed=GoldBot" class="avatar-opt cursor-pointer w-10 h-10 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" alt="Avatar 6" />
+          <div class="space-y-2">
+            <label class="font-bold text-slate-700 block">অবতার সিলেক্ট করুন:</label>
+            <div class="grid grid-cols-6 gap-2">
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/bottts/svg?seed=Lucky1', this)" src="https://api.dicebear.com/7.x/bottts/svg?seed=Lucky1" class="avatar-opt cursor-pointer w-11 h-11 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=TigerBoss', this)" src="https://api.dicebear.com/7.x/avataaars/svg?seed=TigerBoss" class="avatar-opt cursor-pointer w-11 h-11 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=RubyQueen', this)" src="https://api.dicebear.com/7.x/avataaars/svg?seed=RubyQueen" class="avatar-opt cursor-pointer w-11 h-11 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=CyberHero', this)" src="https://api.dicebear.com/7.x/avataaars/svg?seed=CyberHero" class="avatar-opt cursor-pointer w-11 h-11 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/avataaars/svg?seed=SmartPro', this)" src="https://api.dicebear.com/7.x/avataaars/svg?seed=SmartPro" class="avatar-opt cursor-pointer w-11 h-11 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/7.x/bottts/svg?seed=GoldBot', this)" src="https://api.dicebear.com/7.x/bottts/svg?seed=GoldBot" class="avatar-opt cursor-pointer w-11 h-11 rounded-full border-2 border-slate-200 hover:border-[#f97316] p-0.5 bg-slate-50 transition" loading="lazy" decoding="async" />
             </div>
           </div>
 
@@ -3253,10 +3253,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
 
         <div class="pt-1 flex gap-2">
-          <button type="button" onclick="saveUserProfile()" id="btn-save-profile" class="flex-1 bg-[#f97316] hover:bg-orange-600 text-white font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-xs transition cursor-pointer">
+          <button type="button" onclick="saveUserProfile()" id="btn-save-profile" class="flex-1 bg-[#f97316] hover:bg-orange-600 text-white font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow cursor-pointer transition">
             সংরক্ষণ করুন (Save)
           </button>
-          <button type="button" onclick="closeProfileEditModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs transition cursor-pointer">
+          <button type="button" onclick="closeProfileEditModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer transition">
             বাতিল
           </button>
         </div>
@@ -8489,14 +8489,21 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       closeNotificationModal();
     };
 
-    // User Avatar & Profile Picture Customization
+    // User Profile Photo & Avatar Customization
     window.openProfileEditModal = function() {
       if (!userData) return;
       selectedAvatarUrl = userData.photoURL || document.getElementById('desk-user-avatar')?.src || '';
-      const previewEl = document.getElementById('edit-avatar-preview');
-      if (previewEl) previewEl.src = selectedAvatarUrl;
+      const prevEl = document.getElementById('edit-avatar-preview');
+      if (prevEl) prevEl.src = selectedAvatarUrl;
       const fileEl = document.getElementById('edit-custom-file');
       if (fileEl) fileEl.value = "";
+      document.querySelectorAll('#profile-edit-modal .avatar-opt').forEach(el => {
+        const isSel = el.getAttribute('src') === selectedAvatarUrl;
+        el.classList.toggle('border-[#f97316]', isSel);
+        el.classList.toggle('ring-2', isSel);
+        el.classList.toggle('ring-orange-200', isSel);
+        el.classList.toggle('border-slate-200', !isSel);
+      });
       document.getElementById('profile-edit-modal')?.classList.remove('hidden');
     };
 
@@ -8504,53 +8511,55 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       document.getElementById('profile-edit-modal')?.classList.add('hidden');
     };
 
-    window.selectPresetAvatar = function(url) {
+    window.selectPresetAvatar = function(url, el) {
       selectedAvatarUrl = url;
-      const previewEl = document.getElementById('edit-avatar-preview');
-      if (previewEl) previewEl.src = url;
+      const prevEl = document.getElementById('edit-avatar-preview');
+      if (prevEl) prevEl.src = url;
+      document.querySelectorAll('#profile-edit-modal .avatar-opt').forEach(img => {
+        const isSel = el ? (img === el) : (img.getAttribute('src') === url);
+        img.classList.toggle('border-[#f97316]', isSel);
+        img.classList.toggle('ring-2', isSel);
+        img.classList.toggle('ring-orange-200', isSel);
+        img.classList.toggle('border-slate-200', !isSel);
+      });
     };
 
     document.getElementById('edit-custom-file')?.addEventListener('change', async function(e) {
       if (e.target.files && e.target.files[0]) {
         const compressed = await compressImageFile(e.target.files[0], 300, 0.8);
         selectedAvatarUrl = compressed;
-        const previewEl = document.getElementById('edit-avatar-preview');
-        if (previewEl) previewEl.src = compressed;
+        const prevEl = document.getElementById('edit-avatar-preview');
+        if (prevEl) prevEl.src = compressed;
+        document.querySelectorAll('#profile-edit-modal .avatar-opt').forEach(img => {
+          img.classList.remove('border-[#f97316]', 'ring-2', 'ring-orange-200');
+          img.classList.add('border-slate-200');
+        });
       }
     });
 
     window.saveUserProfile = async function() {
       if (!currentUser) return;
-      const nextPhoto = selectedAvatarUrl || userData?.photoURL;
-      if (!nextPhoto) {
-        alert("দয়া করে একটি অবতার বা ছবি সিলেক্ট করুন!");
+      const finalPhoto = selectedAvatarUrl || userData?.photoURL;
+      if (!finalPhoto) {
+        alert("দয়া করে একটি অবতার সিলেক্ট করুন অথবা ছবি আপলোড করুন!");
         return;
       }
 
       const saveBtn = document.getElementById('btn-save-profile');
-      if (saveBtn) {
-        saveBtn.innerText = 'সংরক্ষণ হচ্ছে...';
-        saveBtn.disabled = true;
-      }
+      if (saveBtn) { saveBtn.innerText = 'সংরক্ষণ হচ্ছে...'; saveBtn.disabled = true; }
 
       try {
         await updateDoc(doc(db, "users", currentUser.uid), {
-          photoURL: nextPhoto
+          photoURL: finalPhoto
         });
-        if (saveBtn) {
-          saveBtn.innerText = 'সংরক্ষণ করুন (Save)';
-          saveBtn.disabled = false;
-        }
+        if (saveBtn) { saveBtn.innerText = 'সংরক্ষণ করুন (Save)'; saveBtn.disabled = false; }
         closeProfileEditModal();
         playCoinChime();
         triggerConfettiBlast();
         alert("প্রোফাইল ছবি সফলভাবে আপডেট করা হয়েছে!");
       } catch (err) {
         alert("প্রোফাইল ছবি আপডেট করতে সমস্যা: " + err.message);
-        if (saveBtn) {
-          saveBtn.innerText = 'সংরক্ষণ করুন (Save)';
-          saveBtn.disabled = false;
-        }
+        if (saveBtn) { saveBtn.innerText = 'সংরক্ষণ করুন (Save)'; saveBtn.disabled = false; }
       }
     };
 
@@ -9896,7 +9905,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           paidAt: serverTimestamp()
         });
 
-        // First-withdrawal ৳10 referral bonus disabled (10% lifetime referral commission remains active)
+        // First-withdrawal ৳10 referral bonus disabled (10% lifetime commission active)
 
         // Notify User
         try {
