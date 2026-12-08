@@ -2889,7 +2889,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </div>
                     <p class="text-[10px]">
                       • <strong>অফারওয়াল ও ভেরিফায়েড টাস্ক আর্নিং:</strong> ট্রান্সফার ও উইথড্র দুটোই করা যায়।<br/>
-                      • <strong>সাইন-আপ বোনাস (৳৩) ও রেফারেল রিওয়ার্ড (৳১০):</strong> শুধুমাত্র ক্যাশআউট করা যায়, ট্রান্সফার করা যায় না।<br/>
+                      • <strong>সাইন-আপ বোনাস (৳৩) ও রেফারেল কমিশন:</strong> শুধুমাত্র ক্যাশআউট করা যায়, ট্রান্সফার করা যায় না।<br/>
                       • <strong>প্রাপ্ত P2P ব্যালেন্স:</strong> একবার রিসিভ করলে সরাসরি বিকাশ/নগদে ক্যাশআউট করা যাবে, কিন্তু পুনরায় অন্যকে ট্রান্সফার করা যাবে না।
                     </p>
                   </div>
@@ -9912,33 +9912,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           paidAt: serverTimestamp()
         });
 
-        // Award ৳10 referral bonus to referrer on user's first withdrawal
-        try {
-          const uRef = doc(db, "users", userId);
-          const uSnap = await getDoc(uRef);
-          if (uSnap.exists()) {
-            const uData = uSnap.data();
-            if (uData.referredBy && !uData.hasAwardedFirstWithdrawReferral) {
-              const refQ = query(collection(db, "users"), where("myInviteCode", "==", uData.referredBy));
-              const refSnap = await getDocs(refQ);
-              if (!refSnap.empty) {
-                const referrerDoc = refSnap.docs[0];
-                await updateDoc(doc(db, "users", referrerDoc.id), {
-                  coins: increment(100000) // ৳10 bonus
-                });
-                await addDoc(collection(db, "notifications"), {
-                  userId: referrerDoc.id,
-                  title: "🎉 রেফারেল উইথড্রল বোনাস!",
-                  message: `আপনার রেফার করা ফ্রেন্ড (${uData.name || 'User'}) প্রথমবার ক্যাশআউট করায় আপনি ১০ টাকা (১,০০,০০০ কয়েন) ক্যাশ বোনাস পেয়েছেন!`,
-                  createdAt: serverTimestamp()
-                });
-              }
-              await updateDoc(uRef, { hasAwardedFirstWithdrawReferral: true });
-            }
-          }
-        } catch (refErr) {
-          console.warn("Referral payout check notice:", refErr);
-        }
+        // First-withdrawal ৳10 referral bonus disabled (10% lifetime commission active)
 
         // Notify User
         try {
