@@ -2889,7 +2889,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </div>
                     <p class="text-[10px]">
                       • <strong>অফারওয়াল ও ভেরিফায়েড টাস্ক আর্নিং:</strong> ট্রান্সফার ও উইথড্র দুটোই করা যায়।<br/>
-                      • <strong>সাইন-আপ বোনাস (৳৩) ও রেফারেল কমিশন:</strong> শুধুমাত্র ক্যাশআউট করা যায়, ট্রান্সফার করা যায় না।<br/>
+                      • <strong>সাইন-আপ বোনাস (৳৩) ও রেফারেল বোনাস:</strong> শুধুমাত্র ক্যাশআউট করা যায়, ট্রান্সফার করা যায় না।<br/>
                       • <strong>প্রাপ্ত P2P ব্যালেন্স:</strong> একবার রিসিভ করলে সরাসরি বিকাশ/নগদে ক্যাশআউট করা যাবে, কিন্তু পুনরায় অন্যকে ট্রান্সফার করা যাবে না।
                     </p>
                   </div>
@@ -3216,34 +3216,34 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </div>
 
-    <!-- ================= 4. PROFILE PHOTO & AVATAR MODAL ================= -->
+    <!-- ================= 4. CLEAN AVATAR & PHOTO UPLOAD MODAL ================= -->
     <div id="profile-edit-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-xs">
       <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl text-slate-900">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
           <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
-            <span>📷</span> প্রোফাইল ছবি পরিবর্তন করুন
+            <span>📷</span> প্রোফাইল ছবি পরিবর্তন
           </h3>
           <button type="button" onclick="closeProfileEditModal()" class="text-slate-400 hover:text-slate-800 text-lg font-bold cursor-pointer">✕</button>
         </div>
 
         <div class="space-y-4 text-xs">
-          <!-- Clean Avatar Preview -->
+          <!-- Live Avatar Preview -->
           <div class="flex justify-center py-1">
-            <img id="edit-avatar-preview" src="" alt="Avatar Preview" class="w-24 h-24 rounded-full border-4 border-[#f97316]/80 object-cover shadow-md bg-slate-50" loading="lazy" decoding="async" />
+            <img id="edit-avatar-preview" src="" class="w-20 h-20 rounded-full border-4 border-[#f97316] object-cover shadow-md bg-slate-100" loading="lazy" decoding="async" alt="Avatar Preview" />
           </div>
 
-          <!-- Premium Curated Avatars -->
-          <div class="space-y-2.5">
-            <label class="font-bold text-slate-700 block">প্রিমিয়াম অবতার সিলেক্ট করুন:</label>
-            <div class="grid grid-cols-4 gap-3 pt-0.5">
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/adventurer/svg?seed=Aryan&backgroundColor=ffdfbf,ffd5dc&backgroundType=gradientLinear', this)" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Aryan&backgroundColor=ffdfbf,ffd5dc&backgroundType=gradientLinear" alt="Aryan" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 object-cover shadow-xs transition duration-150" loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/lorelei/svg?seed=Zara&backgroundColor=c0aede,b6e3f4&backgroundType=gradientLinear', this)" src="https://api.dicebear.com/9.x/lorelei/svg?seed=Zara&backgroundColor=c0aede,b6e3f4&backgroundType=gradientLinear" alt="Zara" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 object-cover shadow-xs transition duration-150" loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/adventurer/svg?seed=Leo&backgroundColor=b6e3f4,d1f4d9&backgroundType=gradientLinear', this)" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Leo&backgroundColor=b6e3f4,d1f4d9&backgroundType=gradientLinear" alt="Leo" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 object-cover shadow-xs transition duration-150" loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/lorelei/svg?seed=Maya&backgroundColor=ffd5dc,ffdfbf&backgroundType=gradientLinear', this)" src="https://api.dicebear.com/9.x/lorelei/svg?seed=Maya&backgroundColor=ffd5dc,ffdfbf&backgroundType=gradientLinear" alt="Maya" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 object-cover shadow-xs transition duration-150" loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/micah/svg?seed=Kian&backgroundColor=ffdfbf,fde68a&backgroundType=gradientLinear', this)" src="https://api.dicebear.com/9.x/micah/svg?seed=Kian&backgroundColor=ffdfbf,fde68a&backgroundType=gradientLinear" alt="Kian" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 object-cover shadow-xs transition duration-150" loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/micah/svg?seed=Nadia&backgroundColor=e9d5ff,fbcfe8&backgroundType=gradientLinear', this)" src="https://api.dicebear.com/9.x/micah/svg?seed=Nadia&backgroundColor=e9d5ff,fbcfe8&backgroundType=gradientLinear" alt="Nadia" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 object-cover shadow-xs transition duration-150" loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/adventurer/svg?seed=Rayan&backgroundColor=d1f4d9,a7f3d0&backgroundType=gradientLinear', this)" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Rayan&backgroundColor=d1f4d9,a7f3d0&backgroundType=gradientLinear" alt="Rayan" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 object-cover shadow-xs transition duration-150" loading="lazy" decoding="async" />
-              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/lorelei/svg?seed=Sora&backgroundColor=bae6fd,c7d2fe&backgroundType=gradientLinear', this)" src="https://api.dicebear.com/9.x/lorelei/svg?seed=Sora&backgroundColor=bae6fd,c7d2fe&backgroundType=gradientLinear" alt="Sora" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 object-cover shadow-xs transition duration-150" loading="lazy" decoding="async" />
+          <!-- Premium Illustrated Avatars -->
+          <div class="space-y-2">
+            <label class="font-bold text-slate-700 block">পছন্দের প্রিমিয়াম অবতার সিলেক্ট করুন:</label>
+            <div class="grid grid-cols-4 gap-3 pt-1">
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&backgroundColor=ffedd5&radius=50', this)" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Felix&backgroundColor=ffedd5&radius=50" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 p-0.5 bg-white shadow-xs transition" loading="lazy" decoding="async" alt="Avatar 1" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/adventurer/svg?seed=Luna&backgroundColor=fce7f3&radius=50', this)" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Luna&backgroundColor=fce7f3&radius=50" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 p-0.5 bg-white shadow-xs transition" loading="lazy" decoding="async" alt="Avatar 2" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/adventurer/svg?seed=Oliver&backgroundColor=ccfbf1&radius=50', this)" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Oliver&backgroundColor=ccfbf1&radius=50" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 p-0.5 bg-white shadow-xs transition" loading="lazy" decoding="async" alt="Avatar 3" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/adventurer/svg?seed=Zoe&backgroundColor=e0e7ff&radius=50', this)" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Zoe&backgroundColor=e0e7ff&radius=50" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 p-0.5 bg-white shadow-xs transition" loading="lazy" decoding="async" alt="Avatar 4" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/lorelei/svg?seed=Aryan&backgroundColor=fef3c7&radius=50', this)" src="https://api.dicebear.com/9.x/lorelei/svg?seed=Aryan&backgroundColor=fef3c7&radius=50" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 p-0.5 bg-white shadow-xs transition" loading="lazy" decoding="async" alt="Avatar 5" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/lorelei/svg?seed=Maya&backgroundColor=f3e8ff&radius=50', this)" src="https://api.dicebear.com/9.x/lorelei/svg?seed=Maya&backgroundColor=f3e8ff&radius=50" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 p-0.5 bg-white shadow-xs transition" loading="lazy" decoding="async" alt="Avatar 6" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/adventurer/svg?seed=Leo&backgroundColor=dcfce7&radius=50', this)" src="https://api.dicebear.com/9.x/adventurer/svg?seed=Leo&backgroundColor=dcfce7&radius=50" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 p-0.5 bg-white shadow-xs transition" loading="lazy" decoding="async" alt="Avatar 7" />
+              <img onclick="selectPresetAvatar('https://api.dicebear.com/9.x/lorelei/svg?seed=Nadia&backgroundColor=e0f2fe&radius=50', this)" src="https://api.dicebear.com/9.x/lorelei/svg?seed=Nadia&backgroundColor=e0f2fe&radius=50" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 p-0.5 bg-white shadow-xs transition" loading="lazy" decoding="async" alt="Avatar 8" />
             </div>
           </div>
 
@@ -3255,10 +3255,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
 
         <div class="pt-1 flex gap-2">
-          <button type="button" onclick="saveUserProfile()" id="btn-save-profile" class="flex-1 bg-[#f97316] hover:bg-orange-600 text-white font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow cursor-pointer transition">
+          <button type="button" onclick="saveUserProfile()" id="btn-save-profile" class="flex-1 bg-[#f97316] hover:bg-orange-600 text-white font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow-xs transition cursor-pointer">
             সংরক্ষণ করুন (Save)
           </button>
-          <button type="button" onclick="closeProfileEditModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer transition">
+          <button type="button" onclick="closeProfileEditModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs transition cursor-pointer">
             বাতিল
           </button>
         </div>
@@ -8491,21 +8491,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       closeNotificationModal();
     };
 
-    // User Profile Photo & Avatar Customization
+    // User Avatar & Profile Picture Customization
     window.openProfileEditModal = function() {
       if (!userData) return;
       selectedAvatarUrl = userData.photoURL || document.getElementById('desk-user-avatar')?.src || '';
-      const prevEl = document.getElementById('edit-avatar-preview');
-      if (prevEl) prevEl.src = selectedAvatarUrl;
+      const previewEl = document.getElementById('edit-avatar-preview');
+      if (previewEl) previewEl.src = selectedAvatarUrl;
       const fileEl = document.getElementById('edit-custom-file');
       if (fileEl) fileEl.value = "";
-      document.querySelectorAll('#profile-edit-modal .avatar-opt').forEach(el => {
-        const isSel = el.getAttribute('src') === selectedAvatarUrl;
-        el.classList.toggle('border-[#f97316]', isSel);
-        el.classList.toggle('ring-2', isSel);
-        el.classList.toggle('ring-orange-200', isSel);
-        el.classList.toggle('border-slate-200', !isSel);
-      });
       document.getElementById('profile-edit-modal')?.classList.remove('hidden');
     };
 
@@ -8515,53 +8508,59 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
     window.selectPresetAvatar = function(url, el) {
       selectedAvatarUrl = url;
-      const prevEl = document.getElementById('edit-avatar-preview');
-      if (prevEl) prevEl.src = url;
+      const previewEl = document.getElementById('edit-avatar-preview');
+      if (previewEl) previewEl.src = url;
       document.querySelectorAll('#profile-edit-modal .avatar-opt').forEach(img => {
-        const isSel = el ? (img === el) : (img.getAttribute('src') === url);
-        img.classList.toggle('border-[#f97316]', isSel);
-        img.classList.toggle('ring-2', isSel);
-        img.classList.toggle('ring-orange-200', isSel);
-        img.classList.toggle('border-slate-200', !isSel);
+        img.classList.remove('border-[#f97316]', 'ring-2', 'ring-orange-300', 'scale-105');
+        img.classList.add('border-slate-200');
       });
+      if (el) {
+        el.classList.remove('border-slate-200');
+        el.classList.add('border-[#f97316]', 'ring-2', 'ring-orange-300', 'scale-105');
+      }
     };
 
     document.getElementById('edit-custom-file')?.addEventListener('change', async function(e) {
       if (e.target.files && e.target.files[0]) {
         const compressed = await compressImageFile(e.target.files[0], 300, 0.8);
         selectedAvatarUrl = compressed;
-        const prevEl = document.getElementById('edit-avatar-preview');
-        if (prevEl) prevEl.src = compressed;
-        document.querySelectorAll('#profile-edit-modal .avatar-opt').forEach(img => {
-          img.classList.remove('border-[#f97316]', 'ring-2', 'ring-orange-200');
-          img.classList.add('border-slate-200');
-        });
+        const previewEl = document.getElementById('edit-avatar-preview');
+        if (previewEl) previewEl.src = compressed;
       }
     });
 
     window.saveUserProfile = async function() {
       if (!currentUser) return;
-      const finalPhoto = selectedAvatarUrl || userData?.photoURL;
-      if (!finalPhoto) {
-        alert("দয়া করে একটি অবতার সিলেক্ট করুন অথবা ছবি আপলোড করুন!");
+      const nextPhoto = selectedAvatarUrl || userData?.photoURL;
+      if (!nextPhoto) {
+        alert("দয়া করে একটি অবতার বা ছবি সিলেক্ট করুন!");
         return;
       }
 
       const saveBtn = document.getElementById('btn-save-profile');
-      if (saveBtn) { saveBtn.innerText = 'সংরক্ষণ হচ্ছে...'; saveBtn.disabled = true; }
+      if (saveBtn) {
+        saveBtn.innerText = 'সংরক্ষণ হচ্ছে...';
+        saveBtn.disabled = true;
+      }
 
       try {
         await updateDoc(doc(db, "users", currentUser.uid), {
-          photoURL: finalPhoto
+          photoURL: nextPhoto
         });
-        if (saveBtn) { saveBtn.innerText = 'সংরক্ষণ করুন (Save)'; saveBtn.disabled = false; }
+        if (saveBtn) {
+          saveBtn.innerText = 'সংরক্ষণ করুন (Save)';
+          saveBtn.disabled = false;
+        }
         closeProfileEditModal();
         playCoinChime();
         triggerConfettiBlast();
         alert("প্রোফাইল ছবি সফলভাবে আপডেট করা হয়েছে!");
       } catch (err) {
         alert("প্রোফাইল ছবি আপডেট করতে সমস্যা: " + err.message);
-        if (saveBtn) { saveBtn.innerText = 'সংরক্ষণ করুন (Save)'; saveBtn.disabled = false; }
+        if (saveBtn) {
+          saveBtn.innerText = 'সংরক্ষণ করুন (Save)';
+          saveBtn.disabled = false;
+        }
       }
     };
 
@@ -9907,7 +9906,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           paidAt: serverTimestamp()
         });
 
-        // First-withdrawal ৳10 referral bonus disabled (10% lifetime commission active)
+        // First-withdrawal ৳10 referral bonus disabled (10% lifetime referral commission remains active)
 
         // Notify User
         try {
