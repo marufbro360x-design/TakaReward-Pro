@@ -358,8 +358,8 @@ async function handleSecurityCheck(uid, body, adminToken, clientIp) {
 // ACTION 0B: HARD 1-DEVICE 1-ACCOUNT + ANTI-VPN + CROSS-BROWSER REGISTRATION
 // =========================================================================
 const MASTER_ADMIN_EMAIL = "marufbro360x@gmail.com";
-// Temporary switch: set to false on GitHub after finishing account creation to re-enable Device + IP locks
-const TEMP_ALLOW_MULTI_ACCOUNT_SIGNUP = true;
+const ENFORCE_DEVICE_LOCK = false; // false = same device can open multiple accounts using different IPs
+const MAX_ACCOUNTS_PER_IP = 1;     // Strict max 1 account per IP
 
 function getIpSubnet(ip) {
   const s = String(ip || "").trim();
@@ -407,15 +407,14 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
       };
     }
 
-    // Layer 2, 3 & 4: Parallel Device Lock, Cross-Browser Fingerprint+Subnet Lock, and IP Lock
-    if (!TEMP_ALLOW_MULTI_ACCOUNT_SIGNUP) {
+    // Layer 2, 3 & 4: Optional Device/Cross-Browser Lock + Strict IP Lock (MAX_ACCOUNTS_PER_IP = 1)
     const [sameDeviceDocs, sameCrossDocs, sameIpDocs] = await Promise.all([
-      deviceId ? queryFirestoreEq(adminToken, "users", "deviceId", deviceId, 3).catch(() => []) : Promise.resolve([]),
-      crossBrowserKey ? queryFirestoreEq(adminToken, "users", "crossBrowserKey", crossBrowserKey, 3).catch(() => []) : Promise.resolve([]),
+      (ENFORCE_DEVICE_LOCK && deviceId) ? queryFirestoreEq(adminToken, "users", "deviceId", deviceId, 3).catch(() => []) : Promise.resolve([]),
+      (ENFORCE_DEVICE_LOCK && crossBrowserKey) ? queryFirestoreEq(adminToken, "users", "crossBrowserKey", crossBrowserKey, 3).catch(() => []) : Promise.resolve([]),
       (!isPrivateOrLocalIp(clientIp)) ? queryFirestoreEq(adminToken, "users", "registerIP", clientIp, 3).catch(() => []) : Promise.resolve([])
     ]);
 
-    if (sameDeviceDocs.some(d => d.id !== uid)) {
+    if (ENFORCE_DEVICE_LOCK && sameDeviceDocs.some(d => d.id !== uid)) {
       return {
         status: 403,
         body: {
@@ -427,7 +426,7 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
       };
     }
 
-    if (sameCrossDocs.some(d => d.id !== uid)) {
+    if (ENFORCE_DEVICE_LOCK && sameCrossDocs.some(d => d.id !== uid)) {
       return {
         status: 403,
         body: {
@@ -439,17 +438,16 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
       };
     }
 
-    if (sameIpDocs.filter(d => d.id !== uid).length >= 2) {
+    if (sameIpDocs.filter(d => d.id !== uid).length >= MAX_ACCOUNTS_PER_IP) {
       return {
         status: 403,
         body: {
           success: false,
           blocked: true,
           reason: "IP_LIMIT",
-          error: "🚫 এই ইন্টারনেট/IP থেকে সর্বোচ্চ অ্যাকাউন্ট লিমিট পূর্ণ হয়ে গেছে! নতুন অ্যাকাউন্ট খোলা সম্ভব নয়।"
+          error: "🚫 এই ইন্টারনেট/IP থেকে ইতিমধ্যে একটি অ্যাকাউন্ট খোলা আছে! একই IP থেকে আর নতুন অ্যাকাউন্ট খোলা যাবে না।"
         }
       };
-    }
     }
   }
 
