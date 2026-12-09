@@ -358,6 +358,8 @@ async function handleSecurityCheck(uid, body, adminToken, clientIp) {
 // ACTION 0B: HARD 1-DEVICE 1-ACCOUNT + ANTI-VPN + CROSS-BROWSER REGISTRATION
 // =========================================================================
 const MASTER_ADMIN_EMAIL = "marufbro360x@gmail.com";
+// Temporary switch: set to false on GitHub after finishing account creation to re-enable Device + IP locks
+const TEMP_ALLOW_MULTI_ACCOUNT_SIGNUP = true;
 
 function getIpSubnet(ip) {
   const s = String(ip || "").trim();
@@ -406,6 +408,7 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
     }
 
     // Layer 2, 3 & 4: Parallel Device Lock, Cross-Browser Fingerprint+Subnet Lock, and IP Lock
+    if (!TEMP_ALLOW_MULTI_ACCOUNT_SIGNUP) {
     const [sameDeviceDocs, sameCrossDocs, sameIpDocs] = await Promise.all([
       deviceId ? queryFirestoreEq(adminToken, "users", "deviceId", deviceId, 3).catch(() => []) : Promise.resolve([]),
       crossBrowserKey ? queryFirestoreEq(adminToken, "users", "crossBrowserKey", crossBrowserKey, 3).catch(() => []) : Promise.resolve([]),
@@ -446,6 +449,7 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
           error: "🚫 এই ইন্টারনেট/IP থেকে সর্বোচ্চ অ্যাকাউন্ট লিমিট পূর্ণ হয়ে গেছে! নতুন অ্যাকাউন্ট খোলা সম্ভব নয়।"
         }
       };
+    }
     }
   }
 
