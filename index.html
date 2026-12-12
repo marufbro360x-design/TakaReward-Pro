@@ -10822,7 +10822,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           endMs,
           label: `${d.getUTCDate()} ${monthNamesBn[d.getUTCMonth()]}`,
           rev: 0,
-          cost: 0
+          revUsd: 0,
+          cost: 0,
+          conv: 0
         });
       }
       ADMIN_PROFIT_NETWORKS.forEach(net => {
@@ -10832,14 +10834,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             if (item.ts >= days[i].startMs && item.ts < days[i].endMs) {
               const sign = item.isReversed ? -1 : 1;
               days[i].rev += sign * (item.grossUsd * rate);
+              days[i].revUsd += sign * item.grossUsd;
               days[i].cost += sign * item.userCostBdt;
+              if (!item.isReversed) days[i].conv += 1;
               break;
             }
           }
         });
       });
 
-      const W = 680, H = 178, pL = 42, pR = 24, pT = 18, pB = 28;
+      const W = 680, H = 192, pL = 48, pR = 26, pT = 20, pB = 30;
       const cW = W - pL - pR, cH = H - pT - pB;
       const maxVal = Math.max(10, ...days.map(d => Math.max(d.rev, d.cost, 0))) * 1.18;
       const stepX = cW / (days.length - 1);
@@ -10869,31 +10873,143 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }).join('');
 
       const xLabels = days.map((d, i) => `<text x="${(pL + i * stepX).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">${d.label}</text>`).join('');
-      const revDots = revPts.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.8" fill="#ffffff" stroke="#4f6bff" stroke-width="2.2"><title>${days[i].label}: রেভিনিউ ৳${p.v.toFixed(1)}</title></circle>`).join('');
-      const costDots = costPts.map((p, i) => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.2" fill="#ffffff" stroke="#9b7bff" stroke-width="2"><title>${days[i].label}: খরচ ৳${p.v.toFixed(1)}</title></circle>`).join('');
+      const revDots = revPts.map((p, i) => `<circle class="nx-rev-dot" data-idx="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="#ffffff" stroke="#4f6bff" stroke-width="2.2" style="transition:r 0.14s ease,stroke-width 0.14s ease"/>`).join('');
+      const costDots = costPts.map((p, i) => `<circle class="nx-cost-dot" data-idx="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.1" fill="#ffffff" stroke="#9b7bff" stroke-width="2" style="transition:r 0.14s ease,stroke-width 0.14s ease"/>`).join('');
 
       box.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[460px]" role="img" aria-label="Revenue vs User Cost Chart">
-          <defs>
-            <linearGradient id="nxRevGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#4f6bff" stop-opacity="0.28"/>
-              <stop offset="100%" stop-color="#4f6bff" stop-opacity="0.01"/>
-            </linearGradient>
-            <linearGradient id="nxCostGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#9b7bff" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#9b7bff" stop-opacity="0.01"/>
-            </linearGradient>
-          </defs>
-          ${gridLines}
-          <path d="${costArea}" fill="url(#nxCostGrad)"/>
-          <path d="${revArea}" fill="url(#nxRevGrad)"/>
-          <path d="${costLine}" fill="none" stroke="#9b7bff" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="${revLine}" fill="none" stroke="#4f6bff" stroke-width="2.8" stroke-linecap="round"/>
-          ${costDots}
-          ${revDots}
-          ${xLabels}
-        </svg>
+        <div class="relative w-full select-none" id="nx-chart-stage">
+          <svg id="nx-profit-svg" viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[460px] cursor-crosshair" role="img" aria-label="Revenue vs User Cost Chart">
+            <defs>
+              <linearGradient id="nxRevGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#4f6bff" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#4f6bff" stop-opacity="0.01"/>
+              </linearGradient>
+              <linearGradient id="nxCostGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#9b7bff" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#9b7bff" stop-opacity="0.01"/>
+              </linearGradient>
+            </defs>
+            ${gridLines}
+            <line id="nx-chart-crosshair" x1="0" y1="${pT}" x2="0" y2="${pT + cH}" stroke="#4f6bff" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 3" style="display:none"/>
+            <path d="${costArea}" fill="url(#nxCostGrad)"/>
+            <path d="${revArea}" fill="url(#nxRevGrad)"/>
+            <path d="${costLine}" fill="none" stroke="#9b7bff" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="${revLine}" fill="none" stroke="#4f6bff" stroke-width="2.8" stroke-linecap="round"/>
+            ${costDots}
+            ${revDots}
+            <circle id="nx-active-cost-ring" cx="0" cy="0" r="8" fill="#9b7bff" fill-opacity="0.22" style="display:none;pointer-events:none"/>
+            <circle id="nx-active-rev-ring" cx="0" cy="0" r="9" fill="#4f6bff" fill-opacity="0.24" style="display:none;pointer-events:none"/>
+            ${xLabels}
+          </svg>
+          <div id="nx-chart-tooltip" class="hidden pointer-events-none absolute top-2 z-20 min-w-[168px] rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-xl shadow-indigo-900/10 px-3.5 py-2.5 text-[11px] transition-all duration-100">
+            <div id="nx-tt-date" class="font-black text-slate-900 text-xs mb-1.5 pb-1 border-b border-slate-100">--</div>
+            <div class="space-y-1 font-bold">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="w-2 h-2 rounded-full bg-[#4f6bff]"></span>রেভিনিউ:</span>
+                <span id="nx-tt-rev" class="text-slate-900 font-extrabold">৳0</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="w-2 h-2 rounded-full bg-[#9b7bff]"></span>ইউজার খরচ:</span>
+                <span id="nx-tt-cost" class="text-rose-600 font-extrabold">৳0</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>নেট লাভ:</span>
+                <span id="nx-tt-net" class="text-emerald-600 font-extrabold">৳0</span>
+              </div>
+              <div class="flex items-center justify-between gap-3 pt-0.5 border-t border-slate-100/80">
+                <span class="text-slate-400">কনভার্শন:</span>
+                <span id="nx-tt-conv" class="text-indigo-600 font-black">0টি</span>
+              </div>
+            </div>
+          </div>
+        </div>
       `;
+
+      const svg = box.querySelector('#nx-profit-svg');
+      const stage = box.querySelector('#nx-chart-stage');
+      const tooltip = box.querySelector('#nx-chart-tooltip');
+      const crosshair = box.querySelector('#nx-chart-crosshair');
+      const revRing = box.querySelector('#nx-active-rev-ring');
+      const costRing = box.querySelector('#nx-active-cost-ring');
+      const revDotEls = box.querySelectorAll('.nx-rev-dot');
+      const costDotEls = box.querySelectorAll('.nx-cost-dot');
+
+      function showDayIndex(idx) {
+        if (idx < 0 || idx >= days.length) return;
+        const d = days[idx];
+        const rp = revPts[idx];
+        const cp = costPts[idx];
+        const net = d.rev - d.cost;
+
+        crosshair.setAttribute('x1', rp.x.toFixed(1));
+        crosshair.setAttribute('x2', rp.x.toFixed(1));
+        crosshair.style.display = '';
+
+        revRing.setAttribute('cx', rp.x.toFixed(1));
+        revRing.setAttribute('cy', rp.y.toFixed(1));
+        revRing.style.display = '';
+
+        costRing.setAttribute('cx', cp.x.toFixed(1));
+        costRing.setAttribute('cy', cp.y.toFixed(1));
+        costRing.style.display = '';
+
+        revDotEls.forEach((el, i) => {
+          el.setAttribute('r', i === idx ? '5.5' : '3.6');
+          el.setAttribute('fill', i === idx ? '#4f6bff' : '#ffffff');
+        });
+        costDotEls.forEach((el, i) => {
+          el.setAttribute('r', i === idx ? '4.8' : '3.1');
+          el.setAttribute('fill', i === idx ? '#9b7bff' : '#ffffff');
+        });
+
+        box.querySelector('#nx-tt-date').textContent = d.label;
+        box.querySelector('#nx-tt-rev').textContent = `৳${d.rev.toFixed(1)} ($${d.revUsd.toFixed(2)})`;
+        box.querySelector('#nx-tt-cost').textContent = `৳${d.cost.toFixed(1)}`;
+        const netEl = box.querySelector('#nx-tt-net');
+        netEl.textContent = `${net < 0 ? '-' : ''}৳${Math.abs(net).toFixed(1)}`;
+        netEl.className = net >= 0 ? 'text-emerald-600 font-extrabold' : 'text-red-600 font-extrabold';
+        box.querySelector('#nx-tt-conv').textContent = `${d.conv}টি`;
+
+        tooltip.classList.remove('hidden');
+        const stageRect = stage.getBoundingClientRect();
+        const svgRect = svg.getBoundingClientRect();
+        const pxX = (rp.x / W) * svgRect.width + (svgRect.left - stageRect.left);
+        const ttW = tooltip.offsetWidth || 175;
+        let leftPos = pxX + 14;
+        if (leftPos + ttW > stageRect.width - 8) {
+          leftPos = Math.max(8, pxX - ttW - 14);
+        }
+        const pxY = Math.max(8, Math.min(stageRect.height - (tooltip.offsetHeight || 110) - 8, (rp.y / H) * svgRect.height - 20));
+        tooltip.style.left = `${leftPos}px`;
+        tooltip.style.top = `${pxY}px`;
+      }
+
+      function hideTooltip() {
+        tooltip.classList.add('hidden');
+        crosshair.style.display = 'none';
+        revRing.style.display = 'none';
+        costRing.style.display = 'none';
+        revDotEls.forEach(el => { el.setAttribute('r', '3.6'); el.setAttribute('fill', '#ffffff'); });
+        costDotEls.forEach(el => { el.setAttribute('r', '3.1'); el.setAttribute('fill', '#ffffff'); });
+      }
+
+      function handlePointer(clientX) {
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width) return;
+        const svgX = ((clientX - rect.left) / rect.width) * W;
+        const rawIdx = Math.round((svgX - pL) / stepX);
+        const idx = Math.max(0, Math.min(days.length - 1, rawIdx));
+        showDayIndex(idx);
+      }
+
+      svg.addEventListener('mousemove', (e) => handlePointer(e.clientX));
+      svg.addEventListener('mouseleave', hideTooltip);
+      svg.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX);
+      }, { passive: true });
+      svg.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX);
+      }, { passive: true });
     }
 
     // Render 7-Day Submissions Curved Area Chart (Replicating Screenshot 2 Exactly)
