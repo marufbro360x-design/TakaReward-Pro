@@ -3830,31 +3830,33 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- GRAPH 1: 7-DAY SUBMISSIONS TREND CHART -->
-              <div class="nx-card p-4 sm:p-5 space-y-3">
-                <div class="flex items-center justify-between">
+              <!-- GRAPH 1: MONTHLY OFFERWALL REVENUE & SHARE CHART (INTERACTIVE DONUT + RANKING) -->
+              <div id="nx-monthly-offerwall-card" class="nx-card p-4 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
                   <div>
-                    <h4 class="font-black text-sm text-slate-900 flex items-center gap-2.5">
-                      <div class="w-7 h-7 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center p-1 shrink-0">
-                        <svg viewBox="0 0 24 24" fill="none" class="w-full h-full text-[#4f6bff] stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                          <path d="M4 16l4-5 4 3 6-7" />
-                          <circle cx="18" cy="7" r="1.8" fill="#4f6bff" stroke="none" />
-                        </svg>
-                      </div>
-                      <span>গত ৭ দিনের টাস্ক সাবমিশন ট্রেন্ড</span>
+                    <h4 class="font-black text-sm sm:text-base text-slate-900 flex items-center gap-2.5">
+                      <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#eef4ff] to-[#e0eaff] text-[#3b5bfd] border border-indigo-100 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                      </span>
+                      <span>মাসভিত্তিক টপ অফারওয়াল রেভিনিউ চার্ট</span>
                     </h4>
-                    <p class="text-[11px] text-slate-400 mt-0.5">কোন দিন কতজন ইউজার কাজ জমা দিয়েছে তার লাইভ পরিসংখ্যান</p>
+                    <p id="nx-mo-subtitle" class="text-[11px] text-slate-400 font-medium mt-0.5 ml-10">কোন অফারওয়াল থেকে এই মাসে সবচেয়ে বেশি আয় হচ্ছে তার লাইভ শেয়ার ও র‍্যাংকিং</p>
                   </div>
-                  <span class="text-[10px] bg-indigo-50 text-[#3b5bfd] font-extrabold px-2.5 py-1 rounded-full border border-indigo-100">
-                    রিয়েল-টাইম
-                  </span>
+
+                  <!-- Month Selector Switcher -->
+                  <div class="nx-soft-inset inline-flex p-1 rounded-xl text-[11px] font-bold gap-0.5 self-start sm:self-auto">
+                    <button type="button" id="nx-mo-btn-this" onclick="setAdminMonthlyChartMode('this_month')" class="px-3 py-1 rounded-lg bg-[#4f6bff] text-white shadow-xs transition cursor-pointer">এই মাস</button>
+                    <button type="button" id="nx-mo-btn-prev" onclick="setAdminMonthlyChartMode('last_month')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">গত মাস</button>
+                    <button type="button" id="nx-mo-btn-all" onclick="setAdminMonthlyChartMode('all_time')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">সর্বমোট</button>
+                  </div>
                 </div>
 
-                <!-- Interactive SVG / Bar Chart Container -->
-                <div id="chart-7day-submissions" class="pt-4 pb-2">
-                  <div class="flex items-end justify-between gap-2 h-44 border-b border-slate-200 px-2">
-                    <!-- Bars injected dynamically via JS -->
+                <!-- Interactive Donut + Ranked Bar Chart Container -->
+                <div id="nx-monthly-offerwall-chart" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-1">
+                  <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="text-xs text-slate-400 py-8">অফারওয়াল ডাটা লোড হচ্ছে...</div>
                   </div>
+                  <div class="lg:col-span-7 space-y-2.5"></div>
                 </div>
               </div>
 
@@ -10761,6 +10763,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (typeof renderNexoraProfitAreaChart === 'function') {
         renderNexoraProfitAreaChart(st, rate);
       }
+      if (typeof renderNexoraMonthlyOfferwallChart === 'function') {
+        renderNexoraMonthlyOfferwallChart(st, rate);
+      }
       if (typeof window.refreshAdminActiveUsersToday === 'function') {
         window.refreshAdminActiveUsersToday();
       }
@@ -10807,6 +10812,194 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       el.innerText = `${activeSet.size} জন`;
     };
+
+    window._adminMonthlyChartMode = 'this_month';
+    window.setAdminMonthlyChartMode = function(mode) {
+      window._adminMonthlyChartMode = mode;
+      const map = { this_month: 'nx-mo-btn-this', last_month: 'nx-mo-btn-prev', all_time: 'nx-mo-btn-all' };
+      Object.entries(map).forEach(([k, id]) => {
+        const btn = document.getElementById(id);
+        if (!btn) return;
+        btn.className = (k === mode)
+          ? "px-3 py-1 rounded-lg bg-[#4f6bff] text-white shadow-xs transition cursor-pointer"
+          : "px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
+      });
+      if (window.adminProfitTrackerState) {
+        renderNexoraMonthlyOfferwallChart(window.adminProfitTrackerState, window.adminProfitTrackerState.usdToBdtRate || 120);
+      }
+    };
+
+    function renderNexoraMonthlyOfferwallChart(st, rate) {
+      const container = document.getElementById('nx-monthly-offerwall-chart');
+      if (!container || !st || !st.logsByNetwork) return;
+
+      const mode = window._adminMonthlyChartMode || 'this_month';
+      const nowBd = new Date(Date.now() + 6 * 3600 * 1000);
+      const y = nowBd.getUTCFullYear();
+      const m = nowBd.getUTCMonth();
+      const monthNamesBnFull = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+
+      let startMs = 0, endMs = Infinity, periodLabel = 'সর্বমোট';
+      if (mode === 'this_month') {
+        startMs = Date.UTC(y, m, 1) - 6 * 3600 * 1000;
+        endMs = Date.UTC(y, m + 1, 1) - 6 * 3600 * 1000;
+        periodLabel = `${monthNamesBnFull[m]} ${y}`;
+      } else if (mode === 'last_month') {
+        const py = m === 0 ? y - 1 : y;
+        const pm = m === 0 ? 11 : m - 1;
+        startMs = Date.UTC(py, pm, 1) - 6 * 3600 * 1000;
+        endMs = Date.UTC(py, pm + 1, 1) - 6 * 3600 * 1000;
+        periodLabel = `${monthNamesBnFull[pm]} ${py}`;
+      }
+
+      const subEl = document.getElementById('nx-mo-subtitle');
+      if (subEl) subEl.innerText = `${periodLabel} — কোন অফারওয়াল থেকে সবচেয়ে বেশি আয় হচ্ছে তার লাইভ শেয়ার ও র‍্যাংকিং`;
+
+      const palette = {
+        gaintwall: '#f59e0b',
+        cointo: '#10b981',
+        pubscale: '#3b82f6',
+        notik: '#14b8a6',
+        offerwall_gg: '#6366f1',
+        offerzy: '#a855f7',
+        timewall: '#06b6d4',
+        cpx: '#059669'
+      };
+
+      const stats = ADMIN_PROFIT_NETWORKS.map(net => {
+        let usd = 0, costBdt = 0, conv = 0;
+        (st.logsByNetwork[net.key] || []).forEach(item => {
+          if (startMs > 0 && (!item.ts || item.ts < startMs || item.ts >= endMs)) return;
+          if (item.isReversed) {
+            usd -= item.grossUsd;
+            costBdt -= item.userCostBdt;
+          } else {
+            usd += item.grossUsd;
+            costBdt += item.userCostBdt;
+            conv++;
+          }
+        });
+        const grossBdt = Math.max(0, usd * rate);
+        const netBdt = grossBdt - costBdt;
+        return {
+          key: net.key,
+          label: net.label,
+          color: palette[net.key] || '#4f6bff',
+          usd: Math.max(0, usd),
+          grossBdt,
+          netBdt,
+          conv
+        };
+      }).sort((a, b) => b.grossBdt - a.grossBdt);
+
+      const totalBdt = stats.reduce((s, r) => s + r.grossBdt, 0);
+      const totalUsd = stats.reduce((s, r) => s + r.usd, 0);
+      const maxBdt = Math.max(1, stats[0]?.grossBdt || 1);
+
+      // Build Interactive SVG Donut Chart
+      const R = 74, C = 2 * Math.PI * R;
+      let offset = 0;
+      const activeSlices = stats.filter(s => s.grossBdt > 0);
+      const slicesSvg = activeSlices.length > 0
+        ? activeSlices.map((s) => {
+            const pct = s.grossBdt / totalBdt;
+            const dash = Math.max(2, pct * C);
+            const seg = `<circle class="nx-mo-slice cursor-pointer" data-key="${s.key}" cx="100" cy="100" r="${R}" fill="none" stroke="${s.color}" stroke-width="22" stroke-dasharray="${dash.toFixed(2)} ${(C - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 100 100)" style="transition:stroke-width 0.18s ease,opacity 0.18s ease"/>`;
+            offset += pct * C;
+            return seg;
+          }).join('')
+        : `<circle cx="100" cy="100" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>`;
+
+      const donutHtml = `
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div class="relative w-52 h-52 flex items-center justify-center">
+            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-xs">
+              <circle cx="100" cy="100" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="22"/>
+              ${slicesSvg}
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-6">
+              <span id="nx-mo-center-label" class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wide">${periodLabel}</span>
+              <strong id="nx-mo-center-bdt" class="text-lg font-black text-slate-900 leading-tight mt-0.5">৳${totalBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}</strong>
+              <span id="nx-mo-center-sub" class="text-[11px] font-bold text-[#3b5bfd] mt-0.5">$${totalUsd.toFixed(2)} USD</span>
+            </div>
+          </div>
+          <p class="text-[10px] text-slate-400 font-semibold mt-1">যেকোনো নেটওয়ার্কের ওপর মাউস রাখুন</p>
+        </div>
+      `;
+
+      const barsHtml = `
+        <div class="lg:col-span-7 space-y-2.5">
+          ${stats.map((s, idx) => {
+            const sharePct = totalBdt > 0 ? ((s.grossBdt / totalBdt) * 100) : 0;
+            const widthPct = totalBdt > 0 ? Math.max(s.grossBdt > 0 ? 4 : 0, (s.grossBdt / maxBdt) * 100) : 0;
+            const rankBadge = idx === 0 && s.grossBdt > 0 ? '🏆' : `#${idx + 1}`;
+            return `
+              <div class="nx-mo-row group p-2.5 rounded-2xl bg-[#f8faff] hover:bg-white border border-slate-100 hover:border-indigo-200/80 hover:shadow-sm transition cursor-pointer" data-key="${s.key}">
+                <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="text-[11px] font-black text-slate-400 w-5 text-center shrink-0">${rankBadge}</span>
+                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
+                    <span class="font-extrabold text-slate-800 truncate">${s.label}</span>
+                    <span class="text-[10px] font-bold text-slate-400 shrink-0">(${s.conv}টি)</span>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span class="text-[11px] font-bold text-slate-500">$${s.usd.toFixed(2)}</span>
+                    <span class="font-black text-slate-900">৳${s.grossBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}</span>
+                    <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-white border border-slate-200/80 text-slate-600 min-w-[40px] text-center">${sharePct.toFixed(0)}%</span>
+                  </div>
+                </div>
+                <div class="w-full h-2 rounded-full bg-slate-200/70 overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300" style="width:${widthPct.toFixed(1)}%; background:${s.color}"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      container.innerHTML = donutHtml + barsHtml;
+
+      // Wire hover interactivity between Donut Slices & Ranked Rows
+      const centerLabel = container.querySelector('#nx-mo-center-label');
+      const centerBdt = container.querySelector('#nx-mo-center-bdt');
+      const centerSub = container.querySelector('#nx-mo-center-sub');
+      const sliceEls = container.querySelectorAll('.nx-mo-slice');
+      const rowEls = container.querySelectorAll('.nx-mo-row');
+      const statMap = Object.fromEntries(stats.map(s => [s.key, s]));
+
+      function highlightKey(key) {
+        const s = statMap[key];
+        if (!s) return;
+        const pct = totalBdt > 0 ? ((s.grossBdt / totalBdt) * 100).toFixed(1) : '0';
+        if (centerLabel) centerLabel.textContent = `${s.label} (${pct}%)`;
+        if (centerBdt) centerBdt.textContent = `৳${s.grossBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}`;
+        if (centerSub) centerSub.textContent = `$${s.usd.toFixed(2)} • লাভ ৳${s.netBdt.toFixed(0)}`;
+        sliceEls.forEach(el => {
+          const isMatch = el.dataset.key === key;
+          el.setAttribute('stroke-width', isMatch ? '26' : '19');
+          el.style.opacity = isMatch ? '1' : '0.38';
+        });
+      }
+
+      function resetHighlight() {
+        if (centerLabel) centerLabel.textContent = periodLabel;
+        if (centerBdt) centerBdt.textContent = `৳${totalBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}`;
+        if (centerSub) centerSub.textContent = `$${totalUsd.toFixed(2)} USD`;
+        sliceEls.forEach(el => {
+          el.setAttribute('stroke-width', '22');
+          el.style.opacity = '1';
+        });
+      }
+
+      sliceEls.forEach(el => {
+        el.addEventListener('mouseenter', () => highlightKey(el.dataset.key));
+        el.addEventListener('mouseleave', resetHighlight);
+      });
+      rowEls.forEach(el => {
+        el.addEventListener('mouseenter', () => highlightKey(el.dataset.key));
+        el.addEventListener('mouseleave', resetHighlight);
+      });
+    }
 
     function renderNexoraProfitAreaChart(st, rate) {
       const box = document.getElementById('nx-profit-area-chart');
