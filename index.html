@@ -1928,6 +1928,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             <div class="space-y-3.5">
               <h3 class="text-[16px] sm:text-[18px] font-extrabold text-[var(--text)]">Survey Partners</h3>
               <div class="flex gap-3 sm:gap-4 overflow-x-auto pb-2 pt-1 snap-x hide-scrollbar">
+                <!-- CPX Research Surveys (LIVE DIRECT INTEGRATION) -->
+                <div onclick="openCpxResearch()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border-2 border-[#10b981]/80 bg-gradient-to-b from-white via-white to-[#e6fbf4] dark:from-slate-900 dark:to-emerald-950/40 shadow-2xs hover:shadow-md transition shrink-0 snap-start relative">
+                  <span class="bg-[#10b981] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider self-end">LIVE</span>
+                  <div class="flex-1 flex items-center justify-center gap-1.5 px-1">
+                    <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-full border-2 border-[#10b981] text-[#10b981] font-black flex items-center justify-center text-xs shrink-0">✓</span>
+                    <span class="font-black text-[11px] sm:text-xs text-slate-900 dark:text-white tracking-tight leading-tight">CPX RESEARCH</span>
+                  </div>
+                  <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">CPX Surveys</span>
+                </div>
+
                 <!-- Offerzy Surveys & Offers (FIRST - LIVE OFFICIAL ARTWORK) -->
                 <div onclick="openOfferzy()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border-2 border-[#f97316]/80 bg-gradient-to-b from-white via-white to-[#fff3eb] dark:from-slate-900 dark:to-orange-950/40 shadow-2xs hover:shadow-md transition shrink-0 snap-start relative">
                   <span class="bg-[#f97316] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider self-end">LIVE</span>
@@ -2003,15 +2013,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="font-bold text-xs sm:text-sm text-blue-600">Prime Surveys</span>
                   </div>
                   <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Prime Surveys</span>
-                </div>
-
-                <!-- CPX Research -->
-                <div onclick="openOfferwallGG()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-slate-200/80 bg-gradient-to-b from-white via-white to-[#e6fbf4] dark:from-slate-900 dark:to-emerald-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start">
-                  <div class="flex-1 flex items-center justify-center gap-1.5">
-                    <span class="w-7 h-7 rounded-full border-2 border-[#10b981] text-[#10b981] font-black flex items-center justify-center text-xs">✓</span>
-                    <span class="font-black text-[11px] sm:text-xs text-slate-800 dark:text-white">CPX RESEARCH</span>
-                  </div>
-                  <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Cpx Research</span>
                 </div>
 
                 <!-- TheoremReach -->
@@ -4522,6 +4523,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     const NOTIK_PUB_ID = "CuAPUx";
     const NOTIK_API_KEY = "TlhbWNUrVKVnmWUIF1Rim3Sc6CunTh7m";
     window.NOTIK_APP_ID = NOTIK_APP_ID;
+    const CPX_APP_ID = "37617";
+    window.CPX_APP_ID = CPX_APP_ID;
     let isClaimingDailyAd = false;
     let manualSubmissionsList = [];
     let timewallCompletionsList = [];
@@ -4531,6 +4534,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     let offerzyCompletionsList = [];
     let pubscaleCompletionsList = [];
     let notikCompletionsList = [];
+    let cpxCompletionsList = [];
     let knownOfferwallGGLogIds = new Set();
     let isFirstOfferwallGGSnapshot = true;
     let knownTimeWallLogIds = new Set();
@@ -4545,6 +4549,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     let isFirstPubscaleSnapshot = true;
     let knownNotikLogIds = new Set();
     let isFirstNotikSnapshot = true;
+    let knownCpxLogIds = new Set();
+    let isFirstCpxSnapshot = true;
     let adminAllUsersList = [];
     let adminTaskStatsMap = {}; // taskId -> { approved: 0, rejected: 0, pending: 0, total: 0 }
     let adminDailySubmissionsMap = {}; // 'YYYY-MM-DD' -> count
@@ -5608,6 +5614,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       gaintwallOffers: [],
       offers: [...window.DEFAULT_OFFERWALL_GG_OFFERS],
       surveys: [
+        { id: "cpx_srv_1", provider: "CPX Research", name: "CPX Research Global Surveys", lengthMinutes: 5, rewardCoins: 1013000, rewardTaka: 101.3 },
         { id: "tw_srv_1", provider: "TimeWall", name: "TimeWall Daily Consumer Poll", lengthMinutes: 7, rewardCoins: 1260000, rewardTaka: 126.0 },
         { id: "tw_srv_2", provider: "TimeWall", name: "TimeWall Market Research Survey", lengthMinutes: 21, rewardCoins: 327600, rewardTaka: 32.8 },
         { id: "ow_srv_1", provider: "Offerwall.GG", name: "SayOrbit Survey", lengthMinutes: 3, rewardCoins: 176400, rewardTaka: 17.6 },
@@ -6337,7 +6344,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const provider = srv.provider || (String(srv.id || '').startsWith('tw_') ? 'TimeWall' : 'Offerwall.GG');
         const clickAction = srv.clickUrl
           ? `window.open('${String(srv.clickUrl).replace(/'/g, "\\'")}', '_blank')`
-          : (provider === 'TimeWall' ? `openTimeWall('surveys')` : `openOfferwallGG()`);
+          : (provider === 'CPX Research' ? `openCpxResearch()` : (provider === 'TimeWall' ? `openTimeWall('surveys')` : `openOfferwallGG()`));
         return `
           <div onclick="${clickAction}" class="bg-[#f8fafc]/80 dark:bg-[var(--surface-2)] border border-slate-200/80 dark:border-[var(--border)] rounded-xl px-4 py-3.5 flex items-center justify-between cursor-pointer hover:border-emerald-400 hover:shadow-xs transition">
             <div class="flex items-center gap-3 min-w-0">
@@ -7217,6 +7224,19 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
       const uid = encodeURIComponent(currentUser.uid);
       const url = `https://gaintwall.com/offerwall?apiKey=${GAINTWALL_API_KEY}&userId=${uid}&subId=${uid}`;
+      window.open(url, '_blank');
+    };
+
+    window.openCpxResearch = function() {
+      if (window.guardAgainstVpn && !window.guardAgainstVpn()) return;
+      if (!currentUser) {
+        window.openAuthModal('login');
+        return;
+      }
+      const uid = encodeURIComponent(currentUser.uid);
+      const userName = encodeURIComponent((userData && userData.name) || currentUser.displayName || '');
+      const userEmail = encodeURIComponent(currentUser.email || '');
+      const url = `https://offers.cpx-research.com/index.php?app_id=${encodeURIComponent(CPX_APP_ID)}&ext_user_id=${uid}&username=${userName}&email=${userEmail}`;
       window.open(url, '_blank');
     };
 
@@ -8704,7 +8724,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const myOffersBox = document.getElementById('my-offers-container');
       const deskMyOffersBox = document.getElementById('desk-myoffers-list-container');
 
-      const combined = [...notikCompletionsList, ...pubscaleCompletionsList, ...offerzyCompletionsList, ...gaintwallCompletionsList, ...cointoCompletionsList, ...offerwallGGCompletionsList, ...timewallCompletionsList, ...manualSubmissionsList];
+      const combined = [...cpxCompletionsList, ...notikCompletionsList, ...pubscaleCompletionsList, ...offerzyCompletionsList, ...gaintwallCompletionsList, ...cointoCompletionsList, ...offerwallGGCompletionsList, ...timewallCompletionsList, ...manualSubmissionsList];
       const totalCount = combined.length;
 
       const badgeEl = document.getElementById('myoffers-badge');
@@ -9112,7 +9132,52 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       listenTimeWallLogs(targetUid);
       listenCointoLogs(targetUid);
       listenGaintwallLogs(targetUid);
+      listenCpxLogs(targetUid);
     };
+
+    function listenCpxLogs(uid) {
+      const q = query(collection(db, "cpx_logs"), where("userId", "==", uid));
+      onSnapshot(q, (snapshot) => {
+        cpxCompletionsList = [];
+        snapshot.forEach((docItem) => {
+          const log = docItem.data();
+          const coinsAdded = Number(log.coins) || Math.round(Number(log.currencyAmount) || 0);
+          const takaAdded = Number((Math.abs(coinsAdded) / 10000).toFixed(2));
+          const title = log.offerName ? `CPX: ${log.offerName}` : 'CPX Research Survey';
+          const isReversed = String(log.status || '').toLowerCase() === 'reversed' || String(log.type || '') === '2' || coinsAdded < 0;
+
+          let timeStr = 'CPX Verified';
+          if (log.createdAt) {
+            try {
+              const d = typeof log.createdAt.toDate === 'function' ? log.createdAt.toDate() : new Date(log.createdAt);
+              if (!isNaN(d.getTime())) {
+                timeStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+              }
+            } catch(e) {}
+          }
+
+          cpxCompletionsList.push({
+            taskId: docItem.id,
+            taskTitle: title,
+            rewardTaka: takaAdded,
+            rewardCoins: Math.abs(coinsAdded),
+            submittedTime: timeStr,
+            status: isReversed ? 'Rejected' : 'Approved',
+            isAutoPostback: true
+          });
+
+          if (!isFirstCpxSnapshot && !knownCpxLogIds.has(docItem.id) && !isReversed) {
+            playCoinChime();
+            triggerConfettiBlast();
+          }
+          knownCpxLogIds.add(docItem.id);
+        });
+        isFirstCpxSnapshot = false;
+        renderCombinedMyOffersHistory();
+      }, (err) => {
+        console.warn("CPX logs listen notice:", err);
+      });
+    }
 
     function listenUserSubmissions(uid) {
       if (window.desktopActiveTab === 'myoffers') {
@@ -10226,7 +10291,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         cointo: [],
         gaintwall: [],
         timewall: [],
-        offerwall_gg: []
+        offerwall_gg: [],
+        cpx: []
       },
       withdrawals: []
     };
@@ -10238,7 +10304,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       { key: 'cointo', col: 'cointo_logs', label: 'Cointo Media', badge: 'bg-emerald-100 text-emerald-700' },
       { key: 'gaintwall', col: 'gaintwall_logs', label: 'Gaintwall', badge: 'bg-amber-100 text-amber-700' },
       { key: 'timewall', col: 'timewall_logs', label: 'TimeWall', badge: 'bg-cyan-100 text-cyan-700' },
-      { key: 'offerwall_gg', col: 'offerwall_gg_logs', label: 'Offerwall.GG', badge: 'bg-indigo-100 text-indigo-700' }
+      { key: 'offerwall_gg', col: 'offerwall_gg_logs', label: 'Offerwall.GG', badge: 'bg-indigo-100 text-indigo-700' },
+      { key: 'cpx', col: 'cpx_logs', label: 'CPX Research', badge: 'bg-emerald-100 text-emerald-700' }
     ];
 
     function parseAdminLogDateMs(val) {
@@ -11819,7 +11886,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const surfCoins = parseInt(userData.totalSurfEarnings, 10) || 0;
       const baseOfferwallCoins = Math.max(
         parseInt(userData.totalOfferwallEarnings, 10) || 0,
-        (parseInt(userData.totalNotikEarnings, 10) || 0) + (parseInt(userData.totalPubscaleEarnings, 10) || 0) + (parseInt(userData.totalOfferzyEarnings, 10) || 0) + (parseInt(userData.totalCointoEarnings, 10) || 0) + (parseInt(userData.totalGaintwallEarnings, 10) || 0)
+        (parseInt(userData.totalNotikEarnings, 10) || 0) + (parseInt(userData.totalPubscaleEarnings, 10) || 0) + (parseInt(userData.totalOfferzyEarnings, 10) || 0) + (parseInt(userData.totalCointoEarnings, 10) || 0) + (parseInt(userData.totalGaintwallEarnings, 10) || 0) + (parseInt(userData.totalCpxEarnings, 10) || 0)
       );
       const offerwallCoins = (parseInt(userData.totalTimeWallEarnings, 10) || 0) +
                              baseOfferwallCoins +
