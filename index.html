@@ -654,85 +654,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
   border-color: rgba(249, 115, 22, 0.45);
 }
 
-  
-    /* ================= NEXORA LIGHT NEUMORPHISM ADMIN SOFT-UI ================= */
-    #admin-modal {
-      background: rgba(15, 23, 42, 0.55) !important;
-      backdrop-filter: blur(10px);
-    }
-    #admin-dashboard-container.nx-shell {
-      background: linear-gradient(145deg, #f4f7fd 0%, #eaf0f9 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.92) !important;
-      box-shadow: 0 28px 70px -18px rgba(30, 50, 110, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
-    }
-    .nx-sidebar {
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: 0 14px 36px -12px rgba(67, 89, 155, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    }
-    .nx-card {
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 12px 28px -10px rgba(71, 96, 168, 0.13), 0 2px 6px rgba(71, 96, 168, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      border-radius: 22px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .nx-card-hover:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 34px -10px rgba(71, 96, 168, 0.19), 0 4px 10px rgba(71, 96, 168, 0.06), inset 0 1px 0 #ffffff;
-    }
-    .nx-nav-btn:focus { outline: none; }
-    .nx-nav-btn:focus-visible { box-shadow: 0 0 0 2px rgba(79, 107, 255, 0.35); }
-    .nx-nav-btn {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      padding: 0.65rem 0.85rem;
-      border-radius: 15px;
-      font-size: 12.5px;
-      transition: all 0.18s ease;
-      cursor: pointer;
-      text-align: left;
-      white-space: nowrap;
-    }
-    .nx-nav-idle {
-      color: #5b6782;
-      font-weight: 600;
-      background: transparent;
-      border: 1px solid transparent;
-    }
-    .nx-nav-idle:hover {
-      background: rgba(241, 245, 255, 0.9);
-      color: #1e293b;
-    }
-    .nx-nav-active {
-      background: linear-gradient(135deg, #eef4ff 0%, #dfe9ff 100%);
-      color: #3b5bfd;
-      font-weight: 800;
-      border: 1px solid rgba(147, 178, 255, 0.48);
-      box-shadow: 0 8px 18px -6px rgba(59, 91, 253, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    }
-    .nx-topbar-pill {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 8px 20px -8px rgba(71, 96, 168, 0.15), inset 0 1px 0 #ffffff;
-    }
-    .nx-soft-inset {
-      background: #f1f5fc;
-      box-shadow: inset 2px 2px 5px rgba(148, 163, 184, 0.18), inset -2px -2px 5px rgba(255, 255, 255, 0.92);
-      border: 1px solid rgba(226, 232, 240, 0.7);
-    }
-    /* Soft-UI polish for all inner admin tabs without breaking any form/table */
-    #admin-modal main > div:not(#admin-view-overview) .bg-white.rounded-2xl,
-    #admin-modal main > div:not(#admin-view-overview) .bg-white.rounded-3xl {
-      background: rgba(255, 255, 255, 0.92);
-      border-color: rgba(255, 255, 255, 0.96);
-      box-shadow: 0 10px 26px -10px rgba(71, 96, 168, 0.12), 0 2px 6px rgba(71, 96, 168, 0.04);
-    }
-
   </style>
 
   <!-- Audio & Confetti FX Engine (Feature 4) & PWA Install (Feature 7) -->
@@ -3466,360 +3387,232 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 <!-- image-viewer-modal moved above z-[250] -->
 
 
-        <!-- ================= ENTERPRISE PRO MASTER ADMIN DASHBOARD (NEXORA SOFT-UI) ================= -->
-    <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-2 sm:p-3.5 hidden backdrop-blur-md transition-all duration-300">
-      <div id="admin-dashboard-container" class="nx-shell rounded-[26px] sm:rounded-[30px] w-full max-w-[1440px] max-h-[96vh] h-[96vh] flex flex-col md:flex-row overflow-hidden transition-all duration-300 p-2 sm:p-3.5 gap-3">
-
-          <!-- LEFT FLOATING NEXORA SIDEBAR (Desktop) / Horizontal Scroll Rail (Mobile) -->
-          <aside class="nx-sidebar w-full md:w-[248px] rounded-[22px] flex md:flex-col justify-between shrink-0 overflow-x-auto md:overflow-y-auto p-2.5 md:p-4 gap-2">
-            <div class="flex md:flex-col gap-3 w-full">
-              <!-- Brand Header (Desktop) -->
-              <div class="hidden md:flex items-center gap-3 px-2 pt-1 pb-3 border-b border-slate-200/70">
-                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#4f6bff] to-[#7c5cff] p-0.5 shadow-md shadow-indigo-500/25 shrink-0">
-                  <img src="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg" alt="TakaReward Pro Logo" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async" />
-                </div>
-                <div class="min-w-0">
-                  <h3 class="font-black text-[15px] tracking-tight text-slate-900 leading-tight truncate">TakaReward</h3>
-                  <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#3b5bfd] bg-indigo-50 px-2 py-0.5 rounded-full mt-0.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> MASTER ADMIN
-                  </span>
-                </div>
+        <!-- ================= ENTERPRISE PRO MASTER ADMIN DASHBOARD (DUAL PC & MOBILE MODE) ================= -->
+    <div id="admin-modal" class="fixed inset-0 bg-slate-900/80 z-50 flex items-center justify-center p-2 sm:p-4 hidden backdrop-blur-md transition-all duration-300">
+      <div id="admin-dashboard-container" class="bg-white rounded-3xl w-full max-w-6xl max-h-[96vh] h-[96vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden transition-all duration-300">
+        
+        <!-- Top Executive Navbar -->
+        <header class="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between shrink-0 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <img src="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg" alt="TakaReward Pro Logo" class="w-9 h-9 rounded-2xl object-cover border border-emerald-400/50 shadow-sm shrink-0"  loading="lazy" decoding="async" />
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-black text-sm sm:text-base tracking-tight text-white flex items-center gap-1.5">
+                  TakaReward Pro <span class="bg-emerald-500/20 text-emerald-400 text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-emerald-500/30">MASTER ADMIN</span>
+                </h3>
               </div>
-
-              <!-- Navigation Links (Clean Left-Aligned Icons + Labels + Right Badges) -->
-              <nav class="flex md:flex-col gap-1.5 w-full">
-                <!-- Tab 1: Overview & Graphs -->
-                <button type="button" onclick="switchAdminTab('overview')" id="atab-btn-overview" class="atab-nav-btn nx-nav-btn nx-nav-active flex-1 md:flex-initial">
-                  <span class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-xl bg-white/90 text-[#3b5bfd] flex items-center justify-center shadow-2xs shrink-0">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
-                    </span>
-                    <span class="truncate">ওভারভিউ ও গ্রাফ</span>
-                  </span>
-                </button>
-
-                <!-- Tab 2: Proof Verification -->
-                <button type="button" onclick="switchAdminTab('proofs')" id="atab-btn-proofs" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
-                  <span class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-                    </span>
-                    <span class="truncate">পেন্ডিং প্রুফ</span>
-                  </span>
-                  <span id="pending-proofs-count" class="bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
-                </button>
-
-                <!-- Tab 3: Add New Task -->
-                <button type="button" onclick="switchAdminTab('add')" id="atab-btn-add" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
-                  <span class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
-                    </span>
-                    <span class="truncate">নতুন টাস্ক</span>
-                  </span>
-                </button>
-
-                <!-- Tab 4: Manage Tasks -->
-                <button type="button" onclick="switchAdminTab('manage')" id="atab-btn-manage" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
-                  <span class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-                    </span>
-                    <span class="truncate">টাস্ক ম্যানেজার</span>
-                  </span>
-                </button>
-
-                <!-- Tab 4B: Browsing Tasks Manager -->
-                <button type="button" onclick="switchAdminTab('browsing')" id="atab-btn-browsing" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
-                  <span class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-                    </span>
-                    <span class="truncate">ব্রাউজিং টাস্ক</span>
-                  </span>
-                  <span id="admin-browsing-tasks-count" class="bg-amber-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
-                </button>
-
-                <!-- Tab 5: Withdrawals -->
-                <button type="button" onclick="switchAdminTab('withdraw')" id="atab-btn-withdraw" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
-                  <span class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
-                    </span>
-                    <span class="truncate">ক্যাশআউট</span>
-                  </span>
-                  <span id="pending-withdraw-count" class="bg-emerald-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
-                </button>
-
-                <!-- Tab 6: P2P Transfers -->
-                <button type="button" onclick="switchAdminTab('transfers')" id="atab-btn-transfers" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
-                  <span class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-                    </span>
-                    <span class="truncate">P2P ট্রান্সফার</span>
-                  </span>
-                  <span id="admin-transfers-count" class="bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
-                </button>
-
-                <!-- Tab 7: User Management -->
-                <button type="button" onclick="switchAdminTab('users')" id="atab-btn-users" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
-                  <span class="flex items-center gap-2.5 min-w-0">
-                    <span class="w-7 h-7 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                    </span>
-                    <span class="truncate">ইউজার ডাটাবেজ</span>
-                  </span>
-                </button>
-              </nav>
+              <p class="text-[11px] text-slate-400 hidden sm:block">Enterprise Management & Realtime Traffic Hub</p>
             </div>
+          </div>
 
-            <!-- Bottom Admin Profile Card (Nexora Soft-UI) -->
-            <div class="hidden md:flex items-center gap-2.5 p-2.5 rounded-2xl bg-gradient-to-br from-[#f4f7ff] to-[#ebf1ff] border border-white shadow-2xs mt-3">
-              <div class="relative shrink-0">
-                <img src="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg" class="w-9 h-9 rounded-full border-2 border-white object-cover shadow-xs" loading="lazy" decoding="async" />
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white absolute -bottom-0.5 -right-0.5"></span>
-              </div>
-              <div class="min-w-0">
-                <strong class="text-xs font-extrabold text-slate-900 block truncate">MD Maruf Khan</strong>
-                <span class="text-[10px] text-[#3b5bfd] font-bold block">Super Admin</span>
+          <!-- Mode Toggles & Close -->
+          <div class="flex items-center gap-2">
+            <!-- View Mode Switcher: Desktop Wide vs Mobile View -->
+            <button type="button" onclick="toggleAdminViewMode()" id="btn-admin-view-mode" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer shadow-xs" title="ডেস্কটপ এবং মোবাইল ভিউ পরিবর্তন করুন">
+              <img id="admin-mode-icon" src="https://i.ibb.co.com/fzMfXHVd/Mobile-View.jpg" class="w-4 h-4 object-contain rounded shrink-0" alt="Mobile View"  loading="lazy" decoding="async" />
+              <span id="admin-mode-text" class="hidden sm:inline">মোবাইল ভিউ</span>
+            </button>
+            <button type="button" onclick="toggleAdminModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-red-500/20 hover:text-red-400 text-slate-400 flex items-center justify-center font-bold text-base transition cursor-pointer" title="ড্যাশবোর্ড বন্ধ করুন">
+              ✕
+            </button>
+          </div>
+        </header>
+
+        <!-- Main Workspace (Desktop Split View: Left Sidebar + Right Content) -->
+        <div class="flex-1 flex flex-col md:flex-row overflow-hidden bg-slate-100/60">
+          
+          <!-- LEFT SIDEBAR NAVIGATION (Desktop) / Horizontal Tabs (Mobile) -->
+          <aside class="w-full md:w-64 bg-white border-r border-slate-200 flex md:flex-col justify-between shrink-0 overflow-x-auto md:overflow-y-auto p-2 md:p-3 shadow-xs">
+            <nav class="flex md:flex-col gap-1.5 w-full">
+              <!-- Tab 1: Overview & Graphs -->
+              <button type="button" onclick="switchAdminTab('overview')" id="atab-btn-overview" class="atab-nav-btn flex-1 md:flex-initial py-2.5 px-3 rounded-2xl text-xs font-extrabold flex items-center gap-2.5 transition text-left cursor-pointer bg-emerald-50 text-emerald-700 shadow-2xs border border-emerald-200/60">
+                <img src="https://i.ibb.co.com/VczkPQZW/Whats-App-Image-2026-09-25-at-2-32-02-AM.jpg" class="w-5 h-5 rounded-lg object-contain shrink-0 shadow-2xs" alt="Overview"  loading="lazy" decoding="async" />
+                <span class="truncate">ওভারভিউ ও গ্রাফ</span>
+              </button>
+
+              <!-- Tab 2: Proof Verification -->
+              <button type="button" onclick="switchAdminTab('proofs')" id="atab-btn-proofs" class="atab-nav-btn flex-1 md:flex-initial py-2.5 px-3 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left cursor-pointer">
+                <div class="flex items-center gap-2.5 truncate">
+                  <img src="https://i.ibb.co.com/jv85XLJr/Pending-Proof.jpg" class="w-5 h-5 rounded-lg object-contain shrink-0 shadow-2xs" alt="Pending Proof"  loading="lazy" decoding="async" />
+                  <span class="truncate">পেন্ডিং প্রুফ</span>
+                </div>
+                <span id="pending-proofs-count" class="bg-red-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
+              </button>
+
+              <!-- Tab 3: Add New Task -->
+              <button type="button" onclick="switchAdminTab('add')" id="atab-btn-add" class="atab-nav-btn flex-1 md:flex-initial py-2.5 px-3 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center gap-2.5 transition text-left cursor-pointer">
+                <img src="https://i.ibb.co.com/MHvfRnH/New-Task.jpg" class="w-5 h-5 rounded-lg object-contain shrink-0 shadow-2xs" alt="New Task"  loading="lazy" decoding="async" />
+                <span class="truncate">নতুন টাস্ক</span>
+              </button>
+
+              <!-- Tab 4: Manage Tasks -->
+              <button type="button" onclick="switchAdminTab('manage')" id="atab-btn-manage" class="atab-nav-btn flex-1 md:flex-initial py-2.5 px-3 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center gap-2.5 transition text-left cursor-pointer">
+                <img src="https://i.ibb.co.com/G3PfCNcK/Task-Manager.jpg" class="w-5 h-5 rounded-lg object-contain shrink-0 shadow-2xs" alt="Task Manager"  loading="lazy" decoding="async" />
+                <span class="truncate">টাস্ক ম্যানেজার</span>
+              </button>
+
+              <!-- Tab 4B: Browsing Tasks Manager (NEW!) -->
+              <button type="button" onclick="switchAdminTab('browsing')" id="atab-btn-browsing" class="atab-nav-btn flex-1 md:flex-initial py-2.5 px-3 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left cursor-pointer">
+                <div class="flex items-center gap-2.5 truncate">
+                  <span class="w-5 h-5 rounded-lg bg-orange-50 border border-orange-200 flex items-center justify-center text-xs shrink-0 shadow-2xs">🌐</span>
+                  <span class="truncate">ব্রাউজিং টাস্ক</span>
+                </div>
+                <span id="admin-browsing-tasks-count" class="bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
+              </button>
+
+              <!-- Tab 5: Withdrawals -->
+              <button type="button" onclick="switchAdminTab('withdraw')" id="atab-btn-withdraw" class="atab-nav-btn flex-1 md:flex-initial py-2.5 px-3 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left cursor-pointer">
+                <div class="flex items-center gap-2.5 truncate">
+                  <img src="https://i.ibb.co.com/Txwq04pQ/Cashout.jpg" class="w-5 h-5 rounded-lg object-contain shrink-0 shadow-2xs" alt="Cashout"  loading="lazy" decoding="async" />
+                  <span class="truncate">ক্যাশআউট</span>
+                </div>
+                <span id="pending-withdraw-count" class="bg-emerald-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
+              </button>
+
+              <!-- Tab 6: P2P Transfers -->
+              <button type="button" onclick="switchAdminTab('transfers')" id="atab-btn-transfers" class="atab-nav-btn flex-1 md:flex-initial py-2.5 px-3 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left cursor-pointer">
+                <div class="flex items-center gap-2.5 truncate">
+                  <img src="https://i.ibb.co.com/FLByYyHC/Whats-App-Image-2026-11-04-at-9-23-19-PM.jpg" class="w-5 h-5 rounded-lg object-cover shrink-0 shadow-2xs" alt="P2P"  loading="lazy" decoding="async" />
+                  <span class="truncate">P2P ট্রান্সফার</span>
+                </div>
+                <span id="admin-transfers-count" class="bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full">0</span>
+              </button>
+
+              <!-- Tab 6: User Management -->
+              <button type="button" onclick="switchAdminTab('users')" id="atab-btn-users" class="atab-nav-btn flex-1 md:flex-initial py-2.5 px-3 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center gap-2.5 transition text-left cursor-pointer">
+                <img src="https://i.ibb.co.com/4Z7msF2R/User-Database.jpg" class="w-5 h-5 rounded-lg object-contain shrink-0 shadow-2xs" alt="User Database"  loading="lazy" decoding="async" />
+                <span class="truncate">ইউজার ডাটাবেজ</span>
+              </button>
+            </nav>
+
+            <!-- Bottom Mini Admin Card -->
+            <div class="hidden md:flex items-center gap-2.5 pt-3 border-t border-slate-200 mt-2">
+              <img src="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg" class="w-8 h-8 rounded-full border border-emerald-400 object-cover shadow-2xs"  loading="lazy" decoding="async" />
+              <div class="truncate">
+                <strong class="text-xs font-black text-slate-900 block truncate">MD Maruf Khan</strong>
+                <span class="text-[10px] text-emerald-600 font-bold block">Super Admin</span>
               </div>
             </div>
           </aside>
 
-          <!-- RIGHT WORKSPACE (Nexora Top Utility Bar + Scrollable Canvas) -->
-          <div class="flex-1 flex flex-col min-w-0 overflow-hidden gap-3">
+          <!-- RIGHT CONTENT WORKSPACE -->
+          <main class="flex-1 overflow-y-auto p-3 sm:p-5 space-y-4">
 
-            <!-- Floating Nexora Top Utility Bar -->
-            <header class="flex items-center justify-between gap-2.5 px-1 pt-0.5 shrink-0">
-              <!-- Quick Search Pill (Searches Users on Enter) -->
-              <div class="nx-topbar-pill flex-1 max-w-md flex items-center gap-2 px-3.5 py-2 rounded-2xl">
-                <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input id="nx-admin-quick-search" type="text" placeholder="ইউজার নাম বা ইমেইল খুঁজুন..." onkeydown="if(event.key==='Enter'){switchAdminTab('users'); const uIn=document.getElementById('admin-user-search'); if(uIn){uIn.value=this.value; if(typeof filterAdminUsers==='function') filterAdminUsers();}}" class="w-full bg-transparent text-xs font-semibold text-slate-700 placeholder:text-slate-400 focus:outline-none" />
-                <span class="hidden sm:inline text-[10px] font-bold text-slate-400 bg-slate-100/90 px-1.5 py-0.5 rounded-md border border-slate-200/70">↵</span>
-              </div>
-
-              <!-- Right Controls: Mobile/PC Toggle + Close -->
-              <div class="flex items-center gap-2 shrink-0">
-                <button type="button" onclick="toggleAdminViewMode()" id="btn-admin-view-mode" class="nx-topbar-pill hover:bg-white text-slate-700 px-3 py-2 rounded-2xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="ডেস্কটপ এবং মোবাইল ভিউ পরিবর্তন করুন">
-                  <span id="admin-mode-icon" class="text-sm leading-none">📱</span>
-                  <span id="admin-mode-text" class="hidden sm:inline">মোবাইল ভিউ</span>
-                </button>
-                <button type="button" onclick="toggleAdminModal()" class="nx-topbar-pill w-9 h-9 rounded-2xl hover:bg-rose-50 hover:text-rose-600 text-slate-500 flex items-center justify-center font-extrabold text-sm transition cursor-pointer" title="ড্যাশবোর্ড বন্ধ করুন">
-                  ✕
-                </button>
-              </div>
-            </header>
-
-            <!-- Scrollable Content Canvas -->
-            <main class="flex-1 overflow-y-auto pr-1 pb-2 space-y-4">
-
-            <!-- TAB 1: OVERVIEW & INTERACTIVE ANALYTICS GRAPHS (NEXORA SOFT-UI) -->
+            <!-- TAB 1: OVERVIEW & INTERACTIVE ANALYTICS GRAPHS -->
             <div id="admin-view-overview" class="space-y-4">
-
-              <!-- Nexora Soft-UI Hero Greeting Banner -->
-              <div class="nx-card px-5 py-4 sm:px-6 sm:py-5 relative overflow-hidden flex items-center justify-between gap-4 bg-gradient-to-r from-white/95 via-[#f7faff] to-[#edf3ff]">
-                <div class="relative z-10 max-w-xl">
-                  <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#3b5bfd] bg-indigo-50/90 border border-indigo-100 px-2.5 py-0.5 rounded-full mb-1.5">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> লাইভ কন্ট্রোল সেন্টার
-                  </span>
-                  <h2 class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight leading-snug">
-                    স্বাগতম, Maruf 👋
-                  </h2>
-                  <p class="text-xs sm:text-[13px] text-slate-500 font-medium mt-0.5">
-                    আপনার সব অফারওয়াল রেভিনিউ, পেআউট, ক্যাশআউট এবং ইউজার গ্রোথের রিয়েল-টাইম ওভারভিউ।
-                  </p>
-                </div>
-
-                <!-- Soft 3D-Style Decorative Graphic (Matching Nexora Aesthetic) -->
-                <div class="hidden sm:flex items-center gap-4 shrink-0 relative z-10">
-                  <svg class="w-32 h-20 drop-shadow-sm" viewBox="0 0 180 100" fill="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="nxBlock1" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#ffffff"/>
-                        <stop offset="100%" stop-color="#dce6ff"/>
-                      </linearGradient>
-                      <linearGradient id="nxBlock2" x1="0" y1="0" x2="1" y2="1">
-                        <stop offset="0%" stop-color="#6b84ff"/>
-                        <stop offset="100%" stop-color="#4f6bff"/>
-                      </linearGradient>
-                    </defs>
-                    <rect x="18" y="42" width="64" height="44" rx="14" fill="url(#nxBlock1)" stroke="#ffffff" stroke-width="2"/>
-                    <rect x="64" y="16" width="84" height="58" rx="16" fill="url(#nxBlock1)" stroke="#ffffff" stroke-width="2"/>
-                    <rect x="86" y="38" width="10" height="22" rx="4" fill="url(#nxBlock2)"/>
-                    <rect x="102" y="28" width="10" height="32" rx="4" fill="#8fa4ff"/>
-                    <rect x="118" y="33" width="10" height="27" rx="4" fill="url(#nxBlock2)"/>
-                    <circle cx="48" cy="64" r="10" fill="#4f6bff" fill-opacity="0.18"/>
-                    <circle cx="48" cy="64" r="5" fill="#4f6bff"/>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- 4 Nexora KPI Stat Cards with Mini SVG Sparklines -->
-              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <!-- KPI 1: Total Users -->
-                <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2 mb-2">
-                      <span class="w-8 h-8 rounded-xl bg-blue-50 text-[#3b5bfd] border border-blue-100/80 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                      </span>
-                      <span class="text-[11px] font-bold text-slate-500 truncate">মোট ইউজার</span>
-                    </div>
-                    <strong id="admin-stat-users" class="text-xl font-black text-slate-900 tracking-tight block">0</strong>
-                  </div>
-                  <svg class="w-16 h-10 shrink-0 hidden sm:block" viewBox="0 0 64 36" fill="none">
-                    <path d="M2 30 C14 28, 18 18, 28 21 C38 24, 46 10, 62 6" stroke="#3b5bfd" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M2 30 C14 28, 18 18, 28 21 C38 24, 46 10, 62 6 L62 36 L2 36 Z" fill="#3b5bfd" fill-opacity="0.1"/>
-                  </svg>
-                </div>
-
-                <!-- KPI 2: Today's Active Users -->
-                <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2 mb-2">
-                      <span class="w-8 h-8 rounded-xl bg-violet-50 text-violet-600 border border-violet-100/80 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                      </span>
-                      <span class="text-[11px] font-bold text-slate-500 truncate">আজকের অ্যাক্টিভ</span>
-                    </div>
-                    <strong id="admin-stat-active-today" class="text-xl font-black text-violet-700 tracking-tight block">0 জন</strong>
-                  </div>
-                  <svg class="w-16 h-10 shrink-0 hidden sm:block" viewBox="0 0 64 36" fill="none">
-                    <path d="M2 28 C12 24, 20 26, 30 16 C40 8, 50 18, 62 8" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M2 28 C12 24, 20 26, 30 16 C40 8, 50 18, 62 8 L62 36 L2 36 Z" fill="#7c3aed" fill-opacity="0.1"/>
-                  </svg>
-                </div>
-
-                <!-- KPI 3: Total Paid Out -->
-                <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2 mb-2">
-                      <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100/80 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                      </span>
-                      <span class="text-[11px] font-bold text-slate-500 truncate">মোট পেইড আউট</span>
-                    </div>
-                    <strong id="admin-stat-paid" class="text-xl font-black text-emerald-700 tracking-tight block">৳0</strong>
-                  </div>
-                  <svg class="w-16 h-10 shrink-0 hidden sm:block" viewBox="0 0 64 36" fill="none">
-                    <path d="M2 31 C16 25, 24 22, 34 15 C44 8, 52 14, 62 5" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M2 31 C16 25, 24 22, 34 15 C44 8, 52 14, 62 5 L62 36 L2 36 Z" fill="#10b981" fill-opacity="0.1"/>
-                  </svg>
-                </div>
-
-                <!-- KPI 4: Pending Cashout -->
-                <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-2 mb-2">
-                      <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 border border-amber-100/80 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                      </span>
-                      <span class="text-[11px] font-bold text-slate-500 truncate">পেন্ডিং ক্যাশআউট</span>
-                    </div>
-                    <strong id="admin-stat-pending" class="text-xl font-black text-amber-600 tracking-tight block">৳0</strong>
-                  </div>
-                  <svg class="w-16 h-10 shrink-0 hidden sm:block" viewBox="0 0 64 36" fill="none">
-                    <path d="M2 24 C14 29, 24 14, 34 20 C44 26, 52 12, 62 14" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
-                    <path d="M2 24 C14 29, 24 14, 34 20 C44 26, 52 12, 62 14 L62 36 L2 36 Z" fill="#f59e0b" fill-opacity="0.1"/>
-                  </svg>
-                </div>
-              </div>
-
-              <!-- ================= LIVE ADMIN PROFIT & REVENUE TRACKER (NEXORA SOFT-UI) ================= -->
-              <div id="admin-profit-tracker-card" class="nx-card p-4 sm:p-6 space-y-5">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+              
+              <!-- 4 Top KPI Cards -->
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-2xl bg-blue-50 border border-blue-200 flex items-center justify-center shrink-0 p-1 shadow-2xs"><img src="https://i.ibb.co.com/6RS7yh8R/Total-Users.jpg" class="w-full h-full object-contain rounded-xl" alt="Total Users"  loading="lazy" decoding="async" /></div>
                   <div>
-                    <h4 class="font-black text-sm sm:text-base text-slate-900 flex items-center gap-2.5">
-                      <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#eef4ff] to-[#dfe9ff] text-[#3b5bfd] border border-indigo-100 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
-                      </span>
-                      <span>লাইভ প্রফিট ও রেভিনিউ অ্যানালিটিক্স</span>
+                    <span class="text-[10px] font-bold text-slate-400 block uppercase">মোট ইউজার</span>
+                    <strong id="admin-stat-users" class="text-base font-black text-slate-900">0</strong>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0 p-1 shadow-2xs"><img src="https://i.ibb.co.com/FkL0LP8P/Today-s-Active-Users.jpg" class="w-full h-full object-contain rounded-xl" alt="Active Users"  loading="lazy" decoding="async" /></div>
+                  <div>
+                    <span class="text-[10px] font-bold text-slate-400 block uppercase">আজকের অ্যাক্টিভ ইউজার</span>
+                    <strong id="admin-stat-active-today" class="text-base font-black text-emerald-600">0 জন</strong>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-2xl bg-teal-50 border border-teal-200 flex items-center justify-center shrink-0 p-1 shadow-2xs"><img src="https://i.ibb.co.com/1YwXDYrp/Total-Paid-Out.jpg" class="w-full h-full object-contain rounded-xl" alt="Total Paid"  loading="lazy" decoding="async" /></div>
+                  <div>
+                    <span class="text-[10px] font-bold text-slate-400 block uppercase">মোট পেইড আউট</span>
+                    <strong id="admin-stat-paid" class="text-base font-black text-teal-700">৳0</strong>
+                  </div>
+                </div>
+
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0 p-1 shadow-2xs"><img src="https://i.ibb.co.com/RTG1Ywxq/Pending-Cashout.jpg" class="w-full h-full object-contain rounded-xl" alt="Pending Cashout"  loading="lazy" decoding="async" /></div>
+                  <div>
+                    <span class="text-[10px] font-bold text-slate-400 block uppercase">পেন্ডিং ক্যাশআউট</span>
+                    <strong id="admin-stat-pending" class="text-base font-black text-amber-700">৳0</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ================= LIVE ADMIN PROFIT & REVENUE TRACKER ================= -->
+              <div id="admin-profit-tracker-card" class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                  <div>
+                    <h4 class="font-black text-sm text-slate-900 flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-sm shrink-0">💰</span>
+                      <span>লাইভ প্রফিট ও রেভিনিউ ট্র্যাকার (Profit vs Payout)</span>
                     </h4>
-                    <p class="text-[11px] text-slate-400 font-medium mt-0.5 ml-10">সব অফারওয়ালের আয়, ইউজার কয়েন খরচ, পেইড উইথড্র এবং নেট প্রফিটের রিয়েল-টাইম হিসাব</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">সব অফারওয়ালের আয়, ইউজার কয়েন খরচ, পেইড উইথড্র এবং নেট প্রফিটের রিয়েল-টাইম হিসাব</p>
                   </div>
 
                   <div class="flex flex-wrap items-center gap-2">
                     <!-- Editable USD to BDT Rate -->
-                    <label class="nx-soft-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold text-slate-600" title="আপনার প্রকৃত ১ ডলারের বাংলা টাকা রেট দিন">
+                    <label class="inline-flex items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-1 text-[11px] font-bold text-slate-600" title="আপনার প্রকৃত ১ ডলারের বাংলা টাকা রেট দিন">
                       <span>$1 = ৳</span>
-                      <input id="admin-profit-usd-rate" type="number" min="80" max="200" step="1" value="120" onchange="updateAdminProfitUsdRate(this.value)" class="w-12 bg-white border border-slate-200/80 rounded-lg px-1.5 py-0.5 text-center font-black text-slate-900 focus:outline-none focus:border-[#4f6bff]" />
+                      <input id="admin-profit-usd-rate" type="number" min="80" max="200" step="1" value="120" onchange="updateAdminProfitUsdRate(this.value)" class="w-12 bg-white border border-slate-200 rounded-lg px-1.5 py-0.5 text-center font-black text-slate-900 focus:outline-none focus:border-emerald-500" />
                     </label>
 
                     <!-- Time Range Switcher -->
-                    <div class="nx-soft-inset inline-flex p-1 rounded-xl text-[11px] font-bold gap-0.5">
-                      <button type="button" id="pt-range-today" onclick="setAdminProfitRange('today')" class="px-3 py-1 rounded-lg bg-[#4f6bff] text-white shadow-xs transition cursor-pointer">আজ</button>
-                      <button type="button" id="pt-range-7d" onclick="setAdminProfitRange('7d')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">৭ দিন</button>
-                      <button type="button" id="pt-range-30d" onclick="setAdminProfitRange('30d')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">৩০ দিন</button>
-                      <button type="button" id="pt-range-all" onclick="setAdminProfitRange('all')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">সর্বমোট</button>
+                    <div class="inline-flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-[11px] font-bold">
+                      <button type="button" id="pt-range-today" onclick="setAdminProfitRange('today')" class="px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-2xs transition cursor-pointer">আজ</button>
+                      <button type="button" id="pt-range-7d" onclick="setAdminProfitRange('7d')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">৭ দিন</button>
+                      <button type="button" id="pt-range-30d" onclick="setAdminProfitRange('30d')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">৩০ দিন</button>
+                      <button type="button" id="pt-range-all" onclick="setAdminProfitRange('all')" class="px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">সর্বমোট</button>
                     </div>
                   </div>
                 </div>
 
-                <!-- 4 Financial KPI Mini Cards -->
+                <!-- 4 Financial KPI Cards -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-                  <div class="bg-gradient-to-br from-emerald-50/90 to-white border border-emerald-100 p-4 rounded-2xl shadow-2xs">
-                    <span class="text-[10px] font-extrabold text-emerald-700 uppercase tracking-wide block">মোট অফারওয়াল রেভিনিউ</span>
-                    <strong id="pt-gross-bdt" class="text-lg sm:text-xl font-black text-emerald-900 block mt-1">৳0.00</strong>
+                  <div class="bg-emerald-50/70 border border-emerald-200/80 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-extrabold text-emerald-700 uppercase block">মোট অফারওয়াল রেভিনিউ</span>
+                    <strong id="pt-gross-bdt" class="text-base sm:text-lg font-black text-emerald-900 block mt-0.5">৳0.00</strong>
                     <span id="pt-gross-usd" class="text-[11px] font-bold text-emerald-600">$0.00 USD</span>
                   </div>
 
-                  <div class="bg-gradient-to-br from-rose-50/90 to-white border border-rose-100 p-4 rounded-2xl shadow-2xs">
-                    <span class="text-[10px] font-extrabold text-rose-700 uppercase tracking-wide block">ইউজার কয়েন খরচ + উইথড্র</span>
-                    <strong id="pt-cost-bdt" class="text-lg sm:text-xl font-black text-rose-900 block mt-1">৳0.00</strong>
+                  <div class="bg-rose-50/70 border border-rose-200/80 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-extrabold text-rose-700 uppercase block">ইউজার কয়েন খরচ + উইথড্র</span>
+                    <strong id="pt-cost-bdt" class="text-base sm:text-lg font-black text-rose-900 block mt-0.5">৳0.00</strong>
                     <span id="pt-paid-sub" class="text-[11px] font-bold text-rose-600">পেইড উইথড্র: ৳0</span>
                   </div>
 
-                  <div id="pt-net-card" class="bg-gradient-to-br from-indigo-50/90 to-white border border-indigo-100 p-4 rounded-2xl shadow-2xs">
+                  <div id="pt-net-card" class="bg-indigo-50/70 border border-indigo-200/80 p-3.5 rounded-2xl">
                     <div class="flex items-center justify-between gap-1">
-                      <span class="text-[10px] font-extrabold text-indigo-700 uppercase tracking-wide">আনুমানিক নেট প্রফিট</span>
-                      <span id="pt-margin-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">0%</span>
+                      <span class="text-[10px] font-extrabold text-indigo-700 uppercase">আনুমানিক নেট প্রফিট</span>
+                      <span id="pt-margin-badge" class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-700">0%</span>
                     </div>
-                    <strong id="pt-net-bdt" class="text-lg sm:text-xl font-black text-indigo-900 block mt-1">৳0.00</strong>
+                    <strong id="pt-net-bdt" class="text-base sm:text-lg font-black text-indigo-900 block mt-0.5">৳0.00</strong>
                     <span id="pt-cashflow-sub" class="text-[11px] font-bold text-indigo-600">ক্যাশ-ফ্লো: ৳0.00</span>
                   </div>
 
-                  <div class="bg-gradient-to-br from-slate-50/90 to-white border border-slate-200/80 p-4 rounded-2xl shadow-2xs">
-                    <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wide block">কনভার্শন ও রিভার্সাল</span>
-                    <strong id="pt-conv-count" class="text-lg sm:text-xl font-black text-slate-900 block mt-1">0টি</strong>
+                  <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl">
+                    <span class="text-[10px] font-extrabold text-slate-500 uppercase block">কনভার্শন ও রিভার্সাল</span>
+                    <strong id="pt-conv-count" class="text-base sm:text-lg font-black text-slate-900 block mt-0.5">0টি</strong>
                     <span id="pt-rev-sub" class="text-[11px] font-bold text-slate-500">চার্জব্যাক: 0টি</span>
                   </div>
                 </div>
 
-                <!-- Nexora Live 7-Day Revenue vs User Cost Dual-Area Chart -->
-                <div class="bg-[#f8faff] border border-indigo-100/70 rounded-2xl p-4 space-y-2">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h5 class="text-xs font-extrabold text-slate-800">গত ৭ দিনের রেভিনিউ বনাম ইউজার খরচ (৳)</h5>
-                      <p class="text-[10px] text-slate-400 font-medium">সব অফারওয়ালের লাইভ পোস্টব্যাক থেকে স্বয়ংক্রিয়ভাবে আপডেট হয়</p>
-                    </div>
-                    <div class="flex items-center gap-3 text-[11px] font-bold">
-                      <span class="inline-flex items-center gap-1.5 text-[#3b5bfd]"><span class="w-2.5 h-2.5 rounded-full bg-[#4f6bff]"></span> রেভিনিউ (৳)</span>
-                      <span class="inline-flex items-center gap-1.5 text-violet-600"><span class="w-2.5 h-2.5 rounded-full bg-[#9b7bff]"></span> ইউজার খরচ (৳)</span>
-                    </div>
-                  </div>
-                  <div id="nx-profit-area-chart" class="w-full overflow-x-auto"></div>
-                </div>
-
                 <!-- Network-by-Network Breakdown -->
-                <div class="space-y-2.5">
+                <div class="space-y-2">
                   <div class="flex items-center justify-between">
-                    <h5 class="text-xs font-extrabold text-slate-800 flex items-center gap-2">
-                      <span class="w-2 h-2 rounded-full bg-[#4f6bff]"></span> নেটওয়ার্ক অনুযায়ী আয় ও লাভের হিসাব
+                    <h5 class="text-xs font-extrabold text-slate-700 flex items-center gap-1.5">
+                      <span>📊</span> নেটওয়ার্ক অনুযায়ী আয় ও লাভের হিসাব
                     </h5>
-                    <span id="pt-last-updated" class="text-[10px] font-bold text-slate-400 bg-slate-100/80 px-2.5 py-0.5 rounded-full">লাইভ সিঙ্ক চালু</span>
+                    <span id="pt-last-updated" class="text-[10px] font-bold text-slate-400">লাইভ সিঙ্ক চালু</span>
                   </div>
 
-                  <div class="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white">
+                  <div class="overflow-x-auto rounded-2xl border border-slate-200">
                     <table class="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr class="bg-[#f6f8fd] text-[10px] uppercase font-extrabold text-slate-500 border-b border-slate-200/70">
-                          <th class="py-3 px-3.5">নেটওয়ার্ক</th>
-                          <th class="py-3 px-2 text-right">কনভার্শন</th>
-                          <th class="py-3 px-2 text-right">রেভিনিউ ($)</th>
-                          <th class="py-3 px-2 text-right">রেভিনিউ (৳)</th>
-                          <th class="py-3 px-2 text-right">ইউজার খরচ (৳)</th>
-                          <th class="py-3 px-3.5 text-right">নেট লাভ (৳)</th>
+                        <tr class="bg-slate-50 text-[10px] uppercase font-extrabold text-slate-500 border-b border-slate-200">
+                          <th class="py-2.5 px-3">নেটওয়ার্ক</th>
+                          <th class="py-2.5 px-2 text-right">কনভার্শন</th>
+                          <th class="py-2.5 px-2 text-right">রেভিনিউ ($)</th>
+                          <th class="py-2.5 px-2 text-right">রেভিনিউ (৳)</th>
+                          <th class="py-2.5 px-2 text-right">ইউজার খরচ (৳)</th>
+                          <th class="py-2.5 px-3 text-right">নেট লাভ (৳)</th>
                         </tr>
                       </thead>
                       <tbody id="pt-network-table-body" class="divide-y divide-slate-100 text-slate-700 font-semibold">
@@ -3832,33 +3625,32 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- GRAPH 1: MONTHLY OFFERWALL REVENUE & SHARE CHART (INTERACTIVE DONUT + RANKING) -->
-              <div id="nx-monthly-offerwall-card" class="nx-card p-4 sm:p-6 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+              <!-- GRAPH 1: 7-DAY SUBMISSIONS TREND CHART -->
+              <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs space-y-3">
+                <div class="flex items-center justify-between">
                   <div>
-                    <h4 class="font-black text-sm sm:text-base text-slate-900 flex items-center gap-2.5">
-                      <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#eef4ff] to-[#e0eaff] text-[#3b5bfd] border border-indigo-100 flex items-center justify-center shrink-0">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-                      </span>
-                      <span>মাসভিত্তিক টপ অফারওয়াল রেভিনিউ চার্ট</span>
+                    <h4 class="font-black text-sm text-slate-900 flex items-center gap-2.5">
+                      <div class="w-6 h-6 rounded-lg border border-red-300 bg-red-50/80 flex items-center justify-center p-0.5 shadow-2xs shrink-0">
+                        <svg viewBox="0 0 24 24" fill="none" class="w-full h-full text-red-500 stroke-current" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                          <rect x="2" y="3" width="20" height="18" rx="3" stroke="#fca5a5" fill="none"/>
+                          <path d="M6 16l4-5 4 3 4-6" />
+                          <circle cx="18" cy="8" r="1.5" fill="#ef4444" stroke="none" />
+                        </svg>
+                      </div>
+                      <span>গত ৭ দিনের টাস্ক সাবমিশন ট্রেন্ড</span>
                     </h4>
-                    <p id="nx-mo-subtitle" class="text-[11px] text-slate-400 font-medium mt-0.5 ml-10">কোন অফারওয়াল থেকে এই মাসে সবচেয়ে বেশি আয় হচ্ছে তার লাইভ শেয়ার ও র‍্যাংকিং</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">কোন দিন কতজন ইউজার কাজ জমা দিয়েছে তার লাইভ পরিসংখ্যান</p>
                   </div>
-
-                  <!-- Month Selector Switcher -->
-                  <div class="nx-soft-inset inline-flex p-1 rounded-xl text-[11px] font-bold gap-0.5 self-start sm:self-auto">
-                    <button type="button" id="nx-mo-btn-this" onclick="setAdminMonthlyChartMode('this_month')" class="px-3 py-1 rounded-lg bg-[#4f6bff] text-white shadow-xs transition cursor-pointer">এই মাস</button>
-                    <button type="button" id="nx-mo-btn-prev" onclick="setAdminMonthlyChartMode('last_month')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">গত মাস</button>
-                    <button type="button" id="nx-mo-btn-all" onclick="setAdminMonthlyChartMode('all_time')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">সর্বমোট</button>
-                  </div>
+                  <span class="text-[11px] bg-slate-100 text-slate-600 font-extrabold px-2.5 py-1 rounded-full border border-slate-200">
+                    রিয়েল-টাইম
+                  </span>
                 </div>
 
-                <!-- Interactive Donut + Ranked Bar Chart Container -->
-                <div id="nx-monthly-offerwall-chart" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-1">
-                  <div class="lg:col-span-5 flex flex-col items-center justify-center">
-                    <div class="text-xs text-slate-400 py-8">অফারওয়াল ডাটা লোড হচ্ছে...</div>
+                <!-- Interactive SVG / Bar Chart Container -->
+                <div id="chart-7day-submissions" class="pt-4 pb-2">
+                  <div class="flex items-end justify-between gap-2 h-44 border-b border-slate-200 px-2">
+                    <!-- Bars injected dynamically via JS -->
                   </div>
-                  <div class="lg:col-span-7 space-y-2.5"></div>
                 </div>
               </div>
 
@@ -4454,7 +4246,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
 
           </main>
-          </div><!-- /Right Nexora Workspace -->
         </div>
 
       </div>
@@ -10057,11 +9848,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       isDesktopWideMode = !isDesktopWideMode;
       if (isDesktopWideMode) {
         container.classList.remove('max-w-md');
-        container.classList.add('max-w-[1440px]');
+        container.classList.add('max-w-6xl');
         if (iconEl) iconEl.innerText = '📱';
         if (textEl) textEl.innerText = 'মোবাইল ভিউ';
       } else {
-        container.classList.remove('max-w-[1440px]');
+        container.classList.remove('max-w-6xl');
         container.classList.add('max-w-md');
         if (iconEl) iconEl.innerText = '🖥️';
         if (textEl) textEl.innerText = 'পিসি ওয়াইড ভিউ';
@@ -10350,7 +10141,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         }
         renderAdminUsersTable(adminAllUsersList);
         if (window.renderAdminBrowsingTasks) window.renderAdminBrowsingTasks();
-        if (typeof window.refreshAdminActiveUsersToday === 'function') window.refreshAdminActiveUsersToday();
       });
 
       // 2. Total Paid & Pending Amounts Listener (shared single feed with Profit Tracker)
@@ -10452,14 +10242,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           }
         });
 
-        // Update Today's Metrics (Unified across Submissions + All 8 Offerwalls + Daily Earners + Withdrawals)
-        window._adminSubmissionActiveTodaySet = activeUsersTodaySet;
-        if (typeof window.refreshAdminActiveUsersToday === 'function') {
-          window.refreshAdminActiveUsersToday();
-        } else {
-          const activeTodayEl = document.getElementById("admin-stat-active-today");
-          if (activeTodayEl) activeTodayEl.innerText = `${activeUsersTodaySet.size} জন`;
-        }
+        // Update Today's Metrics
+        const activeTodayEl = document.getElementById("admin-stat-active-today");
+        if (activeTodayEl) activeTodayEl.innerText = `${activeUsersTodaySet.size} জন`;
 
         const tTotalEl = document.getElementById("today-total-subs");
         if (tTotalEl) tTotalEl.innerText = todaySubsCount;
@@ -10554,9 +10339,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const btn = document.getElementById(`pt-range-${r}`);
         if (!btn) return;
         if (r === range) {
-          btn.className = "px-3 py-1 rounded-lg bg-[#4f6bff] text-white shadow-xs transition cursor-pointer";
+          btn.className = "px-2.5 py-1 rounded-lg bg-slate-900 text-white shadow-2xs transition cursor-pointer";
         } else {
-          btn.className = "px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
+          btn.className = "px-2.5 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
         }
       });
       renderAdminProfitTracker();
@@ -10606,7 +10391,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             const ts = parseAdminLogDateMs(log.createdAt || log.timestamp || log.date);
             items.push({
               id: d.id,
-              userId: String(log.userId || log.uid || '').trim(),
               ts,
               isReversed,
               absCoins,
@@ -10761,495 +10545,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           </tr>
         `;
       }).join('');
-
-      if (typeof renderNexoraProfitAreaChart === 'function') {
-        renderNexoraProfitAreaChart(st, rate);
-      }
-      if (typeof renderNexoraMonthlyOfferwallChart === 'function') {
-        renderNexoraMonthlyOfferwallChart(st, rate);
-      }
-      if (typeof window.refreshAdminActiveUsersToday === 'function') {
-        window.refreshAdminActiveUsersToday();
-      }
-    }
-
-    window.refreshAdminActiveUsersToday = function() {
-      const el = document.getElementById("admin-stat-active-today");
-      if (!el) return;
-      const activeSet = new Set();
-      const todayStartMs = (typeof getBdDayStartMs === 'function') ? getBdDayStartMs(0) : new Date().setHours(0, 0, 0, 0);
-      const todayBdKey = new Date(todayStartMs + 6 * 3600 * 1000).toISOString().slice(0, 10);
-
-      // 1. Manual & Browsing task submissions today
-      if (window._adminSubmissionActiveTodaySet instanceof Set) {
-        window._adminSubmissionActiveTodaySet.forEach(uid => { if (uid) activeSet.add(uid); });
-      }
-
-      // 2. All 8 Offerwall & Survey completions today
-      const st = window.adminProfitTrackerState;
-      if (st && st.logsByNetwork && typeof ADMIN_PROFIT_NETWORKS !== 'undefined') {
-        ADMIN_PROFIT_NETWORKS.forEach(net => {
-          (st.logsByNetwork[net.key] || []).forEach(item => {
-            if (item && item.userId && item.ts >= todayStartMs) {
-              activeSet.add(item.userId);
-            }
-          });
-        });
-      }
-
-      // 3. Users who earned daily coins today (dailyEarnedDate === todayBdKey) or registered today
-      if (Array.isArray(adminAllUsersList)) {
-        adminAllUsersList.forEach(u => {
-          if (!u || !u.id) return;
-          if (u.dailyEarnedDate === todayBdKey && (Number(u.dailyEarnedCoins) || 0) > 0) {
-            activeSet.add(u.id);
-            return;
-          }
-          const createdMs = (typeof parseAdminLogDateMs === 'function') ? parseAdminLogDateMs(u.createdAt) : 0;
-          if (createdMs >= todayStartMs) {
-            activeSet.add(u.id);
-          }
-        });
-      }
-
-      el.innerText = `${activeSet.size} জন`;
-    };
-
-    window._adminMonthlyChartMode = 'this_month';
-    window.setAdminMonthlyChartMode = function(mode) {
-      window._adminMonthlyChartMode = mode;
-      const map = { this_month: 'nx-mo-btn-this', last_month: 'nx-mo-btn-prev', all_time: 'nx-mo-btn-all' };
-      Object.entries(map).forEach(([k, id]) => {
-        const btn = document.getElementById(id);
-        if (!btn) return;
-        btn.className = (k === mode)
-          ? "px-3 py-1 rounded-lg bg-[#4f6bff] text-white shadow-xs transition cursor-pointer"
-          : "px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer";
-      });
-      if (window.adminProfitTrackerState) {
-        renderNexoraMonthlyOfferwallChart(window.adminProfitTrackerState, window.adminProfitTrackerState.usdToBdtRate || 120);
-      }
-    };
-
-    function renderNexoraMonthlyOfferwallChart(st, rate) {
-      const container = document.getElementById('nx-monthly-offerwall-chart');
-      if (!container || !st || !st.logsByNetwork) return;
-
-      const mode = window._adminMonthlyChartMode || 'this_month';
-      const nowBd = new Date(Date.now() + 6 * 3600 * 1000);
-      const y = nowBd.getUTCFullYear();
-      const m = nowBd.getUTCMonth();
-      const monthNamesBnFull = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
-
-      let startMs = 0, endMs = Infinity, periodLabel = 'সর্বমোট';
-      if (mode === 'this_month') {
-        startMs = Date.UTC(y, m, 1) - 6 * 3600 * 1000;
-        endMs = Date.UTC(y, m + 1, 1) - 6 * 3600 * 1000;
-        periodLabel = `${monthNamesBnFull[m]} ${y}`;
-      } else if (mode === 'last_month') {
-        const py = m === 0 ? y - 1 : y;
-        const pm = m === 0 ? 11 : m - 1;
-        startMs = Date.UTC(py, pm, 1) - 6 * 3600 * 1000;
-        endMs = Date.UTC(py, pm + 1, 1) - 6 * 3600 * 1000;
-        periodLabel = `${monthNamesBnFull[pm]} ${py}`;
-      }
-
-      const subEl = document.getElementById('nx-mo-subtitle');
-      if (subEl) subEl.innerText = `${periodLabel} — অফারওয়াল পারফরম্যান্স, শেয়ার ও নেট লাভের বিশ্লেষণ`;
-
-      const palette = {
-        gaintwall:    { main: '#f59e0b', soft: '#fef3c7', grad: 'linear-gradient(90deg,#f59e0b,#fbbf24)' },
-        cointo:       { main: '#10b981', soft: '#d1fae5', grad: 'linear-gradient(90deg,#059669,#34d399)' },
-        pubscale:     { main: '#3b82f6', soft: '#dbeafe', grad: 'linear-gradient(90deg,#2563eb,#60a5fa)' },
-        notik:        { main: '#14b8a6', soft: '#ccfbf1', grad: 'linear-gradient(90deg,#0d9488,#2dd4bf)' },
-        offerwall_gg: { main: '#6366f1', soft: '#e0e7ff', grad: 'linear-gradient(90deg,#4f46e5,#818cf8)' },
-        offerzy:      { main: '#a855f7', soft: '#f3e8ff', grad: 'linear-gradient(90deg,#9333ea,#c084fc)' },
-        timewall:     { main: '#06b6d4', soft: '#cffafe', grad: 'linear-gradient(90deg,#0891b2,#22d3ee)' },
-        cpx:          { main: '#059669', soft: '#d1fae5', grad: 'linear-gradient(90deg,#047857,#10b981)' }
-      };
-
-      const stats = ADMIN_PROFIT_NETWORKS.map(net => {
-        let usd = 0, costBdt = 0, conv = 0;
-        (st.logsByNetwork[net.key] || []).forEach(item => {
-          if (startMs > 0 && (!item.ts || item.ts < startMs || item.ts >= endMs)) return;
-          if (item.isReversed) {
-            usd -= item.grossUsd;
-            costBdt -= item.userCostBdt;
-          } else {
-            usd += item.grossUsd;
-            costBdt += item.userCostBdt;
-            conv++;
-          }
-        });
-        const grossBdt = Math.max(0, usd * rate);
-        const netBdt = grossBdt - costBdt;
-        const pal = palette[net.key] || { main: '#4f6bff', soft: '#e0e7ff', grad: 'linear-gradient(90deg,#4f6bff,#818cf8)' };
-        return {
-          key: net.key,
-          label: net.label,
-          color: pal.main,
-          soft: pal.soft,
-          grad: pal.grad,
-          usd: Math.max(0, usd),
-          grossBdt,
-          netBdt,
-          conv
-        };
-      }).sort((a, b) => b.grossBdt - a.grossBdt);
-
-      const totalBdt = stats.reduce((s, r) => s + r.grossBdt, 0);
-      const totalUsd = stats.reduce((s, r) => s + r.usd, 0);
-      const totalNetBdt = stats.reduce((s, r) => s + r.netBdt, 0);
-      const totalConv = stats.reduce((s, r) => s + r.conv, 0);
-      const activeNetsCount = stats.filter(s => s.grossBdt > 0).length;
-      const topNet = stats[0];
-      const topShare = (totalBdt > 0 && topNet) ? ((topNet.grossBdt / totalBdt) * 100).toFixed(1) : '0';
-      const maxBdt = Math.max(1, topNet?.grossBdt || 1);
-
-      // Build Sleek Segmented SVG Donut Chart with subtle gaps
-      const R = 76, C = 2 * Math.PI * R;
-      const activeSlices = stats.filter(s => s.grossBdt > 0);
-      const gap = activeSlices.length > 1 ? 3.2 : 0;
-      let offset = 0;
-      const slicesSvg = activeSlices.length > 0
-        ? activeSlices.map((s) => {
-            const pct = s.grossBdt / totalBdt;
-            const segLen = Math.max(2, pct * C - gap);
-            const seg = `<circle class="nx-mo-slice cursor-pointer" data-key="${s.key}" cx="105" cy="105" r="${R}" fill="none" stroke="${s.color}" stroke-width="20" stroke-dasharray="${segLen.toFixed(2)} ${(C - segLen).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 105 105)" style="transition:stroke-width 0.18s ease,opacity 0.18s ease"/>`;
-            offset += pct * C;
-            return seg;
-          }).join('')
-        : `<circle cx="105" cy="105" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>`;
-
-      const leftColHtml = `
-        <div class="lg:col-span-5 flex flex-col justify-between gap-3.5 h-full">
-          <!-- Top Performer Spotlight Banner -->
-          <div class="rounded-2xl p-3.5 bg-gradient-to-br from-[#f4f8ff] via-white to-[#eef4ff] border border-indigo-100/90 shadow-2xs flex items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 shadow-2xs" style="background:${topNet && topNet.grossBdt > 0 ? topNet.soft : '#f1f5f9'}">🏆</div>
-              <div class="min-w-0">
-                <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wide block">শীর্ষ অফারওয়াল</span>
-                <strong class="text-sm font-black text-slate-900 block truncate">${topNet && topNet.grossBdt > 0 ? topNet.label : 'ডাটা নেই'}</strong>
-              </div>
-            </div>
-            <div class="text-right shrink-0">
-              <span class="inline-block text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">${topShare}% শেয়ার</span>
-              <div class="text-xs font-black text-slate-800 mt-0.5">$${(topNet ? topNet.usd : 0).toFixed(2)}</div>
-            </div>
-          </div>
-
-          <!-- Interactive Ring Chart -->
-          <div class="flex flex-col items-center justify-center py-1">
-            <div class="relative w-52 h-52 flex items-center justify-center">
-              <svg viewBox="0 0 210 210" class="w-full h-full" style="filter:drop-shadow(0 8px 16px rgba(59,91,253,0.10))">
-                <circle cx="105" cy="105" r="${R}" fill="none" stroke="#eef2f9" stroke-width="20"/>
-                ${slicesSvg}
-              </svg>
-              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-7">
-                <span id="nx-mo-center-label" class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">${periodLabel}</span>
-                <strong id="nx-mo-center-bdt" class="text-xl font-black text-slate-900 tracking-tight leading-tight mt-0.5">৳${totalBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}</strong>
-                <span id="nx-mo-center-sub" class="text-[11px] font-extrabold text-[#3b5bfd] bg-indigo-50 px-2 py-0.5 rounded-full mt-1">$${totalUsd.toFixed(2)} USD</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 3 Executive Summary Mini Pills -->
-          <div class="grid grid-cols-3 gap-2">
-            <div class="rounded-xl bg-[#f8faff] border border-slate-100 p-2.5 text-center">
-              <span class="text-[9.5px] font-bold text-slate-400 block">মোট নেট লাভ</span>
-              <strong class="text-xs font-black text-emerald-600 block mt-0.5">৳${totalNetBdt.toLocaleString('en-US', { maximumFractionDigits: 0 })}</strong>
-            </div>
-            <div class="rounded-xl bg-[#f8faff] border border-slate-100 p-2.5 text-center">
-              <span class="text-[9.5px] font-bold text-slate-400 block">কনভার্শন</span>
-              <strong class="text-xs font-black text-slate-900 block mt-0.5">${totalConv}টি</strong>
-            </div>
-            <div class="rounded-xl bg-[#f8faff] border border-slate-100 p-2.5 text-center">
-              <span class="text-[9.5px] font-bold text-slate-400 block">অ্যাক্টিভ সাইট</span>
-              <strong class="text-xs font-black text-[#3b5bfd] block mt-0.5">${activeNetsCount}/${stats.length}</strong>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const rightColHtml = `
-        <div class="lg:col-span-7 flex flex-col gap-2">
-          ${stats.map((s, idx) => {
-            const sharePct = totalBdt > 0 ? ((s.grossBdt / totalBdt) * 100) : 0;
-            const widthPct = totalBdt > 0 ? Math.max(s.grossBdt > 0 ? 3.5 : 0, (s.grossBdt / maxBdt) * 100) : 0;
-            const isZero = s.grossBdt <= 0;
-            const rankHtml = idx === 0 && !isZero
-              ? `<span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs shrink-0">🏆</span>`
-              : `<span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[10px] font-black shrink-0">#${idx + 1}</span>`;
-            return `
-              <div class="nx-mo-row group px-3 py-2 rounded-2xl border transition cursor-pointer ${isZero ? 'bg-slate-50/50 border-slate-100/70 opacity-60 hover:opacity-100' : 'bg-[#f8faff]/90 hover:bg-white border-slate-100 hover:border-indigo-200/90 hover:shadow-md hover:shadow-indigo-900/5'}" data-key="${s.key}">
-                <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
-                  <div class="flex items-center gap-2 min-w-0">
-                    ${rankHtml}
-                    <span class="w-2 h-2 rounded-full shrink-0" style="background:${s.color}"></span>
-                    <span class="font-extrabold text-slate-800 truncate">${s.label}</span>
-                    <span class="text-[10px] font-bold text-slate-400 shrink-0">${s.conv}টি</span>
-                  </div>
-                  <div class="flex items-center gap-2 shrink-0">
-                    ${!isZero ? `<span class="hidden sm:inline text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">লাভ ৳${s.netBdt.toFixed(0)}</span>` : ''}
-                    <span class="text-[11px] font-bold text-slate-500">$${s.usd.toFixed(2)}</span>
-                    <span class="font-black text-slate-900 min-w-[62px] text-right">৳${s.grossBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}</span>
-                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded-md min-w-[38px] text-center" style="background:${isZero ? '#f1f5f9' : s.soft}; color:${isZero ? '#94a3b8' : s.color}">${sharePct.toFixed(0)}%</span>
-                  </div>
-                </div>
-                <div class="w-full h-1.5 rounded-full bg-slate-200/60 overflow-hidden">
-                  <div class="h-full rounded-full transition-all duration-300" style="width:${widthPct.toFixed(1)}%; background:${s.grad}"></div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
-      `;
-
-      container.innerHTML = leftColHtml + rightColHtml;
-
-      const centerLabel = container.querySelector('#nx-mo-center-label');
-      const centerBdt = container.querySelector('#nx-mo-center-bdt');
-      const centerSub = container.querySelector('#nx-mo-center-sub');
-      const sliceEls = container.querySelectorAll('.nx-mo-slice');
-      const rowEls = container.querySelectorAll('.nx-mo-row');
-      const statMap = Object.fromEntries(stats.map(s => [s.key, s]));
-
-      function highlightKey(key) {
-        const s = statMap[key];
-        if (!s) return;
-        const pct = totalBdt > 0 ? ((s.grossBdt / totalBdt) * 100).toFixed(1) : '0';
-        if (centerLabel) centerLabel.textContent = `${s.label} • ${pct}%`;
-        if (centerBdt) centerBdt.textContent = `৳${s.grossBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}`;
-        if (centerSub) centerSub.textContent = `$${s.usd.toFixed(2)} • লাভ ৳${s.netBdt.toFixed(0)}`;
-        sliceEls.forEach(el => {
-          const isMatch = el.dataset.key === key;
-          el.setAttribute('stroke-width', isMatch ? '25' : '17');
-          el.style.opacity = isMatch ? '1' : '0.32';
-        });
-      }
-
-      function resetHighlight() {
-        if (centerLabel) centerLabel.textContent = periodLabel;
-        if (centerBdt) centerBdt.textContent = `৳${totalBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}`;
-        if (centerSub) centerSub.textContent = `$${totalUsd.toFixed(2)} USD`;
-        sliceEls.forEach(el => {
-          el.setAttribute('stroke-width', '20');
-          el.style.opacity = '1';
-        });
-      }
-
-      sliceEls.forEach(el => {
-        el.addEventListener('mouseenter', () => highlightKey(el.dataset.key));
-        el.addEventListener('mouseleave', resetHighlight);
-      });
-      rowEls.forEach(el => {
-        el.addEventListener('mouseenter', () => highlightKey(el.dataset.key));
-        el.addEventListener('mouseleave', resetHighlight);
-      });
-    }
-
-    function renderNexoraProfitAreaChart(st, rate) {
-      const box = document.getElementById('nx-profit-area-chart');
-      if (!box) return;
-      const monthNamesBn = ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্ট', 'অক্টো', 'নভে', 'ডিসে'];
-      const days = [];
-      for (let i = 6; i >= 0; i--) {
-        const startMs = getBdDayStartMs(i);
-        const endMs = startMs + 86400000;
-        const d = new Date(startMs + 6 * 3600 * 1000);
-        days.push({
-          startMs,
-          endMs,
-          label: `${d.getUTCDate()} ${monthNamesBn[d.getUTCMonth()]}`,
-          rev: 0,
-          revUsd: 0,
-          cost: 0,
-          conv: 0
-        });
-      }
-      ADMIN_PROFIT_NETWORKS.forEach(net => {
-        (st.logsByNetwork[net.key] || []).forEach(item => {
-          if (!item.ts) return;
-          for (let i = 0; i < days.length; i++) {
-            if (item.ts >= days[i].startMs && item.ts < days[i].endMs) {
-              const sign = item.isReversed ? -1 : 1;
-              days[i].rev += sign * (item.grossUsd * rate);
-              days[i].revUsd += sign * item.grossUsd;
-              days[i].cost += sign * item.userCostBdt;
-              if (!item.isReversed) days[i].conv += 1;
-              break;
-            }
-          }
-        });
-      });
-
-      const W = 680, H = 192, pL = 48, pR = 26, pT = 20, pB = 30;
-      const cW = W - pL - pR, cH = H - pT - pB;
-      const maxVal = Math.max(10, ...days.map(d => Math.max(d.rev, d.cost, 0))) * 1.18;
-      const stepX = cW / (days.length - 1);
-
-      const revPts = days.map((d, i) => ({ x: pL + i * stepX, y: pT + cH - (Math.max(0, d.rev) / maxVal) * cH, v: d.rev }));
-      const costPts = days.map((d, i) => ({ x: pL + i * stepX, y: pT + cH - (Math.max(0, d.cost) / maxVal) * cH, v: d.cost }));
-
-      function smoothPath(pts) {
-        if (!pts.length) return '';
-        let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
-        for (let i = 0; i < pts.length - 1; i++) {
-          const cx = ((pts[i].x + pts[i + 1].x) / 2).toFixed(1);
-          d += ` C ${cx} ${pts[i].y.toFixed(1)}, ${cx} ${pts[i + 1].y.toFixed(1)}, ${pts[i + 1].x.toFixed(1)} ${pts[i + 1].y.toFixed(1)}`;
-        }
-        return d;
-      }
-
-      const revLine = smoothPath(revPts);
-      const revArea = `${revLine} L ${revPts[revPts.length - 1].x.toFixed(1)} ${(pT + cH).toFixed(1)} L ${revPts[0].x.toFixed(1)} ${(pT + cH).toFixed(1)} Z`;
-      const costLine = smoothPath(costPts);
-      const costArea = `${costLine} L ${costPts[costPts.length - 1].x.toFixed(1)} ${(pT + cH).toFixed(1)} L ${costPts[0].x.toFixed(1)} ${(pT + cH).toFixed(1)} Z`;
-
-      const gridLines = [0, 0.33, 0.66, 1].map(f => {
-        const y = (pT + cH - f * cH).toFixed(1);
-        const val = Math.round(maxVal * f);
-        return `<line x1="${pL}" y1="${y}" x2="${W - pR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="4 4" stroke-width="1"/><text x="${pL - 8}" y="${Number(y) + 3}" text-anchor="end" font-size="9" font-weight="700" fill="#94a3b8">৳${val}</text>`;
-      }).join('');
-
-      const xLabels = days.map((d, i) => `<text x="${(pL + i * stepX).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">${d.label}</text>`).join('');
-      const revDots = revPts.map((p, i) => `<circle class="nx-rev-dot" data-idx="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.6" fill="#ffffff" stroke="#4f6bff" stroke-width="2.2" style="transition:r 0.14s ease,stroke-width 0.14s ease"/>`).join('');
-      const costDots = costPts.map((p, i) => `<circle class="nx-cost-dot" data-idx="${i}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3.1" fill="#ffffff" stroke="#9b7bff" stroke-width="2" style="transition:r 0.14s ease,stroke-width 0.14s ease"/>`).join('');
-
-      box.innerHTML = `
-        <div class="relative w-full select-none" id="nx-chart-stage">
-          <svg id="nx-profit-svg" viewBox="0 0 ${W} ${H}" class="w-full h-auto min-w-[460px] cursor-crosshair" role="img" aria-label="Revenue vs User Cost Chart">
-            <defs>
-              <linearGradient id="nxRevGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#4f6bff" stop-opacity="0.28"/>
-                <stop offset="100%" stop-color="#4f6bff" stop-opacity="0.01"/>
-              </linearGradient>
-              <linearGradient id="nxCostGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#9b7bff" stop-opacity="0.22"/>
-                <stop offset="100%" stop-color="#9b7bff" stop-opacity="0.01"/>
-              </linearGradient>
-            </defs>
-            ${gridLines}
-            <line id="nx-chart-crosshair" x1="0" y1="${pT}" x2="0" y2="${pT + cH}" stroke="#4f6bff" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 3" style="display:none"/>
-            <path d="${costArea}" fill="url(#nxCostGrad)"/>
-            <path d="${revArea}" fill="url(#nxRevGrad)"/>
-            <path d="${costLine}" fill="none" stroke="#9b7bff" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="${revLine}" fill="none" stroke="#4f6bff" stroke-width="2.8" stroke-linecap="round"/>
-            ${costDots}
-            ${revDots}
-            <circle id="nx-active-cost-ring" cx="0" cy="0" r="8" fill="#9b7bff" fill-opacity="0.22" style="display:none;pointer-events:none"/>
-            <circle id="nx-active-rev-ring" cx="0" cy="0" r="9" fill="#4f6bff" fill-opacity="0.24" style="display:none;pointer-events:none"/>
-            ${xLabels}
-          </svg>
-          <div id="nx-chart-tooltip" class="hidden pointer-events-none absolute top-2 z-20 min-w-[168px] rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/80 shadow-xl shadow-indigo-900/10 px-3.5 py-2.5 text-[11px] transition-all duration-100">
-            <div id="nx-tt-date" class="font-black text-slate-900 text-xs mb-1.5 pb-1 border-b border-slate-100">--</div>
-            <div class="space-y-1 font-bold">
-              <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="w-2 h-2 rounded-full bg-[#4f6bff]"></span>রেভিনিউ:</span>
-                <span id="nx-tt-rev" class="text-slate-900 font-extrabold">৳0</span>
-              </div>
-              <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="w-2 h-2 rounded-full bg-[#9b7bff]"></span>ইউজার খরচ:</span>
-                <span id="nx-tt-cost" class="text-rose-600 font-extrabold">৳0</span>
-              </div>
-              <div class="flex items-center justify-between gap-3">
-                <span class="inline-flex items-center gap-1.5 text-slate-500"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>নেট লাভ:</span>
-                <span id="nx-tt-net" class="text-emerald-600 font-extrabold">৳0</span>
-              </div>
-              <div class="flex items-center justify-between gap-3 pt-0.5 border-t border-slate-100/80">
-                <span class="text-slate-400">কনভার্শন:</span>
-                <span id="nx-tt-conv" class="text-indigo-600 font-black">0টি</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const svg = box.querySelector('#nx-profit-svg');
-      const stage = box.querySelector('#nx-chart-stage');
-      const tooltip = box.querySelector('#nx-chart-tooltip');
-      const crosshair = box.querySelector('#nx-chart-crosshair');
-      const revRing = box.querySelector('#nx-active-rev-ring');
-      const costRing = box.querySelector('#nx-active-cost-ring');
-      const revDotEls = box.querySelectorAll('.nx-rev-dot');
-      const costDotEls = box.querySelectorAll('.nx-cost-dot');
-
-      function showDayIndex(idx) {
-        if (idx < 0 || idx >= days.length) return;
-        const d = days[idx];
-        const rp = revPts[idx];
-        const cp = costPts[idx];
-        const net = d.rev - d.cost;
-
-        crosshair.setAttribute('x1', rp.x.toFixed(1));
-        crosshair.setAttribute('x2', rp.x.toFixed(1));
-        crosshair.style.display = '';
-
-        revRing.setAttribute('cx', rp.x.toFixed(1));
-        revRing.setAttribute('cy', rp.y.toFixed(1));
-        revRing.style.display = '';
-
-        costRing.setAttribute('cx', cp.x.toFixed(1));
-        costRing.setAttribute('cy', cp.y.toFixed(1));
-        costRing.style.display = '';
-
-        revDotEls.forEach((el, i) => {
-          el.setAttribute('r', i === idx ? '5.5' : '3.6');
-          el.setAttribute('fill', i === idx ? '#4f6bff' : '#ffffff');
-        });
-        costDotEls.forEach((el, i) => {
-          el.setAttribute('r', i === idx ? '4.8' : '3.1');
-          el.setAttribute('fill', i === idx ? '#9b7bff' : '#ffffff');
-        });
-
-        box.querySelector('#nx-tt-date').textContent = d.label;
-        box.querySelector('#nx-tt-rev').textContent = `৳${d.rev.toFixed(1)} ($${d.revUsd.toFixed(2)})`;
-        box.querySelector('#nx-tt-cost').textContent = `৳${d.cost.toFixed(1)}`;
-        const netEl = box.querySelector('#nx-tt-net');
-        netEl.textContent = `${net < 0 ? '-' : ''}৳${Math.abs(net).toFixed(1)}`;
-        netEl.className = net >= 0 ? 'text-emerald-600 font-extrabold' : 'text-red-600 font-extrabold';
-        box.querySelector('#nx-tt-conv').textContent = `${d.conv}টি`;
-
-        tooltip.classList.remove('hidden');
-        const stageRect = stage.getBoundingClientRect();
-        const svgRect = svg.getBoundingClientRect();
-        const pxX = (rp.x / W) * svgRect.width + (svgRect.left - stageRect.left);
-        const ttW = tooltip.offsetWidth || 175;
-        let leftPos = pxX + 14;
-        if (leftPos + ttW > stageRect.width - 8) {
-          leftPos = Math.max(8, pxX - ttW - 14);
-        }
-        const pxY = Math.max(8, Math.min(stageRect.height - (tooltip.offsetHeight || 110) - 8, (rp.y / H) * svgRect.height - 20));
-        tooltip.style.left = `${leftPos}px`;
-        tooltip.style.top = `${pxY}px`;
-      }
-
-      function hideTooltip() {
-        tooltip.classList.add('hidden');
-        crosshair.style.display = 'none';
-        revRing.style.display = 'none';
-        costRing.style.display = 'none';
-        revDotEls.forEach(el => { el.setAttribute('r', '3.6'); el.setAttribute('fill', '#ffffff'); });
-        costDotEls.forEach(el => { el.setAttribute('r', '3.1'); el.setAttribute('fill', '#ffffff'); });
-      }
-
-      function handlePointer(clientX) {
-        const rect = svg.getBoundingClientRect();
-        if (!rect.width) return;
-        const svgX = ((clientX - rect.left) / rect.width) * W;
-        const rawIdx = Math.round((svgX - pL) / stepX);
-        const idx = Math.max(0, Math.min(days.length - 1, rawIdx));
-        showDayIndex(idx);
-      }
-
-      svg.addEventListener('mousemove', (e) => handlePointer(e.clientX));
-      svg.addEventListener('mouseleave', hideTooltip);
-      svg.addEventListener('touchstart', (e) => {
-        if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX);
-      }, { passive: true });
-      svg.addEventListener('touchmove', (e) => {
-        if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX);
-      }, { passive: true });
     }
 
     // Render 7-Day Submissions Curved Area Chart (Replicating Screenshot 2 Exactly)
@@ -12335,7 +11630,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       });
 
       document.querySelectorAll('.atab-nav-btn').forEach(btn => {
-        btn.className = "atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial";
+        btn.className = "atab-nav-btn flex-1 md:flex-initial py-2.5 px-3 rounded-2xl text-xs font-bold text-slate-600 hover:bg-slate-100 flex items-center justify-between gap-2 transition text-left cursor-pointer";
       });
 
       const activeView = document.getElementById(`admin-view-${tab}`);
@@ -12343,7 +11638,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       const activeBtn = document.getElementById(`atab-btn-${tab}`);
       if (activeBtn) {
-        activeBtn.className = "atab-nav-btn nx-nav-btn nx-nav-active flex-1 md:flex-initial";
+        activeBtn.className = "atab-nav-btn flex-1 md:flex-initial py-2.5 px-3 rounded-2xl text-xs font-extrabold flex items-center justify-between gap-2 transition text-left cursor-pointer bg-emerald-50 text-emerald-700 shadow-2xs border border-emerald-200/60";
       }
 
       if (tab === 'add') {
