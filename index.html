@@ -10926,7 +10926,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           <!-- Top Performer Spotlight Banner -->
           <div class="rounded-2xl p-3.5 bg-gradient-to-br from-[#f4f8ff] via-white to-[#eef4ff] border border-indigo-100/90 shadow-2xs flex items-center justify-between gap-3">
             <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-10 h-10 rounded-xl overflow-hidden flex items-center justify-center shrink-0 bg-white border border-indigo-100/80 shadow-xs"><img src="https://i.pinimg.com/736x/41/1c/50/411c50d48f72b3015edfe2b956b3554b.jpg" alt="শীর্ষ অফারওয়াল" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=&quot;text-base&quot;>🏆</span>'"></div>
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 shadow-2xs" style="background:${topNet && topNet.grossBdt > 0 ? topNet.soft : '#f1f5f9'}">🏆</div>
               <div class="min-w-0">
                 <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wide block">শীর্ষ অফারওয়াল</span>
                 <strong class="text-sm font-black text-slate-900 block truncate">${topNet && topNet.grossBdt > 0 ? topNet.label : 'ডাটা নেই'}</strong>
@@ -10978,7 +10978,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             const widthPct = totalBdt > 0 ? Math.max(s.grossBdt > 0 ? 3.5 : 0, (s.grossBdt / maxBdt) * 100) : 0;
             const isZero = s.grossBdt <= 0;
             const rankHtml = idx === 0 && !isZero
-              ? `<span class="w-6 h-6 rounded-lg overflow-hidden bg-white border border-amber-200/80 flex items-center justify-center shrink-0 shadow-2xs"><img src="https://i.pinimg.com/736x/fb/4a/7b/fb4a7b4ca3e3740ca6202a6331ad9735.jpg" alt="#1" referrerpolicy="no-referrer" class="w-full h-full object-cover" onerror="this.outerHTML='<span class=&quot;text-xs&quot;>🏆</span>'"></span>`
+              ? `<span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs shrink-0">🏆</span>`
               : `<span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[10px] font-black shrink-0">#${idx + 1}</span>`;
             return `
               <div class="nx-mo-row group px-3 py-2 rounded-2xl border transition cursor-pointer ${isZero ? 'bg-slate-50/50 border-slate-100/70 opacity-60 hover:opacity-100' : 'bg-[#f8faff]/90 hover:bg-white border-slate-100 hover:border-indigo-200/90 hover:shadow-md hover:shadow-indigo-900/5'}" data-key="${s.key}">
