@@ -683,6 +683,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       transform: translateY(-2px);
       box-shadow: 0 18px 34px -10px rgba(71, 96, 168, 0.19), 0 4px 10px rgba(71, 96, 168, 0.06), inset 0 1px 0 #ffffff;
     }
+    .nx-nav-btn:focus { outline: none; }
+    .nx-nav-btn:focus-visible { box-shadow: 0 0 0 2px rgba(79, 107, 255, 0.35); }
     .nx-nav-btn {
       display: flex;
       align-items: center;
@@ -10853,17 +10855,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
 
       const subEl = document.getElementById('nx-mo-subtitle');
-      if (subEl) subEl.innerText = `${periodLabel} — কোন অফারওয়াল থেকে সবচেয়ে বেশি আয় হচ্ছে তার লাইভ শেয়ার ও র‍্যাংকিং`;
+      if (subEl) subEl.innerText = `${periodLabel} — অফারওয়াল পারফরম্যান্স, শেয়ার ও নেট লাভের বিশ্লেষণ`;
 
       const palette = {
-        gaintwall: '#f59e0b',
-        cointo: '#10b981',
-        pubscale: '#3b82f6',
-        notik: '#14b8a6',
-        offerwall_gg: '#6366f1',
-        offerzy: '#a855f7',
-        timewall: '#06b6d4',
-        cpx: '#059669'
+        gaintwall:    { main: '#f59e0b', soft: '#fef3c7', grad: 'linear-gradient(90deg,#f59e0b,#fbbf24)' },
+        cointo:       { main: '#10b981', soft: '#d1fae5', grad: 'linear-gradient(90deg,#059669,#34d399)' },
+        pubscale:     { main: '#3b82f6', soft: '#dbeafe', grad: 'linear-gradient(90deg,#2563eb,#60a5fa)' },
+        notik:        { main: '#14b8a6', soft: '#ccfbf1', grad: 'linear-gradient(90deg,#0d9488,#2dd4bf)' },
+        offerwall_gg: { main: '#6366f1', soft: '#e0e7ff', grad: 'linear-gradient(90deg,#4f46e5,#818cf8)' },
+        offerzy:      { main: '#a855f7', soft: '#f3e8ff', grad: 'linear-gradient(90deg,#9333ea,#c084fc)' },
+        timewall:     { main: '#06b6d4', soft: '#cffafe', grad: 'linear-gradient(90deg,#0891b2,#22d3ee)' },
+        cpx:          { main: '#059669', soft: '#d1fae5', grad: 'linear-gradient(90deg,#047857,#10b981)' }
       };
 
       const stats = ADMIN_PROFIT_NETWORKS.map(net => {
@@ -10881,10 +10883,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         });
         const grossBdt = Math.max(0, usd * rate);
         const netBdt = grossBdt - costBdt;
+        const pal = palette[net.key] || { main: '#4f6bff', soft: '#e0e7ff', grad: 'linear-gradient(90deg,#4f6bff,#818cf8)' };
         return {
           key: net.key,
           label: net.label,
-          color: palette[net.key] || '#4f6bff',
+          color: pal.main,
+          soft: pal.soft,
+          grad: pal.grad,
           usd: Math.max(0, usd),
           grossBdt,
           netBdt,
@@ -10894,62 +10899,105 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       const totalBdt = stats.reduce((s, r) => s + r.grossBdt, 0);
       const totalUsd = stats.reduce((s, r) => s + r.usd, 0);
-      const maxBdt = Math.max(1, stats[0]?.grossBdt || 1);
+      const totalNetBdt = stats.reduce((s, r) => s + r.netBdt, 0);
+      const totalConv = stats.reduce((s, r) => s + r.conv, 0);
+      const activeNetsCount = stats.filter(s => s.grossBdt > 0).length;
+      const topNet = stats[0];
+      const topShare = (totalBdt > 0 && topNet) ? ((topNet.grossBdt / totalBdt) * 100).toFixed(1) : '0';
+      const maxBdt = Math.max(1, topNet?.grossBdt || 1);
 
-      // Build Interactive SVG Donut Chart
-      const R = 74, C = 2 * Math.PI * R;
-      let offset = 0;
+      // Build Sleek Segmented SVG Donut Chart with subtle gaps
+      const R = 76, C = 2 * Math.PI * R;
       const activeSlices = stats.filter(s => s.grossBdt > 0);
+      const gap = activeSlices.length > 1 ? 3.2 : 0;
+      let offset = 0;
       const slicesSvg = activeSlices.length > 0
         ? activeSlices.map((s) => {
             const pct = s.grossBdt / totalBdt;
-            const dash = Math.max(2, pct * C);
-            const seg = `<circle class="nx-mo-slice cursor-pointer" data-key="${s.key}" cx="100" cy="100" r="${R}" fill="none" stroke="${s.color}" stroke-width="22" stroke-dasharray="${dash.toFixed(2)} ${(C - dash).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 100 100)" style="transition:stroke-width 0.18s ease,opacity 0.18s ease"/>`;
+            const segLen = Math.max(2, pct * C - gap);
+            const seg = `<circle class="nx-mo-slice cursor-pointer" data-key="${s.key}" cx="105" cy="105" r="${R}" fill="none" stroke="${s.color}" stroke-width="20" stroke-dasharray="${segLen.toFixed(2)} ${(C - segLen).toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 105 105)" style="transition:stroke-width 0.18s ease,opacity 0.18s ease"/>`;
             offset += pct * C;
             return seg;
           }).join('')
-        : `<circle cx="100" cy="100" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>`;
+        : `<circle cx="105" cy="105" r="${R}" fill="none" stroke="#e2e8f0" stroke-width="20"/>`;
 
-      const donutHtml = `
-        <div class="lg:col-span-5 flex flex-col items-center justify-center">
-          <div class="relative w-52 h-52 flex items-center justify-center">
-            <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-xs">
-              <circle cx="100" cy="100" r="${R}" fill="none" stroke="#f1f5f9" stroke-width="22"/>
-              ${slicesSvg}
-            </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-6">
-              <span id="nx-mo-center-label" class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wide">${periodLabel}</span>
-              <strong id="nx-mo-center-bdt" class="text-lg font-black text-slate-900 leading-tight mt-0.5">৳${totalBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}</strong>
-              <span id="nx-mo-center-sub" class="text-[11px] font-bold text-[#3b5bfd] mt-0.5">$${totalUsd.toFixed(2)} USD</span>
+      const leftColHtml = `
+        <div class="lg:col-span-5 flex flex-col justify-between gap-3.5 h-full">
+          <!-- Top Performer Spotlight Banner -->
+          <div class="rounded-2xl p-3.5 bg-gradient-to-br from-[#f4f8ff] via-white to-[#eef4ff] border border-indigo-100/90 shadow-2xs flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 shadow-2xs" style="background:${topNet && topNet.grossBdt > 0 ? topNet.soft : '#f1f5f9'}">🏆</div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wide block">শীর্ষ অফারওয়াল</span>
+                <strong class="text-sm font-black text-slate-900 block truncate">${topNet && topNet.grossBdt > 0 ? topNet.label : 'ডাটা নেই'}</strong>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <span class="inline-block text-[10px] font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">${topShare}% শেয়ার</span>
+              <div class="text-xs font-black text-slate-800 mt-0.5">$${(topNet ? topNet.usd : 0).toFixed(2)}</div>
             </div>
           </div>
-          <p class="text-[10px] text-slate-400 font-semibold mt-1">যেকোনো নেটওয়ার্কের ওপর মাউস রাখুন</p>
+
+          <!-- Interactive Ring Chart -->
+          <div class="flex flex-col items-center justify-center py-1">
+            <div class="relative w-52 h-52 flex items-center justify-center">
+              <svg viewBox="0 0 210 210" class="w-full h-full" style="filter:drop-shadow(0 8px 16px rgba(59,91,253,0.10))">
+                <circle cx="105" cy="105" r="${R}" fill="none" stroke="#eef2f9" stroke-width="20"/>
+                ${slicesSvg}
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-7">
+                <span id="nx-mo-center-label" class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider">${periodLabel}</span>
+                <strong id="nx-mo-center-bdt" class="text-xl font-black text-slate-900 tracking-tight leading-tight mt-0.5">৳${totalBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}</strong>
+                <span id="nx-mo-center-sub" class="text-[11px] font-extrabold text-[#3b5bfd] bg-indigo-50 px-2 py-0.5 rounded-full mt-1">$${totalUsd.toFixed(2)} USD</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Executive Summary Mini Pills -->
+          <div class="grid grid-cols-3 gap-2">
+            <div class="rounded-xl bg-[#f8faff] border border-slate-100 p-2.5 text-center">
+              <span class="text-[9.5px] font-bold text-slate-400 block">মোট নেট লাভ</span>
+              <strong class="text-xs font-black text-emerald-600 block mt-0.5">৳${totalNetBdt.toLocaleString('en-US', { maximumFractionDigits: 0 })}</strong>
+            </div>
+            <div class="rounded-xl bg-[#f8faff] border border-slate-100 p-2.5 text-center">
+              <span class="text-[9.5px] font-bold text-slate-400 block">কনভার্শন</span>
+              <strong class="text-xs font-black text-slate-900 block mt-0.5">${totalConv}টি</strong>
+            </div>
+            <div class="rounded-xl bg-[#f8faff] border border-slate-100 p-2.5 text-center">
+              <span class="text-[9.5px] font-bold text-slate-400 block">অ্যাক্টিভ সাইট</span>
+              <strong class="text-xs font-black text-[#3b5bfd] block mt-0.5">${activeNetsCount}/${stats.length}</strong>
+            </div>
+          </div>
         </div>
       `;
 
-      const barsHtml = `
-        <div class="lg:col-span-7 space-y-2.5">
+      const rightColHtml = `
+        <div class="lg:col-span-7 flex flex-col gap-2">
           ${stats.map((s, idx) => {
             const sharePct = totalBdt > 0 ? ((s.grossBdt / totalBdt) * 100) : 0;
-            const widthPct = totalBdt > 0 ? Math.max(s.grossBdt > 0 ? 4 : 0, (s.grossBdt / maxBdt) * 100) : 0;
-            const rankBadge = idx === 0 && s.grossBdt > 0 ? '🏆' : `#${idx + 1}`;
+            const widthPct = totalBdt > 0 ? Math.max(s.grossBdt > 0 ? 3.5 : 0, (s.grossBdt / maxBdt) * 100) : 0;
+            const isZero = s.grossBdt <= 0;
+            const rankHtml = idx === 0 && !isZero
+              ? `<span class="w-6 h-6 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs shrink-0">🏆</span>`
+              : `<span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-500 flex items-center justify-center text-[10px] font-black shrink-0">#${idx + 1}</span>`;
             return `
-              <div class="nx-mo-row group p-2.5 rounded-2xl bg-[#f8faff] hover:bg-white border border-slate-100 hover:border-indigo-200/80 hover:shadow-sm transition cursor-pointer" data-key="${s.key}">
+              <div class="nx-mo-row group px-3 py-2 rounded-2xl border transition cursor-pointer ${isZero ? 'bg-slate-50/50 border-slate-100/70 opacity-60 hover:opacity-100' : 'bg-[#f8faff]/90 hover:bg-white border-slate-100 hover:border-indigo-200/90 hover:shadow-md hover:shadow-indigo-900/5'}" data-key="${s.key}">
                 <div class="flex items-center justify-between gap-2 text-xs mb-1.5">
                   <div class="flex items-center gap-2 min-w-0">
-                    <span class="text-[11px] font-black text-slate-400 w-5 text-center shrink-0">${rankBadge}</span>
-                    <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${s.color}"></span>
+                    ${rankHtml}
+                    <span class="w-2 h-2 rounded-full shrink-0" style="background:${s.color}"></span>
                     <span class="font-extrabold text-slate-800 truncate">${s.label}</span>
-                    <span class="text-[10px] font-bold text-slate-400 shrink-0">(${s.conv}টি)</span>
+                    <span class="text-[10px] font-bold text-slate-400 shrink-0">${s.conv}টি</span>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
+                    ${!isZero ? `<span class="hidden sm:inline text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-md">লাভ ৳${s.netBdt.toFixed(0)}</span>` : ''}
                     <span class="text-[11px] font-bold text-slate-500">$${s.usd.toFixed(2)}</span>
-                    <span class="font-black text-slate-900">৳${s.grossBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}</span>
-                    <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-white border border-slate-200/80 text-slate-600 min-w-[40px] text-center">${sharePct.toFixed(0)}%</span>
+                    <span class="font-black text-slate-900 min-w-[62px] text-right">৳${s.grossBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}</span>
+                    <span class="text-[10px] font-black px-1.5 py-0.5 rounded-md min-w-[38px] text-center" style="background:${isZero ? '#f1f5f9' : s.soft}; color:${isZero ? '#94a3b8' : s.color}">${sharePct.toFixed(0)}%</span>
                   </div>
                 </div>
-                <div class="w-full h-2 rounded-full bg-slate-200/70 overflow-hidden">
-                  <div class="h-full rounded-full transition-all duration-300" style="width:${widthPct.toFixed(1)}%; background:${s.color}"></div>
+                <div class="w-full h-1.5 rounded-full bg-slate-200/60 overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-300" style="width:${widthPct.toFixed(1)}%; background:${s.grad}"></div>
                 </div>
               </div>
             `;
@@ -10957,9 +11005,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
       `;
 
-      container.innerHTML = donutHtml + barsHtml;
+      container.innerHTML = leftColHtml + rightColHtml;
 
-      // Wire hover interactivity between Donut Slices & Ranked Rows
       const centerLabel = container.querySelector('#nx-mo-center-label');
       const centerBdt = container.querySelector('#nx-mo-center-bdt');
       const centerSub = container.querySelector('#nx-mo-center-sub');
@@ -10971,13 +11018,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const s = statMap[key];
         if (!s) return;
         const pct = totalBdt > 0 ? ((s.grossBdt / totalBdt) * 100).toFixed(1) : '0';
-        if (centerLabel) centerLabel.textContent = `${s.label} (${pct}%)`;
+        if (centerLabel) centerLabel.textContent = `${s.label} • ${pct}%`;
         if (centerBdt) centerBdt.textContent = `৳${s.grossBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}`;
         if (centerSub) centerSub.textContent = `$${s.usd.toFixed(2)} • লাভ ৳${s.netBdt.toFixed(0)}`;
         sliceEls.forEach(el => {
           const isMatch = el.dataset.key === key;
-          el.setAttribute('stroke-width', isMatch ? '26' : '19');
-          el.style.opacity = isMatch ? '1' : '0.38';
+          el.setAttribute('stroke-width', isMatch ? '25' : '17');
+          el.style.opacity = isMatch ? '1' : '0.32';
         });
       }
 
@@ -10986,7 +11033,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (centerBdt) centerBdt.textContent = `৳${totalBdt.toLocaleString('en-US', { maximumFractionDigits: 1 })}`;
         if (centerSub) centerSub.textContent = `$${totalUsd.toFixed(2)} USD`;
         sliceEls.forEach(el => {
-          el.setAttribute('stroke-width', '22');
+          el.setAttribute('stroke-width', '20');
           el.style.opacity = '1';
         });
       }
