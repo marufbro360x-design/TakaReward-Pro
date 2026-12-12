@@ -1,5 +1,5 @@
 // Unified Serverless Postback Router for TakaReward Pro
-// Consolidates all offerwall S2S postbacks into 1 Vercel Serverless Function
+// Consolidates all offerwall & survey S2S postbacks into 1 Vercel Serverless Function
 // File Location in GitHub Repo: api/postback.js
 // Preserves all existing Postback URLs via vercel.json rewrites (zero dashboard changes needed)
 
@@ -10,6 +10,7 @@ const cointoHandler = require("../lib/postbacks/cointo");
 const gaintwallHandler = require("../lib/postbacks/gaintwall");
 const timewallHandler = require("../lib/postbacks/timewall");
 const offerwallHandler = require("../lib/postbacks/offerwall");
+const cpxHandler = require("../lib/postbacks/cpx");
 
 const ROUTES = {
   notik: { handler: notikHandler, originalPath: "/api/notik-postback" },
@@ -18,7 +19,8 @@ const ROUTES = {
   cointo: { handler: cointoHandler, originalPath: "/api/cointo-postback" },
   gaintwall: { handler: gaintwallHandler, originalPath: "/api/gaintwall-postback" },
   timewall: { handler: timewallHandler, originalPath: "/api/timewall" },
-  offerwall: { handler: offerwallHandler, originalPath: "/api/offerwall" }
+  offerwall: { handler: offerwallHandler, originalPath: "/api/offerwall" },
+  cpx: { handler: cpxHandler, originalPath: "/api/cpx-postback" }
 };
 
 // Reconstruct original pre-rewrite URL so full-URL HMAC verifiers (e.g. NoTik) match 100%
