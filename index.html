@@ -5927,18 +5927,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             const apiSurveys = Array.isArray(json.data.surveys) ? json.data.surveys : [];
             const apiTraffic = Array.isArray(json.data.traffic) ? json.data.traffic : [];
 
-            // Merge live Offerwall.GG games ONLY + fallback Offerwall.GG games (never mix Cointo/Offerzy/NoTik/Gaintwall)
-            const pureOfferwallGGGames = apiGames.filter(g => {
-              const prov = String(g.provider || "offerwall.gg").toLowerCase().trim();
-              return prov === "offerwall.gg" || prov === "offerwallgg";
-            });
+            // Merge live Offerwall.GG games + fallback Offerwall.GG games
             const seenGameNames = new Set();
             const mergedGames = [];
-            for (const g of [...pureOfferwallGGGames, ...window.DEFAULT_OFFERWALL_GG_GAMES]) {
+            for (const g of [...apiGames, ...window.DEFAULT_OFFERWALL_GG_GAMES]) {
               const k = String(g.name || "").toLowerCase().trim();
               if (k && !seenGameNames.has(k)) {
                 seenGameNames.add(k);
-                mergedGames.push({ ...g, provider: "offerwall.gg" });
+                mergedGames.push({ ...g, provider: g.provider || "offerwall.gg" });
               }
             }
             window.offerwallGGState.games = mergedGames;
@@ -6110,11 +6106,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return chkAndroid && chkIos && chkDesktop;
       }
 
-      // 1. Prepare Games List: Offerwall.GG Games ONLY (strictly exclude Cointo, Offerzy, NoTik, Gaintwall & TimeWall)
-      const owGames = (window.offerwallGGState.games || []).filter(g => {
-        const prov = String(g.provider || 'offerwall.gg').toLowerCase().trim();
-        return prov === 'offerwall.gg' || prov === 'offerwallgg';
-      }).map(g => ({ ...g, provider: 'offerwall.gg' }));
+      // 1. Prepare Games List: Offerwall.GG Games ONLY (TimeWall Games completely removed!)
+      const owGames = (window.offerwallGGState.games || []).filter(g => String(g.provider || '').toLowerCase() !== 'timewall').map(g => ({ ...g, provider: g.provider || 'offerwall.gg' }));
 
       let gamesList = [...owGames].filter(g => {
         if (!matchesDeviceFilter(g)) return false;
