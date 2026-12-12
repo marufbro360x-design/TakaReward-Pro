@@ -10346,6 +10346,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         }
         renderAdminUsersTable(adminAllUsersList);
         if (window.renderAdminBrowsingTasks) window.renderAdminBrowsingTasks();
+        if (typeof window.refreshAdminActiveUsersToday === 'function') window.refreshAdminActiveUsersToday();
       });
 
       // 2. Total Paid & Pending Amounts Listener (shared single feed with Profit Tracker)
@@ -10447,9 +10448,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           }
         });
 
-        // Update Today's Metrics
-        const activeTodayEl = document.getElementById("admin-stat-active-today");
-        if (activeTodayEl) activeTodayEl.innerText = `${activeUsersTodaySet.size} জন`;
+        // Update Today's Metrics (Unified across Submissions + All 8 Offerwalls + Daily Earners + Withdrawals)
+        window._adminSubmissionActiveTodaySet = activeUsersTodaySet;
+        if (typeof window.refreshAdminActiveUsersToday === 'function') {
+          window.refreshAdminActiveUsersToday();
+        } else {
+          const activeTodayEl = document.getElementById("admin-stat-active-today");
+          if (activeTodayEl) activeTodayEl.innerText = `${activeUsersTodaySet.size} জন`;
+        }
 
         const tTotalEl = document.getElementById("today-total-subs");
         if (tTotalEl) tTotalEl.innerText = todaySubsCount;
@@ -10596,6 +10602,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             const ts = parseAdminLogDateMs(log.createdAt || log.timestamp || log.date);
             items.push({
               id: d.id,
+              userId: String(log.userId || log.uid || '').trim(),
               ts,
               isReversed,
               absCoins,
@@ -10754,7 +10761,52 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (typeof renderNexoraProfitAreaChart === 'function') {
         renderNexoraProfitAreaChart(st, rate);
       }
+      if (typeof window.refreshAdminActiveUsersToday === 'function') {
+        window.refreshAdminActiveUsersToday();
+      }
     }
+
+    window.refreshAdminActiveUsersToday = function() {
+      const el = document.getElementById("admin-stat-active-today");
+      if (!el) return;
+      const activeSet = new Set();
+      const todayStartMs = (typeof getBdDayStartMs === 'function') ? getBdDayStartMs(0) : new Date().setHours(0, 0, 0, 0);
+      const todayBdKey = new Date(todayStartMs + 6 * 3600 * 1000).toISOString().slice(0, 10);
+
+      // 1. Manual & Browsing task submissions today
+      if (window._adminSubmissionActiveTodaySet instanceof Set) {
+        window._adminSubmissionActiveTodaySet.forEach(uid => { if (uid) activeSet.add(uid); });
+      }
+
+      // 2. All 8 Offerwall & Survey completions today
+      const st = window.adminProfitTrackerState;
+      if (st && st.logsByNetwork && typeof ADMIN_PROFIT_NETWORKS !== 'undefined') {
+        ADMIN_PROFIT_NETWORKS.forEach(net => {
+          (st.logsByNetwork[net.key] || []).forEach(item => {
+            if (item && item.userId && item.ts >= todayStartMs) {
+              activeSet.add(item.userId);
+            }
+          });
+        });
+      }
+
+      // 3. Users who earned daily coins today (dailyEarnedDate === todayBdKey) or registered today
+      if (Array.isArray(adminAllUsersList)) {
+        adminAllUsersList.forEach(u => {
+          if (!u || !u.id) return;
+          if (u.dailyEarnedDate === todayBdKey && (Number(u.dailyEarnedCoins) || 0) > 0) {
+            activeSet.add(u.id);
+            return;
+          }
+          const createdMs = (typeof parseAdminLogDateMs === 'function') ? parseAdminLogDateMs(u.createdAt) : 0;
+          if (createdMs >= todayStartMs) {
+            activeSet.add(u.id);
+          }
+        });
+      }
+
+      el.innerText = `${activeSet.size} জন`;
+    };
 
     function renderNexoraProfitAreaChart(st, rate) {
       const box = document.getElementById('nx-profit-area-chart');
