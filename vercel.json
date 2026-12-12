@@ -74,6 +74,10 @@
     {
       "source": "/api/offerwall",
       "destination": "/api/postback?net=offerwall"
+    },
+    {
+      "source": "/api/cpx-postback",
+      "destination": "/api/postback?net=cpx"
     }
   ]
 }
