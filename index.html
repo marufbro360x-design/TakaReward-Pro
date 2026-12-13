@@ -3595,7 +3595,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               <!-- Quick Search Pill (Searches Users on Enter) -->
               <div class="nx-topbar-pill flex-1 max-w-md flex items-center gap-2 px-3.5 py-2 rounded-2xl">
                 <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <input id="nx-admin-quick-search" type="text" placeholder="ইউজার নাম বা ইমেইল খুঁজুন..." onkeydown="if(event.key==='Enter'){switchAdminTab('users'); const uIn=document.getElementById('admin-user-search'); if(uIn){uIn.value=this.value; if(typeof filterAdminUsers==='function') filterAdminUsers();}}" class="w-full bg-transparent text-xs font-semibold text-slate-700 placeholder:text-slate-400 focus:outline-none" />
+                <input id="nx-admin-quick-search" type="text" placeholder="ইউজার নাম বা ইমেইল খুঁজুন..." onkeydown="if(event.key==='Enter'){switchAdminTab('users'); const uIn=document.getElementById('admin-user-search-input'); if(uIn){uIn.value=this.value; if(typeof filterAdminUsers==='function') filterAdminUsers();}}" class="w-full bg-transparent text-xs font-semibold text-slate-700 placeholder:text-slate-400 focus:outline-none" />
                 <span class="hidden sm:inline text-[10px] font-bold text-slate-400 bg-slate-100/90 px-1.5 py-0.5 rounded-md border border-slate-200/70">↵</span>
               </div>
 
@@ -4455,8 +4455,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
           </main>
           </div><!-- /Right Nexora Workspace -->
-        </div>
-
       </div>
     </div>
 
