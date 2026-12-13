@@ -3,7 +3,7 @@
 <head>
   <meta name="offerwall-verification" content="ow-cbd9a2957d11abc30749">
   <meta charset="UTF-8" />
-    <!-- Top Status Bar Pure White (Like Tip Tip App) -->
+    
   <meta name="theme-color" content="#ffffff" />
   <meta name="msapplication-navbutton-color" content="#ffffff" />
   <meta name="apple-mobile-web-app-status-bar-style" content="white" />
@@ -11,7 +11,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>TakaReward Pro — Online Rewards, Games, Surveys &amp; Offerwall Platform</title>
 
-  <!-- Anti-Theft Domain Guard & Anti-Inspect Protection -->
   <script>
     (function() {
       // 1. Domain Lock: takarewardpro.com ছাড়া নকল সাইটে কোড বসালে আসল সাইটে রিডাইরেক্ট করবে
@@ -48,12 +47,10 @@
     })();
   </script>
 
-  <!-- Canonical & SEO Meta Tags -->
   <link rel="canonical" href="https://www.takarewardpro.com/" />
   <meta name="description" content="TakaReward Pro is a free get-paid-to (GPT) online rewards platform. Complete mobile games, app installs, surveys, and verified offerwall tasks from PubScale, NoTik, Offerwall.GG, Gaintwall, Offerzy, Cointo Media, and TimeWall to earn coins and cash out via USDT, USDC (Polygon, BEP20, Binance Pay), or bKash." />
   <meta name="keywords" content="TakaReward Pro, GPT rewards platform, online rewards, offerwall rewards, PubScale, NoTik, Offerwall.GG, Gaintwall, Offerzy, Cointo Media, TimeWall, paid surveys, mobile game rewards, takarewardpro.com" />
 
-  <!-- Structured Data (Schema.org: Organization + WebApplication) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -733,9 +730,23 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       box-shadow: 0 10px 26px -10px rgba(71, 96, 168, 0.12), 0 2px 6px rgba(71, 96, 168, 0.04);
     }
 
+
+    /* Smooth Shimmer Skeleton Loader for Offer & Game Cards */
+    @keyframes trSkelShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .tr-skel {
+      background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+      background-size: 200% 100%;
+      animation: trSkelShimmer 1.35s ease-in-out infinite;
+    }
+    .dark .tr-skel {
+      background: linear-gradient(90deg, rgba(51,65,85,0.55) 25%, rgba(71,85,105,0.75) 50%, rgba(51,65,85,0.55) 75%);
+      background-size: 200% 100%;
+    }
   </style>
 
-  <!-- Audio & Confetti FX Engine (Feature 4) & PWA Install (Feature 7) -->
   <script>
     // Web Audio Synthesizer: Instant Arcade Coin Chime!
     function playCoinChime() {
@@ -831,10 +842,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 </head>
 <body class="min-h-screen antialiased select-none" style="background:var(--bg)">
 
-
   
-  <!-- ================= 2. DESKTOP WEB APP VARIANT (RewardJoy Architecture: strictly >= 768px) ================= -->
-  <!-- Ambient Orbs & Grain for CashJoy Gradient Glow on PC -->
+
   <div class="hidden md:block orb orb-1"></div>
   <div class="hidden md:block orb orb-2"></div>
   <div class="hidden md:block orb orb-3"></div>
@@ -842,7 +851,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
   <div id="desktop-app-wrapper" class="flex flex-col min-h-screen w-full relative z-10 text-[var(--text)]" style="background:transparent">
     <div id="landingView">
-  <!-- TOPBAR (Mobile: Clean RewardJoy Header with Logo Icon Only + Sign In / Sign Up; Desktop: Full Unchanged Header) -->
+  
   <header id="topbar" class="topbar">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-8 py-3 sm:py-4 flex items-center gap-2.5 sm:gap-4">
       <div class="cj-logo" onclick="window.scrollTo({top:0,behavior:'smooth'})">
@@ -878,7 +887,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
   </header>
 
   <main class="relative z-10">
-    <!-- HERO -->
+    
     <section class="relative px-4 sm:px-8 pt-8 sm:pt-20 pb-12 sm:pb-16">
       <div class="max-w-[1400px] mx-auto">
         <div class="text-center max-w-[880px] mx-auto reveal">
@@ -897,10 +906,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-8 sm:gap-10 lg:gap-14 items-center mt-7 sm:mt-14 lg:mt-20">
-          <!-- MOBILE HERO SHOWCASE (Exact 1:1 Match to rewardjoy.com Mobile Screenshot image_8b5c99.png) -->
+          
           <div class="sm:hidden space-y-6">
             <div class="grid grid-cols-3 gap-2.5 items-center px-1 pt-2">
-              <!-- Card 1: Color Bolts -->
+              
               <div onclick="openAuthModal('signup')" class="bg-white dark:bg-slate-900 rounded-2xl p-2.5 shadow-md border border-slate-100 dark:border-slate-800 text-left cursor-pointer active:scale-95 transition">
                 <div class="w-full aspect-square rounded-xl overflow-hidden bg-slate-900">
                   <img src="https://i.ibb.co.com/39TstJrj/Screenshot-2026-10-04-025524.png" alt="Color Bolts" class="w-full h-full object-cover" />
@@ -909,7 +918,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <div class="text-[14px] font-black text-slate-900 dark:text-white mt-0.5">৳2,694</div>
               </div>
 
-              <!-- Card 2: Bubble Pop (Center Elevated) -->
               <div onclick="openAuthModal('signup')" class="bg-white dark:bg-slate-900 rounded-2xl p-3 shadow-xl border border-orange-200/80 dark:border-slate-700 text-left -my-3 z-10 cursor-pointer active:scale-95 transition">
                 <div class="w-full aspect-square rounded-xl overflow-hidden bg-blue-950">
                   <img src="https://i.ibb.co.com/TydT2Ky/Screenshot-2026-10-04-025242.png" alt="Bubble Pop" class="w-full h-full object-cover" />
@@ -918,7 +926,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <div class="text-[16px] font-black text-slate-900 dark:text-white mt-0.5">৳1,644</div>
               </div>
 
-              <!-- Card 3: Rocket Hit -->
               <div onclick="openAuthModal('signup')" class="bg-white dark:bg-slate-900 rounded-2xl p-2.5 shadow-md border border-slate-100 dark:border-slate-800 text-left cursor-pointer active:scale-95 transition">
                 <div class="w-full aspect-square rounded-xl overflow-hidden bg-slate-900">
                   <img src="https://i.ibb.co.com/23vKWhJC/Screenshot-2026-10-04-025422.png" alt="Rocket Hit" class="w-full h-full object-cover"  loading="lazy" decoding="async" />
@@ -928,7 +935,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- Verified Platform Trust Block -->
             <div class="text-center space-y-2 pt-2">
               <div class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 px-3.5 py-1.5 rounded-full">
                 <span>✓</span>
@@ -940,7 +946,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           </div>
 
-          <!-- DESKTOP HERO SHOWCASE (100% Unchanged on Desktop) -->
           <div class="hidden sm:block relative h-[440px] sm:h-[520px] reveal">
             <div class="float-card bob-a absolute left-[4%] top-[12%] w-[170px] sm:w-[195px] z-20">
               <div class="app-icon"><img src="https://i.ibb.co.com/hx3LqDgY/Screenshot-2026-10-04-015532.png" alt="Monopoly Go" loading="lazy" /></div>
@@ -1038,7 +1043,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </section>
 
-    <!-- STATS -->
     <section class="px-5 sm:px-8 py-16 sm:py-24">
       <div class="max-w-[1400px] mx-auto">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
@@ -1050,7 +1054,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </section>
 
-    <!-- GETTING STARTED -->
     <section id="how" class="px-5 sm:px-8 py-16 sm:py-24">
       <div class="max-w-[1400px] mx-auto">
         <div class="text-center max-w-[720px] mx-auto mb-14 reveal">
@@ -1153,7 +1156,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </section>
 
-    <!-- EARN APPS BLOCK -->
     <section id="earn" class="px-5 sm:px-8 py-16 sm:py-24">
       <div class="max-w-[1400px] mx-auto">
         <div class="text-center max-w-[720px] mx-auto mb-14 reveal">
@@ -1188,7 +1190,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           </div>
         </div>
 
-        <!-- GAMING BLOCK -->
         <div class="card p-6 sm:p-10 reveal">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center">
             <div>
@@ -1228,7 +1229,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </section>
 
-    <!-- LIVE CASHOUT -->
     <section id="live" class="px-5 sm:px-8 py-16 sm:py-24">
       <div class="max-w-[1400px] mx-auto">
         <div class="card p-6 sm:p-10 lg:p-14 reveal">
@@ -1271,7 +1271,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </section>
 
-    <!-- FAQ -->
     <section id="faq" class="px-5 sm:px-8 py-16 sm:py-24">
       <div class="max-w-[900px] mx-auto">
         <div class="text-center mb-14 reveal">
@@ -1298,7 +1297,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer class="px-5 sm:px-8 pt-16 pb-10 mt-8" style="border-top:1px solid var(--border)">
       <div class="max-w-[1400px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <p class="text-[12.5px] font-semibold" style="color:var(--text-3)">© 2026 TakaReward Pro. All rights reserved.</p>
@@ -1314,22 +1312,19 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     </footer>
   </main>
 </div>
-    
-    <!-- DESKTOP 2: LOGGED-IN WORKSPACE (RewardJoy Exact Dashboard Layout) -->
+
     <div id="desktop-screen-app" class="hidden flex-1 flex flex-col min-h-screen w-full bg-[var(--bg)]">
-      
-      <!-- Unified Mobile & Desktop Top Header (RewardJoy Clean Mobile + Web Bar: Logo Icon Drawer Toggle + Balance + Notification + Profile) -->
+
       <header class="w-full bg-[var(--surface)] border-b border-[var(--border)] px-3.5 sm:px-8 py-2.5 sm:py-3 flex items-center justify-between sticky top-0 z-50 shadow-2xs">
         <div class="flex items-center">
-          <!-- Web Logo Icon ONLY (Clicking Logo opens/toggles the Sidebar Menu Drawer on Mobile & Desktop) -->
+          
           <button type="button" onclick="toggleMobileRjDrawer()" class="flex items-center justify-center rounded-full p-0.5 cursor-pointer active:scale-95 transition focus:outline-none" title="মেনু খুলুন (Menu)">
             <img src="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg" alt="TakaReward Pro Menu" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-[#f97316] shadow-xs hover:scale-105 transition-transform"  loading="lazy" decoding="async" />
           </button>
         </div>
 
-        <!-- Top Right User Controls (Clean RewardJoy Style: Balance Pill + Notification Bell + Profile Icon) -->
         <div class="flex items-center gap-2.5 sm:gap-3">
-          <!-- RewardJoy Gold Coin + Multi-Currency Balance Pill -->
+          
           <div onclick="desktopSwitchTab('withdraw');" class="cursor-pointer flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-[#fff8f1] dark:bg-orange-950/30 border border-orange-200/80 dark:border-orange-800/40 hover:border-orange-400 transition shadow-2xs" title="Click to Cashout">
             <span id="desk-app-coin-badge" class="w-5 h-5 rounded-full bg-gradient-to-br from-amber-300 via-amber-400 to-orange-500 text-amber-950 font-black text-[11px] inline-flex items-center justify-center shadow-2xs shrink-0">$</span>
             <div class="flex items-baseline gap-0.5 font-sans font-extrabold text-xs sm:text-sm text-slate-800 dark:text-slate-100">
@@ -1337,18 +1332,15 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           </div>
 
-          <!-- Notification Bell -->
           <button type="button" onclick="openNotificationModal()" class="icon-btn !w-9 !h-9 sm:!w-10 sm:!h-10 !rounded-full sm:!rounded-2xl relative" title="Notifications">
             <i data-lucide="bell"></i>
             <span id="desk-notif-counter" class="absolute top-2 right-2 w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
           </button>
 
-          <!-- Admin Button (Visible only for Master Admin) -->
           <button id="desk-admin-btn" onclick="toggleAdminModal()" class="hidden btn btn-ghost !py-1.5 !px-2.5 sm:!py-2 sm:!px-3 text-[11px] sm:text-xs font-bold !text-amber-500 !border-amber-500/30">
             <span>⚙️</span> <span class="hidden sm:inline">Admin</span>
           </button>
 
-          <!-- User Profile Avatar + RewardJoy Dropdown Menu (Exact Match to frame_106.jpg) -->
           <div class="relative" id="desk-user-menu-wrap">
             <div onclick="toggleDeskUserDropdown(event)" class="flex items-center gap-2 p-0.5 sm:px-2.5 sm:py-1.5 rounded-full sm:rounded-2xl cursor-pointer bg-[var(--surface-2)] border border-[var(--border)] hover:border-brand-500/40 transition">
               <img id="desk-user-avatar" src="/assets/avatars/avatar-1.webp" class="w-8 h-8 sm:w-8 sm:h-8 rounded-full border border-orange-400 object-cover" alt="User"  loading="lazy" decoding="async" />
@@ -1358,7 +1350,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- Dropdown Card (frame_106.jpg Exact Replica) -->
             <div id="desk-user-dropdown" class="hidden absolute right-0 mt-3 w-64 bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 rounded-3xl shadow-2xl p-5 z-50 text-slate-800 dark:text-slate-100">
               <div class="flex flex-col items-center pb-4 border-b border-slate-100 dark:border-slate-800">
                 <img id="desk-dropdown-avatar" src="/assets/avatars/avatar-1.webp" class="w-16 h-16 rounded-full object-cover shadow-sm border border-slate-200" alt="User"  loading="lazy" decoding="async" />
@@ -1378,7 +1369,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <button type="button" onclick="closeDeskUserDropdown(); desktopSwitchTab('affiliate');" class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer block">
                   Advertise
                 </button>
-                <!-- Interactive Currency Accordion (Coins / USD / BDT - Exact Match to RewardJoy) -->
+                
                 <div class="rounded-xl overflow-hidden">
                   <button type="button" id="desk-currency-toggle-btn" onclick="toggleDeskCurrencyMenu(event)" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl hover:bg-[#fff3eb] dark:hover:bg-slate-800 transition cursor-pointer">
                     <span id="desk-currency-label-left" class="font-semibold">Currency</span>
@@ -1427,13 +1418,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
       </header>
 
-      <!-- Mobile Slide-Out Drawer Backdrop -->
       <div id="rj-mobile-drawer-backdrop" onclick="closeMobileRjDrawer()" class="rj-drawer-backdrop md:hidden"></div>
 
-      <!-- Body Split View (Responsive Drawer on Mobile + Fixed Sidebar on Desktop) -->
       <div class="flex-1 flex w-full max-w-[1550px] mx-auto overflow-hidden relative">
-        
-        <!-- RewardJoy Professional Left Sidebar / Mobile Slide-Out Drawer (Exact Match to frame_007.jpg) -->
+
         <aside id="rj-main-sidebar" class="rj-sidebar">
           <div class="space-y-1.5">
             <button onclick="desktopSwitchTab('offers')" id="desk-nav-offers" class="rj-nav-btn active">
@@ -1475,7 +1463,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </button>
           </div>
 
-          <!-- Sidebar Bottom Clock & Support (RewardJoy exact format) -->
           <div class="pt-6 border-t border-[var(--border)] space-y-3 mt-4">
             <a href="https://t.me/RewardProAdmin" target="_blank" class="w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-sky-600 dark:text-sky-400 font-bold text-xs hover:bg-sky-500/20 transition">
               <i data-lucide="send" class="w-3.5 h-3.5"></i>
@@ -1488,12 +1475,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           </div>
         </aside>
 
-        <!-- Right Main Viewport Area -->
         <main class="flex-1 overflow-y-auto overflow-x-hidden px-3.5 sm:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8 w-full max-w-full min-w-0">
-          
-          <!-- TAB 1: REWARDJOY DASHBOARD VIEW (Screenshot 9 & 10 Exact Replica) -->
+
           <section id="desk-view-dashboard" class="space-y-6 hidden">
-            <!-- Greeting Banner (Dynamic Local Country/Device Time: Morning / Afternoon / Evening) -->
+            
             <div class="card px-6 py-4 flex items-center gap-4 bg-[var(--surface)] shadow-2xs">
               <span id="desk-greeting-icon" class="w-10 h-10 flex items-center justify-center shrink-0"></span>
               <div class="flex items-center gap-4">
@@ -1502,7 +1487,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- Featured Surveys (Exact 1:1 RewardJoy Design from image_6a6f1e.png) -->
             <div>
               <div class="flex items-center gap-2.5 mb-3">
                 <div class="w-5 h-5 rounded-md bg-[#10b981] flex items-center justify-center text-white shadow-2xs">
@@ -1511,10 +1495,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <span class="text-[15px] font-bold text-[var(--text)]">Featured Surveys</span>
               </div>
 
-              <!-- Outer White Container Box holding the 3 Clean Offerwall Survey Cards -->
               <div class="card p-3.5 bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-2xs">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-                  <!-- Survey 1: 2 Min | ৳ 101.3 -->
+                  
                   <div onclick="desktopSwitchTab('surveys'); openOfferwallGG();" class="bg-[#f8fafc]/70 dark:bg-[var(--surface-2)] border border-slate-200/70 dark:border-[var(--border)] rounded-xl px-5 py-4 flex items-center justify-between cursor-pointer hover:border-emerald-400 hover:shadow-xs transition">
                     <div class="flex items-center gap-4">
                       <svg class="w-6 h-6 text-[#10b981] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4.5-4.5"/></svg>
@@ -1526,7 +1509,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span id="desk-feat-srv-1" class="font-extrabold text-[#f97316] text-[17px]">৳ 101.3</span>
                   </div>
 
-                  <!-- Survey 2: 3 Min | ৳ 108.4 -->
                   <div onclick="desktopSwitchTab('surveys'); openOfferwallGG();" class="bg-[#f8fafc]/70 dark:bg-[var(--surface-2)] border border-slate-200/70 dark:border-[var(--border)] rounded-xl px-5 py-4 flex items-center justify-between cursor-pointer hover:border-emerald-400 hover:shadow-xs transition">
                     <div class="flex items-center gap-4">
                       <svg class="w-6 h-6 text-[#10b981] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4.5-4.5"/></svg>
@@ -1538,7 +1520,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span id="desk-feat-srv-2" class="font-extrabold text-[#f97316] text-[17px]">৳ 108.4</span>
                   </div>
 
-                  <!-- Survey 3: 5 Min | ৳ 44.8 -->
                   <div onclick="desktopSwitchTab('surveys'); openOfferwallGG();" class="bg-[#f8fafc]/70 dark:bg-[var(--surface-2)] border border-slate-200/70 dark:border-[var(--border)] rounded-xl px-5 py-4 flex items-center justify-between cursor-pointer hover:border-emerald-400 hover:shadow-xs transition">
                     <div class="flex items-center gap-4">
                       <svg class="w-6 h-6 text-[#10b981] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12l4.5-4.5"/></svg>
@@ -1553,14 +1534,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- Performance Card (Main Balance, Active Offerwalls, Referrals) -->
             <div>
               <div class="flex items-center gap-2 text-xs font-bold text-indigo-500 mb-3">
                 <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
                 <span>Performance</span>
               </div>
               <div class="card p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Main Balance -->
+                
                 <div class="space-y-3">
                   <div class="flex items-center gap-2 text-xs font-bold text-[var(--text-3)]">
                     <span>👛</span> Main Balance
@@ -1573,7 +1553,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </button>
                 </div>
 
-                <!-- Active Offerwalls -->
                 <div class="space-y-3 border-t md:border-t-0 md:border-l border-[var(--border)] pt-4 md:pt-0 md:pl-6">
                   <div class="flex items-center gap-2 text-xs font-bold text-[var(--text-3)]">
                     <span>🎯</span> Active Offerwalls
@@ -1586,7 +1565,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </button>
                 </div>
 
-                <!-- Referrals -->
                 <div class="space-y-3 border-t md:border-t-0 md:border-l border-[var(--border)] pt-4 md:pt-0 md:pl-6">
                   <div class="flex items-center gap-2 text-xs font-bold text-[var(--text-3)]">
                     <span>👥</span> Referrals
@@ -1601,7 +1579,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- Level Up Progress Bar -->
             <div>
               <div class="flex items-center gap-2 text-xs font-bold text-blue-500 mb-3">
                 <i data-lucide="award" class="w-4 h-4"></i>
@@ -1618,7 +1595,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- Daily Challenge $100 Banner (Screenshot 10) -->
             <div onclick="desktopSwitchTab('challenge')" class="card p-5 bg-gradient-to-r from-orange-500/15 via-amber-500/15 to-orange-500/15 border-orange-400/40 flex items-center justify-between cursor-pointer hover:border-orange-400 transition">
               <div class="flex items-center gap-4">
                 <div class="text-3xl">🏆</div>
@@ -1634,10 +1610,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           </section>
 
-          <!-- TAB 2: OFFERS VIEW (RewardJoy Mobile & Web Replica: Games + Offers & Sign-up Tasks + Offer Partners + Live Earnings) -->
           <section id="desk-view-offers" class="space-y-6 sm:space-y-8">
 
-            <!-- FULL "VIEW ALL" EXPLORER BAR (Search + Partners + Category Filter, Exact Match to frame_022.jpg) -->
             <div id="rj-offers-explorer-bar" class="hidden space-y-3 bg-[var(--surface)] border border-[var(--border)] p-3.5 sm:p-4 rounded-2xl shadow-2xs">
               <div class="flex items-center justify-between gap-2">
                 <div class="relative flex-1">
@@ -1672,7 +1646,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- SECTION 1: 🎮 Games (Live Offerwall.GG Games in Exact RewardJoy Card Style - Mobile & Web!) -->
             <div id="desk-games-section" class="space-y-3.5">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
@@ -1688,14 +1661,18 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- RewardJoy Games Grid (3 cols on Mobile, Horizontal Carousel / 6 cols on Desktop) -->
               <div class="relative group">
                 <button type="button" onclick="scrollRjCarousel('desk-games-list', -1)" class="hidden md:group-hover:flex absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg items-center justify-center text-slate-700 dark:text-slate-200 hover:scale-110 transition cursor-pointer">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                 </button>
 
                 <div id="desk-games-list" class="grid grid-cols-3 gap-2.5 sm:gap-4 md:flex md:overflow-x-auto md:pb-2 md:pt-1 md:snap-x hide-scrollbar scroll-smooth">
-                  <!-- Populated automatically from Offerwall.GG API -->
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
                 </div>
 
                 <button type="button" onclick="scrollRjCarousel('desk-games-list', 1)" class="hidden md:group-hover:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg items-center justify-center text-slate-700 dark:text-slate-200 hover:scale-110 transition cursor-pointer">
@@ -1704,7 +1681,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- SECTION 2: Apps, Offers & Sign-up Tasks (Offerwall.GG Offers + Sign-up Tasks + Admin/Zeydoo Tasks) -->
             <div id="desk-offers-section" class="space-y-3.5 pt-1">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
@@ -1713,7 +1689,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span id="desk-new-offers-count" class="bg-orange-500/10 text-[#f97316] border border-orange-500/20 text-[10px] sm:text-[11px] font-extrabold px-2 py-0.5 rounded-full">0 Active</span>
                 </div>
 
-                <!-- Right Device Filter Pills (Desktop) + View All Button -->
                 <div class="flex flex-wrap items-center gap-2">
                   <label class="hidden lg:flex bg-[var(--surface)] border border-slate-200/80 dark:border-[var(--border)] px-3 py-1.5 rounded-lg items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer shadow-2xs">
                     <svg class="w-3.5 h-3.5 text-slate-400 fill-current" viewBox="0 0 24 24"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/></svg>
@@ -1739,14 +1714,18 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- RewardJoy Offers & Sign-up Tasks Grid (3 cols on Mobile, Carousel / 6 cols on Desktop) -->
               <div class="relative group">
                 <button type="button" onclick="scrollRjCarousel('desk-tasks-list', -1)" class="hidden md:group-hover:flex absolute left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg items-center justify-center text-slate-700 dark:text-slate-200 hover:scale-110 transition cursor-pointer">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                 </button>
 
                 <div id="desk-tasks-list" class="grid grid-cols-3 gap-2.5 sm:gap-4 md:flex md:overflow-x-auto md:pb-2 md:pt-1 md:snap-x hide-scrollbar scroll-smooth">
-                  <!-- Populated dynamically by renderOfferwallGGAllSections() -->
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
                 </div>
 
                 <button type="button" onclick="scrollRjCarousel('desk-tasks-list', 1)" class="hidden md:group-hover:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg items-center justify-center text-slate-700 dark:text-slate-200 hover:scale-110 transition cursor-pointer">
@@ -1755,7 +1734,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- SECTION 3: Offer Partners (Exact Match to frame_001.jpg & frame_034.jpg) -->
             <div id="desk-partners-section" class="space-y-3.5 pt-2">
               <div class="flex items-center justify-between">
                 <h3 class="text-[16px] sm:text-[18px] font-extrabold text-[var(--text)]">Offer Partners</h3>
@@ -1768,7 +1746,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </button>
 
                 <div id="desk-offerwall-partners-scroll" class="flex gap-3 sm:gap-4 overflow-x-auto pb-2 pt-1 snap-x hide-scrollbar scroll-smooth">
-                  <!-- 0B. PubScale (LIVE) -->
+                  
                   <div onclick="openPubscale()" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-teal-300/80 dark:border-teal-800/60 bg-gradient-to-b from-white via-white to-[#e6fffa] dark:from-slate-900 dark:to-teal-950/40 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
                     <span class="absolute top-2.5 right-2.5 bg-[#14b8a6] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
                     <div class="flex-1 flex flex-col items-center justify-center">
@@ -1781,7 +1759,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-extrabold text-slate-800 dark:text-teal-300">PubScale</span>
                   </div>
 
-                  <!-- 0C. NoTik (LIVE OFFICIAL LOGO) -->
                   <div onclick="openNotik()" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border-2 border-teal-400/80 dark:border-teal-700/60 bg-gradient-to-b from-white via-white to-[#e6f9f6] dark:from-slate-900 dark:to-teal-950/40 shadow-xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
                     <span class="absolute top-2.5 right-2.5 bg-[#0d9488] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
                     <div class="flex-1 flex flex-col items-center justify-center gap-1.5">
@@ -1796,7 +1773,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-extrabold text-teal-700 dark:text-teal-300">NoTik</span>
                   </div>
 
-                  <!-- 1. Offerwall.GG (LIVE OFFICIAL LOGO) -->
                   <div onclick="openOfferwallGG()" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-emerald-400/80 dark:border-emerald-800/60 bg-gradient-to-b from-white via-white to-[#ecfdf5] dark:from-slate-900 dark:to-emerald-950/30 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
                     <span class="absolute top-2.5 right-2.5 bg-[#22c55e] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
                     <div class="flex-1 flex flex-col items-center justify-center gap-1.5">
@@ -1816,7 +1792,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-bold text-slate-700 dark:text-slate-300">Offerwall.GG</span>
                   </div>
 
-                  <!-- 2C. Gaintwall (LIVE OFFICIAL LOGO) -->
                   <div onclick="openGaintwall()" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-violet-400/80 dark:border-violet-700/60 bg-gradient-to-b from-white via-white to-[#f5f3ff] dark:from-slate-900 dark:to-violet-950/40 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
                     <span class="absolute top-2.5 right-2.5 bg-[#7c3aed] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
                     <div class="flex-1 flex flex-col items-center justify-center w-full px-1">
@@ -1826,7 +1801,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-extrabold text-violet-700 dark:text-violet-300">Gaintwall</span>
                   </div>
 
-                  <!-- 0. Offerzy (FIRST PARTNER - LIVE OFFICIAL ARTWORK) -->
                   <div onclick="openOfferzy()" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border-2 border-[#f97316]/80 dark:border-orange-500/60 bg-gradient-to-b from-white via-white to-[#fff3eb] dark:from-slate-900 dark:to-orange-950/40 shadow-xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
                     <span class="absolute top-2.5 right-2.5 bg-[#f97316] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
                     <div class="flex-1 flex flex-col items-center justify-center w-full px-1">
@@ -1836,7 +1810,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-extrabold text-[#ea580c] dark:text-orange-400">Offerzy</span>
                   </div>
 
-                  <!-- 2B. Cointo Media (LIVE OFFICIAL LOGO) -->
                   <div onclick="openCointoWall()" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-emerald-400/80 dark:border-emerald-800/60 bg-gradient-to-b from-white via-white to-[#d1fae5] dark:from-slate-900 dark:to-emerald-950/40 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
                     <span class="absolute top-2.5 right-2.5 bg-emerald-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
                     <div class="flex-1 flex flex-col items-center justify-center gap-1.5">
@@ -1851,7 +1824,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-extrabold text-emerald-700 dark:text-emerald-300">Cointo Media</span>
                   </div>
 
-                  <!-- 2. Timewall (LIVE) -->
                   <div onclick="openTimeWall()" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-emerald-300/80 dark:border-emerald-800/60 bg-gradient-to-b from-white via-white to-[#e6f9f0] dark:from-slate-900 dark:to-emerald-950/30 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
                     <span class="absolute top-2.5 right-2.5 bg-[#2eb85c] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
                     <div class="flex-1 flex items-center justify-center">
@@ -1863,7 +1835,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-300">Timewall</span>
                   </div>
 
-                  <!-- 3. Torox -->
                   <div onclick="openPartnerWall('Torox')" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-slate-200/80 dark:border-indigo-900/40 bg-gradient-to-b from-white via-white to-[#efeaff] dark:from-slate-900 dark:to-indigo-950/30 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start">
                     <div class="flex-1 flex items-center justify-center gap-1.5">
                       <svg class="w-6 h-6 sm:w-8 sm:h-8 text-[#7c3aed]" viewBox="0 0 36 36" fill="currentColor"><path d="M6 6l6 4 6-2 6 2 6-4-3 10 3 6-8 10h-8L6 22l3-6L6 6zm8 12l-2 4 6 6 6-6-2-4-4 2-4-2z"/></svg>
@@ -1872,7 +1843,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-300">Torox</span>
                   </div>
 
-                  <!-- 4. GemiAd -->
                   <div onclick="openPartnerWall('GemiAd')" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-slate-200/80 dark:border-purple-900/40 bg-gradient-to-b from-white via-white to-[#f3ebff] dark:from-slate-900 dark:to-purple-950/30 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start">
                     <div class="flex-1 flex items-center justify-center gap-1.5">
                       <div class="grid grid-cols-2 gap-0.5 sm:gap-1">
@@ -1886,7 +1856,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-300">GemiAd</span>
                   </div>
 
-                  <!-- 5. Lootably -->
                   <div onclick="openPartnerWall('Lootably')" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-slate-200/80 dark:border-rose-900/40 bg-gradient-to-b from-white via-white to-[#ffeceb] dark:from-slate-900 dark:to-rose-950/30 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start">
                     <div class="flex-1 flex items-center justify-center gap-1.5">
                       <span class="text-lg sm:text-2xl">🎁</span>
@@ -1895,7 +1864,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-300">Lootably</span>
                   </div>
 
-                  <!-- 6. Bitcotasks (LIVE) -->
                   <div onclick="openBitcoTasksWall()" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-slate-200/80 dark:border-rose-900/40 bg-gradient-to-b from-white via-white to-[#ffedf0] dark:from-slate-900 dark:to-rose-950/30 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start">
                     <div class="flex-1 flex items-center justify-center gap-1.5">
                       <span class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-amber-500 text-white font-black text-xs sm:text-base flex items-center justify-center shadow-xs">₿</span>
@@ -1907,7 +1875,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-medium text-slate-700 dark:text-slate-300">Bitcotasks</span>
                   </div>
 
-                  <!-- 7. ayeT-Studios -->
                   <div onclick="openPartnerWall('ayeT-Studios')" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-slate-200/80 dark:border-amber-900/40 bg-gradient-to-b from-white via-white to-[#fff5e6] dark:from-slate-900 dark:to-amber-950/30 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start">
                     <div class="flex-1 flex items-center justify-center">
                       <span class="font-black text-xs sm:text-base tracking-tight text-[#1e293b] dark:text-slate-100">AYE<span class="text-[#f59e0b] text-sm sm:text-lg mx-0.5">T</span>STUDIOS</span>
@@ -1922,7 +1889,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- SECTION 4: Live Earnings Feed (Exact Match to frame_034.jpg) -->
             <div id="desk-live-earnings-section" class="space-y-3.5 pt-2">
               <h3 class="text-[16px] sm:text-[18px] font-extrabold text-[var(--text)]">Live Earnings</h3>
               <div class="grid grid-cols-2 gap-3 max-w-md">
@@ -1943,15 +1909,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
 
               <div id="rj-live-earnings-feed" class="space-y-2.5">
-                <!-- Populated dynamically by renderOfferwallGGLiveEarnings() -->
+                
               </div>
             </div>
           </section>
 
-          <!-- TAB 3: SURVEYS VIEW (Check-in Bonus with 3D Gift Icons + TimeWall & Offerwall.GG Live Surveys + Survey Partners) -->
           <section id="desk-view-surveys" class="space-y-6 hidden">
-            
-            <!-- Check-in Bonus Card (With 3D Gift Design Icons from Screenshot 3) -->
+
             <div class="card p-5 sm:p-6 bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-2xs space-y-4">
               <div>
                 <h3 class="text-[17px] sm:text-[19px] font-extrabold text-[var(--text)]">Check-in Bonus</h3>
@@ -1981,7 +1945,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- Live Surveys Section (TimeWall Survey API + Offerwall.GG Surveys) -->
             <div class="space-y-3.5">
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-2">
@@ -1998,16 +1961,15 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
               <div class="card p-3.5 sm:p-4 bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-2xs">
                 <div id="desk-live-surveys-list" class="grid grid-cols-1 md:grid-cols-3 gap-3">
-                  <!-- Populated dynamically with TimeWall Survey API & Offerwall.GG Surveys -->
+                  
                 </div>
               </div>
             </div>
 
-            <!-- Survey Partners (With Official Offerwall.GG Logo & Timewall Surveys) -->
             <div class="space-y-3.5">
               <h3 class="text-[16px] sm:text-[18px] font-extrabold text-[var(--text)]">Survey Partners</h3>
               <div class="flex gap-3 sm:gap-4 overflow-x-auto pb-2 pt-1 snap-x hide-scrollbar">
-                <!-- CPX Research Surveys (LIVE DIRECT INTEGRATION - OFFICIAL SVG LOGO) -->
+                
                 <div onclick="openCpxResearch()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border-2 border-[#10b981]/80 bg-gradient-to-b from-white via-white to-[#e6fbf4] dark:from-slate-900 dark:to-emerald-950/40 shadow-2xs hover:shadow-md transition shrink-0 snap-start relative">
                   <span class="bg-[#10b981] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider self-end">LIVE</span>
                   <div class="flex-1 flex items-center justify-center w-full px-1">
@@ -2020,7 +1982,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">CPX Research</span>
                 </div>
 
-                <!-- Offerzy Surveys & Offers (FIRST - LIVE OFFICIAL ARTWORK) -->
                 <div onclick="openOfferzy()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border-2 border-[#f97316]/80 bg-gradient-to-b from-white via-white to-[#fff3eb] dark:from-slate-900 dark:to-orange-950/40 shadow-2xs hover:shadow-md transition shrink-0 snap-start relative">
                   <span class="bg-[#f97316] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider self-end">LIVE</span>
                   <div class="flex-1 flex items-center justify-center w-full px-1">
@@ -2030,7 +1991,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span class="text-xs font-extrabold text-[#ea580c] dark:text-orange-400">Offerzy Surveys</span>
                 </div>
 
-                <!-- NoTik Surveys & Offers (LIVE OFFICIAL LOGO) -->
                 <div onclick="openNotik()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-teal-400/80 bg-gradient-to-b from-white via-white to-[#e6f9f6] dark:from-slate-900 dark:to-teal-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start relative">
                   <span class="bg-[#0d9488] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider self-end">LIVE</span>
                   <div class="flex-1 flex items-center justify-center gap-2">
@@ -2040,7 +2000,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span class="text-xs font-bold text-teal-700 dark:text-teal-400">NoTik Wall</span>
                 </div>
 
-                <!-- Timewall Surveys (API Connected) -->
                 <div onclick="openTimeWall('surveys')" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-emerald-300/80 bg-gradient-to-b from-white via-white to-[#e6f9f0] dark:from-slate-900 dark:to-emerald-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start">
                   <div class="flex-1 flex items-center justify-center">
                     <div class="flex items-center font-black text-lg sm:text-xl tracking-tight">
@@ -2051,7 +2010,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">Timewall Surveys</span>
                 </div>
 
-                <!-- Cointo Media Surveys & Offers (LIVE OFFICIAL LOGO) -->
                 <div onclick="openCointoWall()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-emerald-400/80 bg-gradient-to-b from-white via-white to-[#d1fae5] dark:from-slate-900 dark:to-emerald-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start relative">
                   <span class="bg-emerald-500 text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider self-end">LIVE</span>
                   <div class="flex-1 flex items-center justify-center gap-2">
@@ -2061,7 +2019,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-400">Cointo Surveys</span>
                 </div>
 
-                <!-- Gaintwall Surveys & Offers (LIVE OFFICIAL LOGO) -->
                 <div onclick="openGaintwall()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-violet-400/80 bg-gradient-to-b from-white via-white to-[#f5f3ff] dark:from-slate-900 dark:to-violet-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start relative">
                   <span class="bg-[#7c3aed] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider self-end">LIVE</span>
                   <div class="flex-1 flex items-center justify-center w-full px-1">
@@ -2071,7 +2028,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span class="text-xs font-extrabold text-violet-700 dark:text-violet-400">Gaintwall Surveys</span>
                 </div>
 
-                <!-- Offerwall.GG Surveys (Official Logo) -->
                 <div onclick="openOfferwallGG()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-emerald-300/80 bg-gradient-to-b from-white via-white to-[#ecfdf5] dark:from-slate-900 dark:to-emerald-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start">
                   <div class="flex-1 flex items-center justify-center gap-2">
                     <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#0f172a] border border-amber-400/50 flex items-center justify-center p-1.5 shadow-xs shrink-0">
@@ -2088,7 +2044,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Offerwall.GG</span>
                 </div>
 
-                <!-- Prime Surveys -->
                 <div onclick="openOfferwallGG()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-slate-200/80 bg-gradient-to-b from-white via-white to-[#e8f1ff] dark:from-slate-900 dark:to-blue-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start">
                   <div class="flex-1 flex items-center justify-center gap-1.5">
                     <span class="w-7 h-7 rounded-lg bg-blue-600 text-white font-black flex items-center justify-center text-sm">P</span>
@@ -2097,7 +2052,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Prime Surveys</span>
                 </div>
 
-                <!-- TheoremReach -->
                 <div onclick="openOfferwallGG()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-slate-200/80 bg-gradient-to-b from-white via-white to-[#f3ebff] dark:from-slate-900 dark:to-purple-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start">
                   <div class="flex-1 flex items-center justify-center gap-1.5">
                     <span class="w-7 h-7 rounded-lg bg-purple-600 text-white font-black flex items-center justify-center text-xs">TR</span>
@@ -2106,7 +2060,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span class="text-xs font-medium text-slate-700 dark:text-slate-300">Theoremreach</span>
                 </div>
 
-                <!-- BitLabs Surveys -->
                 <div onclick="openOfferwallGG()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-slate-200/80 bg-gradient-to-b from-white via-white to-[#e8f4ff] dark:from-slate-900 dark:to-sky-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start">
                   <div class="flex-1 flex items-center justify-center gap-1.5">
                     <span class="font-black text-sm sm:text-base text-sky-700 dark:text-sky-300">BitLabs</span>
@@ -2117,9 +2070,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           </section>
 
-          <!-- TAB 3B: MY OFFERS VIEW (Started & Completed Tabs - Exact Match to frame_058.jpg) -->
           <section id="desk-view-myoffers" class="space-y-6 hidden">
-            <!-- Top Pill Tabs: Started | Completed (RewardJoy Compact Pill + SVG Style) -->
+            
             <div class="grid grid-cols-2 sm:flex sm:items-center gap-3">
               <button type="button" id="rj-myoffers-tab-started" onclick="switchRjMyOffersSubTab('started')" class="w-full sm:w-44 py-3 px-5 rounded-xl bg-[#fff3eb] dark:bg-orange-950/40 text-[#f97316] font-semibold text-sm flex items-center justify-center gap-2.5 cursor-pointer shadow-2xs transition">
                 <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -2135,29 +2087,25 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </button>
             </div>
 
-            <!-- Cute Mascot Banner (Exact Match to frame_058.jpg) -->
             <div class="flex flex-col items-center justify-center py-2">
               <div class="w-24 h-24 rounded-full bg-orange-500/10 flex items-center justify-center text-5xl shadow-inner">
                 🦊
               </div>
             </div>
 
-            <!-- Started Offers Grid -->
             <div id="rj-myoffers-started-box" class="space-y-3">
               <div id="rj-myoffers-started-grid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
-                <!-- Populated dynamically from user's started offers -->
+                
               </div>
             </div>
 
-            <!-- Completed Offers List -->
             <div id="rj-myoffers-completed-box" class="hidden space-y-3">
               <div id="rj-myoffers-completed-list" class="space-y-2.5">
-                <!-- Populated dynamically by renderCombinedMyOffersHistory() -->
+                
               </div>
             </div>
           </section>
 
-          <!-- TAB 4: BROWSING VIEW (Offerwall.GG Traffic Tasks + Browsing Cards - Exact Match to frame_085.jpg) -->
           <section id="desk-view-browsing" class="space-y-5 hidden">
             <div class="flex items-center justify-between">
               <div>
@@ -2168,7 +2116,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- Active Surf Countdown Banner -->
             <div id="desk-surf-timer-banner" class="hidden card p-4 bg-gradient-to-r from-orange-500 to-amber-500 text-white flex items-center justify-between">
               <div class="flex items-center gap-3">
                 <div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -2176,16 +2123,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- Offerwall.GG Traffic & Browsing Cards List (Exact Match to frame_085.jpg) -->
             <div id="rj-browsing-tasks-list" class="space-y-3">
-              <!-- Populated dynamically by renderOfferwallGGBrowsingTasks() -->
+              
             </div>
           </section>
 
-          <!-- TAB 5: CHALLENGE VIEW (Exact 1:1 RewardJoy Professional Challenge UI from Video) -->
           <section id="desk-view-challenge" class="space-y-4 sm:space-y-5 hidden">
 
-            <!-- Top 1-Row Compact Stats & Rules Bar (RewardJoy Mobile-First Style) -->
             <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
               <div class="bg-white dark:bg-[var(--surface)] border border-slate-200/80 dark:border-[var(--border)] rounded-xl px-3 py-2.5 flex items-center justify-center gap-2 shadow-2xs min-w-0">
                 <span class="text-sm shrink-0">🏆</span>
@@ -2197,12 +2141,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </button>
             </div>
 
-            <!-- Challenge Cards Grid (Clean Single-Shell Mobile-Fit Cards) -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
 
-              <!-- CARD 1: Daily Challenge ($20.50 USDT Pool) -->
               <div class="rounded-3xl p-3.5 sm:p-5 bg-gradient-to-b from-[#fffaf5] via-[#fff2e6] to-[#ffe4cc]/70 dark:from-slate-800/95 dark:to-slate-900 border border-orange-200/70 dark:border-slate-800 shadow-xs space-y-3.5">
-                <!-- Compact 1-Row Card Header -->
+                
                 <div class="flex items-center justify-between gap-2 px-0.5">
                   <div class="flex items-center gap-2 min-w-0">
                     <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-white tracking-tight">Daily</h3>
@@ -2215,14 +2157,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- Clean White Top 3 Podium Box -->
                 <div class="bg-white dark:bg-slate-900 rounded-2xl px-2.5 py-4 sm:px-4 sm:py-5 border border-orange-100/70 dark:border-slate-800 shadow-2xs">
                   <div id="rj-daily-podium" class="grid grid-cols-3 gap-1.5 sm:gap-2 items-end text-center">
                     <div class="col-span-3 text-xs text-slate-400 py-5 font-medium">Loading live daily rankings...</div>
                   </div>
                 </div>
 
-                <!-- Clean White Your Rank, Earned & Progress Bar Card -->
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-orange-100/70 dark:border-slate-800 shadow-2xs space-y-2.5">
                   <div class="flex items-center justify-between">
                     <div>
@@ -2234,7 +2174,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       <div id="rj-daily-chal-earnings" class="text-xl sm:text-2xl font-black text-[#f97316] leading-tight mt-0.5">$0.00</div>
                     </div>
                   </div>
-                  <!-- Smooth Progress Bar -->
+                  
                   <div class="w-full h-2 bg-orange-100/80 dark:bg-slate-800 rounded-full overflow-hidden">
                     <div id="rj-daily-progress-bar" class="h-full bg-gradient-to-r from-[#f97316] to-amber-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                   </div>
@@ -2243,7 +2183,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </p>
                 </div>
 
-                <!-- Compact Clean Top 10 Leaderboard -->
                 <div class="bg-white/95 dark:bg-slate-900/95 rounded-2xl p-3 border border-orange-100/70 dark:border-slate-800 space-y-2">
                   <div class="flex items-center justify-between px-1">
                     <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 dark:text-slate-300">Top 10 Today</span>
@@ -2254,15 +2193,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- Clean CTA Button -->
                 <button type="button" id="btn-join-daily-challenge" onclick="joinRjChallenge('daily')" class="w-full bg-[#f97316] hover:bg-orange-600 text-white font-bold py-3 rounded-xl text-sm shadow-sm shadow-orange-500/20 transition cursor-pointer">
                   Join Now
                 </button>
               </div>
 
-              <!-- CARD 2: Weekly Affiliate Challenge (Up to 5% Team Bonus in USDT) -->
               <div class="rounded-3xl p-3.5 sm:p-5 bg-gradient-to-b from-[#f7fffb] via-[#ecfdf5] to-[#a7f3d0]/60 dark:from-slate-800/95 dark:to-emerald-950/40 border border-emerald-200/70 dark:border-slate-800 shadow-xs space-y-3.5">
-                <!-- Compact 1-Row Card Header -->
+                
                 <div class="flex items-center justify-between gap-2 px-0.5">
                   <div class="flex items-center gap-2 min-w-0">
                     <h3 class="text-lg sm:text-xl font-extrabold text-slate-800 dark:text-white tracking-tight">Affiliate</h3>
@@ -2275,14 +2212,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- Clean White Top 3 Affiliate Podium Box -->
                 <div class="bg-white dark:bg-slate-900 rounded-2xl px-2.5 py-4 sm:px-4 sm:py-5 border border-emerald-100/70 dark:border-slate-800 shadow-2xs">
                   <div id="rj-aff-podium" class="grid grid-cols-3 gap-1.5 sm:gap-2 items-end text-center">
                     <div class="col-span-3 text-xs text-slate-400 py-5 font-medium">Loading live weekly affiliate rankings...</div>
                   </div>
                 </div>
 
-                <!-- Clean White Your Rank, Score & Progress Bar Card -->
                 <div class="bg-white dark:bg-slate-900 rounded-2xl p-3.5 sm:p-4 border border-emerald-100/70 dark:border-slate-800 shadow-2xs space-y-2.5">
                   <div class="flex items-center justify-between">
                     <div>
@@ -2294,7 +2229,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       <div id="rj-aff-chal-score" class="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 leading-tight mt-0.5">0</div>
                     </div>
                   </div>
-                  <!-- Smooth Progress Bar -->
+                  
                   <div class="w-full h-2 bg-emerald-100/80 dark:bg-slate-800 rounded-full overflow-hidden">
                     <div id="rj-aff-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                   </div>
@@ -2303,7 +2238,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </p>
                 </div>
 
-                <!-- Compact Clean Top 10 Affiliates List -->
                 <div class="bg-white/95 dark:bg-slate-900/95 rounded-2xl p-3 border border-emerald-100/70 dark:border-slate-800 space-y-2">
                   <div class="flex items-center justify-between px-1">
                     <span class="text-[11px] font-extrabold uppercase tracking-wide text-slate-600 dark:text-slate-300">Top 10 This Week</span>
@@ -2314,7 +2248,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- Clean CTA Button -->
                 <button type="button" id="btn-join-affiliate-challenge" onclick="joinRjChallenge('affiliate')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-sm shadow-sm shadow-emerald-500/20 transition cursor-pointer">
                   Invite Friends
                 </button>
@@ -2322,7 +2255,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
             </div>
 
-            <!-- Clean Challenge Rules & Personal Stats Modal -->
             <div id="rj-challenge-rules-modal" class="fixed inset-0 z-[120] hidden items-center justify-center bg-black/55 p-4" onclick="if(event.target===this) closeRjChallengeStatsModal()">
               <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-md w-full p-5 shadow-2xl border border-slate-200 dark:border-slate-800 space-y-4 max-h-[85vh] overflow-y-auto">
                 <div class="flex items-center justify-between">
@@ -2380,7 +2312,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
           </section>
 
-          <!-- TAB 6: AFFILIATE VIEW (Responsive Mobile & Desktop Layout - Zero Overflow!) -->
           <section id="desk-view-affiliate" class="space-y-5 hidden">
             <div>
               <h3 class="section-title text-xl sm:text-2xl flex items-center gap-2">
@@ -2389,7 +2320,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               <p class="text-xs text-[var(--text-3)] mt-1 leading-relaxed">আপনার রেফারে জয়েন করা বন্ধু অন্তত ১টি অফারওয়াল বা মাইক্রো-টাস্ক কমপ্লিট করলেই <b>Active রেফার</b> হিসেবে কাউন্ট হবে এবং আপনি পাবেন <b>১০,০০০ কয়েন আনলক বোনাস</b> + তার প্রতিটি কাজের <b>আজীবন ১০% কমিশন</b>!</p>
             </div>
 
-            <!-- Referral Link & Commission Card -->
             <div class="card p-4 sm:p-6 space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <span class="text-xs font-black uppercase text-[var(--text-3)] tracking-wider">Your Unique Referral Link</span>
@@ -2411,7 +2341,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- 4 Stat Cards (Active, Pending, Commission, Invite Code) -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
               <div class="card p-3.5 sm:p-5 text-center flex flex-col justify-between rounded-2xl">
                 <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-tight text-emerald-600 dark:text-emerald-400">Active Referrals</span>
@@ -2431,7 +2360,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- Live Friends & Activation Status List -->
             <div class="card p-4 sm:p-5 space-y-3">
               <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
                 <h4 class="font-extrabold text-sm text-[var(--text)] flex items-center gap-2">
@@ -2445,11 +2373,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           </section>
 
-          <!-- TAB 7: PROFILE SETTINGS VIEW (Exact 1:1 RewardJoy Profile & Setting UI from image_75d4fa.png & image_75d822.png + Auto IP Country Tracker) -->
           <section id="desk-view-profile" class="space-y-6 hidden overflow-x-hidden w-full max-w-full">
             <div class="card p-4 sm:p-8 bg-[var(--surface)] border border-[var(--border)] rounded-2xl shadow-2xs space-y-6 sm:space-y-8 overflow-hidden w-full max-w-full">
-              
-              <!-- Top Row: Avatar + Name + Level Progress on Left | Main Balance + Cashout on Right -->
+
               <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-5 sm:gap-6 w-full">
                 <div class="flex items-center gap-3.5 sm:gap-6 w-full md:w-auto min-w-0">
                   <div class="relative shrink-0">
@@ -2468,7 +2394,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- Right Main Balance & Soft Peach Cashout Button -->
                 <div class="flex items-center justify-between md:justify-end gap-4 sm:gap-8 w-full md:w-auto pt-3 md:pt-0 border-t md:border-t-0 border-slate-100 dark:border-slate-800">
                   <div>
                     <div class="flex items-center gap-1.5 text-xs font-medium text-slate-400">
@@ -2486,14 +2411,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Section 1: Profile Bar -->
               <div class="space-y-5">
                 <div class="bg-[#f8fafc] dark:bg-[var(--surface-2)] px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">
                   Profile
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-y-5 gap-x-16 px-1 sm:px-4 text-xs">
-                  <!-- Email -->
+                  
                   <div class="flex items-center justify-between gap-2 min-w-0">
                     <div class="flex items-center gap-2.5 text-slate-500 dark:text-slate-400 font-medium shrink-0">
                       <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">✉</span>
@@ -2502,7 +2426,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span id="desk-profile-email" class="font-semibold text-[var(--text)] truncate max-w-[180px] sm:max-w-none">user@gmail.com</span>
                   </div>
 
-                  <!-- Country (Auto IP Tracked!) -->
                   <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5 text-slate-500 dark:text-slate-400 font-medium">
                       <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">🌐</span>
@@ -2517,7 +2440,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </div>
                   </div>
 
-                  <!-- Offer Token -->
                   <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5 text-slate-500 dark:text-slate-400 font-medium">
                       <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">👤</span>
@@ -2534,14 +2456,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Section 2: Setting Bar (Exact Match to image_75d822.png) -->
               <div class="space-y-5">
                 <div class="bg-[#f8fafc] dark:bg-[var(--surface-2)] px-4 py-2.5 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-200">
                   Setting
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-y-5 gap-x-16 px-1 sm:px-4 text-xs">
-                  <!-- Wallet -->
+                  
                   <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5 text-slate-500 dark:text-slate-400 font-medium">
                       <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">👛</span>
@@ -2553,7 +2474,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </button>
                   </div>
 
-                  <!-- 2 Factor Authentication -->
                   <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5 text-slate-500 dark:text-slate-400 font-medium">
                       <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">🛡️</span>
@@ -2567,7 +2487,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
                   <div class="hidden md:block"></div>
 
-                  <!-- Sound of Frameless Ads -->
                   <div class="flex items-center justify-between">
                     <div class="flex items-center gap-2.5 text-slate-500 dark:text-slate-400 font-medium">
                       <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">🔊</span>
@@ -2581,7 +2500,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Bottom Delete Account Bar -->
               <div class="bg-rose-50/50 dark:bg-rose-950/20 rounded-xl p-3.5 flex justify-center">
                 <button type="button" onclick="alert('অ্যাকাউন্ট ডিলিট রিকোয়েস্টের জন্য অনুগ্রহ করে অ্যাডমিন সাপোর্টে যোগাযোগ করুন।')" class="border border-rose-400 text-rose-500 hover:bg-rose-500 hover:text-white font-medium text-xs px-10 py-2 rounded-lg transition cursor-pointer">
                   Delete Account
@@ -2591,13 +2509,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           </section>
 
-          <!-- TAB 8: REWARDJOY WITHDRAW VIEW (Exact 1:1 Replica of rewardjoy.com/dashboard/withdraw) -->
           <section id="desk-view-withdraw" class="space-y-6 hidden overflow-x-hidden w-full max-w-full">
-            
-            <!-- Top Row: Professional SVG Cash & P2P Tabs on Left | History Button on Right -->
+
             <div class="flex flex-wrap items-center justify-between gap-3 sm:gap-4 w-full">
               <div class="grid grid-cols-2 sm:flex items-center gap-2.5 sm:gap-4 w-full sm:w-auto">
-                <!-- Cash Button (Soft Peach bg, Solid Orange Wallet SVG + Orange Text) -->
+                
                 <button type="button" id="rj-wtab-cash" onclick="switchRjWithdrawCategory('cash')" class="w-full sm:w-52 py-3 sm:py-3.5 px-3 sm:px-6 rounded-xl bg-[#fff3eb] dark:bg-orange-950/40 flex items-center justify-center gap-2.5 sm:gap-3 text-[#f97316] font-semibold text-sm sm:text-[15px] transition cursor-pointer">
                   <svg class="w-5 h-5 text-[#f97316] shrink-0" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M21 7.28V5c0-1.1-.9-2-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2v-2.28A2 2 0 0 0 22 15V9a2 2 0 0 0-1-1.72zM20 9v6h-7V9h7zM5 19V5h14v2h-6c-1.1 0-2 .9-2 2v6c0 1.1.9 2 2 2h6v2H5z"/>
@@ -2606,7 +2522,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span>Cash</span>
                 </button>
 
-                <!-- P2P Option (Replaces Gift Cards in exactly the same position) -->
                 <button type="button" id="rj-wtab-p2p" onclick="switchRjWithdrawCategory('p2p')" class="w-full sm:w-52 py-3 sm:py-3.5 px-3 sm:px-6 rounded-xl bg-white dark:bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] flex items-center justify-center gap-2.5 sm:gap-3 text-[#6b7280] dark:text-slate-400 font-semibold text-sm sm:text-[15px] shadow-2xs hover:text-slate-800 transition cursor-pointer">
                   <svg class="w-5 h-5 text-[#9ca3af] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M17 1l4 4-4 4"/>
@@ -2629,10 +2544,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- STEP 1: FIAT & CRYPTO VERTICAL GRADIENT CARDS (image_d53f82.png Exact Replica) -->
             <div id="rj-withdraw-step-cards" class="space-y-7 pt-1">
-              
-              <!-- FIAT SECTION (ONLY bKash & Bank Transfer - Nagad Removed!) -->
+
               <div class="space-y-4">
                 <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-semibold text-sm tracking-wide">
                   <svg class="w-5 h-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
@@ -2640,12 +2553,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
 
                 <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-4 sm:gap-5">
-                  <!-- bKash Card -->
+                  
                   <div onclick="openRjWithdrawForm('bKash')" class="w-full sm:w-44 h-48 sm:h-56 rounded-2xl overflow-hidden cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 relative" style="background: linear-gradient(180deg, #f48fb1 0%, #d81b60 65%, #ad1457 100%);">
                     <img src="https://i.ibb.co.com/0jm6s6V5/Screenshot-2026-10-15-032733.png" alt="bKash" class="w-full h-full object-cover block"  loading="lazy" decoding="async" />
                   </div>
 
-                  <!-- Bank Transfer Card -->
                   <div onclick="openRjWithdrawForm('Bank Transfer')" class="w-full sm:w-44 h-48 sm:h-56 rounded-2xl p-5 flex flex-col items-center justify-between cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" style="background: linear-gradient(180deg, #fca5a5 0%, #fb7185 65%, #f43f5e 100%);">
                     <div class="flex-1 flex items-center justify-center">
                       <svg class="w-14 h-14 text-white drop-shadow-xs" viewBox="0 0 24 24" fill="currentColor">
@@ -2657,7 +2569,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- CRYPTO SECTION -->
               <div class="space-y-4 pt-2">
                 <div class="flex items-center gap-2 text-slate-700 dark:text-slate-200 font-semibold text-sm tracking-wide">
                   <span class="w-5 h-5 rounded-full border border-slate-400 inline-flex items-center justify-center text-[11px] font-extrabold text-slate-500">₿</span>
@@ -2665,7 +2576,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 max-w-6xl">
-                  <!-- USDT -->
+                  
                   <div onclick="openRjWithdrawForm('USDT')" class="h-56 rounded-2xl p-5 flex flex-col items-center justify-between cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" style="background: linear-gradient(180deg, #5eead4 0%, #14b8a6 65%, #0d9488 100%);">
                     <div class="flex-1 flex items-center justify-center">
                       <span class="text-white font-black text-5xl drop-shadow-xs">₮</span>
@@ -2673,7 +2584,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-white font-semibold text-xs tracking-wide">USDT</span>
                   </div>
 
-                  <!-- USDC -->
                   <div onclick="openRjWithdrawForm('USDC')" class="h-56 rounded-2xl p-5 flex flex-col items-center justify-between cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" style="background: linear-gradient(180deg, #93c5fd 0%, #3b82f6 100%);">
                     <div class="flex-1 flex items-center justify-center">
                       <div class="w-12 h-12 rounded-full border-4 border-white flex items-center justify-center text-white font-black text-2xl">$</div>
@@ -2681,7 +2591,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-white font-semibold text-xs tracking-wide">USDC</span>
                   </div>
 
-                  <!-- Bitcoin -->
                   <div onclick="openRjWithdrawForm('Bitcoin')" class="h-56 rounded-2xl p-5 flex flex-col items-center justify-between cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" style="background: linear-gradient(180deg, #fdba74 0%, #f59e0b 100%);">
                     <div class="flex-1 flex items-center justify-center">
                       <span class="text-white font-black text-5xl drop-shadow-xs">₿</span>
@@ -2689,7 +2598,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-white font-semibold text-xs tracking-wide">Bitcoin</span>
                   </div>
 
-                  <!-- Ethereum -->
                   <div onclick="openRjWithdrawForm('Ethereum')" class="h-56 rounded-2xl p-5 flex flex-col items-center justify-between cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" style="background: linear-gradient(180deg, #c4b5fd 0%, #8b5cf6 100%);">
                     <div class="flex-1 flex items-center justify-center">
                       <svg class="w-12 h-12 text-white" viewBox="0 0 32 32" fill="currentColor"><path d="M16 4l-8 13 8 5 8-5-8-13zm0 20l-8-5 8 11 8-11-8 5z"/></svg>
@@ -2697,7 +2605,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-white font-semibold text-xs tracking-wide">Ethereum</span>
                   </div>
 
-                  <!-- FaucetPay -->
                   <div onclick="openRjWithdrawForm('FaucetPay')" class="h-56 rounded-2xl p-5 flex flex-col items-center justify-between cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" style="background: linear-gradient(180deg, #93c5fd 0%, #6366f1 100%);">
                     <div class="flex-1 flex items-center justify-center">
                       <span class="text-white font-black text-4xl tracking-tighter">FP</span>
@@ -2705,7 +2612,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-white font-semibold text-xs tracking-wide">FaucetPay</span>
                   </div>
 
-                  <!-- Litecoin -->
                   <div onclick="openRjWithdrawForm('Litecoin')" class="h-56 rounded-2xl p-5 flex flex-col items-center justify-between cursor-pointer shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200" style="background: linear-gradient(180deg, #cbd5e1 0%, #64748b 100%);">
                     <div class="flex-1 flex items-center justify-center">
                       <span class="text-white font-black text-5xl">Ł</span>
@@ -2716,15 +2622,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- LOADING SPINNER (frame_12.jpg Exact Replica) -->
             <div id="rj-withdraw-loading" class="hidden bg-white dark:bg-[var(--surface)] rounded-2xl border border-slate-100 dark:border-[var(--border)] h-96 flex items-center justify-center shadow-2xs">
               <div class="w-9 h-9 border-4 border-slate-200 border-t-slate-600 rounded-full animate-spin"></div>
             </div>
 
-            <!-- STEP 2: WITHDRAW FORM CARD (frame_18.jpg, frame_98.jpg & frame_104.jpg Exact Replica - Minimum 200 TK!) -->
             <div id="rj-withdraw-step-form" class="hidden bg-white dark:bg-[var(--surface)] rounded-2xl border border-slate-100 dark:border-[var(--border)] p-8 max-w-4xl shadow-2xs space-y-5">
-              
-              <!-- Choose Withdraw Method -->
+
               <div class="space-y-2">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Choose Withdraw Method</label>
                 <div onclick="openRjMethodPickerModal()" class="w-full border border-slate-200 dark:border-[var(--border)] rounded-lg px-4 py-3 flex items-center justify-between cursor-pointer hover:border-slate-300 transition bg-white dark:bg-[var(--surface-2)]">
@@ -2737,7 +2640,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Phone Number (Fiat Only) -->
               <div id="rj-form-phone-wrap" class="space-y-2">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Phone Number</label>
                 <div onclick="openRjWalletModal()" class="w-full bg-[#f4f5f7] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between cursor-pointer hover:border-slate-300 transition">
@@ -2746,7 +2648,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Account Holder Name (Fiat Only) -->
               <div id="rj-form-holder-wrap" class="space-y-2">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Account Holder Name</label>
                 <div onclick="openRjWalletModal()" class="w-full bg-[#f4f5f7] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between cursor-pointer hover:border-slate-300 transition">
@@ -2755,7 +2656,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Address (Crypto) / bKash mobile number (Fiat) -->
               <div class="space-y-2">
                 <label id="rj-form-account-label" class="block text-xs font-bold text-slate-700 dark:text-slate-200">bKash mobile number</label>
                 <div onclick="openRjWalletModal()" class="w-full bg-[#f4f5f7] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between gap-2 cursor-pointer hover:border-slate-300 transition">
@@ -2764,7 +2664,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Crypto Network Selector (Uniform height h-11, single-line text, 2-col on mobile, horizontal flex on PC) -->
               <div id="rj-form-network-wrap" class="hidden space-y-2">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Network</label>
                 <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-3">
@@ -2792,7 +2691,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Email (Fiat Only) -->
               <div id="rj-form-email-wrap" class="space-y-2">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Email</label>
                 <div onclick="openRjWalletModal()" class="w-full bg-[#f4f5f7] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-lg px-4 py-3 flex items-center justify-between cursor-pointer hover:border-slate-300 transition">
@@ -2801,7 +2699,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Coins (Available: X coins) - Minimum 200 TK (2,000,000 coins) -->
               <div class="space-y-2 pt-1">
                 <div class="flex items-center justify-between">
                   <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
@@ -2817,7 +2714,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <input id="rj-form-coins-input" type="number" oninput="updateRjCalculatedBdt()" placeholder="Minimum withdrawal 2000000 coins (৳200)" class="w-full bg-white dark:bg-[var(--surface-2)] border border-slate-200 dark:border-[var(--border)] rounded-lg px-4 py-3 text-xs font-semibold text-slate-800 dark:text-white outline-none focus:border-[#f97316] transition" />
               </div>
 
-              <!-- Calculated Output (BDT / USDT / USDC) -->
               <div class="space-y-1.5">
                 <label id="rj-form-bdt-label" class="block text-xs font-bold text-slate-700 dark:text-slate-200">bKash <span class="text-[10px] font-normal text-slate-500">(BDT)</span></label>
                 <div class="w-full bg-[#f4f5f7] dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700 rounded-lg px-4 py-3 text-xs font-bold text-slate-700 dark:text-slate-200" id="rj-form-bdt-output">
@@ -2826,7 +2722,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <div id="rj-form-range-hint" class="text-[11px] text-slate-400 font-medium pt-0.5">Range: 200.00-50000.00 BDT</div>
               </div>
 
-              <!-- Transaction / Network Fee & You Will Get -->
               <div class="space-y-1.5 pt-2 text-xs">
                 <div class="text-slate-600 dark:text-slate-300 flex items-center gap-1.5">
                   <span id="rj-form-fee-label">Transaction Fee:</span>
@@ -2836,7 +2731,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <div class="text-slate-600 dark:text-slate-300">You Will Get: <strong id="rj-form-you-will-get" class="text-slate-900 dark:text-white font-extrabold">0 BDT</strong></div>
               </div>
 
-              <!-- Bottom Center Orange Confirm Button -->
               <div class="pt-4 flex justify-center">
                 <button type="button" onclick="submitRjDesktopWithdraw()" class="bg-[#f97316] hover:bg-orange-600 text-white font-semibold text-xs px-12 py-3 rounded-lg shadow-sm transition cursor-pointer">
                   Confirm
@@ -2845,10 +2739,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
             </div>
 
-            <!-- ================= P2P BALANCE TRANSFER INTERFACE (Final P2P Developer Specification) ================= -->
             <div id="rj-p2p-transfer-panel" class="hidden space-y-6">
-              
-              <!-- Top Banner & Single Main Balance Information -->
+
               <div class="card p-5 sm:p-6 bg-gradient-to-r from-orange-500/10 via-amber-500/5 to-transparent border-orange-200 dark:border-orange-900/40 rounded-3xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-2xs">
                 <div>
                   <div class="flex items-center gap-2">
@@ -2861,7 +2753,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </p>
                 </div>
 
-                <!-- Available Transferable Balance Display Card -->
                 <div class="bg-white dark:bg-slate-900 border-2 border-orange-400/80 rounded-2xl p-4 text-right shadow-xs shrink-0 min-w-[240px]">
                   <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">ট্রান্সফারযোগ্য ব্যালেন্স</span>
                   <div class="text-2xl font-black text-[#f97316] font-display mt-0.5">
@@ -2873,16 +2764,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Main Transfer Layout (2 Columns on Desktop) -->
               <div class="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-6">
-                
-                <!-- LEFT COLUMN: TRANSFER FORM -->
+
                 <div class="card p-6 bg-white dark:bg-[var(--surface)] border border-slate-100 dark:border-[var(--border)] rounded-3xl shadow-2xs space-y-5">
                   <h4 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
                     <span>📤</span> ব্যালেন্স পাঠানোর তথ্য
                   </h4>
 
-                  <!-- Step 1: Receiver Input & Verification -->
                   <div class="space-y-2">
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
                       ১. প্রাপকের তথ্য (Receiver User ID / Referral Code / Email):
@@ -2894,7 +2782,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       </button>
                     </div>
 
-                    <!-- Verified Receiver Card (Dynamic) -->
                     <div id="p2p-verified-receiver-card" class="hidden bg-emerald-50/80 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-2xs animate-[viewEnter_0.2s_ease-out]">
                       <div class="flex items-center gap-2.5 min-w-0">
                         <img id="p2p-receiver-avatar" src="/assets/avatars/avatar-1.webp" class="w-10 h-10 rounded-full border border-emerald-400 object-cover shrink-0 bg-white" alt="Receiver"  loading="lazy" decoding="async" />
@@ -2909,7 +2796,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </div>
                   </div>
 
-                  <!-- Step 2: Transfer Amount & Quick Pills -->
                   <div class="space-y-2">
                     <div class="flex items-center justify-between">
                       <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
@@ -2922,7 +2808,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       <input id="p2p-amount-taka-input" type="number" step="0.01" oninput="updateP2PCalculations()" placeholder="যেমন: 100" class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl pl-8 pr-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-white outline-none focus:border-[#f97316] transition" />
                     </div>
 
-                    <!-- Quick Amount Pills -->
                     <div class="flex flex-wrap gap-1.5 pt-0.5">
                       <button type="button" onclick="setP2PAmount(20)" class="bg-slate-100 hover:bg-orange-50 text-slate-700 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer transition">৳২০</button>
                       <button type="button" onclick="setP2PAmount(50)" class="bg-slate-100 hover:bg-orange-50 text-slate-700 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer transition">৳৫০</button>
@@ -2933,7 +2818,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </div>
                   </div>
 
-                  <!-- Step 3: Calculation & Fee Breakdown -->
                   <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-2 text-xs">
                     <div class="flex items-center justify-between text-slate-600 dark:text-slate-300">
                       <span>প্রাপক পাবে (Receiver Gets):</span>
@@ -2950,7 +2834,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </div>
                   </div>
 
-                  <!-- Step 4: Security PIN Input -->
                   <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                       <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
@@ -2963,13 +2846,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <input id="p2p-security-pin" type="password" maxlength="4" placeholder="••••" class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-center text-lg font-black tracking-widest outline-none focus:border-[#f97316] transition" />
                   </div>
 
-                  <!-- Confirm & Submit Button -->
                   <button type="button" onclick="confirmAndExecuteP2PTransfer()" id="p2p-submit-btn" class="w-full bg-[#f97316] hover:bg-orange-600 text-white font-extrabold py-3.5 rounded-xl text-sm shadow-md shadow-orange-500/25 transition cursor-pointer flex items-center justify-center gap-2">
                     <span>কনফার্ম ও ট্রান্সফার সম্পন্ন করুন</span>
                     <span>➔</span>
                   </button>
 
-                  <!-- Mandatory Source Rules Notice -->
                   <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-2xl p-3 text-[11px] text-amber-900 dark:text-amber-200 space-y-1 leading-relaxed">
                     <div class="font-extrabold flex items-center gap-1.5 text-amber-800 dark:text-amber-300">
                       <span>🛡️</span> ব্যালেন্স সোর্স ও ট্রান্সফার নীতিমালা (Hard Rules):
@@ -2982,7 +2863,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- RIGHT COLUMN: SENT & RECEIVED TRANSFER HISTORY -->
                 <div class="card p-6 bg-white dark:bg-[var(--surface)] border border-slate-100 dark:border-[var(--border)] rounded-3xl shadow-2xs space-y-4 flex flex-col justify-between">
                   <div>
                     <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
@@ -2995,20 +2875,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       <span id="p2p-history-count-badge" class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-black px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700">0টি</span>
                     </div>
 
-                    <!-- Filter Tabs: All | Sent | Received -->
                     <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl my-3 text-xs font-bold text-center">
                       <button type="button" onclick="filterP2PHistory('all')" id="p2p-htab-all" class="py-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-2xs transition cursor-pointer">সবগুলো</button>
                       <button type="button" onclick="filterP2PHistory('sent')" id="p2p-htab-sent" class="py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer">পাঠানো ➔</button>
                       <button type="button" onclick="filterP2PHistory('received')" id="p2p-htab-received" class="py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition cursor-pointer">প্রাপ্ত ⮜</button>
                     </div>
 
-                    <!-- History List Container -->
                     <div id="p2p-history-list" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
                       <p class="text-center py-10 text-xs text-slate-400">এখনও কোনো P2P ট্রান্সফার হিস্ট্রি নেই।</p>
                     </div>
                   </div>
 
-                  <!-- Footer Notice -->
                   <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                     <span>অটোমেটিক রিভার্সাল পলিসি অ্যাক্টিভ</span>
                     <span class="text-emerald-600 font-bold">✓ SSL Encrypted</span>
@@ -3018,10 +2895,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-
           </section>
 
-          <!-- RewardJoy Dark Footer for Mobile & Web (Exact Match to frame_037.jpg) -->
           <footer class="mt-12 -mx-3.5 sm:-mx-8 -mb-5 sm:-mb-8 bg-[#3d312a] dark:bg-[#111116] text-slate-200 px-6 sm:px-12 py-10 space-y-8">
             <div class="max-w-5xl mx-auto grid grid-cols-2 sm:grid-cols-3 gap-8 text-xs">
               <div class="space-y-3">
@@ -3068,8 +2943,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     </div>
 
   </div>
-  
-  <!-- UNIFIED MOBILE & DESKTOP AUTH MODAL (1-Click Google/Apple + Instant Email Sign In / Sign Up) -->
+
   <div id="authModal" class="modal-backdrop">
     <div class="modal-panel max-w-[420px]">
       <div class="flex items-center justify-between mb-3">
@@ -3080,13 +2954,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         <button type="button" onclick="closeAuthModal()" class="icon-btn !w-9 !h-9">✕</button>
       </div>
 
-      <!-- Mode Switch Tabs: Sign Up / Sign In -->
       <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[var(--surface-2)] border border-[var(--border)] mb-4">
         <button type="button" id="authTabSignup" onclick="switchAuthTab('signup')" class="tab active !py-2 text-xs font-extrabold">Sign Up</button>
         <button type="button" id="authTabLogin" onclick="switchAuthTab('login')" class="tab !py-2 text-xs font-extrabold">Sign In</button>
       </div>
 
-      <!-- 1-Click Google & Apple Buttons -->
       <div class="space-y-2.5">
         <button type="button" class="social-btn !py-3.5 !text-[14px] border-2 border-orange-500/30 hover:border-orange-500 shadow-xs" onclick="loginWithGoogleSmart(event)">
           <svg viewBox="0 0 48 48" class="w-5 h-5"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 15.1 18.9 12 24 12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.3 26.7 36 24 36c-5.2 0-9.6-3.1-11.3-7.6l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.3 4.1-4.1 5.5l6.2 5.2C36.9 39.1 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
@@ -3104,7 +2976,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         <div class="flex-1 h-px" style="background:var(--border)"></div>
       </div>
 
-      <!-- Email & Password Form (Works in 100% of browsers even if popups are blocked) -->
       <form onsubmit="handleFirebaseEmailAuth(event)" class="space-y-3">
         <div id="authNameField">
           <input id="authNameInput" type="text" class="input !py-2.5 !text-xs" placeholder="Your Full Name (Optional)" />
@@ -3122,13 +2993,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     </div>
   </div>
 
-  <!-- REWARDJOY RED SLIDE-IN VALIDATION TOAST (frame_55.jpg Exact Replica) -->
   <div id="rj-error-toast" class="fixed top-24 right-6 z-[120] bg-[#e11d48]/95 text-white px-5 py-3.5 rounded-lg shadow-xl flex items-start gap-2.5 max-w-xs text-xs font-medium transition-all duration-300 opacity-0 pointer-events-none translate-x-8">
     <span class="w-4 h-4 rounded-full bg-white text-[#e11d48] font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">✕</span>
     <span id="rj-error-toast-msg">Please enter an 11-digit bKash number starting with 013-019.</span>
   </div>
 
-  <!-- REWARDJOY CASH METHOD PICKER MODAL (frame_15.jpg Exact Replica) -->
   <div id="rj-method-picker-modal" class="fixed inset-0 bg-black/50 z-[105] hidden items-center justify-center p-4 backdrop-blur-[2px]">
     <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-[380px] p-6 shadow-2xl border border-slate-100 dark:border-slate-800 space-y-4">
       <div class="flex items-center justify-between">
@@ -3142,17 +3011,15 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
 
       <div id="rj-methods-list-container" class="space-y-1 max-h-80 overflow-y-auto pr-1">
-        <!-- Populated dynamically by renderRjMethodsList() -->
+        
       </div>
     </div>
   </div>
 
-  <!-- REWARDJOY WALLET SETUP MODAL (frame_25.jpg - frame_75.jpg Exact Replica) -->
   <div id="rj-wallet-setup-modal" class="fixed inset-0 bg-black/50 z-[110] hidden items-center justify-center p-4 backdrop-blur-[2px]">
     <div class="bg-white dark:bg-slate-900 rounded-2xl w-full max-w-[540px] p-7 shadow-2xl border border-slate-100 dark:border-slate-800 space-y-4 relative max-h-[92vh] overflow-y-auto">
       <button type="button" onclick="closeRjWalletModal()" class="absolute top-5 right-5 w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 hover:text-slate-700 flex items-center justify-center text-xs cursor-pointer">✕</button>
 
-      <!-- Wallet Method Dropdown -->
       <div class="space-y-1.5 pt-2">
         <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Wallet</label>
         <div onclick="closeRjWalletModal(); openRjMethodPickerModal(true);" class="w-full border border-slate-200 dark:border-slate-700 rounded-lg px-3.5 py-2.5 flex items-center justify-between cursor-pointer hover:border-slate-300 bg-white dark:bg-slate-800">
@@ -3165,7 +3032,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
       </div>
 
-      <!-- Crypto Network Selector inside Wallet Modal (Uniform h-11 + single-line) -->
       <div id="rj-wallet-modal-network-wrap" class="hidden space-y-2">
         <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Network</label>
         <div class="grid grid-cols-2 gap-2">
@@ -3193,7 +3059,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
       </div>
 
-      <!-- Address (Crypto) / bKash mobile number (Fiat) -->
       <div class="space-y-1.5">
         <div class="flex items-center gap-1.5">
           <label id="rj-wallet-modal-acc-label" class="block text-xs font-bold text-slate-700 dark:text-slate-200">bKash mobile number</label>
@@ -3202,7 +3067,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         <input id="rj-wallet-modal-acc-input" type="text" placeholder="Fill your bKash Account" class="w-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-lg px-3.5 py-2.5 text-xs font-medium text-slate-800 dark:text-white outline-none focus:border-[#f97316]" />
       </div>
 
-      <!-- Phone Number with Country Prefix (Fiat Only) -->
       <div id="rj-wallet-modal-phone-wrap" class="space-y-1.5">
         <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Phone Number</label>
         <div class="grid grid-cols-[180px_1fr] gap-2.5">
@@ -3217,19 +3081,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
       </div>
 
-      <!-- Email (Fiat Only) -->
       <div id="rj-wallet-modal-email-wrap" class="space-y-1.5">
         <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Email</label>
         <input id="rj-wallet-modal-email-input" type="email" placeholder="Email address" class="w-full border border-slate-200 dark:border-slate-700 bg-[#eff6ff]/60 dark:bg-slate-800 rounded-lg px-3.5 py-2.5 text-xs font-medium text-slate-800 dark:text-white outline-none focus:border-[#f97316]" />
       </div>
 
-      <!-- Account Holder Name (Fiat Only) -->
       <div id="rj-wallet-modal-holder-wrap" class="space-y-1.5">
         <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">Account Holder Name</label>
         <input id="rj-wallet-modal-holder-input" type="text" placeholder="Full Name" class="w-full border border-slate-200 dark:border-slate-700 bg-[#eff6ff]/60 dark:bg-slate-800 rounded-lg px-3.5 py-2.5 text-xs font-medium text-slate-800 dark:text-white outline-none focus:border-[#f97316]" />
       </div>
 
-      <!-- Ownership Confirmation Checkbox (Fiat Only) -->
       <label id="rj-wallet-modal-confirm-wrap" class="flex items-start gap-2.5 pt-1 cursor-pointer select-none">
         <input id="rj-wallet-modal-confirm-chk" type="checkbox" checked class="mt-0.5 w-4 h-4 accent-[#f97316] rounded cursor-pointer shrink-0" />
         <span id="rj-wallet-modal-confirm-text" class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -3237,7 +3098,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </span>
       </label>
 
-      <!-- Bottom Orange Next Button -->
       <div class="pt-3 flex justify-center">
         <button type="button" onclick="saveRjWalletDetails()" class="bg-[#f97316] hover:bg-orange-600 text-white font-semibold text-xs px-12 py-2.5 rounded-lg shadow-sm transition cursor-pointer">
           Next
@@ -3246,7 +3106,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     </div>
   </div>
 
-  <!-- LANGUAGE MODAL -->
   <div id="langModal" class="modal-backdrop">
     <div class="modal-panel">
       <div class="flex items-center justify-between mb-6">
@@ -3263,13 +3122,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     </div>
   </div>
 
-  <!-- FLOATING THEME TOGGLE BUTTON (LANDING PAGE) -->
   <button id="landingThemeBtn" type="button" onclick="toggleTheme()" class="hidden md:grid fab-theme" aria-label="Toggle theme"><i data-lucide="moon" class="app-theme-icon"></i></button>
 
-  <!-- ================= END DESKTOP WEB APP VARIANT ================= -->
-
-
-  <!-- ================= 3. IN-APP NOTIFICATION INBOX MODAL (Feature 6) ================= -->
+  
     <div id="notification-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-xs">
       <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-3.5 shadow-2xl text-slate-900 max-h-[85vh] flex flex-col justify-between">
         <div class="flex items-center justify-between border-b pb-2">
@@ -3303,7 +3158,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </div>
 
-    <!-- ================= 4. PROFILE PHOTO & AVATAR MODAL ================= -->
     <div id="profile-edit-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-xs">
       <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl text-slate-900">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
@@ -3314,12 +3168,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
 
         <div class="space-y-4 text-xs">
-          <!-- Clean Avatar Preview -->
+          
           <div class="flex justify-center py-1">
             <img id="edit-avatar-preview" src="" alt="Avatar Preview" class="w-24 h-24 rounded-full border-4 border-[#f97316]/80 object-cover shadow-md bg-slate-50" loading="lazy" decoding="async" />
           </div>
 
-          <!-- Custom 3D Premium Avatars -->
           <div class="space-y-2.5">
             <label class="font-bold text-slate-700 block">প্রিমিয়াম অবতার সিলেক্ট করুন:</label>
             <div class="grid grid-cols-4 gap-3 pt-0.5">
@@ -3334,7 +3187,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           </div>
 
-          <!-- Custom Photo Upload -->
           <div class="space-y-1.5 pt-2 border-t border-slate-100">
             <label class="font-bold text-slate-700 block">অথবা নিজের ছবি আপলোড করুন:</label>
             <input id="edit-custom-file" type="file" accept="image/*" class="w-full border border-slate-200 rounded-xl p-2 text-xs file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-50 file:text-[#f97316] hover:file:bg-orange-100 cursor-pointer" />
@@ -3352,7 +3204,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </div>
 
-    <!-- ================= 5. PRIVACY POLICY MODAL ================= -->
     <div id="privacy-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-xs">
       <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-3 shadow-2xl text-slate-900 max-h-[85vh] flex flex-col justify-between">
         <div class="flex items-center justify-between border-b pb-2">
@@ -3387,7 +3238,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </div>
 
-    <!-- ================= 6. WITHDRAW HISTORY MODAL ================= -->
     <div id="withdraw-history-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-xs">
       <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-3.5 shadow-2xl text-slate-900 max-h-[85vh] flex flex-col justify-between">
         <div class="flex items-center justify-between border-b pb-2.5">
@@ -3416,7 +3266,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </div>
 
-    <!-- ================= 7. PROOF SUBMISSION MODAL ================= -->
     <div id="proof-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4 hidden backdrop-blur-xs">
       <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-3.5 shadow-2xl text-slate-900">
         <div class="flex items-center justify-between border-b pb-2">
@@ -3434,7 +3283,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             <span>📋</span> কাজের সহজ ধাপসমূহ (Instructions):
           </span>
           <div id="modal-task-instructions-container" class="space-y-1.5 text-xs text-slate-700 max-h-48 overflow-y-auto pr-1">
-            <!-- Step cards rendered cleanly -->
+            
           </div>
         </div>
 
@@ -3463,17 +3312,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </div>
 
-<!-- image-viewer-modal moved above z-[250] -->
-
-
-        <!-- ================= ENTERPRISE PRO MASTER ADMIN DASHBOARD (NEXORA SOFT-UI) ================= -->
+        
     <div id="admin-modal" class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-2 sm:p-3.5 hidden backdrop-blur-md transition-all duration-300">
       <div id="admin-dashboard-container" class="nx-shell rounded-[26px] sm:rounded-[30px] w-full max-w-[1440px] max-h-[96vh] h-[96vh] flex flex-col md:flex-row overflow-hidden transition-all duration-300 p-2 sm:p-3.5 gap-3">
 
-          <!-- LEFT FLOATING NEXORA SIDEBAR (Desktop) / Horizontal Scroll Rail (Mobile) -->
           <aside class="nx-sidebar w-full md:w-[248px] rounded-[22px] flex md:flex-col justify-between shrink-0 overflow-x-auto md:overflow-y-auto p-2.5 md:p-4 gap-2">
             <div class="flex md:flex-col gap-3 w-full">
-              <!-- Brand Header (Desktop) -->
+              
               <div class="hidden md:flex items-center gap-3 px-2 pt-1 pb-3 border-b border-slate-200/70">
                 <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#4f6bff] to-[#7c5cff] p-0.5 shadow-md shadow-indigo-500/25 shrink-0">
                   <img src="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg" alt="TakaReward Pro Logo" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async" />
@@ -3486,9 +3331,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Navigation Links (Clean Left-Aligned Icons + Labels + Right Badges) -->
               <nav class="flex md:flex-col gap-1.5 w-full">
-                <!-- Tab 1: Overview & Graphs -->
+                
                 <button type="button" onclick="switchAdminTab('overview')" id="atab-btn-overview" class="atab-nav-btn nx-nav-btn nx-nav-active flex-1 md:flex-initial">
                   <span class="flex items-center gap-2.5 min-w-0">
                     <span class="w-7 h-7 rounded-xl bg-white/90 text-[#3b5bfd] flex items-center justify-center shadow-2xs shrink-0">
@@ -3498,7 +3342,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </span>
                 </button>
 
-                <!-- Tab 2: Proof Verification -->
                 <button type="button" onclick="switchAdminTab('proofs')" id="atab-btn-proofs" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
                   <span class="flex items-center gap-2.5 min-w-0">
                     <span class="w-7 h-7 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0">
@@ -3509,7 +3352,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span id="pending-proofs-count" class="bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
                 </button>
 
-                <!-- Tab 3: Add New Task -->
                 <button type="button" onclick="switchAdminTab('add')" id="atab-btn-add" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
                   <span class="flex items-center gap-2.5 min-w-0">
                     <span class="w-7 h-7 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
@@ -3519,7 +3361,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </span>
                 </button>
 
-                <!-- Tab 4: Manage Tasks -->
                 <button type="button" onclick="switchAdminTab('manage')" id="atab-btn-manage" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
                   <span class="flex items-center gap-2.5 min-w-0">
                     <span class="w-7 h-7 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
@@ -3529,7 +3370,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </span>
                 </button>
 
-                <!-- Tab 4B: Browsing Tasks Manager -->
                 <button type="button" onclick="switchAdminTab('browsing')" id="atab-btn-browsing" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
                   <span class="flex items-center gap-2.5 min-w-0">
                     <span class="w-7 h-7 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
@@ -3540,7 +3380,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span id="admin-browsing-tasks-count" class="bg-amber-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
                 </button>
 
-                <!-- Tab 5: Withdrawals -->
                 <button type="button" onclick="switchAdminTab('withdraw')" id="atab-btn-withdraw" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
                   <span class="flex items-center gap-2.5 min-w-0">
                     <span class="w-7 h-7 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
@@ -3551,7 +3390,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span id="pending-withdraw-count" class="bg-emerald-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
                 </button>
 
-                <!-- Tab 6: P2P Transfers -->
                 <button type="button" onclick="switchAdminTab('transfers')" id="atab-btn-transfers" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
                   <span class="flex items-center gap-2.5 min-w-0">
                     <span class="w-7 h-7 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center shrink-0">
@@ -3562,7 +3400,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <span id="admin-transfers-count" class="bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
                 </button>
 
-                <!-- Tab 7: User Management -->
                 <button type="button" onclick="switchAdminTab('users')" id="atab-btn-users" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
                   <span class="flex items-center gap-2.5 min-w-0">
                     <span class="w-7 h-7 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
@@ -3574,7 +3411,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </nav>
             </div>
 
-            <!-- Bottom Admin Profile Card (Nexora Soft-UI) -->
             <div class="hidden md:flex items-center gap-2.5 p-2.5 rounded-2xl bg-gradient-to-br from-[#f4f7ff] to-[#ebf1ff] border border-white shadow-2xs mt-3">
               <div class="relative shrink-0">
                 <img src="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg" class="w-9 h-9 rounded-full border-2 border-white object-cover shadow-xs" loading="lazy" decoding="async" />
@@ -3587,19 +3423,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           </aside>
 
-          <!-- RIGHT WORKSPACE (Nexora Top Utility Bar + Scrollable Canvas) -->
           <div class="flex-1 flex flex-col min-w-0 overflow-hidden gap-3">
 
-            <!-- Floating Nexora Top Utility Bar -->
             <header class="flex items-center justify-between gap-2.5 px-1 pt-0.5 shrink-0">
-              <!-- Quick Search Pill (Searches Users on Enter) -->
+              
               <div class="nx-topbar-pill flex-1 max-w-md flex items-center gap-2 px-3.5 py-2 rounded-2xl">
                 <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <input id="nx-admin-quick-search" type="text" placeholder="ইউজার নাম বা ইমেইল খুঁজুন..." onkeydown="if(event.key==='Enter'){switchAdminTab('users'); const uIn=document.getElementById('admin-user-search-input'); if(uIn){uIn.value=this.value; if(typeof filterAdminUsers==='function') filterAdminUsers();}}" class="w-full bg-transparent text-xs font-semibold text-slate-700 placeholder:text-slate-400 focus:outline-none" />
                 <span class="hidden sm:inline text-[10px] font-bold text-slate-400 bg-slate-100/90 px-1.5 py-0.5 rounded-md border border-slate-200/70">↵</span>
               </div>
 
-              <!-- Right Controls: Mobile/PC Toggle + Close -->
               <div class="flex items-center gap-2 shrink-0">
                 <button type="button" onclick="toggleAdminViewMode()" id="btn-admin-view-mode" class="nx-topbar-pill hover:bg-white text-slate-700 px-3 py-2 rounded-2xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="ডেস্কটপ এবং মোবাইল ভিউ পরিবর্তন করুন">
                   <span id="admin-mode-icon" class="text-sm leading-none">📱</span>
@@ -3611,13 +3444,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </header>
 
-            <!-- Scrollable Content Canvas -->
             <main class="flex-1 overflow-y-auto pr-1 pb-2 space-y-4">
 
-            <!-- TAB 1: OVERVIEW & INTERACTIVE ANALYTICS GRAPHS (NEXORA SOFT-UI) -->
             <div id="admin-view-overview" class="space-y-4">
 
-              <!-- Nexora Soft-UI Hero Greeting Banner -->
               <div class="nx-card px-5 py-4 sm:px-6 sm:py-5 relative overflow-hidden flex items-center justify-between gap-4 bg-gradient-to-r from-white/95 via-[#f7faff] to-[#edf3ff]">
                 <div class="relative z-10 max-w-xl">
                   <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#3b5bfd] bg-indigo-50/90 border border-indigo-100 px-2.5 py-0.5 rounded-full mb-1.5">
@@ -3631,7 +3461,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </p>
                 </div>
 
-                <!-- Soft 3D-Style Decorative Graphic (Matching Nexora Aesthetic) -->
                 <div class="hidden sm:flex items-center gap-4 shrink-0 relative z-10">
                   <svg class="w-32 h-20 drop-shadow-sm" viewBox="0 0 180 100" fill="none" aria-hidden="true">
                     <defs>
@@ -3655,9 +3484,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- 4 Nexora KPI Stat Cards with Mini SVG Sparklines -->
               <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                <!-- KPI 1: Total Users -->
+                
                 <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <div class="flex items-center gap-2 mb-2">
@@ -3674,7 +3502,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </svg>
                 </div>
 
-                <!-- KPI 2: Today's Active Users -->
                 <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <div class="flex items-center gap-2 mb-2">
@@ -3691,7 +3518,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </svg>
                 </div>
 
-                <!-- KPI 3: Total Paid Out -->
                 <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <div class="flex items-center gap-2 mb-2">
@@ -3708,7 +3534,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </svg>
                 </div>
 
-                <!-- KPI 4: Pending Cashout -->
                 <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
                   <div class="min-w-0">
                     <div class="flex items-center gap-2 mb-2">
@@ -3726,7 +3551,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- ================= LIVE ADMIN PROFIT & REVENUE TRACKER (NEXORA SOFT-UI) ================= -->
               <div id="admin-profit-tracker-card" class="nx-card p-4 sm:p-6 space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                   <div>
@@ -3740,13 +3564,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
 
                   <div class="flex flex-wrap items-center gap-2">
-                    <!-- Editable USD to BDT Rate -->
+                    
                     <label class="nx-soft-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold text-slate-600" title="আপনার প্রকৃত ১ ডলারের বাংলা টাকা রেট দিন">
                       <span>$1 = ৳</span>
                       <input id="admin-profit-usd-rate" type="number" min="80" max="200" step="1" value="120" onchange="updateAdminProfitUsdRate(this.value)" class="w-12 bg-white border border-slate-200/80 rounded-lg px-1.5 py-0.5 text-center font-black text-slate-900 focus:outline-none focus:border-[#4f6bff]" />
                     </label>
 
-                    <!-- Time Range Switcher -->
                     <div class="nx-soft-inset inline-flex p-1 rounded-xl text-[11px] font-bold gap-0.5">
                       <button type="button" id="pt-range-today" onclick="setAdminProfitRange('today')" class="px-3 py-1 rounded-lg bg-[#4f6bff] text-white shadow-xs transition cursor-pointer">আজ</button>
                       <button type="button" id="pt-range-7d" onclick="setAdminProfitRange('7d')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">৭ দিন</button>
@@ -3756,7 +3579,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- 4 Financial KPI Mini Cards -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   <div class="bg-gradient-to-br from-emerald-50/90 to-white border border-emerald-100 p-4 rounded-2xl shadow-2xs">
                     <span class="text-[10px] font-extrabold text-emerald-700 uppercase tracking-wide block">মোট অফারওয়াল রেভিনিউ</span>
@@ -3786,7 +3608,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- Nexora Live 7-Day Revenue vs User Cost Dual-Area Chart -->
                 <div class="bg-[#f8faff] border border-indigo-100/70 rounded-2xl p-4 space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
@@ -3801,7 +3622,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <div id="nx-profit-area-chart" class="w-full overflow-x-auto"></div>
                 </div>
 
-                <!-- Network-by-Network Breakdown -->
                 <div class="space-y-2.5">
                   <div class="flex items-center justify-between">
                     <h5 class="text-xs font-extrabold text-slate-800 flex items-center gap-2">
@@ -3832,7 +3652,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- GRAPH 1: MONTHLY OFFERWALL REVENUE & SHARE CHART (INTERACTIVE DONUT + RANKING) -->
               <div id="nx-monthly-offerwall-card" class="nx-card p-4 sm:p-6 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
                   <div>
@@ -3845,7 +3664,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <p id="nx-mo-subtitle" class="text-[11px] text-slate-400 font-medium mt-0.5 ml-10">কোন অফারওয়াল থেকে এই মাসে সবচেয়ে বেশি আয় হচ্ছে তার লাইভ শেয়ার ও র‍্যাংকিং</p>
                   </div>
 
-                  <!-- Month Selector Switcher -->
                   <div class="nx-soft-inset inline-flex p-1 rounded-xl text-[11px] font-bold gap-0.5 self-start sm:self-auto">
                     <button type="button" id="nx-mo-btn-this" onclick="setAdminMonthlyChartMode('this_month')" class="px-3 py-1 rounded-lg bg-[#4f6bff] text-white shadow-xs transition cursor-pointer">এই মাস</button>
                     <button type="button" id="nx-mo-btn-prev" onclick="setAdminMonthlyChartMode('last_month')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">গত মাস</button>
@@ -3853,7 +3671,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- Interactive Donut + Ranked Bar Chart Container -->
                 <div id="nx-monthly-offerwall-chart" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-1">
                   <div class="lg:col-span-5 flex flex-col items-center justify-center">
                     <div class="text-xs text-slate-400 py-8">অফারওয়াল ডাটা লোড হচ্ছে...</div>
@@ -3862,7 +3679,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Real-Time Challenge Payout Desk (Daily USDT + Weekly Affiliate % Bonus) -->
               <div id="admin-challenge-payout-card" class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                   <div>
@@ -3877,7 +3693,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                  <!-- Daily Challenge Payout Box -->
+                  
                   <div class="bg-orange-50/60 border border-orange-200/80 rounded-2xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                       <div>
@@ -3893,7 +3709,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </div>
                   </div>
 
-                  <!-- Weekly Affiliate Payout Box -->
                   <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-2xl p-3.5 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                       <div>
@@ -3911,10 +3726,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- 2 Column Breakdown: Today's Stats & Task Performance Leaderboard -->
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                
-                <!-- Box A: Today's Live Stats -->
+
                 <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs space-y-3">
                   <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
                     <span>🔥</span> আজকের লাইভ পারফরম্যান্স
@@ -3939,7 +3752,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- Box B: Submissions by Task -->
                 <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs space-y-3">
                   <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
                     <span>🎯</span> কোন টাস্কে কতজন কাজ করেছে
@@ -3953,7 +3765,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
             </div>
 
-            <!-- TAB 2: PENDING PROOFS (With 1-Click Approve, Reject & UID Copy) -->
             <div id="admin-view-proofs" class="space-y-3 hidden">
               <div class="flex items-center justify-between">
                 <div>
@@ -3966,7 +3777,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               <div id="admin-submissions-list" class="space-y-2.5 text-xs"></div>
             </div>
 
-            <!-- TAB 3: ADD NEW TASK (Manual Proof Task Creator) -->
             <div id="admin-view-add" class="bg-white border border-slate-200 rounded-3xl p-5 space-y-4 hidden shadow-xs">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                 <div>
@@ -3977,7 +3787,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- ================= MANUAL TASK FORM (Requires Screenshot Proof & Admin Approval) ================= -->
               <div id="admin-manual-task-creator-box" class="space-y-3.5 pt-1">
                 <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl text-xs text-emerald-900 font-bold flex items-center gap-2">
                   <span>📝</span>
@@ -4015,7 +3824,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </button>
                 </div>
                 <div id="admin-instructions-list" class="space-y-2">
-                  <!-- Dynamic Step Rows Injected Here -->
+                  
                 </div>
               </div>
 
@@ -4030,7 +3839,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- WORKER LIMIT SECTION (NEW FEATURE!) -->
               <div class="bg-sky-50/70 border border-sky-200 p-3.5 rounded-2xl space-y-2">
                 <div class="flex items-center justify-between">
                   <label class="text-xs font-black text-sky-950 flex items-center gap-1.5">
@@ -4047,7 +3855,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- PIN TASK SECTION -->
               <div class="flex items-center gap-2.5 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 p-3 rounded-2xl">
                 <input id="admin-pin-task" type="checkbox" class="w-4 h-4 text-amber-600 rounded cursor-pointer accent-amber-600" />
                 <label for="admin-pin-task" class="text-xs font-black text-amber-900 cursor-pointer flex items-center gap-1.5">
@@ -4061,7 +3868,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- TAB 4: MANAGE TASKS (Detailed Stats per Task & 1-Click Controls) -->
             <div id="admin-view-manage" class="space-y-3 hidden">
               <div class="flex items-center justify-between">
                 <div>
@@ -4074,7 +3880,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               <div id="admin-task-list" class="space-y-3 text-xs"></div>
             </div>
 
-            <!-- TAB 4B: BROWSING & TRAFFIC TASKS MANAGER (Add, Remove, Per-Task Clicks & Total User Earnings) -->
             <div id="admin-view-browsing" class="space-y-4 hidden">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -4089,7 +3894,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </button>
               </div>
 
-              <!-- 4 KPI Summary Cards for Browsing Tasks -->
               <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
                   <span class="text-[10px] font-bold text-slate-400 block uppercase">মোট অ্যাক্টিভ ব্রাউজিং টাস্ক</span>
@@ -4110,7 +3914,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Add New Browsing Task Form Card -->
               <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3.5">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                   <h5 class="font-black text-xs text-slate-900 flex items-center gap-1.5">
@@ -4160,7 +3963,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </button>
               </div>
 
-              <!-- Active Browsing Tasks List & Per-Task Click / Earning Breakdown -->
               <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
                   <h5 class="font-black text-xs text-slate-900 flex items-center gap-1.5">
@@ -4174,9 +3976,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- TAB 5: WITHDRAWAL REQUESTS -->
             <div id="admin-view-withdraw" class="space-y-4 hidden">
-              <!-- Dynamic Payment & Withdraw Settings Card (USDT Rate, Fees, Limits & Toggles) -->
+              
               <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                   <div>
@@ -4192,7 +3993,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </button>
                 </div>
 
-                <!-- Row 1: USDT Rate & Minimum Limits -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                   <div class="bg-emerald-50/60 border border-emerald-200/70 rounded-2xl p-2.5">
                     <label class="block text-[10px] font-black text-emerald-800 mb-1">USDT/USDC রেট (প্রতি $1 = কত ৳ টাকা):</label>
@@ -4208,7 +4008,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- Row 2: Withdraw Fees -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
                   <div>
                     <label class="block text-[10px] font-bold text-slate-600 mb-1">bKash ফি (% শতকরা):</label>
@@ -4228,7 +4027,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </div>
                 </div>
 
-                <!-- Row 3: Method & Network Enable/Disable Toggles -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs pt-1 border-t border-slate-100">
                   <div>
                     <label class="block text-[10px] font-bold text-slate-600 mb-1">bKash:</label>
@@ -4287,7 +4085,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
 
             
-            <!-- TAB 7: P2P TRANSFER MANAGEMENT & LEDGER AUDIT -->
             <div id="admin-view-transfers" class="space-y-4 hidden">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -4296,13 +4093,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </h4>
                   <p class="text-[11px] text-slate-400">সকল P2P লেনদেনের হিসাব, সিস্টেম লিমিট ও কমিশন কনফিগারেশন</p>
                 </div>
-                <!-- Search TxID / User -->
+                
                 <div class="w-full sm:w-64">
                   <input id="admin-transfer-search-input" oninput="filterAdminTransfers()" type="text" placeholder="🔍 TxID বা UID দিয়ে খুঁজুন..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold outline-none focus:border-orange-500 shadow-2xs" />
                 </div>
               </div>
 
-              <!-- 4 KPI Summary Cards -->
               <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
                   <span class="text-[10px] font-bold text-slate-400 block uppercase">মোট ট্রান্সফার</span>
@@ -4322,7 +4118,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Transfer Settings & Controls Card -->
               <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
                 <div class="flex items-center justify-between border-b pb-2.5">
                   <h5 class="font-black text-xs text-slate-900 flex items-center gap-1.5">
@@ -4355,7 +4150,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- Admin Direct Balance Transfer / Promotional Bonus Card -->
               <div class="bg-gradient-to-r from-orange-50/80 via-amber-50/50 to-white border border-orange-200/80 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-200/60 pb-2.5">
                   <div>
@@ -4392,7 +4186,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <!-- All Transfers Table -->
               <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xs">
                 <div class="overflow-x-auto">
                   <table class="w-full text-left text-xs">
@@ -4415,7 +4208,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </div>
             </div>
 
-            <!-- TAB 6: USER MANAGEMENT & DATABASE SEARCH -->
             <div id="admin-view-users" class="space-y-3 hidden">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -4424,13 +4216,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </h4>
                   <p class="text-[11px] text-slate-400">সকল ইউজারের ব্যালেন্স, রেফারেল এবং কাজের হিসাব</p>
                 </div>
-                <!-- Live Search Bar -->
+                
                 <div class="w-full sm:w-64">
                   <input id="admin-user-search-input" oninput="filterAdminUsers()" type="text" placeholder="🔍 নাম, ইমেইল বা UID দিয়ে খুঁজুন..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold outline-none focus:border-emerald-500 shadow-2xs" />
                 </div>
               </div>
 
-              <!-- Users Table Container -->
               <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xs">
                 <div class="overflow-x-auto">
                   <table class="w-full text-left text-xs">
@@ -4454,11 +4245,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
 
           </main>
-          </div><!-- /Right Nexora Workspace -->
+          </div>
       </div>
     </div>
 
-    <!-- ADMIN EDIT TASK MODAL (With Limit & Pin) -->
     <div id="admin-edit-task-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-3 hidden backdrop-blur-sm">
       <div class="bg-white rounded-3xl w-full max-w-md p-5 max-h-[92vh] flex flex-col justify-between shadow-2xl text-slate-900 space-y-3">
         <div class="flex items-center justify-between border-b pb-2">
@@ -4496,7 +4286,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </button>
             </div>
             <div id="edit-instructions-list" class="space-y-2 max-h-40 overflow-y-auto pr-1">
-              <!-- Dynamic Step Rows for Edit Modal -->
+              
             </div>
           </div>
           <div>
@@ -4508,7 +4298,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             <input id="edit-task-image-file" type="file" accept="image/*" class="w-full border rounded-xl p-1.5 mt-1 text-[11px]" />
           </div>
 
-          <!-- Edit Limit -->
           <div class="bg-sky-50 border border-sky-200 p-2.5 rounded-xl space-y-1.5">
             <div class="flex items-center justify-between">
               <label class="text-[11px] font-black text-sky-950">ইউজার লিমিট:</label>
@@ -4520,7 +4309,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             <input id="edit-task-limit" type="number" placeholder="লিমিট সংখ্যা (যেমন: 50)" class="w-full bg-white border border-sky-300 rounded-xl p-2 text-xs font-bold" />
           </div>
 
-          <!-- Edit Pin -->
           <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 p-2.5 rounded-xl">
             <input id="edit-task-pin" type="checkbox" class="w-4 h-4 text-amber-600 rounded cursor-pointer accent-amber-600" />
             <label for="edit-task-pin" class="text-xs font-black text-amber-900 cursor-pointer">
@@ -4535,7 +4323,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </div>
 
-    <!-- ================= UPGRADED IN-ADMIN SCREENSHOT VIEWER MODAL (z-[250] Opens Right Inside Admin Panel!) ================= -->
     <div id="image-viewer-modal" class="fixed inset-0 bg-slate-950/90 z-[250] flex flex-col items-center justify-center p-4 hidden backdrop-blur-md">
       <div class="w-full max-w-lg bg-slate-900 border border-slate-700 rounded-3xl p-4 shadow-2xl flex flex-col max-h-[92vh]">
         <div class="flex justify-between items-center text-white pb-3 border-b border-slate-800">
@@ -4564,14 +4351,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </div>
 
-        <!-- ================= REWARDJOY 1:1 PROFESSIONAL SINGLE-SCROLL OFFER & GAME DETAIL MODAL ================= -->
     <div id="offerwall-offer-modal" onclick="if(event.target === this) closeOfferwallOfferModal()" class="fixed inset-0 bg-black/65 z-[145] flex items-center justify-center p-3 sm:p-4 hidden backdrop-blur-[2px]">
       <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-[430px] max-h-[88vh] flex flex-col shadow-2xl text-slate-800 dark:text-slate-100 border border-slate-100 dark:border-slate-800 overflow-hidden animate-[viewEnter_0.22s_ease-out]">
-        
-        <!-- Single Smooth Scrollable Page Container (No Nested Scrollbars!) -->
+
         <div id="ow-modal-scroll-body" class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-4 hide-scrollbar">
-          
-          <!-- 1. Top App Header (Icon + Title + Orange Total Price + Device Icon + Close Button) -->
+
           <div class="flex items-start justify-between gap-3">
             <div class="flex items-center gap-3.5 min-w-0">
               <img id="ow-modal-logo" src="" alt="Offer" class="w-15 h-15 sm:w-16 sm:h-16 rounded-2xl object-cover border border-slate-200/80 dark:border-slate-700 shadow-xs shrink-0 bg-slate-900" style="width:62px;height:62px;"  loading="lazy" decoding="async" />
@@ -4586,7 +4370,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             <button type="button" onclick="closeOfferwallOfferModal()" class="w-7 h-7 rounded-full border border-slate-300 dark:border-slate-700 text-slate-400 hover:text-slate-700 dark:hover:text-white flex items-center justify-center text-xs cursor-pointer shrink-0 transition">✕</button>
           </div>
 
-          <!-- 2. Status, Provider & Category Metadata Block (Dashed Dividers like RewardJoy) -->
           <div class="border-y border-dashed border-slate-200 dark:border-slate-800 py-3.5 space-y-2 text-xs">
             <div class="flex items-center gap-3">
               <span class="text-slate-400 dark:text-slate-500 w-16 shrink-0 font-medium">Status:</span>
@@ -4611,7 +4394,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           </div>
 
-          <!-- 3. Segmented Tabs: Rewards | Recent -->
           <div class="flex items-center gap-2 pt-0.5 border-b border-dashed border-slate-200 dark:border-slate-800 pb-3">
             <button type="button" id="ow-tab-btn-rewards" onclick="switchOwModalTab('rewards')" class="px-4 py-1.5 rounded-lg bg-[#fff3eb] dark:bg-orange-950/50 text-[#f97316] font-bold text-xs cursor-pointer transition">
               Rewards
@@ -4622,14 +4404,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             <span id="ow-modal-steps-count" class="ml-auto text-[11px] font-semibold text-slate-400"></span>
           </div>
 
-          <!-- 4A. REWARDS PANE (Steps List + Description + Steps Instructions in One Smooth Page!) -->
           <div id="ow-modal-rewards-pane" class="space-y-4">
-            <!-- Dynamic Steps List (Clean Light-Gray Pill Rows, Sorted Ascending, No Inner Scrollbar) -->
+            
             <div id="ow-modal-steps-list" class="space-y-2">
-              <!-- Populated dynamically -->
+              
             </div>
 
-            <!-- Description Section -->
             <div class="pt-3 border-t border-dashed border-slate-200 dark:border-slate-800 space-y-1.5">
               <h4 class="font-bold text-xs sm:text-[13px] text-slate-800 dark:text-white">Description</h4>
               <p id="ow-modal-desc" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -4637,7 +4417,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               </p>
             </div>
 
-            <!-- Steps Instructions Section -->
             <div class="pt-1 space-y-1.5">
               <h4 class="font-bold text-xs sm:text-[13px] text-slate-800 dark:text-white">Steps</h4>
               <p id="ow-modal-req" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
@@ -4646,14 +4425,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           </div>
 
-          <!-- 4B. RECENT COMPLETIONS PANE (Shown when user clicks 'Recent' tab) -->
           <div id="ow-modal-recent-pane" class="hidden space-y-2.5 pt-1">
-            <!-- Populated dynamically -->
+            
           </div>
 
         </div>
 
-        <!-- Sticky Bottom Start Offer Button (RewardJoy Exact Style) -->
         <div class="p-4 pt-3 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
           <button type="button" id="ow-modal-start-btn" onclick="startSelectedOfferwallOffer()" class="w-full bg-[#f97316] hover:bg-orange-600 active:scale-[0.99] text-white font-bold py-3.5 px-4 rounded-xl text-sm shadow-md shadow-orange-500/20 cursor-pointer transition flex items-center justify-center gap-2">
             <span id="ow-modal-start-btn-text">Start Offer</span>
@@ -4663,7 +4440,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       </div>
     </div>
 
-    <!-- ================= DESKTOP MY OFFERS / TASKS HISTORY MODAL ================= -->
     <div id="desk-myoffers-modal" class="fixed inset-0 bg-black/60 z-[135] flex items-center justify-center p-4 hidden backdrop-blur-xs">
       <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-lg p-6 space-y-4 shadow-2xl text-slate-900 dark:text-white border border-slate-100 dark:border-slate-800 max-h-[85vh] flex flex-col justify-between">
         <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
@@ -4685,8 +4461,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </button>
       </div>
     </div>
-
-  <!-- ================= FIREBASE BACKEND ENGINE ================= -->
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js";
@@ -5903,7 +5677,80 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       return `https://offerwall.gg/wall/${window.OFFERWALL_GG_PUBLIC_KEY}?userId=${uid}`;
     };
 
-    // Fetch live offers, games, surveys & traffic from /api/offers
+    // Apply /api/offers payload into offerwallGGState
+    function applyOfferwallApiPayload(data) {
+      if (!data) return;
+      const apiGames = Array.isArray(data.games) ? data.games : [];
+      const apiSignups = Array.isArray(data.signups) ? data.signups : [];
+      const apiAll = Array.isArray(data.allOffers) ? data.allOffers : [];
+      const apiSurveys = Array.isArray(data.surveys) ? data.surveys : [];
+      const apiTraffic = Array.isArray(data.traffic) ? data.traffic : [];
+
+      const seenGameNames = new Set();
+      const mergedGames = [];
+      for (const g of [...apiGames, ...window.DEFAULT_OFFERWALL_GG_GAMES]) {
+        const k = String(g.name || "").toLowerCase().trim();
+        if (k && !seenGameNames.has(k)) {
+          seenGameNames.add(k);
+          mergedGames.push({ ...g, provider: g.provider || "offerwall.gg" });
+        }
+      }
+      window.offerwallGGState.games = mergedGames;
+
+      const apiCointoRaw = Array.isArray(data.cointoOffers)
+        ? data.cointoOffers
+        : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "cointo");
+      const seenCointoNames = new Set();
+      const mergedCointo = [];
+      for (const co of [...apiCointoRaw, ...window.DEFAULT_COINTO_OFFERS]) {
+        const ck = String(co.name || co.title || "").toLowerCase().trim();
+        if (ck && !seenCointoNames.has(ck)) {
+          seenCointoNames.add(ck);
+          mergedCointo.push({ ...co, provider: "cointo" });
+        }
+      }
+      window.offerwallGGState.cointoOffers = mergedCointo;
+
+      const apiOfferzyRaw = Array.isArray(data.offerzyOffers)
+        ? data.offerzyOffers
+        : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "offerzy");
+      window.offerwallGGState.offerzyOffers = apiOfferzyRaw.map(ozo => ({ ...ozo, provider: "offerzy" }));
+
+      const apiNotikRaw = Array.isArray(data.notikOffers)
+        ? data.notikOffers
+        : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "notik");
+      window.offerwallGGState.notikOffers = apiNotikRaw.map(nto => ({ ...nto, provider: "notik" }));
+
+      const apiGaintwallRaw = Array.isArray(data.gaintwallOffers)
+        ? data.gaintwallOffers
+        : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "gaintwall");
+      window.offerwallGGState.gaintwallOffers = apiGaintwallRaw.map(go => ({ ...go, provider: "gaintwall" }));
+
+      const seenOfferNames = new Set();
+      const mergedOffers = [];
+      const nonGameApiOffers = [...apiSignups, ...apiAll].filter(o => !o.isGame && !["offerzy", "notik", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
+      const gameApiOffers = [...apiSignups, ...apiAll].filter(o => o.isGame && !["offerzy", "notik", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
+      for (const o of [...nonGameApiOffers, ...window.DEFAULT_OFFERWALL_GG_OFFERS, ...gameApiOffers]) {
+        const k = String(o.name || "").toLowerCase().trim();
+        if (k && !seenOfferNames.has(k)) {
+          seenOfferNames.add(k);
+          mergedOffers.push({ ...o, provider: o.provider || "offerwall.gg" });
+        }
+      }
+      window.offerwallGGState.offers = mergedOffers;
+
+      if (apiSurveys.length > 0) {
+        const existingIds = new Set(apiSurveys.map(s => s.id));
+        const fallbackSurveys = (window.offerwallGGState.surveys || []).filter(s => !existingIds.has(s.id));
+        window.offerwallGGState.surveys = [...apiSurveys, ...fallbackSurveys].slice(0, 12);
+      }
+      if (apiTraffic.length > 0) {
+        window.offerwallGGState.traffic = apiTraffic;
+      }
+      window.offerwallGGState.loadedFromApi = true;
+    }
+
+    // Fetch live offers, games, surveys & traffic from /api/offers (with 0ms sessionStorage SWR cache)
     window.fetchOfferwallGGLiveData = async function() {
       const uid = currentUser?.uid || "guest";
       let countryCode = "BD";
@@ -5912,6 +5759,24 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (cachedCountry && cachedCountry.code) countryCode = cachedCountry.code.toUpperCase();
       } catch (e) {}
 
+      // Instant 0ms render from session cache if fresh (< 3 min) and authenticated, while revalidating in background
+      const cacheKey = `tr_offers_swr_v1_${uid}_${countryCode}`;
+      if (uid && uid !== "guest") {
+        try {
+          const rawCache = sessionStorage.getItem(cacheKey);
+          if (rawCache) {
+            const parsed = JSON.parse(rawCache);
+            if (parsed && parsed.data && (Date.now() - (parsed.ts || 0)) < 180000) {
+              applyOfferwallApiPayload(parsed.data);
+              window.renderOfferwallGGAllSections();
+              window.renderOfferwallGGSurveysSection();
+              window.renderOfferwallGGBrowsingTasks();
+              window.renderOfferwallGGLiveEarnings();
+            }
+          }
+        } catch (e) {}
+      }
+
       try {
         const res = await fetch(`/api/offers?userId=${encodeURIComponent(uid)}&country=${encodeURIComponent(countryCode)}`, {
           headers: { "Accept": "application/json" }
@@ -5919,78 +5784,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (res.ok) {
           const json = await res.json();
           if (json && json.success && json.data) {
-            const apiGames = Array.isArray(json.data.games) ? json.data.games : [];
-            const apiSignups = Array.isArray(json.data.signups) ? json.data.signups : [];
-            const apiAll = Array.isArray(json.data.allOffers) ? json.data.allOffers : [];
-            const apiSurveys = Array.isArray(json.data.surveys) ? json.data.surveys : [];
-            const apiTraffic = Array.isArray(json.data.traffic) ? json.data.traffic : [];
-
-            // Merge live Offerwall.GG games + fallback Offerwall.GG games
-            const seenGameNames = new Set();
-            const mergedGames = [];
-            for (const g of [...apiGames, ...window.DEFAULT_OFFERWALL_GG_GAMES]) {
-              const k = String(g.name || "").toLowerCase().trim();
-              if (k && !seenGameNames.has(k)) {
-                seenGameNames.add(k);
-                mergedGames.push({ ...g, provider: g.provider || "offerwall.gg" });
-              }
+            applyOfferwallApiPayload(json.data);
+            if (uid && uid !== "guest") {
+              try {
+                sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: json.data }));
+              } catch (e) {}
             }
-            window.offerwallGGState.games = mergedGames;
-
-            // Separate live Cointo Media offers vs Offerwall.GG offers
-            const apiCointoRaw = Array.isArray(json.data.cointoOffers)
-              ? json.data.cointoOffers
-              : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "cointo");
-            const seenCointoNames = new Set();
-            const mergedCointo = [];
-            for (const co of [...apiCointoRaw, ...window.DEFAULT_COINTO_OFFERS]) {
-              const ck = String(co.name || co.title || "").toLowerCase().trim();
-              if (ck && !seenCointoNames.has(ck)) {
-                seenCointoNames.add(ck);
-                mergedCointo.push({ ...co, provider: "cointo" });
-              }
-            }
-            window.offerwallGGState.cointoOffers = mergedCointo;
-
-            // Separate live Offerzy offers
-            const apiOfferzyRaw = Array.isArray(json.data.offerzyOffers)
-              ? json.data.offerzyOffers
-              : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "offerzy");
-            window.offerwallGGState.offerzyOffers = apiOfferzyRaw.map(ozo => ({ ...ozo, provider: "offerzy" }));
-
-            // Separate live NoTik offers (App Install & Sign-up priority)
-            const apiNotikRaw = Array.isArray(json.data.notikOffers)
-              ? json.data.notikOffers
-              : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "notik");
-            window.offerwallGGState.notikOffers = apiNotikRaw.map(nto => ({ ...nto, provider: "notik" }));
-
-            // Separate live Gaintwall offers
-            const apiGaintwallRaw = Array.isArray(json.data.gaintwallOffers)
-              ? json.data.gaintwallOffers
-              : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "gaintwall");
-            window.offerwallGGState.gaintwallOffers = apiGaintwallRaw.map(go => ({ ...go, provider: "gaintwall" }));
-
-            // Merge live Offerwall.GG offers (excluding Offerzy, Cointo & Gaintwall so they don't duplicate)
-            const seenOfferNames = new Set();
-            const mergedOffers = [];
-            const nonGameApiOffers = [...apiSignups, ...apiAll].filter(o => !o.isGame && !["offerzy", "notik", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
-            const gameApiOffers = [...apiSignups, ...apiAll].filter(o => o.isGame && !["offerzy", "notik", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
-            for (const o of [...nonGameApiOffers, ...window.DEFAULT_OFFERWALL_GG_OFFERS, ...gameApiOffers]) {
-              const k = String(o.name || "").toLowerCase().trim();
-              if (k && !seenOfferNames.has(k)) {
-                seenOfferNames.add(k);
-                mergedOffers.push({ ...o, provider: o.provider || "offerwall.gg" });
-              }
-            }
-            window.offerwallGGState.offers = mergedOffers;
-
-            if (apiSurveys.length > 0) {
-              window.offerwallGGState.surveys = [...apiSurveys, ...window.offerwallGGState.surveys].slice(0, 12);
-            }
-            if (apiTraffic.length > 0) {
-              window.offerwallGGState.traffic = apiTraffic;
-            }
-            window.offerwallGGState.loadedFromApi = true;
           }
         }
       } catch (err) {
@@ -10472,7 +10271,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (tRewardEl) tRewardEl.innerText = `৳${todayRewardsSum.toLocaleString()}`;
 
         // Render 7-Day Interactive Graph
-        render7DaySubmissionsChart();
 
         // Render Overview Task Breakdown
         renderOverviewTaskBreakdown();
@@ -11248,156 +11046,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       svg.addEventListener('touchmove', (e) => {
         if (e.touches && e.touches[0]) handlePointer(e.touches[0].clientX);
       }, { passive: true });
-    }
-
-    // Render 7-Day Submissions Curved Area Chart (Replicating Screenshot 2 Exactly)
-    function render7DaySubmissionsChart() {
-      const chartContainer = document.getElementById('chart-7day-submissions');
-      if (!chartContainer) return;
-
-      const days = [];
-      const dayNames = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
-      const monthNamesBn = ['জানু', 'ফেব্রু', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্ট', 'অক্টো', 'নভে', 'ডিসে'];
-      const counts = [];
-
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date();
-        d.setDate(d.getDate() - i);
-        const iso = d.toISOString().split('T')[0];
-        const dayLabel = `${d.getDate()} ${monthNamesBn[d.getMonth()]}`;
-        const dayOfWeek = dayNames[d.getDay()];
-        const count = adminDailySubmissionsMap[iso] || 0;
-        days.push({ iso, dayLabel, dayOfWeek, isToday: i === 0, count });
-        counts.push(count);
-      }
-
-      // Compute SVG Coordinates
-      const svgWidth = 700;
-      const svgHeight = 220;
-      const padLeft = 45;
-      const padRight = 45;
-      const chartTop = 35;
-      const chartBottom = 160;
-      const chartHeight = chartBottom - chartTop;
-      const chartWidth = svgWidth - padLeft - padRight;
-
-      const maxVal = Math.max(...counts, 6); // At least scale of 6
-
-      const stepX = chartWidth / (days.length - 1);
-      const points = days.map((d, i) => {
-        const x = padLeft + i * stepX;
-        const normalized = d.count / maxVal;
-        const y = chartBottom - (normalized * chartHeight);
-        return { x, y, count: d.count, isToday: d.isToday, dayOfWeek: d.dayOfWeek, dayLabel: d.dayLabel };
-      });
-
-      // Smooth Cubic Bezier Spline Path Generator
-      function getSplineD(pts) {
-        if (!pts.length) return '';
-        let d = `M ${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
-        for (let i = 0; i < pts.length - 1; i++) {
-          const p0 = pts[i === 0 ? 0 : i - 1];
-          const p1 = pts[i];
-          const p2 = pts[i + 1];
-          const p3 = pts[i + 2] ? pts[i + 2] : p2;
-
-          const cp1x = p1.x + (p2.x - p0.x) / 6.0;
-          const cp1y = p1.y + (p2.y - p0.y) / 6.0;
-          const cp2x = p2.x - (p3.x - p1.x) / 6.0;
-          const cp2y = p2.y - (p3.y - p1.y) / 6.0;
-
-          d += ` C ${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
-        }
-        return d;
-      }
-
-      const curvePath = getSplineD(points);
-      const areaPath = `${curvePath} L ${points[points.length - 1].x.toFixed(1)},${chartBottom} L ${points[0].x.toFixed(1)},${chartBottom} Z`;
-
-      // Secondary smooth wave offset for layered visual depth (like screenshot 2)
-      const secPoints = points.map((p, idx) => {
-        const yShift = (idx % 2 === 1) ? Math.min(chartBottom, p.y + 12) : Math.max(chartTop, p.y - 8);
-        return { x: p.x, y: yShift };
-      });
-      const secCurve = getSplineD(secPoints);
-      const secAreaPath = `${secCurve} L ${secPoints[secPoints.length - 1].x.toFixed(1)},${chartBottom} L ${secPoints[0].x.toFixed(1)},${chartBottom} Z`;
-
-      // Horizontal Grid Lines
-      const gridLines = [0.25, 0.5, 0.75, 1.0].map(ratio => {
-        const y = chartBottom - ratio * chartHeight;
-        return `<line x1="${padLeft - 10}" y1="${y.toFixed(1)}" x2="${svgWidth - padRight + 10}" y2="${y.toFixed(1)}" stroke="#f1f5f9" stroke-width="1.5" />`;
-      }).join('');
-
-      // Markers and Labels
-      const markersHtml = points.map((p) => {
-        const isCurrent = p.isToday;
-        const numColor = isCurrent ? '#10b981' : '#1e293b';
-        const numWeight = '800';
-
-        return `
-          <!-- Number Label -->
-          <text x="${p.x.toFixed(1)}" y="${(p.y - 12).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="${numWeight}" fill="${numColor}" font-family="system-ui, sans-serif">
-            ${p.count}
-          </text>
-
-          <!-- Marker Dot -->
-          ${isCurrent ? `
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="9" fill="#10b981" opacity="0.2" />
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.5" fill="#10b981" stroke="#ffffff" stroke-width="2.5" />
-          ` : `
-            <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#38bdf8" stroke="#ffffff" stroke-width="2" />
-          `}
-
-          <!-- X-Axis Labels -->
-          ${isCurrent ? `
-            <rect x="${(p.x - 22).toFixed(1)}" y="${chartBottom + 6}" width="44" height="22" rx="11" fill="#10b981" />
-            <text x="${p.x.toFixed(1)}" y="${chartBottom + 21}" text-anchor="middle" font-size="11" font-weight="800" fill="#ffffff" font-family="system-ui, sans-serif">
-              ${p.dayOfWeek}
-            </text>
-            <text x="${p.x.toFixed(1)}" y="${chartBottom + 42}" text-anchor="middle" font-size="10" font-weight="700" fill="#10b981" font-family="system-ui, sans-serif">
-              ${p.dayLabel}
-            </text>
-          ` : `
-            <text x="${p.x.toFixed(1)}" y="${chartBottom + 21}" text-anchor="middle" font-size="11" font-weight="800" fill="#334155" font-family="system-ui, sans-serif">
-              ${p.dayOfWeek}
-            </text>
-            <text x="${p.x.toFixed(1)}" y="${chartBottom + 38}" text-anchor="middle" font-size="10" font-weight="600" fill="#94a3b8" font-family="system-ui, sans-serif">
-              ${p.dayLabel}
-            </text>
-          `}
-        `;
-      }).join('');
-
-      chartContainer.innerHTML = `
-        <div class="w-full overflow-x-auto">
-          <svg viewBox="0 0 ${svgWidth} ${svgHeight}" class="w-full h-auto min-w-[550px] select-none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="chartBlueGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.65" />
-                <stop offset="60%" stop-color="#0284c7" stop-opacity="0.25" />
-                <stop offset="100%" stop-color="#0369a1" stop-opacity="0.0" />
-              </linearGradient>
-
-              <linearGradient id="chartTealGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#10b981" stop-opacity="0.6" />
-                <stop offset="65%" stop-color="#14b8a6" stop-opacity="0.2" />
-                <stop offset="100%" stop-color="#0d9488" stop-opacity="0.0" />
-              </linearGradient>
-            </defs>
-
-            ${gridLines}
-            <line x1="${padLeft - 10}" y1="${chartBottom}" x2="${svgWidth - padRight + 10}" y2="${chartBottom}" stroke="#cbd5e1" stroke-width="1.5" />
-
-            <path d="${secAreaPath}" fill="url(#chartBlueGrad)" />
-            <path d="${secCurve}" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
-
-            <path d="${areaPath}" fill="url(#chartTealGrad)" />
-            <path d="${curvePath}" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" />
-
-            ${markersHtml}
-          </svg>
-        </div>
-      `;
     }
 
     // Render Overview Task Breakdown
@@ -13436,8 +13084,7 @@ TxID: ${txid}`);
 
   </script>
 
-
-  <!-- ================= P2P SECURITY PIN SETUP MODAL ================= -->
+  
   <div id="p2p-set-pin-modal" class="fixed inset-0 bg-black/60 z-[150] flex items-center justify-center p-4 hidden backdrop-blur-xs">
     <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-sm p-6 space-y-4 shadow-2xl text-slate-900 dark:text-white border border-slate-100 dark:border-slate-800">
       <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
@@ -13477,8 +13124,7 @@ TxID: ${txid}`);
     </div>
   </div>
 
-
-  <!-- ================= STEP 2: ANTI-VPN / PROXY BLOCKER MODAL ================= -->
+  
   <div id="vpn-warning-modal" class="fixed inset-0 bg-black/75 z-[260] flex items-center justify-center p-4 hidden backdrop-blur-sm">
     <div class="bg-white dark:bg-slate-900 rounded-3xl w-full max-w-sm p-6 space-y-4 shadow-2xl text-slate-900 dark:text-white border-2 border-red-400/80 text-center">
       <div class="w-16 h-16 mx-auto rounded-2xl bg-red-100 dark:bg-red-950/60 text-red-600 flex items-center justify-center text-3xl shadow-sm">
