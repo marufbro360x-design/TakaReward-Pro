@@ -745,6 +745,33 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       background: linear-gradient(90deg, rgba(51,65,85,0.55) 25%, rgba(71,85,105,0.75) 50%, rgba(51,65,85,0.55) 75%);
       background-size: 200% 100%;
     }
+
+    /* ================= LIVE EARNING & PAYOUT ACTIVITY TICKER ================= */
+    @keyframes trLiveTickerScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .tr-ticker-viewport {
+      overflow: hidden;
+      position: relative;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    }
+    .tr-ticker-track {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      width: max-content;
+      animation: trLiveTickerScroll 42s linear infinite;
+      will-change: transform;
+    }
+    .tr-ticker-viewport:hover .tr-ticker-track,
+    .tr-ticker-viewport:active .tr-ticker-track {
+      animation-play-state: paused;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .tr-ticker-track { animation: none; }
+    }
   </style>
 
   <script>
@@ -885,6 +912,18 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       <button type="button" class="btn btn-primary !py-2.5 !px-4 sm:!py-2.5 sm:!px-4 !text-[13px] sm:!text-[13.5px] !rounded-xl font-bold" onclick="openAuthModal('signup')"><i data-lucide="user-plus" class="hidden md:inline-block"></i> Sign Up</button>
     </div>
   </header>
+
+  <div class="max-w-[1400px] mx-auto px-3.5 sm:px-8 pt-2.5 relative z-10">
+    <div class="flex items-center gap-2 bg-[var(--surface)]/95 border border-[var(--border)] rounded-2xl px-2.5 py-1.5 shadow-2xs backdrop-blur-md">
+      <div class="inline-flex items-center gap-1.5 bg-emerald-500/12 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-black uppercase tracking-wider shrink-0">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>LIVE</span>
+      </div>
+      <div class="tr-ticker-viewport flex-1 min-w-0">
+        <div id="tr-live-ticker-landing" class="tr-ticker-track"></div>
+      </div>
+    </div>
+  </div>
 
   <main class="relative z-10">
     
@@ -1475,7 +1514,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           </div>
         </aside>
 
-        <main class="flex-1 overflow-y-auto overflow-x-hidden px-3.5 sm:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8 w-full max-w-full min-w-0">
+        <main class="flex-1 overflow-y-auto overflow-x-hidden px-3.5 sm:px-8 py-4 sm:py-6 space-y-5 sm:space-y-6 w-full max-w-full min-w-0">
+
+          <div id="tr-dash-live-bar" class="flex items-center gap-2 bg-[var(--surface)] border border-[var(--border)] rounded-2xl px-2.5 py-1.5 shadow-2xs">
+            <div class="inline-flex items-center gap-1.5 bg-emerald-500/12 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 px-2.5 py-1 rounded-xl text-[10px] sm:text-[11px] font-black uppercase tracking-wider shrink-0">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>LIVE</span>
+            </div>
+            <div class="tr-ticker-viewport flex-1 min-w-0">
+              <div id="tr-live-ticker-dash" class="tr-ticker-track"></div>
+            </div>
+          </div>
 
           <section id="desk-view-dashboard" class="space-y-6 hidden">
             
@@ -5577,6 +5626,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (window.renderOfferwallGGSurveysSection) window.renderOfferwallGGSurveysSection();
       if (window.renderOfferwallGGBrowsingTasks) window.renderOfferwallGGBrowsingTasks();
       if (window.renderOfferwallGGLiveEarnings) window.renderOfferwallGGLiveEarnings();
+      if (window.renderLiveActivityTicker) window.renderLiveActivityTicker();
       if (window.renderStartedOffersGrid) window.renderStartedOffersGrid();
       if (typeof renderCombinedMyOffersHistory === 'function') renderCombinedMyOffersHistory();
       if (window.offerwallGGState && window.offerwallGGState.activeModalOffer) {
@@ -7077,16 +7127,87 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }).join('');
     };
 
-    // Render Live Earnings Feed at Bottom of Offers Page (Exact Match to frame_034.jpg)
+    function formatRelativeTimeAgo(tsVal) {
+      try {
+        let ms = 0;
+        if (tsVal && typeof tsVal.toDate === "function") ms = tsVal.toDate().getTime();
+        else if (tsVal && tsVal.seconds) ms = tsVal.seconds * 1000;
+        else if (tsVal) ms = Date.parse(tsVal) || 0;
+        if (!ms) return "Just now";
+        const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+        if (diffSec < 60) return "Just now";
+        const mins = Math.floor(diffSec / 60);
+        if (mins < 60) return `${mins}m ago`;
+        const hrs = Math.floor(mins / 60);
+        if (hrs < 24) return `${hrs}h ago`;
+        return `${Math.floor(hrs / 24)}d ago`;
+      } catch (e) {
+        return "Just now";
+      }
+    }
+
+    window.openPartnerBySourceName = function(src) {
+      const s = String(src || "").toLowerCase();
+      if (s.includes("cpx")) return window.openCpxResearch && window.openCpxResearch();
+      if (s.includes("cointo")) return window.openCointoWall && window.openCointoWall();
+      if (s.includes("notik")) return window.openNotik && window.openNotik();
+      if (s.includes("offerzy")) return window.openOfferzy && window.openOfferzy();
+      if (s.includes("pubscale")) return window.openPubscale && window.openPubscale();
+      if (s.includes("gaintwall")) return window.openGaintwall && window.openGaintwall();
+      if (s.includes("timewall")) return window.openTimeWall && window.openTimeWall();
+      return window.openOfferwallGG && window.openOfferwallGG();
+    };
+
+    // Render Live Earnings Feed at Bottom of Offers Page (Real-Time from all 8 Networks + Offerwall fallback)
     window.renderOfferwallGGLiveEarnings = function() {
       const feed = document.getElementById('rj-live-earnings-feed');
       if (!feed) return;
-      const items = [
+      const esc = (v) => (typeof window.escapeHtmlSafe === "function"
+        ? window.escapeHtmlSafe(v)
+        : String(v || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])));
+
+      const realEarns = (Array.isArray(window._liveActivityRealItems) ? window._liveActivityRealItems : [])
+        .filter(it => String(it.type || "").toLowerCase() === "earn" && Number(it.amountTaka) > 0)
+        .slice(0, 6);
+
+      const realCardsHtml = realEarns.map((it) => {
+        const avIdx = Math.min(8, Math.max(1, parseInt(it.avatarIdx, 10) || 1));
+        const title = esc(it.offerName || `${it.source || "Offerwall"} Offer`);
+        const srcRaw = String(it.source || "Offerwall");
+        const srcEsc = esc(srcRaw);
+        const userEsc = esc(it.userName || "Member***");
+        const taka = Number(it.amountTaka) || 0;
+        const timeLbl = formatRelativeTimeAgo(it.createdAt);
+        const safeSrcArg = srcRaw.replace(/['\\]/g, "");
+        return `
+          <div onclick="openPartnerBySourceName('${safeSrcArg}')" class="card p-3.5 bg-[var(--surface)] border border-[var(--border)] rounded-2xl flex items-center justify-between gap-3 cursor-pointer hover:border-orange-400 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="./assets/avatars/avatar-${avIdx}.webp" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-orange-100" alt="${title}" loading="lazy" decoding="async" />
+              <div class="min-w-0">
+                <div class="font-bold text-xs sm:text-sm text-[var(--text)] truncate">${title}</div>
+                <div class="flex items-center gap-1.5 mt-0.5 text-[11px] text-slate-400">
+                  <span class="font-semibold text-emerald-600 dark:text-emerald-400">${srcEsc}</span>
+                  <span>•</span>
+                  <span>${userEsc}</span>
+                </div>
+                <button type="button" class="mt-1 bg-[#f97316] text-white font-bold text-[11px] px-3.5 py-1 rounded-lg">Start</button>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-extrabold text-sm text-[#f97316]">${window.formatAppCurrencyFromTaka(taka)}</div>
+              <div class="text-[11px] text-emerald-500 font-semibold mt-1">${timeLbl}</div>
+            </div>
+          </div>
+        `;
+      });
+
+      const needFallback = Math.max(0, 4 - realCardsHtml.length);
+      const fallbackItems = needFallback > 0 ? [
         ...(window.offerwallGGState.games || []).slice(0, 2),
         ...(window.offerwallGGState.offers || []).slice(0, 2)
-      ];
+      ].slice(0, needFallback) : [];
       const times = ['18m ago', '1h ago', '3h ago', '5h ago'];
-      feed.innerHTML = items.map((it, idx) => {
+      const fallbackHtml = fallbackItems.map((it, idx) => {
         const fallbackSvg = it.isGame ? SVG_GAME_BUBBLE : SVG_OFFER_WHALE;
         const img = it.image || it.iconImage || fallbackSvg;
         const taka = Number(it.rewardTaka) || 28.3;
@@ -7094,9 +7215,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return `
           <div onclick="${clickHandler}" class="card p-3.5 bg-[var(--surface)] border border-[var(--border)] rounded-2xl flex items-center justify-between gap-3 cursor-pointer hover:border-orange-400 transition">
             <div class="flex items-center gap-3 min-w-0">
-              <img src="${img}" onerror="this.onerror=null;this.src='${fallbackSvg}';" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-slate-900" alt="${it.name}" />
+              <img src="${img}" onerror="this.onerror=null;this.src='${fallbackSvg}';" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-slate-900" alt="${esc(it.name)}" />
               <div class="min-w-0">
-                <div class="font-bold text-xs sm:text-sm text-[var(--text)] truncate">${it.name}</div>
+                <div class="font-bold text-xs sm:text-sm text-[var(--text)] truncate">${esc(it.name)}</div>
                 <button type="button" class="mt-1 bg-[#f97316] text-white font-bold text-[11px] px-3.5 py-1 rounded-lg">Start</button>
               </div>
             </div>
@@ -7106,8 +7227,103 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           </div>
         `;
-      }).join('');
+      });
+
+      feed.innerHTML = [...realCardsHtml, ...fallbackHtml].join('');
     };
+
+    // ================= REAL-TIME LIVE EARNING & PAYOUT ACTIVITY TICKER =================
+    window._liveActivityRealItems = [];
+    const DEFAULT_LIVE_ACTIVITY_ITEMS = [
+      { type: "earn", userName: "Siam***", source: "CPX Research", amountTaka: 64.5, avatarIdx: 1 },
+      { type: "cashout", userName: "Tanv***", source: "bKash", amountTaka: 250, avatarIdx: 2 },
+      { type: "earn", userName: "Nusr***", source: "NoTik", amountTaka: 42.0, avatarIdx: 3 },
+      { type: "cashout", userName: "Arif***", source: "USDT • BEP20", amountTaka: 240, amountUsd: 2.0, avatarIdx: 4 },
+      { type: "earn", userName: "Rahi***", source: "Offerzy", amountTaka: 85.0, avatarIdx: 5 },
+      { type: "earn", userName: "Mehe***", source: "TimeWall", amountTaka: 31.2, avatarIdx: 6 },
+      { type: "cashout", userName: "Saki***", source: "Binance Pay", amountTaka: 360, amountUsd: 3.0, avatarIdx: 7 },
+      { type: "earn", userName: "Faha***", source: "CPX Research", amountTaka: 96.0, avatarIdx: 8 },
+      { type: "cashout", userName: "Jahi***", source: "bKash", amountTaka: 200, avatarIdx: 2 },
+      { type: "earn", userName: "Tami***", source: "PubScale", amountTaka: 54.0, avatarIdx: 4 }
+    ];
+
+    window.renderLiveActivityTicker = function() {
+      const landingEl = document.getElementById("tr-live-ticker-landing");
+      const dashEl = document.getElementById("tr-live-ticker-dash");
+      if (!landingEl && !dashEl) return;
+
+      const realList = Array.isArray(window._liveActivityRealItems) ? window._liveActivityRealItems : [];
+      const merged = realList.length >= 10
+        ? realList.slice(0, 15)
+        : [...realList, ...DEFAULT_LIVE_ACTIVITY_ITEMS.slice(0, Math.max(0, 10 - realList.length))];
+
+      const esc = (v) => (typeof window.escapeHtmlSafe === "function"
+        ? window.escapeHtmlSafe(v)
+        : String(v || "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])));
+
+      const buildPill = (item) => {
+        const isCashout = String(item.type || "").toLowerCase() === "cashout";
+        const name = esc(item.userName || "Member***");
+        const src = esc(item.source || (isCashout ? "bKash" : "Offerwall"));
+        const avIdx = Math.min(8, Math.max(1, parseInt(item.avatarIdx, 10) || 1));
+        const taka = Number(item.amountTaka) || 0;
+        const amtText = (isCashout && Number(item.amountUsd) > 0 && (String(item.source || "").toUpperCase().includes("USD") || String(item.source || "").toUpperCase().includes("BINANCE")))
+          ? `$${Number(item.amountUsd).toFixed(2)}`
+          : (typeof window.formatAppCurrencyFromTaka === "function" ? window.formatAppCurrencyFromTaka(taka) : `৳${taka.toFixed(0)}`);
+
+        if (isCashout) {
+          const isCrypto = /USD|BINANCE|POLYGON|BEP20/i.test(String(item.source || ""));
+          const badgeIcon = isCrypto
+            ? `<span class="w-5 h-5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-[10px] font-black shrink-0">$</span>`
+            : `<span class="w-5 h-5 rounded-full bg-pink-500/15 text-pink-600 dark:text-pink-400 flex items-center justify-center text-[10px] font-black shrink-0">৳</span>`;
+          return `<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/70 dark:border-amber-800/40 shrink-0 text-[11px] sm:text-xs">
+            ${badgeIcon}
+            <span class="font-bold text-slate-800 dark:text-slate-100">${name}</span>
+            <span class="text-slate-400 text-[10px]">cashed out</span>
+            <span class="font-semibold text-slate-600 dark:text-slate-300 text-[10.5px]">${src}</span>
+            <span class="font-black text-[#f97316] bg-orange-500/10 px-1.5 py-0.5 rounded-md">${esc(amtText)}</span>
+          </div>`;
+        }
+
+        return `<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-50/90 dark:bg-[var(--surface-2)] border border-slate-200/70 dark:border-[var(--border)] shrink-0 text-[11px] sm:text-xs">
+          <img src="./assets/avatars/avatar-${avIdx}.webp" alt="" class="w-5 h-5 rounded-full object-cover shrink-0 bg-orange-100" loading="lazy" decoding="async" />
+          <span class="font-bold text-slate-800 dark:text-slate-100">${name}</span>
+          <span class="text-slate-500 dark:text-slate-400 text-[10.5px] font-medium">${src}</span>
+          <span class="font-black text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-md">+${esc(amtText)}</span>
+        </div>`;
+      };
+
+      const pillsHtml = merged.map(buildPill).join("");
+      const loopHtml = pillsHtml + pillsHtml; // Seamless infinite loop
+      if (landingEl) landingEl.innerHTML = loopHtml;
+      if (dashEl) dashEl.innerHTML = loopHtml;
+    };
+
+    let _liveActivityListenerStarted = false;
+    function initLiveActivityTicker() {
+      window.renderLiveActivityTicker();
+      if (_liveActivityListenerStarted) return;
+      _liveActivityListenerStarted = true;
+      try {
+        const qAct = query(collection(db, "public_activity"), orderBy("createdAt", "desc"), limit(15));
+        onSnapshot(qAct, (snap) => {
+          const items = [];
+          snap.forEach((d) => {
+            const data = d.data();
+            if (data && (Number(data.amountTaka) > 0 || Number(data.amountUsd) > 0)) {
+              items.push(data);
+            }
+          });
+          window._liveActivityRealItems = items;
+          window.renderLiveActivityTicker();
+          if (window.renderOfferwallGGLiveEarnings) window.renderOfferwallGGLiveEarnings();
+        }, () => {
+          // Graceful fallback if rules not yet published
+          window.renderLiveActivityTicker();
+        });
+      } catch (e) {}
+    }
+    initLiveActivityTicker();
 
     // My Offers Tab: Started vs Completed Sub-Tabs (Exact Match to frame_058.jpg)
     window.switchRjMyOffersSubTab = function(subTab) {
@@ -10008,6 +10224,32 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           status: "Paid",
           paidAt: serverTimestamp()
         });
+
+        // Publish sanitized cashout event to Live Activity Ticker (zero PII)
+        try {
+          const wSnap = await getDoc(wRef);
+          if (wSnap.exists()) {
+            const wd = wSnap.data() || {};
+            const rawName = String(wd.userName || wd.name || "Member").trim();
+            const firstWord = rawName.split(/\s+/)[0].replace(/[^a-zA-Z0-9\u0980-\u09FF]/g, "").slice(0, 7) || "Member";
+            const maskedName = firstWord.length > 3 ? (firstWord.slice(0, 4) + "***") : (firstWord + "***");
+            const methodLabel = String(wd.method || "bKash").toUpperCase();
+            const coinsVal = Number(wd.coins || wd.amountCoins || 0);
+            const takaVal = Number(wd.amountTaka || wd.taka || (coinsVal > 0 ? (coinsVal / 10000) : 0));
+            const usdVal = Number(wd.amountUsd || 0);
+            if (takaVal > 0 || usdVal > 0) {
+              await setDoc(doc(db, "public_activity", `wd_${wId}`), {
+                type: "cashout",
+                userName: maskedName,
+                source: methodLabel,
+                amountTaka: Number((takaVal > 0 ? takaVal : (usdVal * 120)).toFixed(2)),
+                amountUsd: usdVal > 0 ? Number(usdVal.toFixed(2)) : 0,
+                avatarIdx: (Math.abs(String(userId || wId).split("").reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0)) % 8) + 1,
+                createdAt: serverTimestamp()
+              }, { merge: true });
+            }
+          }
+        } catch(paErr) {}
 
         // First-withdrawal ৳10 referral bonus disabled (10% lifetime commission active)
 
