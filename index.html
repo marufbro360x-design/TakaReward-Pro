@@ -4104,6 +4104,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </select>
                   </div>
                 </div>
+
+                <div class="pt-2.5 border-t border-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-rose-50/70 border border-rose-200/80 rounded-2xl p-2.5">
+                  <div>
+                    <div class="text-[11px] font-black text-rose-800 flex items-center gap-1.5">🛡️ অ্যাডমিন চার্জব্যাক প্রোটেকশন (Auto-Hold)</div>
+                    <p class="text-[10px] text-rose-700/90 font-medium">কোনো ইউজারের অ্যাকাউন্টে চার্জব্যাক/রিভার্সাল এলেই অটো ফ্ল্যাগ হয়ে ক্যাশআউট ও P2P হোল্ড হয়ে যাবে।</p>
+                  </div>
+                  <select id="admin-wd-auto-cb-hold" class="bg-white border border-rose-300 text-rose-900 rounded-xl px-2.5 py-1.5 text-[11px] font-black outline-none shrink-0 cursor-pointer">
+                    <option value="true">চালু (ON — অটো হোল্ড)</option>
+                    <option value="false">বন্ধ (OFF — শুধু লাল সতর্কতা)</option>
+                  </select>
+                </div>
               </div>
 
               <div class="flex items-center justify-between pt-1">
@@ -4250,8 +4261,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <p class="text-[11px] text-slate-400">সকল ইউজারের ব্যালেন্স, রেফারেল এবং কাজের হিসাব</p>
                 </div>
                 
-                <div class="w-full sm:w-64">
-                  <input id="admin-user-search-input" oninput="filterAdminUsers()" type="text" placeholder="🔍 নাম, ইমেইল বা UID দিয়ে খুঁজুন..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold outline-none focus:border-emerald-500 shadow-2xs" />
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                  <button type="button" id="admin-cb-filter-btn" onclick="toggleAdminChargebackFilter()" class="shrink-0 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer flex items-center gap-1" title="শুধু চার্জব্যাক রিস্ক বা নেগেটিভ ব্যালেন্স ইউজার দেখুন">
+                    <span>⚠️ CB Risk</span>
+                    <span id="admin-cb-risk-count" class="bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full">0</span>
+                  </button>
+                  <div class="w-full sm:w-64">
+                    <input id="admin-user-search-input" oninput="filterAdminUsers()" type="text" placeholder="🔍 নাম, ইমেইল বা UID দিয়ে খুঁজুন..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold outline-none focus:border-emerald-500 shadow-2xs" />
+                  </div>
                 </div>
               </div>
 
@@ -7806,7 +7823,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       usdcEnabled: true,
       polygonEnabled: true,
       bep20Enabled: true,
-      binancePayEnabled: true
+      binancePayEnabled: true,
+      autoHoldChargeback: true
     };
     window.getRjCryptoCoinsPerUsd = function() {
       const r = Number(window.withdrawSettings?.usdtBdtRate);
@@ -10266,6 +10284,25 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     // ================= CASHOUT APPROVE & CANCEL HANDLERS =================
     window.adminMarkPaid = async function(wId, userId) {
       if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
+      try {
+        let cbUser = (adminAllUsersList || []).find(u => u.id === userId) || null;
+        if (!cbUser && userId) {
+          const uSnap = await getDoc(doc(db, "users", userId));
+          if (uSnap.exists()) cbUser = { id: uSnap.id, ...uSnap.data() };
+        }
+        const heldC = Math.max(0, Number(cbUser?.heldCoins || 0));
+        const hasCbRisk = Boolean(cbUser && (cbUser.chargebackRisk || cbUser.chargebackHold || cbUser.linkedChargebackRisk || heldC > 0 || Number(cbUser.coins || 0) < 0));
+        if (hasCbRisk) {
+          const cbCnt = Number(cbUser.chargebackCount || 0);
+          const cbTk = (Number(cbUser.chargebackCoins || 0) / 10000).toFixed(2);
+          const heldTk = (heldC / 10000).toFixed(2);
+          const curTk = (Number(cbUser.coins || 0) / 10000).toFixed(2);
+          const cbSrc = cbUser.lastChargebackSource ? ` (${cbUser.lastChargebackSource})` : '';
+          const p2pLine = heldC > 0 ? `\n• P2P লিংকড হোল্ড: ৳${heldTk} (${cbUser.lastLinkedChargebackFromName || 'P2P সেন্ডার'} থেকে)` : '';
+          const warnOk = confirm(`🚨 চার্জব্যাক রিস্ক সতর্কতা (⚠️ Chargeback Risk)!\n\nএই ইউজারের অ্যাকাউন্টে চার্জব্যাক ফ্ল্যাগ, P2P হোল্ড বা নেগেটিভ ব্যালেন্স রয়েছে:\n• চার্জব্যাক: ${cbCnt}টি (৳${cbTk})${cbSrc}${p2pLine}\n• বর্তমান ব্যালেন্স: ৳${curTk}\n\nপেমেন্ট অ্যাপ্রুভ করলে অ্যাডমিন হিসেবে আপনার লস হতে পারে। তবুও কি আপনি পেমেন্ট 'পেইড' করতে চান?`);
+          if (!warnOk) return;
+        }
+      } catch (_) {}
       if (!confirm("আপনি কি নিশ্চিত এই উইথড্রল পেমেন্টটি সম্পন্ন হয়েছে এবং এটি 'পেইড' হিসেবে সংরক্ষণ করতে চান?")) return;
 
       try {
@@ -11538,6 +11575,32 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             reasons.push('এই ইউজারে VPN/Proxy শনাক্ত হয়েছে');
             if (risk === 'LOW') risk = 'MEDIUM';
           }
+          const userCoinsLive = Number(matchedUser?.coins || 0);
+          const heldCoinsLive = Math.max(0, Number(matchedUser?.heldCoins || 0));
+          const isLinkedCbLive = Boolean(matchedUser?.linkedChargebackRisk || heldCoinsLive > 0);
+          const isCbRiskLive = Boolean(w.chargebackFlagged || matchedUser?.chargebackRisk || matchedUser?.chargebackHold || Number(matchedUser?.chargebackCount || 0) > 0 || userCoinsLive < 0);
+          if (isCbRiskLive) {
+            const cbCnt = Number(matchedUser?.chargebackCount || 0);
+            const cbTaka = (Number(matchedUser?.chargebackCoins || 0) / 10000).toFixed(2);
+            const cbSrc = matchedUser?.lastChargebackSource ? ` • ${escapeHtmlSafe(matchedUser.lastChargebackSource)}` : '';
+            const cbParts = [];
+            if (cbCnt > 0) cbParts.push(`${cbCnt}টি চার্জব্যাক (৳${cbTaka}${cbSrc})`);
+            if (userCoinsLive < 0) cbParts.push(`নেগেটিভ ব্যালেন্স: ৳${(userCoinsLive / 10000).toFixed(2)}`);
+            if (matchedUser?.chargebackHold) cbParts.push('অ্যাডমিন হোল্ড চালু');
+            const cbDetail = cbParts.length ? cbParts.join(' | ') : 'চার্জব্যাক/রিভার্সাল শনাক্ত হয়েছে';
+            if (!String(w.fraudFlags || '').includes('CHARGEBACK_RISK') || userCoinsLive < 0) {
+              reasons.unshift(`⚠️ CHARGEBACK RISK: ${cbDetail}`);
+            }
+            risk = 'HIGH';
+          }
+          if (isLinkedCbLive) {
+            const heldTk = (heldCoinsLive / 10000).toFixed(2).replace(/\.00$/, '');
+            const fromNm = escapeHtmlSafe(matchedUser?.lastLinkedChargebackFromName || 'P2P সেন্ডার');
+            const lnkSrc = matchedUser?.lastLinkedChargebackSource ? ` • ${escapeHtmlSafe(matchedUser.lastLinkedChargebackSource)}` : '';
+            const shortfallNote = userCoinsLive < heldCoinsLive ? ' (আগেই ক্যাশআউট দিয়েছে — পেমেন্টের আগে রিজেক্ট/সমন্বয় করুন!)' : '';
+            reasons.unshift(`🔒 P2P LINKED CB HOLD: ৳${heldTk} হোল্ড (${fromNm} থেকে${lnkSrc})${shortfallNote}`);
+            if (userCoinsLive < heldCoinsLive || risk === 'LOW') risk = userCoinsLive < heldCoinsLive ? 'HIGH' : 'MEDIUM';
+          }
 
           const isHigh = risk === 'HIGH';
           const isMed = risk === 'MEDIUM';
@@ -11572,6 +11635,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <div class="flex items-center gap-1.5 flex-wrap">
                       <strong class="text-slate-900 text-xs font-black truncate">${escWName}</strong>
                       ${adminNetBadge}
+                      ${isCbRiskLive ? '<span class="bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full animate-pulse">⚠️ CHARGEBACK RISK</span>' : ''}
+                      ${isLinkedCbLive ? `<span class="bg-orange-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full">🔒 HELD ৳${(heldCoinsLive / 10000).toFixed(2).replace(/\.00$/, '')}</span>` : ''}
                       ${isBanned ? '<span class="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full">🚫 BANNED</span>' : ''}
                     </div>
                     <div class="text-emerald-700 font-black text-sm mt-0.5">${adminAmtText}</div>
@@ -11929,8 +11994,25 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     // ================= USER DATABASE & WALLET CONTROL =================
+    let _adminCbFilterOnly = false;
+    window.toggleAdminChargebackFilter = function() {
+      _adminCbFilterOnly = !_adminCbFilterOnly;
+      const btn = document.getElementById('admin-cb-filter-btn');
+      if (btn) {
+        btn.className = _adminCbFilterOnly
+          ? 'shrink-0 bg-rose-600 text-white border border-rose-700 px-2.5 py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer flex items-center gap-1 shadow-xs'
+          : 'shrink-0 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer flex items-center gap-1';
+      }
+      if (typeof window.filterAdminUsers === 'function') window.filterAdminUsers();
+    };
+
     function renderAdminUsersTable(usersList) {
       const tbody = document.getElementById('admin-users-table-body');
+      const cbCountEl = document.getElementById('admin-cb-risk-count');
+      if (cbCountEl && Array.isArray(adminAllUsersList)) {
+        const cbRiskTotal = adminAllUsersList.filter(u => Boolean(u.chargebackRisk || u.chargebackHold || u.linkedChargebackRisk || Number(u.heldCoins || 0) > 0 || Number(u.coins || 0) < 0)).length;
+        cbCountEl.innerText = String(cbRiskTotal);
+      }
       if (!tbody) return;
 
       if (!usersList || usersList.length === 0) {
@@ -11940,28 +12022,45 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       tbody.innerHTML = usersList.map(u => {
         const avatar = u.photoURL || window.getCustomDefaultAvatar(u.id);
-        const coins = u.coins || 0;
+        const coins = Number(u.coins || 0);
         const taka = (coins / 10000).toFixed(1);
         const isBanned = Boolean(u.isBlocked || u.isSuspended);
+        const isCbRisk = Boolean(u.chargebackRisk);
+        const isCbHold = Boolean(u.chargebackHold);
+        const heldCoinsU = Math.max(0, Number(u.heldCoins || 0));
+        const heldTakaU = (heldCoinsU / 10000).toFixed(2).replace(/\.00$/, '');
+        const isLinkedCbU = Boolean(u.linkedChargebackRisk || heldCoinsU > 0);
+        const linkedFromU = escapeHtmlSafe(u.lastLinkedChargebackFromName || '');
+        const isNegBal = coins < 0;
+        const cbCount = Number(u.chargebackCount || 0);
+        const cbTaka = (Number(u.chargebackCoins || 0) / 10000).toFixed(2);
+        const cbSource = escapeHtmlSafe(u.lastChargebackSource || '');
+        const cbTooltip = cbCount > 0 ? `${cbCount}টি চার্জব্যাক (৳${cbTaka})${cbSource ? ' • ' + cbSource : ''}` : 'Chargeback Risk';
         const escUName = escapeHtmlSafe(u.name || 'User');
         const escUEmail = escapeHtmlSafe(u.email || 'No email');
         const escUEmailRaw = escapeHtmlSafe(u.email || '');
         const escUId = escapeHtmlSafe(u.id || '');
         const escAvatar = escapeHtmlSafe(avatar);
+        const rowBg = (isBanned || isCbRisk || isCbHold || isLinkedCbU || isNegBal) ? 'bg-rose-50/50' : '';
 
         return `
-          <tr class="hover:bg-slate-50/80 transition ${isBanned ? 'bg-red-50/40' : ''}">
+          <tr class="hover:bg-slate-50/80 transition ${rowBg}">
             <td class="p-3">
               <div class="flex items-center gap-2.5">
                 <img src="${escAvatar}" class="w-8 h-8 rounded-full border border-slate-200 object-cover shrink-0" />
-                <div class="truncate max-w-[160px]">
+                <div class="truncate max-w-[190px]">
                   <div class="flex items-center gap-1 flex-wrap">
                     <strong class="text-slate-900 text-xs truncate">${escUName}</strong>
+                    ${isCbRisk ? `<span title="${cbTooltip}" class="bg-rose-600 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">⚠️ CB RISK${cbCount > 0 ? ` (${cbCount})` : ''}</span>` : ''}
+                    ${isCbHold ? '<span class="bg-orange-600 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">🔒 HOLD</span>' : ''}
+                    ${heldCoinsU > 0 ? `<span class="bg-amber-600 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full" title="P2P লিংকড চার্জব্যাক হোল্ড">🔒 HELD ৳${heldTakaU}</span>` : ''}
                     ${isBanned ? '<span class="bg-red-600 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">🚫 BAN</span>' : ''}
                     ${u.vpnDetected ? '<span class="bg-amber-500 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">🛡️ VPN</span>' : ''}
                     ${u.multiAccountFlag ? '<span class="bg-rose-500 text-white text-[8px] font-black px-1.5 py-0.2 rounded-full">👥 MULTI</span>' : ''}
                   </div>
                   <span class="text-[10px] text-slate-400 truncate block">${escUEmail}</span>
+                  ${(isCbRisk || cbCount > 0) ? `<span class="text-[9px] font-bold text-rose-600 truncate block">⚠️ ${cbCount} CB • ৳${cbTaka}${cbSource ? ' (' + cbSource + ')' : ''}</span>` : ''}
+                  ${heldCoinsU > 0 ? `<span class="text-[9px] font-bold text-amber-700 truncate block">🔒 P2P হোল্ড: ৳${heldTakaU}${linkedFromU ? ' (' + linkedFromU + ' থেকে)' : ''}</span>` : ''}
                 </div>
               </div>
             </td>
@@ -11971,12 +12070,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <button type="button" data-copy="${escUId}" onclick="navigator.clipboard.writeText(this.dataset.copy).then(() => alert('UID কপি হয়েছে'))" class="bg-slate-100 hover:bg-slate-200 text-slate-700 px-1 py-0.5 rounded text-[9px] font-bold cursor-pointer">কপি</button>
               </div>
             </td>
-            <td class="p-3 font-black text-amber-600 text-xs">🪙 ${coins.toLocaleString()}</td>
-            <td class="p-3 font-black text-emerald-700 text-xs">৳${taka}</td>
+            <td class="p-3 font-black ${isNegBal ? 'text-rose-600' : 'text-amber-600'} text-xs">🪙 ${coins.toLocaleString()}</td>
+            <td class="p-3 font-black ${isNegBal ? 'text-rose-600' : 'text-emerald-700'} text-xs">৳${taka}</td>
             <td class="p-3 text-slate-700 font-bold">${u.referralCount || 0} জন</td>
             <td class="p-3 text-slate-700 font-bold">${u.completedApprovedTasks || 0}টি</td>
             <td class="p-3 text-right">
-              <div class="flex items-center justify-end gap-1.5">
+              <div class="flex items-center justify-end gap-1.5 flex-wrap">
+                ${heldCoinsU > 0 ? `<button type="button" data-uid="${escUId}" data-name="${escUName}" data-held="${heldCoinsU}" onclick="adminSettleHeldCoins(this.dataset.uid, this.dataset.name, Number(this.dataset.held))" class="bg-rose-600 hover:bg-rose-700 text-white border border-rose-700 px-2 py-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer" title="হোল্ড থাকা ৳${heldTakaU} কেটে নিয়ে হোল্ড শেষ করুন">✂️ ৳${heldTakaU} কাটুন</button><button type="button" data-uid="${escUId}" data-name="${escUName}" data-held="${heldCoinsU}" onclick="adminReleaseHeldCoins(this.dataset.uid, this.dataset.name, Number(this.dataset.held))" class="bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 px-2 py-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer" title="কয়েন না কেটেই ৳${heldTakaU} হোল্ড ছেড়ে দিন">🔓 রিলিজ</button>` : ''}
+                ${(isCbRisk || isCbHold) ? `<button type="button" data-uid="${escUId}" data-name="${escUName}" onclick="adminClearChargebackFlag(this.dataset.uid, this.dataset.name)" class="bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-300 px-2 py-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer" title="চার্জব্যাক ফ্ল্যাগ ও ক্যাশআউট হোল্ড ক্লিয়ার করুন">✓ ক্লিয়ার CB</button>` : ''}
+                <button type="button" data-uid="${escUId}" data-name="${escUName}" data-held="${isCbHold ? '1' : '0'}" onclick="adminToggleChargebackHold(this.dataset.uid, this.dataset.name, this.dataset.held === '1')" class="${isCbHold ? 'bg-orange-100 text-orange-800 border-orange-300' : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200'} border px-2 py-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer" title="ক্যাশআউট ও P2P সাময়িক হোল্ড/আনহোল্ড করুন">
+                  ${isCbHold ? '🔓 আনহোল্ড' : '🔒 হোল্ড'}
+                </button>
                 <button type="button" data-uid="${escUId}" data-name="${escUName}" data-coins="${Number(coins) || 0}" onclick="adminAdjustUserCoins(this.dataset.uid, this.dataset.name, Number(this.dataset.coins))" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2 py-1 rounded-lg text-[10px] font-extrabold transition cursor-pointer">
                   💰 কয়েন
                 </button>
@@ -11993,13 +12097,105 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }).join('');
     }
 
+    window.adminClearChargebackFlag = async function(userId, userName) {
+      if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
+      if (!confirm(`"${userName}"-এর ⚠️ Chargeback Risk ফ্ল্যাগ এবং ক্যাশআউট হোল্ড ক্লিয়ার করতে চান?
+(পূর্বের চার্জব্যাক অডিট হিস্ট্রি সংরক্ষিত থাকবে)`)) return;
+      try {
+        await updateDoc(doc(db, "users", userId), {
+          chargebackRisk: false,
+          chargebackHold: false,
+          chargebackClearedAt: serverTimestamp()
+        });
+        alert(`✓ "${userName}"-এর চার্জব্যাক ফ্ল্যাগ ও হোল্ড সফলভাবে ক্লিয়ার করা হয়েছে!`);
+      } catch (e) {
+        alert("চার্জব্যাক ফ্ল্যাগ ক্লিয়ার করতে সমস্যা: " + e.message);
+      }
+    };
+
+    window.adminToggleChargebackHold = async function(userId, userName, isCurrentlyHeld) {
+      if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
+      const nextHold = !isCurrentlyHeld;
+      const msg = nextHold
+        ? `"${userName}"-এর ক্যাশআউট ও P2P ট্রান্সফার সাময়িকভাবে হোল্ড (🔒 Hold) করতে চান?`
+        : `"${userName}"-এর ক্যাশআউট ও P2P হোল্ড তুলে নিতে (🔓 Unhold) চান?`;
+      if (!confirm(msg)) return;
+      try {
+        await updateDoc(doc(db, "users", userId), {
+          chargebackHold: nextHold
+        });
+        alert(nextHold ? `🔒 "${userName}"-এর ক্যাশআউট ও P2P হোল্ড করা হয়েছে!` : `🔓 "${userName}"-এর হোল্ড তুলে নেওয়া হয়েছে!`);
+      } catch (e) {
+        alert("হোল্ড আপডেটে সমস্যা: " + e.message);
+      }
+    };
+
+    window.adminSettleHeldCoins = async function(userId, userName, heldCoinsVal) {
+      if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
+      const amt = Math.max(0, parseInt(heldCoinsVal, 10) || 0);
+      if (amt <= 0) return;
+      const takaStr = (amt / 10000).toFixed(2).replace(/\.00$/, '');
+      if (!confirm(`"${userName}"-এর হোল্ড থাকা ৳${takaStr} (${amt.toLocaleString()} কয়েন) ব্যালেন্স থেকে কেটে নিয়ে P2P চার্জব্যাক সমন্বয় করতে চান?\n(ইউজারের বাকি ব্যালেন্স সম্পূর্ণ অক্ষত থাকবে এবং তাকে নোটিফিকেশন পাঠানো হবে)`)) return;
+      try {
+        await updateDoc(doc(db, "users", userId), {
+          coins: increment(-amt),
+          heldCoins: 0,
+          linkedChargebackRisk: false,
+          lastHeldSettledAt: serverTimestamp()
+        });
+        try {
+          await addDoc(collection(db, "notifications"), {
+            userId: userId,
+            title: "✂️ P2P চার্জব্যাক সমন্বয় সম্পন্ন",
+            message: `P2P চার্জব্যাক রিভিউ শেষে আপনার হোল্ড থাকা ৳${takaStr} (${amt.toLocaleString()} কয়েন) সমন্বয় করা হয়েছে। আপনার বাকি ব্যালেন্স এখন সম্পূর্ণ ফ্রি ও ক্যাশআউটযোগ্য।`,
+            type: "chargeback_hold",
+            read: false,
+            createdAt: serverTimestamp()
+          });
+        } catch (_) {}
+        alert(`✓ "${userName}"-এর ব্যালেন্স থেকে ৳${takaStr} কেটে P2P হোল্ড সফলভাবে সমন্বয় করা হয়েছে!`);
+      } catch (e) {
+        alert("হোল্ড সমন্বয়ে সমস্যা: " + e.message);
+      }
+    };
+
+    window.adminReleaseHeldCoins = async function(userId, userName, heldCoinsVal) {
+      if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
+      const amt = Math.max(0, parseInt(heldCoinsVal, 10) || 0);
+      const takaStr = (amt / 10000).toFixed(2).replace(/\.00$/, '');
+      if (!confirm(`"${userName}"-এর কোনো কয়েন না কেটেই হোল্ড থাকা ৳${takaStr} রিলিজ (আনলক) করতে চান?`)) return;
+      try {
+        await updateDoc(doc(db, "users", userId), {
+          heldCoins: 0,
+          linkedChargebackRisk: false,
+          lastHeldReleasedAt: serverTimestamp()
+        });
+        try {
+          await addDoc(collection(db, "notifications"), {
+            userId: userId,
+            title: "🔓 P2P হোল্ড রিলিজ করা হয়েছে",
+            message: `অ্যাডমিন রিভিউ শেষে আপনার হোল্ড থাকা ৳${takaStr} সম্পূর্ণ রিলিজ (আনলক) করা হয়েছে। এখন আপনি আপনার পুরো ব্যালেন্স স্বাভাবিকভাবে ব্যবহার ও ক্যাশআউট করতে পারবেন।`,
+            type: "chargeback_hold",
+            read: false,
+            createdAt: serverTimestamp()
+          });
+        } catch (_) {}
+        alert(`✓ "${userName}"-এর ৳${takaStr} হোল্ড রিলিজ করা হয়েছে!`);
+      } catch (e) {
+        alert("হোল্ড রিলিজে সমস্যা: " + e.message);
+      }
+    };
+
     window.filterAdminUsers = function() {
       const q = document.getElementById('admin-user-search-input')?.value?.toLowerCase().trim() || '';
+      const baseList = _adminCbFilterOnly
+        ? adminAllUsersList.filter(u => Boolean(u.chargebackRisk || u.chargebackHold || u.linkedChargebackRisk || Number(u.heldCoins || 0) > 0 || Number(u.coins || 0) < 0))
+        : adminAllUsersList;
       if (!q) {
-        renderAdminUsersTable(adminAllUsersList);
+        renderAdminUsersTable(baseList);
         return;
       }
-      const filtered = adminAllUsersList.filter(u => {
+      const filtered = baseList.filter(u => {
         return (u.name && u.name.toLowerCase().includes(q)) ||
                (u.email && u.email.toLowerCase().includes(q)) ||
                (u.id && u.id.toLowerCase().includes(q)) ||
@@ -13152,6 +13348,7 @@ TxID: ${txid}`);
       setVal('admin-wd-en-polygon', s.polygonEnabled !== false);
       setVal('admin-wd-en-bep20', s.bep20Enabled !== false);
       setVal('admin-wd-en-binance', s.binancePayEnabled !== false);
+      setVal('admin-wd-auto-cb-hold', s.autoHoldChargeback !== false);
       window.updateAdminWithdrawRatePreview();
     };
 
@@ -13182,7 +13379,8 @@ TxID: ${txid}`);
               usdcEnabled: d.usdcEnabled !== false,
               polygonEnabled: d.polygonEnabled !== false,
               bep20Enabled: d.bep20Enabled !== false,
-              binancePayEnabled: d.binancePayEnabled !== false
+              binancePayEnabled: d.binancePayEnabled !== false,
+              autoHoldChargeback: d.autoHoldChargeback !== false
             };
           }
           window.syncAdminWithdrawSettingsInputs();
@@ -13224,7 +13422,8 @@ TxID: ${txid}`);
         usdcEnabled: boolVal('admin-wd-en-usdc'),
         polygonEnabled: boolVal('admin-wd-en-polygon'),
         bep20Enabled: boolVal('admin-wd-en-bep20'),
-        binancePayEnabled: boolVal('admin-wd-en-binance')
+        binancePayEnabled: boolVal('admin-wd-en-binance'),
+        autoHoldChargeback: boolVal('admin-wd-auto-cb-hold')
       };
 
       const btn = document.getElementById('admin-wd-save-btn');
