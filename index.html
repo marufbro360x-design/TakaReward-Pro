@@ -7164,7 +7164,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const timeLbl = formatRelativeTimeAgo(it.createdAt);
         const safeSrcArg = srcRaw.replace(/['\\]/g, "");
         return `
-          <div onclick="openPartnerBySourceName('${safeSrcArg}')" class="${it._isNew ? 'tr-live-pop border-emerald-400/70 ' : ''}card p-3.5 bg-[var(--surface)] border border-[var(--border)] rounded-2xl flex items-center justify-between gap-3 cursor-pointer hover:border-orange-400 transition">
+          <div onclick="openPartnerBySourceName('${safeSrcArg}')" class="${it._isNew ? 'tr-live-pop border-emerald-400/70' : 'border-[var(--border)]'} card p-3.5 bg-[var(--surface)] border rounded-2xl flex items-center justify-between gap-3 cursor-pointer hover:border-orange-400 transition">
             <div class="flex items-center gap-3 min-w-0">
               <img src="./assets/avatars/avatar-${avIdx}.webp" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-orange-100" alt="${title}" loading="lazy" decoding="async" />
               <div class="min-w-0">
@@ -7288,6 +7288,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     let _liveActivityKnownIds = new Set();
     let _liveActivityFirstLoad = true;
     let _liveActivityTimersBound = false;
+    let _liveActivityLastSyncMs = 0;
 
     function applyLiveActivitySnapshot(snap) {
       const items = [];
@@ -7302,14 +7303,28 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       });
       _liveActivityKnownIds = nextIds;
       _liveActivityFirstLoad = false;
+      _liveActivityLastSyncMs = Date.now();
       window._liveActivityRealItems = items;
       window.renderLiveActivityTicker();
       if (window.renderOfferwallGGLiveEarnings) window.renderOfferwallGGLiveEarnings();
+      // Clear one-time pop highlight flag so timestamp re-renders don't replay animation
+      setTimeout(() => {
+        if (Array.isArray(window._liveActivityRealItems)) {
+          window._liveActivityRealItems.forEach((x) => { x._isNew = false; });
+        }
+      }, 600);
     }
 
-    async function refreshLiveActivityFromServer() {
+    async function refreshLiveActivityFromServer(force = false) {
+      const now = Date.now();
+      // Quota guard: onSnapshot already pushes live updates (1 read/event); only fallback-poll at most once per 3 min
+      if (!force && (now - _liveActivityLastSyncMs) < 180000) {
+        if (window.renderOfferwallGGLiveEarnings) window.renderOfferwallGGLiveEarnings();
+        return;
+      }
+      _liveActivityLastSyncMs = now;
       try {
-        const qAct = query(collection(db, "public_activity"), orderBy("createdAt", "desc"), limit(25));
+        const qAct = query(collection(db, "public_activity"), orderBy("createdAt", "desc"), limit(15));
         const snap = await getDocs(qAct);
         applyLiveActivitySnapshot(snap);
       } catch (e) {
@@ -7326,7 +7341,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           try { _liveActivityUnsub(); } catch (e) {}
           _liveActivityUnsub = null;
         }
-        const qAct = query(collection(db, "public_activity"), orderBy("createdAt", "desc"), limit(25));
+        const qAct = query(collection(db, "public_activity"), orderBy("createdAt", "desc"), limit(15));
         _liveActivityUnsub = onSnapshot(qAct, (snap) => {
           applyLiveActivitySnapshot(snap);
         }, (err) => {
@@ -7340,20 +7355,20 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       if (!_liveActivityTimersBound) {
         _liveActivityTimersBound = true;
-        // Auto-refresh immediately when returning to the tab after completing an offer
+        // Reconnect socket if dropped & refresh timestamps on tab return (with 3-min quota cooldown)
         document.addEventListener("visibilitychange", () => {
           if (document.visibilityState === "visible") {
-            refreshLiveActivityFromServer();
-            if (!_liveActivityListenerStarted) initLiveActivityTicker();
+            if (!_liveActivityListenerStarted) {
+              initLiveActivityTicker();
+            } else {
+              refreshLiveActivityFromServer(false);
+            }
           }
         });
-        window.addEventListener("focus", () => {
-          refreshLiveActivityFromServer();
-        });
-        // Keep new completions & relative timestamps ("Just now", "2m ago") updating every 30s without page refresh
+        // Update relative timestamps ("Just now", "2m ago") locally every 30s with ZERO Firestore reads
         setInterval(() => {
-          if (document.visibilityState === "visible") {
-            refreshLiveActivityFromServer();
+          if (document.visibilityState === "visible" && window.renderOfferwallGGLiveEarnings) {
+            window.renderOfferwallGGLiveEarnings();
           }
         }, 30000);
       }
