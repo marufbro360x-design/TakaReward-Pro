@@ -772,6 +772,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     @media (prefers-reduced-motion: reduce) {
       .tr-ticker-track { animation: none; }
     }
+
+    @keyframes trLiveItemPop {
+      0% { opacity: 0; transform: translateY(-6px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tr-live-pop { animation: trLiveItemPop 0.35s ease-out; }
   </style>
 
   <script>
@@ -7158,7 +7164,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const timeLbl = formatRelativeTimeAgo(it.createdAt);
         const safeSrcArg = srcRaw.replace(/['\\]/g, "");
         return `
-          <div onclick="openPartnerBySourceName('${safeSrcArg}')" class="card p-3.5 bg-[var(--surface)] border border-[var(--border)] rounded-2xl flex items-center justify-between gap-3 cursor-pointer hover:border-orange-400 transition">
+          <div onclick="openPartnerBySourceName('${safeSrcArg}')" class="${it._isNew ? 'tr-live-pop border-emerald-400/70 ' : ''}card p-3.5 bg-[var(--surface)] border border-[var(--border)] rounded-2xl flex items-center justify-between gap-3 cursor-pointer hover:border-orange-400 transition">
             <div class="flex items-center gap-3 min-w-0">
               <img src="./assets/avatars/avatar-${avIdx}.webp" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-orange-100" alt="${title}" loading="lazy" decoding="async" />
               <div class="min-w-0">
@@ -7278,28 +7284,79 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
     let _liveActivityListenerStarted = false;
+    let _liveActivityUnsub = null;
+    let _liveActivityKnownIds = new Set();
+    let _liveActivityFirstLoad = true;
+    let _liveActivityTimersBound = false;
+
+    function applyLiveActivitySnapshot(snap) {
+      const items = [];
+      const nextIds = new Set();
+      snap.forEach((d) => {
+        const data = d.data();
+        if (data && (Number(data.amountTaka) > 0 || Number(data.amountUsd) > 0)) {
+          const isNew = !_liveActivityFirstLoad && !_liveActivityKnownIds.has(d.id);
+          nextIds.add(d.id);
+          items.push({ ...data, _id: d.id, _isNew: isNew });
+        }
+      });
+      _liveActivityKnownIds = nextIds;
+      _liveActivityFirstLoad = false;
+      window._liveActivityRealItems = items;
+      window.renderLiveActivityTicker();
+      if (window.renderOfferwallGGLiveEarnings) window.renderOfferwallGGLiveEarnings();
+    }
+
+    async function refreshLiveActivityFromServer() {
+      try {
+        const qAct = query(collection(db, "public_activity"), orderBy("createdAt", "desc"), limit(25));
+        const snap = await getDocs(qAct);
+        applyLiveActivitySnapshot(snap);
+      } catch (e) {
+        if (window.renderOfferwallGGLiveEarnings) window.renderOfferwallGGLiveEarnings();
+      }
+    }
+
     function initLiveActivityTicker() {
       window.renderLiveActivityTicker();
       if (_liveActivityListenerStarted) return;
       _liveActivityListenerStarted = true;
       try {
-        const qAct = query(collection(db, "public_activity"), orderBy("createdAt", "desc"), limit(15));
-        onSnapshot(qAct, (snap) => {
-          const items = [];
-          snap.forEach((d) => {
-            const data = d.data();
-            if (data && (Number(data.amountTaka) > 0 || Number(data.amountUsd) > 0)) {
-              items.push(data);
-            }
-          });
-          window._liveActivityRealItems = items;
-          window.renderLiveActivityTicker();
-          if (window.renderOfferwallGGLiveEarnings) window.renderOfferwallGGLiveEarnings();
-        }, () => {
-          // Graceful fallback if rules not yet published
-          window.renderLiveActivityTicker();
+        if (typeof _liveActivityUnsub === "function") {
+          try { _liveActivityUnsub(); } catch (e) {}
+          _liveActivityUnsub = null;
+        }
+        const qAct = query(collection(db, "public_activity"), orderBy("createdAt", "desc"), limit(25));
+        _liveActivityUnsub = onSnapshot(qAct, (snap) => {
+          applyLiveActivitySnapshot(snap);
+        }, (err) => {
+          console.warn("[LiveActivity] Snapshot paused, retrying...", err && err.message ? err.message : "");
+          _liveActivityListenerStarted = false;
+          setTimeout(() => { initLiveActivityTicker(); }, 8000);
         });
-      } catch (e) {}
+      } catch (e) {
+        _liveActivityListenerStarted = false;
+      }
+
+      if (!_liveActivityTimersBound) {
+        _liveActivityTimersBound = true;
+        // Auto-refresh immediately when returning to the tab after completing an offer
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") {
+            refreshLiveActivityFromServer();
+            if (!_liveActivityListenerStarted) initLiveActivityTicker();
+          }
+        });
+        window.addEventListener("focus", () => {
+          refreshLiveActivityFromServer();
+        });
+        // Keep new completions & relative timestamps ("Just now", "2m ago") updating every 30s without page refresh
+        setInterval(() => {
+          if (document.visibilityState === "visible") {
+            refreshLiveActivityFromServer();
+          }
+        }, 30000);
+      }
     }
     initLiveActivityTicker();
 
