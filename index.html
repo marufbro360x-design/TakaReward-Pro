@@ -13183,29 +13183,64 @@ TxID: ${txid}`);
     };
 
     // ================= ADMIN P2P TRANSFERS VIEW & CONTROLS =================
+    window._adminP2PVisibleLimit = 100;
+    window.loadMoreAdminTransfers = function() {
+      window._adminP2PVisibleLimit = (window._adminP2PVisibleLimit || 100) + 100;
+      if (typeof window.filterAdminTransfers === 'function') window.filterAdminTransfers();
+    };
+
+    function _getDhakaDateKey(d) {
+      if (!d || isNaN(d.getTime())) return '';
+      try {
+        return d.toLocaleDateString('en-CA', { timeZone: 'Asia/Dhaka' });
+      } catch (_) {
+        return new Date(d.getTime() + 6 * 3600000).toISOString().split('T')[0];
+      }
+    }
+
+    function _parseTransferDateSafe(val) {
+      if (!val) return null;
+      if (typeof val.toDate === 'function') return val.toDate();
+      if (typeof val === 'object' && typeof val.seconds === 'number') return new Date(val.seconds * 1000);
+      if (window._parseP2PDate) {
+        const p = window._parseP2PDate(val);
+        if (p && !isNaN(p.getTime())) return p;
+      }
+      const d = new Date(val);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
     function loadAdminTransfers() {
       if (currentUser?.email?.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
       if (unsubAdminTransfers) return;
 
-      const q = query(collection(db, "balance_transfers"), orderBy("createdAt", "desc"), limit(50));
+      // Read full balance_transfers without orderBy/limit(50) so mixed Timestamp + ISO string createdAt docs are never dropped or truncated!
+      const q = collection(db, "balance_transfers");
       unsubAdminTransfers = onSnapshot(q, (snap) => {
-        window.adminP2PTransfersList = [];
+        const allList = [];
         let totalCount = snap.size;
         let totalVolume = 0;
         let totalFees = 0;
         let todayCount = 0;
-        const todayIso = new Date().toISOString().split('T')[0];
+        const todayBd = _getDhakaDateKey(new Date());
 
         snap.forEach(d => {
-          const tx = d.data();
-          window.adminP2PTransfersList.push({ id: d.id, ...tx });
-          totalVolume += (Number(tx.amountTaka) || 0);
-          totalFees += (Number(tx.feeTaka) || 0);
-          const txD = window._parseP2PDate ? window._parseP2PDate(tx.createdAt) : (tx.createdAt && typeof tx.createdAt.toDate === 'function' ? tx.createdAt.toDate() : new Date(tx.createdAt || 0));
-          if (txD && !isNaN(txD.getTime()) && txD.toISOString().split('T')[0] === todayIso) {
+          const tx = d.data() || {};
+          const txD = _parseTransferDateSafe(tx.createdAt);
+          const tsMs = txD ? txD.getTime() : 0;
+          const amtTaka = Number(tx.amountTaka) || (Number(tx.amountCoins) ? Number(tx.amountCoins) / 10000 : 0);
+          const feeTk = Number(tx.feeTaka) || (Number(tx.feeCoins) ? Number(tx.feeCoins) / 10000 : 0);
+          allList.push({ id: d.id, ...tx, _tsMs: tsMs, _dateObj: txD, _amtTaka: amtTaka, _feeTaka: feeTk });
+          totalVolume += amtTaka;
+          totalFees += feeTk;
+          if (txD && _getDhakaDateKey(txD) === todayBd) {
             todayCount++;
           }
         });
+
+        // Sort strictly newest-first across both Firestore Timestamps and ISO strings
+        allList.sort((a, b) => (b._tsMs || 0) - (a._tsMs || 0));
+        window.adminP2PTransfersList = allList;
 
         const badge = document.getElementById('admin-transfers-count');
         if (badge) badge.innerText = `${totalCount}`;
@@ -13215,12 +13250,20 @@ TxID: ${txid}`);
         const kpiFees = document.getElementById('admin-p2p-total-fees');
         const kpiToday = document.getElementById('admin-p2p-today-count');
 
-        if (kpiCount) kpiCount.innerText = `${totalCount}টি`;
-        if (kpiVol) kpiVol.innerText = `৳${totalVolume.toLocaleString()}`;
+        if (kpiCount) kpiCount.innerText = `${totalCount.toLocaleString()}টি`;
+        if (kpiVol) kpiVol.innerText = `৳${Number(totalVolume.toFixed(2)).toLocaleString()}`;
         if (kpiFees) kpiFees.innerText = `৳${totalFees.toFixed(2)}`;
-        if (kpiToday) kpiToday.innerText = `${todayCount}টি`;
+        if (kpiToday) kpiToday.innerText = `${todayCount.toLocaleString()}টি`;
 
-        renderAdminTransfersTable(window.adminP2PTransfersList);
+        if (typeof window.filterAdminTransfers === 'function') {
+          window.filterAdminTransfers();
+        } else {
+          renderAdminTransfersTable(allList);
+        }
+      }, (err) => {
+        console.error("Admin P2P listener error:", err);
+        const tbody = document.getElementById('admin-transfers-table-body');
+        if (tbody) tbody.innerHTML = `<tr><td colspan="7" class="text-center py-6 text-rose-500 font-bold">P2P ডাটা লোড করতে সমস্যা হয়েছে: ${escapeHtmlSafe(err?.message || 'Error')}</td></tr>`;
       });
     }
 
@@ -13233,51 +13276,69 @@ TxID: ${txid}`);
         return;
       }
 
-      tbody.innerHTML = list.map(tx => {
+      const maxShow = window._adminP2PVisibleLimit || 100;
+      const visibleList = list.slice(0, maxShow);
+      const remaining = list.length - visibleList.length;
+
+      const rowsHtml = visibleList.map(tx => {
         let dateStr = "Just now";
-        if (tx.createdAt) {
+        const parsedD = tx._dateObj || _parseTransferDateSafe(tx.createdAt);
+        if (parsedD) {
           try {
-            const parsedD = window._parseP2PDate ? window._parseP2PDate(tx.createdAt) : (typeof tx.createdAt.toDate === 'function' ? tx.createdAt.toDate() : new Date(tx.createdAt));
-            if (parsedD && !isNaN(parsedD.getTime())) {
-              dateStr = parsedD.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-            }
+            dateStr = parsedD.toLocaleDateString('bn-BD', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
           } catch(e) {}
         }
+        const amtNum = Number(tx._amtTaka !== undefined ? tx._amtTaka : (tx.amountTaka || 0)) || 0;
+        const feeNum = Number(tx._feeTaka !== undefined ? tx._feeTaka : (tx.feeTaka || 0)) || 0;
+        const escTxId = escapeHtmlSafe(String(tx.txid || tx.id || ''));
+        const escSender = escapeHtmlSafe(String(tx.senderName || 'Sender'));
+        const escSenderId = escapeHtmlSafe(String(tx.senderId || '').slice(0, 10));
+        const escReceiver = escapeHtmlSafe(String(tx.receiverName || 'Receiver'));
+        const escReceiverId = escapeHtmlSafe(String(tx.receiverId || '').slice(0, 10));
+        const escStatus = escapeHtmlSafe(String(tx.status || 'Success'));
+        const isAdmBonus = tx.sourceType === 'admin_bonus';
 
         return `
           <tr class="hover:bg-slate-50 transition text-xs">
-            <td class="p-3 font-mono text-[10px] text-slate-600">${tx.txid || tx.id}</td>
+            <td class="p-3 font-mono text-[10px] text-slate-600">${escTxId}</td>
             <td class="p-3">
-              <strong class="block">${tx.senderName || 'Sender'}</strong>
-              <span class="text-[10px] text-slate-400 font-mono">${(tx.senderId || '').slice(0, 8)}...</span>
+              <strong class="block ${isAdmBonus ? 'text-indigo-700' : 'text-slate-900'}">${escSender}</strong>
+              <span class="text-[10px] text-slate-400 font-mono">${escSenderId}${String(tx.senderId || '').length > 10 ? '...' : ''}</span>
             </td>
             <td class="p-3">
-              <strong class="block">${tx.receiverName || 'Receiver'}</strong>
-              <span class="text-[10px] text-slate-400 font-mono">${(tx.receiverId || '').slice(0, 8)}...</span>
+              <strong class="block text-slate-900">${escReceiver}</strong>
+              <span class="text-[10px] text-slate-400 font-mono">${escReceiverId}${String(tx.receiverId || '').length > 10 ? '...' : ''}</span>
             </td>
-            <td class="p-3 font-black text-[#f97316]">৳${(tx.amountTaka || 0).toFixed(2)}</td>
-            <td class="p-3 font-bold text-slate-700">৳${(tx.feeTaka || 0).toFixed(2)}</td>
+            <td class="p-3 font-black text-[#f97316]">৳${amtNum.toFixed(2)}</td>
+            <td class="p-3 font-bold text-slate-700">৳${feeNum.toFixed(2)}</td>
             <td class="p-3">
-              <span class="bg-emerald-100 text-emerald-800 text-[10px] font-black px-2 py-0.5 rounded-full">✓ ${tx.status || 'Success'}</span>
+              <span class="${isAdmBonus ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'} text-[10px] font-black px-2 py-0.5 rounded-full">✓ ${escStatus}</span>
             </td>
             <td class="p-3 text-right text-[11px] text-slate-500">${dateStr}</td>
           </tr>
         `;
       }).join('');
+
+      const moreRow = remaining > 0
+        ? `<tr><td colspan="7" class="p-3 text-center"><button type="button" onclick="loadMoreAdminTransfers()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs px-4 py-1.5 rounded-xl cursor-pointer transition">আরো দেখুন (${remaining.toLocaleString()}টি বাকি)</button></td></tr>`
+        : '';
+
+      tbody.innerHTML = rowsHtml + moreRow;
     }
 
     window.filterAdminTransfers = function() {
       const q = (document.getElementById('admin-transfer-search-input')?.value || '').toLowerCase().trim();
       if (!q) {
-        renderAdminTransfersTable(window.adminP2PTransfersList);
+        renderAdminTransfersTable(window.adminP2PTransfersList || []);
         return;
       }
       const filtered = (window.adminP2PTransfersList || []).filter(tx => {
-        return (tx.txid && tx.txid.toLowerCase().includes(q)) ||
-               (tx.senderName && tx.senderName.toLowerCase().includes(q)) ||
-               (tx.receiverName && tx.receiverName.toLowerCase().includes(q)) ||
-               (tx.senderId && tx.senderId.toLowerCase().includes(q)) ||
-               (tx.receiverId && tx.receiverId.toLowerCase().includes(q));
+        return (tx.txid && String(tx.txid).toLowerCase().includes(q)) ||
+               (tx.id && String(tx.id).toLowerCase().includes(q)) ||
+               (tx.senderName && String(tx.senderName).toLowerCase().includes(q)) ||
+               (tx.receiverName && String(tx.receiverName).toLowerCase().includes(q)) ||
+               (tx.senderId && String(tx.senderId).toLowerCase().includes(q)) ||
+               (tx.receiverId && String(tx.receiverId).toLowerCase().includes(q));
       });
       renderAdminTransfersTable(filtered);
     };
@@ -13547,7 +13608,7 @@ TxID: ${txid}`);
           status: "Success",
           sourceType: "admin_bonus",
           receiverTransferable: allowTransfer,
-          createdAt: nowIso
+          createdAt: serverTimestamp()
         });
 
         await addDoc(collection(db, "notifications"), {
