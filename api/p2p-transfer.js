@@ -243,6 +243,15 @@ async function processTransfer(body) {
   if (senderData.isBlocked || senderData.isSuspended) {
     return { status: 403, data: { success: false, error: "Sender account is suspended from making transfers." } };
   }
+  if ((parseInt(senderData.coins, 10) || 0) < 0 || senderData.chargebackRisk || senderData.chargebackHold) {
+    return {
+      status: 403,
+      data: {
+        success: false,
+        error: "⚠️ চার্জব্যাক/রিভার্সাল সিকিউরিটি রিভিউয়ের কারণে আপনার P2P ট্রান্সফার সাময়িকভাবে হোল্ড করা হয়েছে। অনুগ্রহ করে অ্যাডমিন সাপোর্টে যোগাযোগ করুন।"
+      }
+    };
+  }
 
   // Security PIN Verification (Audit Fix #2: reads from server-only user_secrets/{senderId} with brute-force lock)
   const secretDoc = await getFirestoreDoc(adminToken, `user_secrets/${senderId}`);
@@ -420,9 +429,11 @@ async function processTransfer(body) {
   // Calculate strict transferable balance
   let availableTransferableCoins = Math.max(0, totalEligibleEarnedCoins - priorDeductedCoins);
 
-  // Fallback safety cap: cannot exceed sender's actual Main Balance (coins)
+  // Fallback safety cap: cannot exceed sender's unlocked Main Balance (coins - heldCoins)
   const currentSenderCoins = parseInt(senderData.coins, 10) || 0;
-  availableTransferableCoins = Math.min(availableTransferableCoins, currentSenderCoins);
+  const senderHeldCoins = Math.max(0, parseInt(senderData.heldCoins, 10) || 0);
+  const unlockedSenderCoins = Math.max(0, currentSenderCoins - senderHeldCoins);
+  availableTransferableCoins = Math.min(availableTransferableCoins, unlockedSenderCoins);
 
   // Non-transferable deduction floor = (Signup bonus 30,000 if referredBy present) + (Referrals * 10,000) + (Received P2P)
   const signupBonusCoins = senderData.referredBy ? 30000 : 0;
@@ -442,11 +453,12 @@ async function processTransfer(body) {
 
   if (totalDeductionCoins > availableTransferableCoins) {
     const availTaka = (availableTransferableCoins / 10000).toFixed(2);
+    const heldNote = senderHeldCoins > 0 ? ` (৳${(senderHeldCoins / 10000).toFixed(2)} is currently on P2P Chargeback Partial Hold)` : "";
     return {
       status: 400,
       data: {
         success: false,
-        error: `Insufficient transferable balance! You have ৳${availTaka} transferable (Offerwalls & Tasks only). Total required with fee: ৳${totalDeductionTaka}.`
+        error: `Insufficient transferable balance! You have ৳${availTaka} transferable${heldNote}. Total required with fee: ৳${totalDeductionTaka}.`
       }
     };
   }

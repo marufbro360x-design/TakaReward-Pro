@@ -358,8 +358,6 @@ async function handleSecurityCheck(uid, body, adminToken, clientIp) {
 // ACTION 0B: HARD 1-DEVICE 1-ACCOUNT + ANTI-VPN + CROSS-BROWSER REGISTRATION
 // =========================================================================
 const MASTER_ADMIN_EMAIL = "marufbro360x@gmail.com";
-const ENFORCE_DEVICE_LOCK = false; // false = same device can open multiple accounts using different IPs
-const MAX_ACCOUNTS_PER_IP = 1;     // Strict max 1 account per IP
 
 function getIpSubnet(ip) {
   const s = String(ip || "").trim();
@@ -407,14 +405,14 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
       };
     }
 
-    // Layer 2, 3 & 4: Optional Device/Cross-Browser Lock + Strict IP Lock (MAX_ACCOUNTS_PER_IP = 1)
+    // Layer 2, 3 & 4: Parallel Device Lock, Cross-Browser Fingerprint+Subnet Lock, and IP Lock
     const [sameDeviceDocs, sameCrossDocs, sameIpDocs] = await Promise.all([
-      (ENFORCE_DEVICE_LOCK && deviceId) ? queryFirestoreEq(adminToken, "users", "deviceId", deviceId, 3).catch(() => []) : Promise.resolve([]),
-      (ENFORCE_DEVICE_LOCK && crossBrowserKey) ? queryFirestoreEq(adminToken, "users", "crossBrowserKey", crossBrowserKey, 3).catch(() => []) : Promise.resolve([]),
+      deviceId ? queryFirestoreEq(adminToken, "users", "deviceId", deviceId, 3).catch(() => []) : Promise.resolve([]),
+      crossBrowserKey ? queryFirestoreEq(adminToken, "users", "crossBrowserKey", crossBrowserKey, 3).catch(() => []) : Promise.resolve([]),
       (!isPrivateOrLocalIp(clientIp)) ? queryFirestoreEq(adminToken, "users", "registerIP", clientIp, 3).catch(() => []) : Promise.resolve([])
     ]);
 
-    if (ENFORCE_DEVICE_LOCK && sameDeviceDocs.some(d => d.id !== uid)) {
+    if (sameDeviceDocs.some(d => d.id !== uid)) {
       return {
         status: 403,
         body: {
@@ -426,7 +424,7 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
       };
     }
 
-    if (ENFORCE_DEVICE_LOCK && sameCrossDocs.some(d => d.id !== uid)) {
+    if (sameCrossDocs.some(d => d.id !== uid)) {
       return {
         status: 403,
         body: {
@@ -438,14 +436,14 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
       };
     }
 
-    if (sameIpDocs.filter(d => d.id !== uid).length >= MAX_ACCOUNTS_PER_IP) {
+    if (sameIpDocs.filter(d => d.id !== uid).length >= 2) {
       return {
         status: 403,
         body: {
           success: false,
           blocked: true,
           reason: "IP_LIMIT",
-          error: "🚫 এই ইন্টারনেট/IP থেকে ইতিমধ্যে একটি অ্যাকাউন্ট খোলা আছে! একই IP থেকে আর নতুন অ্যাকাউন্ট খোলা যাবে না।"
+          error: "🚫 এই ইন্টারনেট/IP থেকে সর্বোচ্চ অ্যাকাউন্ট লিমিট পূর্ণ হয়ে গেছে! নতুন অ্যাকাউন্ট খোলা সম্ভব নয়।"
         }
       };
     }
@@ -826,7 +824,8 @@ async function getWithdrawConfig(adminToken) {
     usdcEnabled: true,
     polygonEnabled: true,
     bep20Enabled: true,
-    binancePayEnabled: true
+    binancePayEnabled: true,
+    autoHoldChargeback: true
   };
   try {
     const doc = await getFirestoreDoc(adminToken, "withdraw_settings/config");
@@ -851,7 +850,8 @@ async function getWithdrawConfig(adminToken) {
       usdcEnabled: boolVal("usdcEnabled", true),
       polygonEnabled: boolVal("polygonEnabled", true),
       bep20Enabled: boolVal("bep20Enabled", true),
-      binancePayEnabled: boolVal("binancePayEnabled", true)
+      binancePayEnabled: boolVal("binancePayEnabled", true),
+      autoHoldChargeback: boolVal("autoHoldChargeback", true)
     };
   } catch (_) {
     return defaults;
@@ -927,6 +927,47 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   }
 
   const currentCoins = getFieldNumber(uFields, "coins", 0);
+  const isChargebackRisk = getFieldBool(uFields, "chargebackRisk");
+  const isChargebackHold = getFieldBool(uFields, "chargebackHold");
+  const chargebackCount = getFieldNumber(uFields, "chargebackCount", 0);
+  const chargebackCoins = getFieldNumber(uFields, "chargebackCoins", 0);
+  const lastChargebackSource = getFieldString(uFields, "lastChargebackSource", "");
+  const heldCoins = Math.max(0, getFieldNumber(uFields, "heldCoins", 0));
+  const isLinkedCbRisk = getFieldBool(uFields, "linkedChargebackRisk") || heldCoins > 0;
+  const linkedCbFromName = getFieldString(uFields, "lastLinkedChargebackFromName", "");
+
+  if (currentCoins < 0) {
+    return {
+      status: 403,
+      body: {
+        success: false,
+        chargebackBlocked: true,
+        error: "⚠️ আপনার অ্যাকাউন্টে চার্জব্যাকের কারণে নেগেটিভ ব্যালেন্স রয়েছে। ব্যালেন্স সমন্বয় না হওয়া পর্যন্ত ক্যাশআউট করা যাবে না।"
+      }
+    };
+  }
+  if (isChargebackHold || (cfg.autoHoldChargeback && isChargebackRisk)) {
+    return {
+      status: 403,
+      body: {
+        success: false,
+        chargebackBlocked: true,
+        error: "⚠️ চার্জব্যাক/রিভার্সাল সিকিউরিটি রিভিউয়ের জন্য আপনার ক্যাশআউট সাময়িকভাবে হোল্ড করা হয়েছে। অনুগ্রহ করে অ্যাডমিন সাপোর্টে যোগাযোগ করুন।"
+      }
+    };
+  }
+  const availableWithdrawCoins = Math.max(0, currentCoins - heldCoins);
+  if (heldCoins > 0 && coinsToWithdraw > availableWithdrawCoins) {
+    const heldTk = (heldCoins / 10000).toFixed(2).replace(/\.00$/, "");
+    const availTk = (availableWithdrawCoins / 10000).toFixed(2).replace(/\.00$/, "");
+    return {
+      status: 400,
+      body: {
+        success: false,
+        error: `⚠️ P2P চার্জব্যাক রিভিউয়ের জন্য আপনার ৳${heldTk} (${heldCoins.toLocaleString()} কয়েন) সাময়িকভাবে হোল্ড রয়েছে। আপনি বাকি সর্বোচ্চ ৳${availTk} (${availableWithdrawCoins.toLocaleString()} কয়েন) ক্যাশআউট করতে পারবেন।`
+      }
+    };
+  }
   if (currentCoins < coinsToWithdraw) {
     return {
       status: 400,
@@ -993,8 +1034,19 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
     fraudFlags.push("VPN_DETECTED");
     fraudReasons.push(`VPN/Proxy IP (${clientIp}) থেকে উইথড্রল রিকোয়েস্ট পাঠানো হয়েছে`);
   }
+  if (isChargebackRisk || chargebackCount > 0) {
+    fraudFlags.push("CHARGEBACK_RISK");
+    const cbTaka = (chargebackCoins / 10000).toFixed(2);
+    const cbSrc = lastChargebackSource ? ` (${lastChargebackSource})` : "";
+    fraudReasons.push(`⚠️ চার্জব্যাক রিস্ক: ${Math.max(1, chargebackCount)}টি রিভার্সাল / ৳${cbTaka}${cbSrc}`);
+  }
+  if (isLinkedCbRisk && heldCoins > 0) {
+    fraudFlags.push("LINKED_CB_HOLD");
+    const heldTk = (heldCoins / 10000).toFixed(2);
+    fraudReasons.push(`🔒 P2P লিংকড চার্জব্যাক হোল্ড: ৳${heldTk}${linkedCbFromName ? " (" + linkedCbFromName + " থেকে)" : ""}`);
+  }
 
-  const fraudRisk = (otherPhoneUsers.length > 0 || fraudFlags.length >= 2)
+  const fraudRisk = (otherPhoneUsers.length > 0 || isChargebackRisk || chargebackCount > 0 || fraudFlags.length >= 2)
     ? "HIGH"
     : (fraudFlags.length === 1 ? "MEDIUM" : "LOW");
   const fraudSummary = fraudReasons.join(" • ");
@@ -1038,6 +1090,7 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
           fraudFlags: { stringValue: fraudFlags.join(",") },
           fraudSummary: { stringValue: fraudSummary },
           vpnFlagged: { booleanValue: Boolean(ipRep.isVpn) },
+          chargebackFlagged: { booleanValue: Boolean(isChargebackRisk || chargebackCount > 0) },
           status: { stringValue: "Pending" },
           createdAt: { timestampValue: nowIso }
         }
