@@ -78,6 +78,10 @@
     {
       "source": "/api/cpx-postback",
       "destination": "/api/postback?net=cpx"
+    },
+    {
+      "source": "/api/ayet-postback",
+      "destination": "/api/postback?net=ayet"
     }
   ]
 }

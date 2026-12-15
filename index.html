@@ -1806,6 +1806,26 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="text-[11px] sm:text-xs font-extrabold text-teal-700 dark:text-teal-300">NoTik</span>
                   </div>
 
+                  <div onclick="openAyetStudios()" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border-2 border-indigo-400/80 dark:border-indigo-700/60 bg-gradient-to-b from-white via-white to-[#eef2ff] dark:from-slate-900 dark:to-indigo-950/40 shadow-xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
+                    <span class="absolute top-2.5 right-2.5 bg-[#2563eb] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
+                    <div class="flex-1 flex flex-col items-center justify-center gap-1.5">
+                      <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#1e293b] border border-blue-400/50 flex items-center justify-center p-1.5 shadow-sm shrink-0">
+                          <svg viewBox="0 0 40 40" class="w-full h-full" aria-hidden="true">
+                            <rect x="6" y="8" width="28" height="6" rx="3" fill="#38bdf8"/>
+                            <rect x="17" y="13" width="6" height="19" rx="3" fill="#ffffff"/>
+                            <circle cx="30" cy="28" r="4" fill="#3b82f6"/>
+                          </svg>
+                        </div>
+                        <div class="text-left leading-tight">
+                          <span class="font-black text-xs sm:text-base text-slate-900 dark:text-white tracking-tight block">ayeT</span>
+                          <span class="text-[9px] sm:text-[10px] font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-widest block">Studios</span>
+                        </div>
+                      </div>
+                    </div>
+                    <span class="text-[11px] sm:text-xs font-extrabold text-blue-700 dark:text-blue-300">ayeT-Studios</span>
+                  </div>
+
                   <div onclick="openOfferwallGG()" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-emerald-400/80 dark:border-emerald-800/60 bg-gradient-to-b from-white via-white to-[#ecfdf5] dark:from-slate-900 dark:to-emerald-950/30 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
                     <span class="absolute top-2.5 right-2.5 bg-[#22c55e] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
                     <div class="flex-1 flex flex-col items-center justify-center gap-1.5">
@@ -2031,6 +2051,21 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="font-black text-base sm:text-lg text-slate-900 dark:text-white tracking-tight">NoTik</span>
                   </div>
                   <span class="text-xs font-bold text-teal-700 dark:text-teal-400">NoTik Wall</span>
+                </div>
+
+                <div onclick="openAyetStudios()" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-blue-400/80 bg-gradient-to-b from-white via-white to-[#eef2ff] dark:from-slate-900 dark:to-indigo-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start relative">
+                  <span class="bg-[#2563eb] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider self-end">LIVE</span>
+                  <div class="flex-1 flex items-center justify-center gap-2">
+                    <div class="w-8 h-8 rounded-xl bg-[#1e293b] border border-blue-400/50 flex items-center justify-center p-1.5 shadow-sm shrink-0">
+                      <svg viewBox="0 0 40 40" class="w-full h-full" aria-hidden="true">
+                        <rect x="6" y="8" width="28" height="6" rx="3" fill="#38bdf8"/>
+                        <rect x="17" y="13" width="6" height="19" rx="3" fill="#ffffff"/>
+                        <circle cx="30" cy="28" r="4" fill="#3b82f6"/>
+                      </svg>
+                    </div>
+                    <span class="font-black text-sm sm:text-base text-slate-900 dark:text-white tracking-tight">ayeT</span>
+                  </div>
+                  <span class="text-xs font-bold text-blue-700 dark:text-blue-400">ayeT-Studios</span>
                 </div>
 
                 <div onclick="openTimeWall('surveys')" class="w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-emerald-300/80 bg-gradient-to-b from-white via-white to-[#e6f9f0] dark:from-slate-900 dark:to-emerald-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start">
@@ -4559,6 +4594,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     window.NOTIK_APP_ID = NOTIK_APP_ID;
     const CPX_APP_ID = "37617";
     window.CPX_APP_ID = CPX_APP_ID;
+    const AYET_ADSLOT_ID = "32206";
+    window.AYET_ADSLOT_ID = AYET_ADSLOT_ID;
     let isClaimingDailyAd = false;
     let manualSubmissionsList = [];
     let timewallCompletionsList = [];
@@ -4569,6 +4606,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     let pubscaleCompletionsList = [];
     let notikCompletionsList = [];
     let cpxCompletionsList = [];
+    let ayetCompletionsList = [];
     let knownOfferwallGGLogIds = new Set();
     let isFirstOfferwallGGSnapshot = true;
     let knownTimeWallLogIds = new Set();
@@ -4585,6 +4623,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     let isFirstNotikSnapshot = true;
     let knownCpxLogIds = new Set();
     let isFirstCpxSnapshot = true;
+    let knownAyetLogIds = new Set();
+    let isFirstAyetSnapshot = true;
     let adminAllUsersList = [];
     let adminTaskStatsMap = {}; // taskId -> { approved: 0, rejected: 0, pending: 0, total: 0 }
     let adminDailySubmissionsMap = {}; // 'YYYY-MM-DD' -> count
@@ -7150,6 +7190,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     window.openPartnerBySourceName = function(src) {
       const s = String(src || "").toLowerCase();
       if (s.includes("cpx")) return window.openCpxResearch && window.openCpxResearch();
+      if (s.includes("ayet")) return window.openAyetStudios && window.openAyetStudios();
       if (s.includes("cointo")) return window.openCointoWall && window.openCointoWall();
       if (s.includes("notik")) return window.openNotik && window.openNotik();
       if (s.includes("offerzy")) return window.openOfferzy && window.openOfferzy();
@@ -7529,6 +7570,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const userName = encodeURIComponent((userData && userData.name) || currentUser.displayName || '');
       const userEmail = encodeURIComponent(currentUser.email || '');
       const url = `https://offers.cpx-research.com/index.php?app_id=${encodeURIComponent(CPX_APP_ID)}&ext_user_id=${uid}&username=${userName}&email=${userEmail}`;
+      window.open(url, '_blank');
+    };
+
+    window.openAyetStudios = function() {
+      if (window.guardAgainstVpn && !window.guardAgainstVpn()) return;
+      if (!currentUser) {
+        window.openAuthModal('login');
+        return;
+      }
+      const uid = encodeURIComponent(currentUser.uid);
+      const url = `https://offerwall.ayet.io/offers?adSlot=${encodeURIComponent(AYET_ADSLOT_ID)}&externalIdentifier=${uid}`;
       window.open(url, '_blank');
     };
 
@@ -9017,7 +9069,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const myOffersBox = document.getElementById('my-offers-container');
       const deskMyOffersBox = document.getElementById('desk-myoffers-list-container');
 
-      const combined = [...cpxCompletionsList, ...notikCompletionsList, ...pubscaleCompletionsList, ...offerzyCompletionsList, ...gaintwallCompletionsList, ...cointoCompletionsList, ...offerwallGGCompletionsList, ...timewallCompletionsList, ...manualSubmissionsList];
+      const combined = [...ayetCompletionsList, ...cpxCompletionsList, ...notikCompletionsList, ...pubscaleCompletionsList, ...offerzyCompletionsList, ...gaintwallCompletionsList, ...cointoCompletionsList, ...offerwallGGCompletionsList, ...timewallCompletionsList, ...manualSubmissionsList];
       const totalCount = combined.length;
 
       const badgeEl = document.getElementById('myoffers-badge');
@@ -9426,6 +9478,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       listenCointoLogs(targetUid);
       listenGaintwallLogs(targetUid);
       listenCpxLogs(targetUid);
+      listenAyetLogs(targetUid);
     };
 
     function listenCpxLogs(uid) {
@@ -9469,6 +9522,50 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         renderCombinedMyOffersHistory();
       }, (err) => {
         console.warn("CPX logs listen notice:", err);
+      });
+    }
+
+    function listenAyetLogs(uid) {
+      const q = query(collection(db, "ayet_logs"), where("userId", "==", uid));
+      onSnapshot(q, (snapshot) => {
+        ayetCompletionsList = [];
+        snapshot.forEach((docItem) => {
+          const log = docItem.data();
+          const coinsAdded = Number(log.coins) || Math.round(Number(log.currencyAmount) || 0);
+          const takaAdded = Number((Math.abs(coinsAdded) / 10000).toFixed(2));
+          const title = log.offerName ? `ayeT: ${log.offerName}` : 'ayeT-Studios Offer';
+          const isReversed = String(log.status || '').toLowerCase() === 'reversed' || String(log.type || '') === '2' || coinsAdded < 0;
+
+          let timeStr = 'ayeT Verified';
+          if (log.createdAt) {
+            try {
+              const d = typeof log.createdAt.toDate === 'function' ? log.createdAt.toDate() : new Date(log.createdAt);
+              if (!isNaN(d.getTime())) {
+                timeStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+              }
+            } catch(e) {}
+          }
+
+          ayetCompletionsList.push({
+            taskId: docItem.id,
+            taskTitle: title,
+            rewardTaka: takaAdded,
+            rewardCoins: Math.abs(coinsAdded),
+            submittedTime: timeStr,
+            status: isReversed ? 'Rejected' : 'Approved',
+            isAutoPostback: true
+          });
+
+          if (!isFirstAyetSnapshot && !knownAyetLogIds.has(docItem.id) && !isReversed) {
+            playCoinChime();
+            triggerConfettiBlast();
+          }
+          knownAyetLogIds.add(docItem.id);
+        });
+        isFirstAyetSnapshot = false;
+        renderCombinedMyOffersHistory();
+      }, (err) => {
+        console.warn("ayeT logs listen notice:", err);
       });
     }
 
@@ -10648,7 +10745,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       { key: 'gaintwall', col: 'gaintwall_logs', label: 'Gaintwall', badge: 'bg-amber-100 text-amber-700' },
       { key: 'timewall', col: 'timewall_logs', label: 'TimeWall', badge: 'bg-cyan-100 text-cyan-700' },
       { key: 'offerwall_gg', col: 'offerwall_gg_logs', label: 'Offerwall.GG', badge: 'bg-indigo-100 text-indigo-700' },
-      { key: 'cpx', col: 'cpx_logs', label: 'CPX Research', badge: 'bg-emerald-100 text-emerald-700' }
+      { key: 'cpx', col: 'cpx_logs', label: 'CPX Research', badge: 'bg-emerald-100 text-emerald-700' },
+      { key: 'ayet', col: 'ayet_logs', label: 'ayeT-Studios', badge: 'bg-blue-100 text-blue-700' }
     ];
 
     function parseAdminLogDateMs(val) {
@@ -12728,7 +12826,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const surfCoins = parseInt(userData.totalSurfEarnings, 10) || 0;
       const baseOfferwallCoins = Math.max(
         parseInt(userData.totalOfferwallEarnings, 10) || 0,
-        (parseInt(userData.totalNotikEarnings, 10) || 0) + (parseInt(userData.totalPubscaleEarnings, 10) || 0) + (parseInt(userData.totalOfferzyEarnings, 10) || 0) + (parseInt(userData.totalCointoEarnings, 10) || 0) + (parseInt(userData.totalGaintwallEarnings, 10) || 0) + (parseInt(userData.totalCpxEarnings, 10) || 0)
+        (parseInt(userData.totalNotikEarnings, 10) || 0) + (parseInt(userData.totalPubscaleEarnings, 10) || 0) + (parseInt(userData.totalOfferzyEarnings, 10) || 0) + (parseInt(userData.totalCointoEarnings, 10) || 0) + (parseInt(userData.totalGaintwallEarnings, 10) || 0) + (parseInt(userData.totalCpxEarnings, 10) || 0) + (parseInt(userData.totalAyetEarnings, 10) || 0)
       );
       const offerwallCoins = (parseInt(userData.totalTimeWallEarnings, 10) || 0) +
                              baseOfferwallCoins +
