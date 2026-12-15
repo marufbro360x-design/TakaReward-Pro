@@ -11,6 +11,7 @@ const gaintwallHandler = require("../lib/postbacks/gaintwall");
 const timewallHandler = require("../lib/postbacks/timewall");
 const offerwallHandler = require("../lib/postbacks/offerwall");
 const cpxHandler = require("../lib/postbacks/cpx");
+const ayetHandler = require("../lib/postbacks/ayet");
 
 const ROUTES = {
   notik: { handler: notikHandler, originalPath: "/api/notik-postback" },
@@ -20,10 +21,11 @@ const ROUTES = {
   gaintwall: { handler: gaintwallHandler, originalPath: "/api/gaintwall-postback" },
   timewall: { handler: timewallHandler, originalPath: "/api/timewall" },
   offerwall: { handler: offerwallHandler, originalPath: "/api/offerwall" },
-  cpx: { handler: cpxHandler, originalPath: "/api/cpx-postback" }
+  cpx: { handler: cpxHandler, originalPath: "/api/cpx-postback" },
+  ayet: { handler: ayetHandler, originalPath: "/api/ayet-postback" }
 };
 
-// Reconstruct original pre-rewrite URL so full-URL HMAC verifiers (e.g. NoTik) match 100%
+// Reconstruct original pre-rewrite URL so full-URL HMAC verifiers (e.g. NoTik, ayeT-Studios) match 100%
 function reconstructOriginalUrl(rawUrl, originalPath) {
   const urlStr = String(rawUrl || "");
   const qIdx = urlStr.indexOf("?");
