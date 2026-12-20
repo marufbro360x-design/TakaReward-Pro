@@ -405,14 +405,16 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
       };
     }
 
-    // Layer 2, 3 & 4: Configurable Device Lock (currently OFF: multiple accounts allowed per device) & Strict 1-Account-Per-IP Lock
+    // Layer 2, 3 & 4: Configurable Device Lock (currently OFF: multiple accounts allowed per device) & 24h 1-Account-Per-IP Lock
+    // Uses a 24-hour rolling window so old signups on shared BD 4G CGNAT IPs (e.g. 42.0.7.x) do not permanently block new signups
     const ENFORCE_DEVICE_LOCK = false;
     const MAX_ACCOUNTS_PER_IP = 1;
+    const IP_LIMIT_WINDOW_MS = 24 * 60 * 60 * 1000;
 
     const [sameDeviceDocs, sameCrossDocs, sameIpDocs] = await Promise.all([
       (ENFORCE_DEVICE_LOCK && deviceId) ? queryFirestoreEq(adminToken, "users", "deviceId", deviceId, 3).catch(() => []) : Promise.resolve([]),
       (ENFORCE_DEVICE_LOCK && crossBrowserKey) ? queryFirestoreEq(adminToken, "users", "crossBrowserKey", crossBrowserKey, 3).catch(() => []) : Promise.resolve([]),
-      (!isPrivateOrLocalIp(clientIp)) ? queryFirestoreEq(adminToken, "users", "registerIP", clientIp, 3).catch(() => []) : Promise.resolve([])
+      (!isPrivateOrLocalIp(clientIp)) ? queryFirestoreEq(adminToken, "users", "registerIP", clientIp, 25).catch(() => []) : Promise.resolve([])
     ]);
 
     if (ENFORCE_DEVICE_LOCK && sameDeviceDocs.some(d => d.id !== uid)) {
@@ -439,14 +441,26 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
       };
     }
 
-    if (sameIpDocs.filter(d => d.id !== uid).length >= MAX_ACCOUNTS_PER_IP) {
+    const nowMsForIp = Date.now();
+    const recentSameIpCount = sameIpDocs.filter(d => {
+      if (d.id === uid) return false;
+      const cField = d.fields && d.fields.createdAt;
+      const rawTs = cField && (cField.timestampValue || cField.stringValue);
+      if (!rawTs) return false;
+      const createdMs = Date.parse(rawTs);
+      if (!Number.isFinite(createdMs)) return false;
+      return (nowMsForIp - createdMs) < IP_LIMIT_WINDOW_MS;
+    }).length;
+
+    if (recentSameIpCount >= MAX_ACCOUNTS_PER_IP) {
       return {
         status: 403,
         body: {
           success: false,
           blocked: true,
           reason: "IP_LIMIT",
-          error: "🚫 এই ইন্টারনেট/IP থেকে সর্বোচ্চ ১টি অ্যাকাউন্ট খোলা যাবে! ইতিমধ্যে একটি অ্যাকাউন্ট খোলা আছে।"
+          ip: clientIp,
+          error: `🚫 এই ইন্টারনেট/IP (${clientIp}) থেকে গত ২৪ ঘণ্টায় ইতিমধ্যে একটি অ্যাকাউন্ট খোলা হয়েছে! অনুগ্রহ করে অন্য ইন্টারনেট/IP ব্যবহার করুন অথবা ২৪ ঘণ্টা পর চেষ্টা করুন।`
         }
       };
     }
