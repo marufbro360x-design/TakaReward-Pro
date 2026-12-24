@@ -4630,6 +4630,21 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const idx = (Math.abs(h) % 8) + 1;
       return `/assets/avatars/avatar-${idx}.webp`;
     };
+    window.getRandomDefaultAvatar = function() {
+      let idx = 1;
+      try {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          idx = (buf[0] % 8) + 1;
+        } else {
+          idx = Math.floor(Math.random() * 8) + 1;
+        }
+      } catch (e) {
+        idx = Math.floor(Math.random() * 8) + 1;
+      }
+      return `/assets/avatars/avatar-${idx}.webp`;
+    };
 
     const BKASH_LOGO = "https://i.ibb.co.com/21JhfMRj/BKash-Icon-Logo-wine.jpg";
     const NAGAD_LOGO = "https://i.ibb.co.com/27TBZKn1/Whats-App-Image-2026-09-08-at-7-23-31-AM.jpg";
@@ -5050,7 +5065,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               action: "register_user",
               name: user.displayName || "User",
               email: user.email || "",
-              photoURL: user.photoURL || (window.getCustomDefaultAvatar ? window.getCustomDefaultAvatar(user.uid) : '/assets/avatars/avatar-1.webp'),
+              photoURL: user.photoURL || (window.getRandomDefaultAvatar ? window.getRandomDefaultAvatar() : `/assets/avatars/avatar-${Math.floor(Math.random() * 8) + 1}.webp`),
               deviceId: getDeviceId(),
               hardwareFingerprint: hwFp,
               inviteCode: pendingCode
@@ -7268,8 +7283,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         .filter(it => String(it.type || "").toLowerCase() === "earn" && Number(it.amountTaka) > 0)
         .slice(0, 6);
 
-      const realCardsHtml = realEarns.map((it) => {
-        const avIdx = Math.min(8, Math.max(1, parseInt(it.avatarIdx, 10) || 1));
+      const realCardsHtml = realEarns.map((it, rowIdx) => {
+        const avIdx = Math.min(8, Math.max(1, parseInt(it.avatarIdx, 10) || ((rowIdx % 8) + 1)));
+        const fallbackAvatar = `/assets/avatars/avatar-${avIdx}.webp`;
+        const rawPic = typeof it.photoURL === "string" ? it.photoURL.trim() : "";
+        const avatarSrc = (rawPic && /^(\.?\/assets\/avatars\/|https:\/\/|data:image\/)/i.test(rawPic)) ? esc(rawPic) : fallbackAvatar;
         const title = esc(it.offerName || `${it.source || "Offerwall"} Offer`);
         const srcRaw = String(it.source || "Offerwall");
         const srcEsc = esc(srcRaw);
@@ -7280,7 +7298,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return `
           <div onclick="openPartnerBySourceName('${safeSrcArg}')" class="${it._isNew ? 'tr-live-pop border-emerald-400/70' : 'border-[var(--border)]'} card p-3.5 bg-[var(--surface)] border rounded-2xl flex items-center justify-between gap-3 cursor-pointer hover:border-orange-400 transition">
             <div class="flex items-center gap-3 min-w-0">
-              <img src="./assets/avatars/avatar-${avIdx}.webp" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-orange-100" alt="${title}" loading="lazy" decoding="async" />
+              <img src="${avatarSrc}" onerror="this.onerror=null;this.src='${fallbackAvatar}';" class="w-12 h-12 rounded-xl object-cover shrink-0 bg-orange-100" alt="${title}" loading="lazy" decoding="async" />
               <div class="min-w-0">
                 <div class="font-bold text-xs sm:text-sm text-[var(--text)] truncate">${title}</div>
                 <div class="flex items-center gap-1.5 mt-0.5 text-[11px] text-slate-400">
@@ -7364,6 +7382,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const name = esc(item.userName || "Member***");
         const src = esc(item.source || (isCashout ? "bKash" : "Offerwall"));
         const avIdx = Math.min(8, Math.max(1, parseInt(item.avatarIdx, 10) || 1));
+        const fallbackTickerAv = `/assets/avatars/avatar-${avIdx}.webp`;
+        const rawTickerPic = typeof item.photoURL === "string" ? item.photoURL.trim() : "";
+        const tickerAvatarSrc = (rawTickerPic && /^(\.?\/assets\/avatars\/|https:\/\/|data:image\/)/i.test(rawTickerPic)) ? esc(rawTickerPic) : fallbackTickerAv;
         const taka = Number(item.amountTaka) || 0;
         const amtText = (isCashout && Number(item.amountUsd) > 0 && (String(item.source || "").toUpperCase().includes("USD") || String(item.source || "").toUpperCase().includes("BINANCE")))
           ? `$${Number(item.amountUsd).toFixed(2)}`
@@ -7384,7 +7405,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         }
 
         return `<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-xl bg-slate-50/90 dark:bg-[var(--surface-2)] border border-slate-200/70 dark:border-[var(--border)] shrink-0 text-[11px] sm:text-xs">
-          <img src="./assets/avatars/avatar-${avIdx}.webp" alt="" class="w-5 h-5 rounded-full object-cover shrink-0 bg-orange-100" loading="lazy" decoding="async" />
+          <img src="${tickerAvatarSrc}" onerror="this.onerror=null;this.src='${fallbackTickerAv}';" alt="" class="w-5 h-5 rounded-full object-cover shrink-0 bg-orange-100" loading="lazy" decoding="async" />
           <span class="font-bold text-slate-800 dark:text-slate-100">${name}</span>
           <span class="text-slate-500 dark:text-slate-400 text-[10.5px] font-medium">${src}</span>
           <span class="font-black text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded-md">+${esc(amtText)}</span>
@@ -10491,13 +10512,27 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             const takaVal = Number(wd.amountTaka || wd.taka || (coinsVal > 0 ? (coinsVal / 10000) : 0));
             const usdVal = Number(wd.amountUsd || 0);
             if (takaVal > 0 || usdVal > 0) {
+              let wdPhoto = "";
+              try {
+                if (userId) {
+                  const uSnapForAct = await getDoc(doc(db, "users", userId));
+                  if (uSnapForAct.exists()) {
+                    const p = String(uSnapForAct.data()?.photoURL || "").trim();
+                    if (p && /^(\.?\/assets\/avatars\/|https:\/\/|data:image\/)/i.test(p) && p.length <= 120000) {
+                      wdPhoto = p;
+                    }
+                  }
+                }
+              } catch (uPicErr) {}
+              const wdAvIdx = (Math.abs(String(userId || wId).split("").reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0)) % 8) + 1;
               await setDoc(doc(db, "public_activity", `wd_${wId}`), {
                 type: "cashout",
                 userName: maskedName,
                 source: methodLabel,
                 amountTaka: Number((takaVal > 0 ? takaVal : (usdVal * 120)).toFixed(2)),
                 amountUsd: usdVal > 0 ? Number(usdVal.toFixed(2)) : 0,
-                avatarIdx: (Math.abs(String(userId || wId).split("").reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0)) % 8) + 1,
+                avatarIdx: wdAvIdx,
+                photoURL: wdPhoto || `/assets/avatars/avatar-${wdAvIdx}.webp`,
                 createdAt: serverTimestamp()
               }, { merge: true });
             }
