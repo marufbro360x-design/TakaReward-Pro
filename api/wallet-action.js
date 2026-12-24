@@ -469,7 +469,8 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
   // Create new user document safely on server (always starts with coins: 0)
   const myCode = "TR" + Math.floor(10000 + Math.random() * 90000);
   const name = String(body.name || "User").trim().slice(0, 80);
-  const photoURL = String(body.photoURL || "").trim().slice(0, 500);
+  const _rawPhoto = String(body.photoURL || "").trim().slice(0, 500);
+  const photoURL = _rawPhoto || `/assets/avatars/avatar-${crypto.randomInt(1, 9)}.webp`;
   const nowIso = new Date().toISOString();
 
   await commitWrites(adminToken, [
