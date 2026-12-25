@@ -3628,6 +3628,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       <button type="button" id="pt-range-30d" onclick="setAdminProfitRange('30d')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">৩০ দিন</button>
                       <button type="button" id="pt-range-all" onclick="setAdminProfitRange('all')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">সর্বমোট</button>
                     </div>
+
+                    <button type="button" id="admin-profit-refresh-btn" onclick="window.refreshAdminProfitTracker && window.refreshAdminProfitTracker(true)" class="nx-soft-inset inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-[11px] font-bold text-[#3b5bfd] hover:bg-indigo-50 cursor-pointer transition">
+                      <span>🔄 রিফ্রেশ</span>
+                    </button>
                   </div>
                 </div>
 
@@ -9247,7 +9251,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenTimeWallLogs(uid) {
-      const q = query(collection(db, "timewall_logs"), where("userId", "==", uid));
+      const q = query(collection(db, "timewall_logs"), where("userId", "==", uid), limit(50));
       onSnapshot(q, (snapshot) => {
         timewallCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9291,7 +9295,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenCointoLogs(uid) {
-      const q = query(collection(db, "cointo_logs"), where("userId", "==", uid));
+      const q = query(collection(db, "cointo_logs"), where("userId", "==", uid), limit(50));
       onSnapshot(q, (snapshot) => {
         cointoCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9335,7 +9339,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenOfferwallGGLogs(uid) {
-      const q = query(collection(db, "offerwall_gg_logs"), where("userId", "==", uid));
+      const q = query(collection(db, "offerwall_gg_logs"), where("userId", "==", uid), limit(50));
       onSnapshot(q, (snapshot) => {
         offerwallGGCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9379,7 +9383,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenGaintwallLogs(uid) {
-      const q = query(collection(db, "gaintwall_logs"), where("userId", "==", uid));
+      const q = query(collection(db, "gaintwall_logs"), where("userId", "==", uid), limit(50));
       onSnapshot(q, (snapshot) => {
         gaintwallCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9423,7 +9427,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenOfferzyLogs(uid) {
-      const q = query(collection(db, "offerzy_logs"), where("userId", "==", uid));
+      const q = query(collection(db, "offerzy_logs"), where("userId", "==", uid), limit(50));
       onSnapshot(q, (snapshot) => {
         offerzyCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9467,7 +9471,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenPubscaleLogs(uid) {
-      const q = query(collection(db, "pubscale_logs"), where("userId", "==", uid));
+      const q = query(collection(db, "pubscale_logs"), where("userId", "==", uid), limit(50));
       onSnapshot(q, (snapshot) => {
         pubscaleCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9511,7 +9515,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenNotikLogs(uid) {
-      const q = query(collection(db, "notik_logs"), where("userId", "==", uid));
+      const q = query(collection(db, "notik_logs"), where("userId", "==", uid), limit(50));
       onSnapshot(q, (snapshot) => {
         notikCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9571,7 +9575,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
     function listenCpxLogs(uid) {
-      const q = query(collection(db, "cpx_logs"), where("userId", "==", uid));
+      const q = query(collection(db, "cpx_logs"), where("userId", "==", uid), limit(50));
       onSnapshot(q, (snapshot) => {
         cpxCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9615,7 +9619,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenAyetLogs(uid) {
-      const q = query(collection(db, "ayet_logs"), where("userId", "==", uid));
+      const q = query(collection(db, "ayet_logs"), where("userId", "==", uid), limit(50));
       onSnapshot(q, (snapshot) => {
         ayetCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9662,7 +9666,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (window.desktopActiveTab === 'myoffers') {
         window.ensureOfferwallLogListenersStarted(uid);
       }
-      const q = query(collection(db, "submissions"), where("userId", "==", uid));
+      const q = query(collection(db, "submissions"), where("userId", "==", uid), limit(50));
       onSnapshot(q, (snapshot) => {
         manualSubmissionsList = [];
         snapshot.forEach((docItem) => {
@@ -9766,7 +9770,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         }, 30000);
 
         // Filtered queries comply strictly with hardened firestore.rules (no permission-denied for regular users)
-        const qPersonal = query(collection(db, "notifications"), where("userId", "==", targetUid));
+        const qPersonal = query(collection(db, "notifications"), where("userId", "==", targetUid), limit(25));
         unsubPersonalNotifs = onSnapshot(qPersonal, (snapshot) => {
           personalNotifs = [];
           snapshot.forEach((docSnap) => {
@@ -9777,7 +9781,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           console.warn("Personal notifications listener notice:", err);
         });
 
-        const qGlobal = query(collection(db, "notifications"), where("userId", "==", null));
+        const qGlobal = query(collection(db, "notifications"), where("userId", "==", null), limit(15));
         unsubGlobalNotifs = onSnapshot(qGlobal, (snapshot) => {
           globalNotifs = [];
           snapshot.forEach((docSnap) => {
@@ -9818,54 +9822,91 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       } catch (e) {}
     }
 
-    function listenTasks() {
-      listenBrowsingConfig();
-      onSnapshot(collection(db, "tasks"), (snapshot) => {
-        allAvailableTasks = [];
-        window.customBrowsingTasks = [];
-        const adminContainer = document.getElementById('admin-task-list');
-        if (adminContainer) adminContainer.innerHTML = '';
+    let _browsingConfigStarted = false;
+    function applyTasksList(rawTaskItems) {
+      allAvailableTasks = [];
+      window.customBrowsingTasks = [];
+      const adminContainer = document.getElementById('admin-task-list');
+      if (adminContainer) adminContainer.innerHTML = '';
 
-        snapshot.forEach((docItem) => {
-          const t = docItem.data();
-          if (t.taskType === 'browsing') {
-            window.customBrowsingTasks.push({ id: docItem.id, ...t });
-            return;
-          }
-          allAvailableTasks.push({ id: docItem.id, ...t });
+      (rawTaskItems || []).forEach((t) => {
+        if (!t || !t.id) return;
+        if (t.taskType === 'browsing') {
+          window.customBrowsingTasks.push(t);
+          return;
+        }
+        allAvailableTasks.push(t);
 
-          if (adminContainer) {
-            adminContainer.innerHTML += `
-              <div class="bg-slate-50 border border-slate-200 p-2.5 rounded-xl flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                  ${t.iconImage ? `<img src="${t.iconImage}" class="w-8 h-8 rounded-lg object-cover" />` : `<span class="text-lg">📱</span>`}
-                  <div>
-                    <strong class="text-xs text-slate-800">${t.title}</strong>
-                    <div class="text-slate-400 text-[10px]">৳${t.rewardTaka} ${t.videoLink ? '• 🎬 ভিডিও আছে' : ''}</div>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <button type="button" onclick="adminOpenEditTaskModal('${docItem.id}')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1">✎ এডিট</button>
-                  <button type="button" onclick="adminDeleteTask('${docItem.id}')" class="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">ডিলিট</button>
+        if (adminContainer) {
+          adminContainer.innerHTML += `
+            <div class="bg-slate-50 border border-slate-200 p-2.5 rounded-xl flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                ${t.iconImage ? `<img src="${t.iconImage}" class="w-8 h-8 rounded-lg object-cover" />` : `<span class="text-lg">📱</span>`}
+                <div>
+                  <strong class="text-xs text-slate-800">${t.title}</strong>
+                  <div class="text-slate-400 text-[10px]">৳${t.rewardTaka} ${t.videoLink ? '• 🎬 ভিডিও আছে' : ''}</div>
                 </div>
               </div>
-            `;
-          }
-        });
-
-        try {
-          const compactTasks = allAvailableTasks.map(t => ({
-            id: t.id, title: t.title, category: t.category, rewardTaka: t.rewardTaka,
-            link: t.link, desc: t.desc, isPinned: !!t.isPinned, workerLimit: t.workerLimit || 0,
-            iconImage: (t.iconImage && t.iconImage.length < 2000) ? t.iconImage : null
-          }));
-          localStorage.setItem('tr_cached_tasks', JSON.stringify(compactTasks));
-        } catch(e) {}
-        renderOfferTabTasks();
-        if (window.renderOfferwallGGBrowsingTasks) window.renderOfferwallGGBrowsingTasks();
-        if (window.renderAdminBrowsingTasks) window.renderAdminBrowsingTasks();
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="adminOpenEditTaskModal('${t.id}')" class="bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer flex items-center gap-1">✎ এডিট</button>
+                <button type="button" onclick="adminDeleteTask('${t.id}')" class="bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer">ডিলিট</button>
+              </div>
+            </div>
+          `;
+        }
       });
+
+      try {
+        const compactTasks = allAvailableTasks.map(t => ({
+          id: t.id, title: t.title, category: t.category, rewardTaka: t.rewardTaka,
+          link: t.link, desc: t.desc, isPinned: !!t.isPinned, workerLimit: t.workerLimit || 0,
+          iconImage: (t.iconImage && t.iconImage.length < 2000) ? t.iconImage : null
+        }));
+        localStorage.setItem('tr_cached_tasks', JSON.stringify(compactTasks));
+      } catch(e) {}
+      renderOfferTabTasks();
+      if (window.renderOfferwallGGBrowsingTasks) window.renderOfferwallGGBrowsingTasks();
+      if (window.renderAdminBrowsingTasks) window.renderAdminBrowsingTasks();
     }
+
+    async function listenTasks(forceRefresh = false) {
+      if (!_browsingConfigStarted) {
+        _browsingConfigStarted = true;
+        listenBrowsingConfig();
+      }
+      const CACHE_KEY = 'tr_tasks_full_cache_v1';
+      const CACHE_TTL_MS = 5 * 60 * 1000;
+      if (!forceRefresh) {
+        try {
+          const raw = sessionStorage.getItem(CACHE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.items) && (Date.now() - Number(parsed.ts || 0)) < CACHE_TTL_MS) {
+              applyTasksList(parsed.items);
+              return;
+            }
+          }
+        } catch(e) {}
+      }
+      try {
+        const snapshot = await getDocs(collection(db, "tasks"));
+        const items = [];
+        snapshot.forEach((docItem) => {
+          items.push({ id: docItem.id, ...docItem.data() });
+        });
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), items }));
+        } catch(e) {}
+        applyTasksList(items);
+      } catch (err) {
+        console.warn("Tasks load notice:", err?.message || err);
+      }
+    }
+
+    window.refreshTasksCache = function() {
+      try { sessionStorage.removeItem('tr_tasks_full_cache_v1'); } catch(e) {}
+      return listenTasks(true);
+    };
 
     window.openDesktopMyOffersModal = function() {
       renderCombinedMyOffersHistory();
@@ -10139,14 +10180,15 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       document.getElementById('image-viewer-modal').classList.add('hidden');
     };
 
-    window.openWithdrawHistoryModal = function() {
+    window.openWithdrawHistoryModal = async function() {
       if (!currentUser) return;
       document.getElementById('withdraw-history-modal').classList.remove('hidden');
       const listContainer = document.getElementById('user-withdraw-history-list');
       listContainer.innerHTML = `<p class="text-slate-400 text-center py-4 text-xs">হিস্ট্রি লোড হচ্ছে...</p>`;
 
-      const q = query(collection(db, "withdrawals"), where("userId", "==", currentUser.uid));
-      onSnapshot(q, (snapshot) => {
+      try {
+        const q = query(collection(db, "withdrawals"), where("userId", "==", currentUser.uid), limit(30));
+        const snapshot = await getDocs(q);
         if (snapshot.empty) {
           listContainer.innerHTML = `<p class="text-slate-400 text-center py-6 text-xs bg-slate-50 border rounded-2xl">এখনও কোনো টাকা উত্তোলনের হিস্ট্রি নেই।</p>`;
           return;
@@ -10195,7 +10237,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           `;
         });
-      });
+      } catch (err) {
+        console.warn("Withdraw history load notice:", err?.message || err);
+        listContainer.innerHTML = `<p class="text-red-500 text-center py-6 text-xs bg-red-50 border border-red-200 rounded-2xl">হিস্ট্রি লোড করা যায়নি, আবার চেষ্টা করুন।</p>`;
+      }
     };
 
     window.closeWithdrawHistoryModal = function() {
@@ -10660,8 +10705,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       _adminAnalyticsStarted = true;
       if (window.ensureChallengeListenersStarted) window.ensureChallengeListenersStarted();
       
-      // 1. Total Registered Users Listener
-      onSnapshot(collection(db, "users"), (snap) => {
+      window.refreshAdminAnalyticsData = async function() {
+      // 1. Total Registered Users (One-time read to save Spark quota)
+      try {
+        const snap = await getDocs(collection(db, "users"));
         const uCount = document.getElementById("admin-stat-users");
         if (uCount) uCount.innerText = snap.size.toLocaleString();
         
@@ -10678,10 +10725,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         renderAdminUsersTable(adminAllUsersList);
         if (window.renderAdminBrowsingTasks) window.renderAdminBrowsingTasks();
         if (typeof window.refreshAdminActiveUsersToday === 'function') window.refreshAdminActiveUsersToday();
-      });
+      } catch (e) { console.warn("Admin users load notice:", e?.message || e); }
 
-      // 2. Total Paid & Pending Amounts Listener (shared single feed with Profit Tracker)
-      onSnapshot(collection(db, "withdrawals"), (snap) => {
+      // 2. Total Paid & Pending Amounts (One-time read shared with Profit Tracker)
+      try {
+        const snap = await getDocs(collection(db, "withdrawals"));
         let totalPaid = 0;
         let totalPending = 0;
         const profitWdList = [];
@@ -10706,10 +10754,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           window.adminProfitTrackerState.withdrawals = profitWdList;
           if (typeof scheduleAdminProfitRender === 'function') scheduleAdminProfitRender();
         }
-      });
+      } catch (e) { console.warn("Admin withdrawals load notice:", e?.message || e); }
 
-      // 3. Submissions Listener for Graphs, Per-Task Stats & Browsing Clicks/Earnings
-      onSnapshot(collection(db, "submissions"), (snap) => {
+      // 3. Submissions Stats for Graphs, Per-Task Stats & Browsing Clicks/Earnings (One-time read)
+      try {
+        const snap = await getDocs(collection(db, "submissions"));
         adminTaskStatsMap = {};
         adminDailySubmissionsMap = {};
         window.adminBrowsingStatsMap = {};
@@ -10817,7 +10866,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         renderAdminManageTasksList();
         if (window.renderAdminBrowsingTasks) window.renderAdminBrowsingTasks();
         renderOfferTabTasks();
-      });
+      } catch (e) { console.warn("Admin submissions load notice:", e?.message || e); }
+      };
+
+      window.refreshAdminAnalyticsData();
 
       // 4. LIVE ADMIN PROFIT & REVENUE TRACKER (All Offerwall Postbacks vs Payouts)
       initAdminProfitTracker();
@@ -10898,6 +10950,67 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
     };
 
+    async function loadAdminProfitLogsOnce() {
+      const btn = document.getElementById('admin-profit-refresh-btn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳ লোড হচ্ছে...</span>';
+      }
+      try {
+        await Promise.allSettled(ADMIN_PROFIT_NETWORKS.map(async (net) => {
+          try {
+            const snap = await getDocs(collection(db, net.col));
+            const items = [];
+            snap.forEach(d => {
+              const log = d.data() || {};
+              const coinsRaw = Number(log.coins ?? log.currencyAmount ?? log.amountCoins ?? 0) || 0;
+              const isReversed = String(log.status || '').toLowerCase() === 'reversed' ||
+                String(log.status || '').toLowerCase() === 'chargeback' ||
+                String(log.type || '') === '2' ||
+                coinsRaw < 0;
+
+              const absCoins = Math.abs(coinsRaw);
+              // User coin cost in BDT (10,000 coins = ৳1)
+              const userCostBdt = absCoins / 10000;
+
+              // Extract actual gross USD payout from postback if stored; else derive from site standard ($1 = 600,000 coins)
+              const rawUsd = Number(log.payoutUsd ?? log.revenueUsd ?? log.payout ?? log.revenue ?? log.usd ?? log.amountUsd ?? 0);
+              const grossUsd = (!isNaN(rawUsd) && Math.abs(rawUsd) > 0 && Math.abs(rawUsd) < 5000)
+                ? Math.abs(rawUsd)
+                : (absCoins / 600000);
+
+              const ts = parseAdminLogDateMs(log.createdAt || log.timestamp || log.date);
+              items.push({
+                id: d.id,
+                userId: String(log.userId || log.uid || '').trim(),
+                ts,
+                isReversed,
+                absCoins,
+                userCostBdt,
+                grossUsd
+              });
+            });
+            window.adminProfitTrackerState.logsByNetwork[net.key] = items;
+          } catch (err) {
+            console.warn(`Profit tracker (${net.col}) load notice:`, err?.message || err);
+          }
+        }));
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = '<span>🔄 রিফ্রেশ</span>';
+        }
+        scheduleAdminProfitRender();
+      }
+    }
+
+    window.refreshAdminProfitTracker = async function(includeAnalytics = false) {
+      if (includeAnalytics && typeof window.refreshAdminAnalyticsData === 'function') {
+        window.refreshAdminAnalyticsData();
+      }
+      await loadAdminProfitLogsOnce();
+    };
+
     function initAdminProfitTracker() {
       if (window.adminProfitTrackerState.initialized) {
         renderAdminProfitTracker();
@@ -10908,46 +11021,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const rateInput = document.getElementById('admin-profit-usd-rate');
       if (rateInput) rateInput.value = window.adminProfitTrackerState.usdToBdtRate;
 
-      // Subscribe to each offerwall postback log collection
-      ADMIN_PROFIT_NETWORKS.forEach(net => {
-        onSnapshot(collection(db, net.col), (snap) => {
-          const items = [];
-          snap.forEach(d => {
-            const log = d.data() || {};
-            const coinsRaw = Number(log.coins ?? log.currencyAmount ?? log.amountCoins ?? 0) || 0;
-            const isReversed = String(log.status || '').toLowerCase() === 'reversed' ||
-              String(log.status || '').toLowerCase() === 'chargeback' ||
-              String(log.type || '') === '2' ||
-              coinsRaw < 0;
-
-            const absCoins = Math.abs(coinsRaw);
-            // User coin cost in BDT (10,000 coins = ৳1)
-            const userCostBdt = absCoins / 10000;
-
-            // Extract actual gross USD payout from postback if stored; else derive from site standard ($1 = 600,000 coins)
-            const rawUsd = Number(log.payoutUsd ?? log.revenueUsd ?? log.payout ?? log.revenue ?? log.usd ?? log.amountUsd ?? 0);
-            const grossUsd = (!isNaN(rawUsd) && Math.abs(rawUsd) > 0 && Math.abs(rawUsd) < 5000)
-              ? Math.abs(rawUsd)
-              : (absCoins / 600000);
-
-            const ts = parseAdminLogDateMs(log.createdAt || log.timestamp || log.date);
-            items.push({
-              id: d.id,
-              userId: String(log.userId || log.uid || '').trim(),
-              ts,
-              isReversed,
-              absCoins,
-              userCostBdt,
-              grossUsd
-            });
-          });
-          window.adminProfitTrackerState.logsByNetwork[net.key] = items;
-          scheduleAdminProfitRender();
-        }, (err) => {
-          console.warn(`Profit tracker (${net.col}) listener notice:`, err?.message || err);
-        });
-      });
-      scheduleAdminProfitRender();
+      loadAdminProfitLogsOnce();
     }
 
     let _adminProfitRenderTimer = null;
@@ -11920,6 +11994,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           iconImage: iconBase64 || null,
           createdAt: serverTimestamp()
         });
+        if (window.refreshTasksCache) window.refreshTasksCache();
 
         // Broadcast notification to all users
         try {
@@ -12077,6 +12152,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           videoLink: videoLink || null,
           iconImage: finalIcon || null
         });
+        if (window.refreshTasksCache) window.refreshTasksCache();
 
         saveBtn.innerText = 'সংরক্ষণ করুন';
         saveBtn.disabled = false;
@@ -12095,6 +12171,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         await updateDoc(doc(db, "tasks", taskId), {
           isPinned: targetState
         });
+        if (window.refreshTasksCache) window.refreshTasksCache();
       } catch(e) {
         alert("পিন পরিবর্তন এরর: " + e.message);
       }
@@ -12104,6 +12181,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
       if (confirm("এই কাজটি মুছে ফেলতে চান?")) {
         await deleteDoc(doc(db, "tasks", id));
+        if (window.refreshTasksCache) window.refreshTasksCache();
       }
     };
 
@@ -12551,6 +12629,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           await updateDoc(doc(db, "tasks", String(taskId)), {
             isActive: nextActive
           });
+          if (window.refreshTasksCache) window.refreshTasksCache();
         }
         if (window.renderOfferwallGGBrowsingTasks) window.renderOfferwallGGBrowsingTasks();
         if (window.renderAdminBrowsingTasks) window.renderAdminBrowsingTasks();
@@ -12601,6 +12680,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           taskType: 'browsing',
           createdAt: serverTimestamp()
         });
+        if (window.refreshTasksCache) window.refreshTasksCache();
         if (titleEl) titleEl.value = '';
         if (urlEl) urlEl.value = '';
         if (secEl) secEl.value = '15';
@@ -12633,6 +12713,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           }, { merge: true });
         } else {
           await deleteDoc(doc(db, "tasks", String(taskId)));
+        if (window.refreshTasksCache) window.refreshTasksCache();
         }
         if (window.renderOfferwallGGBrowsingTasks) window.renderOfferwallGGBrowsingTasks();
         if (window.renderAdminBrowsingTasks) window.renderAdminBrowsingTasks();
