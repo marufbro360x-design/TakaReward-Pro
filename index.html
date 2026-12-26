@@ -2841,66 +2841,66 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <div class="space-y-2">
                     <div class="flex items-center justify-between">
                       <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
-                        ২. ট্রান্সফার পরিমাণ (টাকা):
+                        2. Transfer Amount:
                       </label>
-                      <span id="p2p-minmax-label" class="text-[11px] font-bold text-slate-400">মিনিমাম ৳20 · ম্যাক্সিমাম ৳5,000</span>
+                      <span id="p2p-minmax-label" class="text-[11px] font-bold text-slate-400">Min $0.17 · Max $41.67</span>
                     </div>
                     <div class="relative">
-                      <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-black text-sm">৳</span>
-                      <input id="p2p-amount-taka-input" type="number" step="0.01" oninput="updateP2PCalculations()" placeholder="যেমন: 100" class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl pl-8 pr-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-white outline-none focus:border-[#f97316] transition" />
+                      <span id="p2p-input-currency-sym" class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 font-black text-sm">$</span>
+                      <input id="p2p-amount-taka-input" type="number" step="0.01" oninput="updateP2PCalculations()" placeholder="e.g. 1.00" class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl pl-8 pr-3.5 py-2.5 text-xs font-bold text-slate-800 dark:text-white outline-none focus:border-[#f97316] transition" />
                     </div>
 
-                    <div class="flex flex-wrap gap-1.5 pt-0.5">
-                      <button type="button" onclick="setP2PAmount(20)" class="bg-slate-100 hover:bg-orange-50 text-slate-700 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer transition">৳২০</button>
-                      <button type="button" onclick="setP2PAmount(50)" class="bg-slate-100 hover:bg-orange-50 text-slate-700 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer transition">৳৫০</button>
-                      <button type="button" onclick="setP2PAmount(100)" class="bg-slate-100 hover:bg-orange-50 text-slate-700 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer transition">৳১০০</button>
-                      <button type="button" onclick="setP2PAmount(200)" class="bg-slate-100 hover:bg-orange-50 text-slate-700 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer transition">৳২০০</button>
-                      <button type="button" onclick="setP2PAmount(500)" class="bg-slate-100 hover:bg-orange-50 text-slate-700 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 cursor-pointer transition">৳৫০০</button>
-                      <button type="button" onclick="setP2PMaxAmount()" class="bg-orange-50 hover:bg-orange-100 text-[#f97316] font-extrabold text-[11px] px-3 py-1 rounded-lg border border-orange-200 cursor-pointer transition">সর্বোচ্চ (Max)</button>
+                    <div id="p2p-preset-buttons" class="flex flex-wrap gap-1.5 pt-0.5">
+                      <button type="button" onclick="setP2PAmount(0.25)" class="bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 text-slate-700 dark:text-slate-200 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer transition">$0.25</button>
+                      <button type="button" onclick="setP2PAmount(0.50)" class="bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 text-slate-700 dark:text-slate-200 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer transition">$0.50</button>
+                      <button type="button" onclick="setP2PAmount(1)" class="bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 text-slate-700 dark:text-slate-200 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer transition">$1</button>
+                      <button type="button" onclick="setP2PAmount(2)" class="bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 text-slate-700 dark:text-slate-200 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer transition">$2</button>
+                      <button type="button" onclick="setP2PAmount(4)" class="bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 text-slate-700 dark:text-slate-200 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer transition">$4</button>
+                      <button type="button" onclick="setP2PMaxAmount()" class="bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 text-[#f97316] font-extrabold text-[11px] px-3 py-1 rounded-lg border border-orange-200 dark:border-orange-900/50 cursor-pointer transition">Max</button>
                     </div>
                   </div>
 
                   <div class="bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 rounded-2xl p-3.5 space-y-2 text-xs">
                     <div class="flex items-center justify-between text-slate-600 dark:text-slate-300">
-                      <span>প্রাপক পাবে (Receiver Gets):</span>
-                      <strong class="text-slate-900 dark:text-white font-extrabold">৳ <span id="p2p-calc-receiver-gets">0.00</span></strong>
+                      <span>Receiver Gets:</span>
+                      <strong id="p2p-calc-receiver-gets" class="text-slate-900 dark:text-white font-extrabold">$0.00</strong>
                     </div>
                     <div class="flex items-center justify-between text-slate-600 dark:text-slate-300">
-                      <span id="p2p-fee-label">ট্রান্সফার ফি (2%):</span>
-                      <strong class="text-amber-600 font-bold">৳ <span id="p2p-calc-fee">0.00</span></strong>
+                      <span id="p2p-fee-label">Transfer Fee (2%):</span>
+                      <strong id="p2p-calc-fee" class="text-amber-600 font-bold">$0.00</strong>
                     </div>
                     <div class="h-px bg-slate-200 dark:bg-slate-700"></div>
                     <div class="flex items-center justify-between text-slate-800 dark:text-slate-100 font-black">
-                      <span>আপনার মোট কাটা হবে (Total Deduction):</span>
-                      <span class="text-base text-[#f97316]">৳ <span id="p2p-calc-total-deduction">0.00</span> <span class="text-[11px] font-normal text-slate-400 font-mono">(<span id="p2p-calc-coins">0</span> 🪙)</span></span>
+                      <span>Total Deduction:</span>
+                      <span class="text-base text-[#f97316]"><span id="p2p-calc-total-deduction">$0.00</span> <span id="p2p-calc-coins-wrap" class="text-[11px] font-normal text-slate-400 font-mono">(<span id="p2p-calc-coins">0</span> 🪙)</span></span>
                     </div>
                   </div>
 
                   <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                       <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
-                        ৩. সিকিউরিটি পিন (৪ সংখ্যার PIN):
+                        3. Security PIN (4-Digit PIN):
                       </label>
                       <button type="button" onclick="openP2PSetPinModal()" class="text-[11px] font-bold text-[#f97316] hover:underline cursor-pointer">
-                        পিন পরিবর্তন / নতুন পিন সেট
+                        Change / Set Security PIN
                       </button>
                     </div>
                     <input id="p2p-security-pin" type="password" maxlength="4" placeholder="••••" class="w-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-4 py-2.5 text-center text-lg font-black tracking-widest outline-none focus:border-[#f97316] transition" />
                   </div>
 
                   <button type="button" onclick="confirmAndExecuteP2PTransfer()" id="p2p-submit-btn" class="w-full bg-[#f97316] hover:bg-orange-600 text-white font-extrabold py-3.5 rounded-xl text-sm shadow-md shadow-orange-500/25 transition cursor-pointer flex items-center justify-center gap-2">
-                    <span>কনফার্ম ও ট্রান্সফার সম্পন্ন করুন</span>
+                    <span>Confirm &amp; Complete Transfer</span>
                     <span>➔</span>
                   </button>
 
                   <div class="bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/40 rounded-2xl p-3 text-[11px] text-amber-900 dark:text-amber-200 space-y-1 leading-relaxed">
                     <div class="font-extrabold flex items-center gap-1.5 text-amber-800 dark:text-amber-300">
-                      <span>🛡️</span> ব্যালেন্স সোর্স ও ট্রান্সফার নীতিমালা (Hard Rules):
+                      <span>🛡️</span> Balance Source &amp; Transfer Rules:
                     </div>
                     <p class="text-[10px]">
-                      • <strong>অফারওয়াল ও ভেরিফায়েড টাস্ক আর্নিং:</strong> ট্রান্সফার ও উইথড্র দুটোই করা যায়।<br/>
-                      • <strong>সাইন-আপ বোনাস (৳৩) ও রেফারেল কমিশন:</strong> শুধুমাত্র ক্যাশআউট করা যায়, ট্রান্সফার করা যায় না।<br/>
-                      • <strong>প্রাপ্ত P2P ব্যালেন্স:</strong> একবার রিসিভ করলে সরাসরি বিকাশ/নগদে ক্যাশআউট করা যাবে, কিন্তু পুনরায় অন্যকে ট্রান্সফার করা যাবে না।
+                      • <strong>Offerwall &amp; Verified Task Earnings:</strong> Eligible for both P2P transfer and withdrawal.<br/>
+                      • <strong>Sign-Up Bonus &amp; Referral Commission:</strong> Eligible for cashout only, not P2P transfer.<br/>
+                      • <strong>Received P2P Balance:</strong> Can be withdrawn directly via Cashout, but cannot be re-transferred to another user.
                     </p>
                   </div>
                 </div>
@@ -5632,12 +5632,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         try { localStorage.setItem('tr_currency', window.currentCurrency); } catch (e) {}
       }
 
-      if (localStorage.getItem('tr_lang_manual') === '1' && localStorage.getItem('tr_lang')) {
-        window.currentLang = localStorage.getItem('tr_lang');
-      } else {
-        window.currentLang = likelyBD ? 'bn' : 'en';
-        try { localStorage.setItem('tr_lang', window.currentLang); } catch (e) {}
-      }
+      window.currentLang = 'en';
+      try { localStorage.setItem('tr_lang', 'en'); } catch (e) {}
     })();
 
     window.formatAppCurrencyFromCoins = function(coinsAmount, opts = {}) {
@@ -5771,6 +5767,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (window.renderLiveActivityTicker) window.renderLiveActivityTicker();
       if (window.renderStartedOffersGrid) window.renderStartedOffersGrid();
       if (typeof renderCombinedMyOffersHistory === 'function') renderCombinedMyOffersHistory();
+      if (e) {
+        const p2pIn = document.getElementById('p2p-amount-taka-input');
+        if (p2pIn) p2pIn.value = '';
+      }
+      if (typeof window.syncP2PSettingsUI === 'function') window.syncP2PSettingsUI();
       if (typeof window.renderP2PHistory === 'function') window.renderP2PHistory();
       if (window.offerwallGGState && window.offerwallGGState.activeModalOffer) {
         const activeOffer = window.offerwallGGState.activeModalOffer;
@@ -6047,23 +6048,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       if (/^\d+\s*জন$/.test(trimmed)) return trimmed.replace(/\s*জন$/, ' Users');
       if (/^\d+\s*টি$/.test(trimmed)) return trimmed.replace(/\s*টি$/, ' items');
-      if (/^মিনিমাম\s*৳([\d,]+)\s*·\s*ম্যাক্সিমাম\s*৳([\d,]+)$/.test(trimmed)) {
-        return trimmed.replace(/^মিনিমাম\s*৳([\d,]+)\s*·\s*ম্যাক্সিমাম\s*৳([\d,]+)$/, (_, mn, mx) => {
-          if (window.currentCurrency === 'USD') {
-            const mnU = (parseFloat(mn.replace(/,/g, '')) / 120).toFixed(2);
-            const mxU = (parseFloat(mx.replace(/,/g, '')) / 120).toFixed(2);
-            return `Min $${mnU} · Max $${mxU} (৳${mn}–৳${mx})`;
-          }
-          return `Min ৳${mn} · Max ৳${mx}`;
-        });
-      }
       if (/^৳[০-৯,]+$/.test(trimmed)) {
-        const asciiAmt = bnDigitsToAscii(trimmed.slice(1)).replace(/,/g, '');
-        if (window.currentCurrency === 'USD') {
-          const usd = (parseFloat(asciiAmt) / 120).toFixed(2);
-          return `৳${asciiAmt} ($${usd})`;
-        }
-        return `৳${asciiAmt}`;
+        return `৳${bnDigitsToAscii(trimmed.slice(1))}`;
       }
       if (/Active\s*\(\+১০k\s*&\s*১০%\)/i.test(trimmed)) {
         return trimmed.replace(/Active\s*\(\+১০k\s*&\s*১০%\)/i, 'Active (+10k & 10%)');
@@ -6168,8 +6154,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     (function setupAutoLangObserver() {
       let timer = null;
       const run = () => {
-        if (window.currentLang === 'en') window.applyAppLanguage('en');
-        else window.applyAppLanguage('bn');
+        window.currentLang = 'en';
+        window.applyAppLanguage('en');
+        if (typeof window.syncP2PSettingsUI === 'function') window.syncP2PSettingsUI();
       };
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', run);
@@ -6177,16 +6164,29 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         setTimeout(run, 0);
       }
       try {
+        const bnRe = /[\u0980-\u09FF]/;
         const obs = new MutationObserver((mutations) => {
-          if (window.currentLang !== 'en') return;
           const adminModal = document.getElementById('admin-modal');
-          const hasUserChange = mutations.some((m) => !(adminModal && adminModal.contains(m.target)));
-          if (!hasUserChange) return;
+          const adminEditModal = document.getElementById('admin-edit-task-modal');
+          let needsTranslate = false;
+          for (let i = 0; i < mutations.length; i++) {
+            const m = mutations[i];
+            if ((adminModal && adminModal.contains(m.target)) || (adminEditModal && adminEditModal.contains(m.target))) continue;
+            for (let j = 0; j < m.addedNodes.length; j++) {
+              const n = m.addedNodes[j];
+              if (n && n.textContent && bnRe.test(n.textContent)) {
+                needsTranslate = true;
+                break;
+              }
+            }
+            if (needsTranslate) break;
+          }
+          if (!needsTranslate) return;
           if (timer) clearTimeout(timer);
           timer = setTimeout(() => {
             timer = null;
-            if (window.currentLang === 'en') window.applyAppLanguage('en');
-          }, 90);
+            window.applyAppLanguage('en');
+          }, 120);
         });
         obs.observe(document.body, { childList: true, subtree: true });
       } catch (e) {}
@@ -8232,12 +8232,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             window.setAppCurrency(autoCurr);
           }
         }
-        if (localStorage.getItem('tr_lang_manual') !== '1') {
-          const autoLang = isBDCountry ? 'bn' : 'en';
-          if (window.currentLang !== autoLang && typeof window.setAppLanguage === 'function') {
-            window.setAppLanguage(autoLang);
-          }
-        }
+        window.currentLang = 'en';
       } catch (geoPrefErr) {}
     };
 
@@ -13400,17 +13395,87 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     let unsubP2PHistory = null;
     let unsubAdminTransfers = null;
 
+    window.formatP2PDisplayFromTaka = function(takaVal) {
+      const curr = window.currentCurrency || 'BDT';
+      const tk = Math.max(0, Number(takaVal) || 0);
+      if (curr === 'USD') return '$' + (tk / 120).toFixed(2);
+      if (curr === 'COINS') return '🪙 ' + Math.round(tk * 10000).toLocaleString();
+      return '৳' + tk.toFixed(2);
+    };
+
+    window.getP2PInputTaka = function() {
+      const input = document.getElementById('p2p-amount-taka-input');
+      const rawVal = parseFloat(input?.value || '0');
+      if (isNaN(rawVal) || rawVal <= 0) return 0;
+      const curr = window.currentCurrency || 'BDT';
+      if (curr === 'USD') return parseFloat((rawVal * 120).toFixed(2));
+      if (curr === 'COINS') return parseFloat((rawVal / 10000).toFixed(2));
+      return parseFloat(rawVal.toFixed(2));
+    };
+
     window.syncP2PSettingsUI = function() {
       const s = window.p2pTransferSettings || {};
       const minT = (s.minTransferTaka !== undefined && !isNaN(Number(s.minTransferTaka))) ? Number(s.minTransferTaka) : 20;
       const maxT = (s.maxTransferTaka !== undefined && !isNaN(Number(s.maxTransferTaka))) ? Number(s.maxTransferTaka) : 5000;
       const feeP = (s.feePercent !== undefined && !isNaN(Number(s.feePercent))) ? Math.max(0, Number(s.feePercent)) : 2.0;
+      const curr = window.currentCurrency || 'BDT';
 
+      const symEl = document.getElementById('p2p-input-currency-sym');
+      const inputEl = document.getElementById('p2p-amount-taka-input');
       const minmaxEl = document.getElementById('p2p-minmax-label');
-      if (minmaxEl) minmaxEl.innerText = `মিনিমাম ৳${minT.toLocaleString()} · ম্যাক্সিমাম ৳${maxT.toLocaleString()}`;
-
       const feeLabelEl = document.getElementById('p2p-fee-label');
-      if (feeLabelEl) feeLabelEl.innerText = `ট্রান্সফার ফি (${feeP}%):`;
+      const presetsWrap = document.getElementById('p2p-preset-buttons');
+      const coinsWrap = document.getElementById('p2p-calc-coins-wrap');
+
+      if (coinsWrap) coinsWrap.classList.toggle('hidden', curr === 'COINS');
+      if (feeLabelEl) feeLabelEl.innerText = `Transfer Fee (${feeP}%):`;
+
+      const pillCls = "bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer transition";
+      const maxBtnHtml = `<button type="button" onclick="setP2PMaxAmount()" class="bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 text-[#f97316] font-extrabold text-[11px] px-3 py-1 rounded-lg border border-orange-200 dark:border-orange-900/50 cursor-pointer transition">Max</button>`;
+
+      if (curr === 'USD') {
+        const minUsd = (minT / 120).toFixed(2);
+        const maxUsd = (maxT / 120).toFixed(2);
+        if (symEl) symEl.innerText = '$';
+        if (inputEl) { inputEl.placeholder = 'e.g. 1.00'; inputEl.step = '0.01'; }
+        if (minmaxEl) minmaxEl.innerText = `Min $${minUsd} · Max $${maxUsd}`;
+        if (presetsWrap) {
+          const usdCandidates = [0.25, 0.50, 1, 2, 4, 5, 10, 25];
+          const maxU = maxT / 120;
+          const minU = minT / 120;
+          let picked = usdCandidates.filter(v => v >= minU && v <= maxU).slice(0, 5);
+          if (picked.length === 0) picked = [Number(maxU.toFixed(2))];
+          presetsWrap.innerHTML = picked.map(v => {
+            const lbl = v < 1 ? `$${v.toFixed(2)}` : `$${v}`;
+            return `<button type="button" onclick="setP2PAmount(${v})" class="${pillCls}">${lbl}</button>`;
+          }).join('') + maxBtnHtml;
+        }
+      } else if (curr === 'COINS') {
+        const minC = Math.round(minT * 10000);
+        const maxC = Math.round(maxT * 10000);
+        if (symEl) symEl.innerText = '🪙';
+        if (inputEl) { inputEl.placeholder = 'e.g. 100000'; inputEl.step = '1000'; }
+        if (minmaxEl) minmaxEl.innerText = `Min ${minC.toLocaleString()} · Max ${maxC.toLocaleString()}`;
+        if (presetsWrap) {
+          const coinCandidates = [200000, 500000, 1000000, 2000000, 5000000];
+          let picked = coinCandidates.filter(v => v >= minC && v <= maxC).slice(0, 5);
+          if (picked.length === 0) picked = [maxC];
+          presetsWrap.innerHTML = picked.map(v => {
+            const lbl = v >= 1000000 ? `${(v/1000000).toFixed(1).replace(/\.0$/, '')}M` : `${Math.round(v/1000)}K`;
+            return `<button type="button" onclick="setP2PAmount(${v})" class="${pillCls}">${lbl}</button>`;
+          }).join('') + maxBtnHtml;
+        }
+      } else {
+        if (symEl) symEl.innerText = '৳';
+        if (inputEl) { inputEl.placeholder = 'e.g. 100'; inputEl.step = '0.01'; }
+        if (minmaxEl) minmaxEl.innerText = `Min ৳${minT.toLocaleString()} · Max ৳${maxT.toLocaleString()}`;
+        if (presetsWrap) {
+          const bdtCandidates = [20, 50, 100, 200, 500, 1000];
+          let picked = bdtCandidates.filter(v => v >= minT && v <= maxT).slice(0, 5);
+          if (picked.length === 0) picked = [maxT];
+          presetsWrap.innerHTML = picked.map(v => `<button type="button" onclick="setP2PAmount(${v})" class="${pillCls}">৳${v}</button>`).join('') + maxBtnHtml;
+        }
+      }
 
       if (typeof window.updateP2PCalculations === 'function') window.updateP2PCalculations();
     };
@@ -13564,16 +13629,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.innerText = "যাচাই করুন";
+          btn.innerText = "Verify";
         }
       }
     };
 
-    // Amount helpers
-    window.setP2PAmount = function(taka) {
+    // Amount helpers (accepts value in active display currency)
+    window.setP2PAmount = function(val) {
       const input = document.getElementById('p2p-amount-taka-input');
       if (input) {
-        input.value = taka;
+        input.value = val;
         window.updateP2PCalculations();
       }
     };
@@ -13592,32 +13657,39 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       let maxTaka = Math.floor((availCoins / (10000 * (1 + feePercent / 100))) * 100) / 100;
       if (maxTaka > maxLimit) maxTaka = maxLimit;
 
-      // Step up by ৳0.01 if fee rounding allows using the exact last poysa
       while (maxTaka + 0.01 <= maxLimit && calcTotalCoins(parseFloat((maxTaka + 0.01).toFixed(2))) <= availCoins) {
         maxTaka = parseFloat((maxTaka + 0.01).toFixed(2));
       }
-      // Step down by ৳0.01 if fee rounding slightly exceeds available coins
       while (maxTaka > 0 && calcTotalCoins(maxTaka) > availCoins) {
         maxTaka = parseFloat((maxTaka - 0.01).toFixed(2));
       }
 
       if (maxTaka < minLimit) maxTaka = 0;
-      window.setP2PAmount(maxTaka > 0 ? maxTaka.toFixed(2) : 0);
+      const curr = window.currentCurrency || 'BDT';
+      if (maxTaka <= 0) {
+        window.setP2PAmount(0);
+      } else if (curr === 'USD') {
+        const maxUsd = Math.floor((maxTaka / 120) * 100) / 100;
+        window.setP2PAmount(maxUsd.toFixed(2));
+      } else if (curr === 'COINS') {
+        window.setP2PAmount(Math.floor(maxTaka * 10000));
+      } else {
+        window.setP2PAmount(maxTaka.toFixed(2));
+      }
     };
 
-    // Dynamic Fee & Deduction Calculations (Pure percentage based on Admin Settings)
+    // Dynamic Fee & Deduction Calculations (Currency-aware)
     window.updateP2PCalculations = function() {
-      const input = document.getElementById('p2p-amount-taka-input');
       const getsEl = document.getElementById('p2p-calc-receiver-gets');
       const feeEl = document.getElementById('p2p-calc-fee');
       const totalEl = document.getElementById('p2p-calc-total-deduction');
       const coinsEl = document.getElementById('p2p-calc-coins');
 
-      const rawTaka = parseFloat(input?.value || '0');
+      const rawTaka = window.getP2PInputTaka();
       if (isNaN(rawTaka) || rawTaka <= 0) {
-        if (getsEl) getsEl.innerText = '0.00';
-        if (feeEl) feeEl.innerText = '0.00';
-        if (totalEl) totalEl.innerText = '0.00';
+        if (getsEl) getsEl.innerText = window.formatP2PDisplayFromTaka(0);
+        if (feeEl) feeEl.innerText = window.formatP2PDisplayFromTaka(0);
+        if (totalEl) totalEl.innerText = window.formatP2PDisplayFromTaka(0);
         if (coinsEl) coinsEl.innerText = '0';
         return;
       }
@@ -13628,9 +13700,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const totalTaka = parseFloat((rawTaka + feeTaka).toFixed(2));
       const totalCoins = Math.round(totalTaka * 10000);
 
-      if (getsEl) getsEl.innerText = rawTaka.toFixed(2);
-      if (feeEl) feeEl.innerText = feeTaka.toFixed(2);
-      if (totalEl) totalEl.innerText = totalTaka.toFixed(2);
+      if (getsEl) getsEl.innerText = window.formatP2PDisplayFromTaka(rawTaka);
+      if (feeEl) feeEl.innerText = window.formatP2PDisplayFromTaka(feeTaka);
+      if (totalEl) totalEl.innerText = window.formatP2PDisplayFromTaka(totalTaka);
       if (coinsEl) coinsEl.innerText = totalCoins.toLocaleString();
     };
 
@@ -13693,24 +13765,25 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       const receiver = window.p2pVerifiedReceiver;
       if (!receiver) {
-        alert("প্রথমে প্রাপকের User ID দিয়ে 'যাচাই করুন' বাটনে ক্লিক করে ভেরিফাই করুন!");
+        window.showProAlert({ type: 'warning', title: 'Recipient Not Verified', message: "Please enter the recipient's User ID, Referral Code, or Email and click 'Verify' first." });
         return;
       }
 
-      const rawAmount = parseFloat(document.getElementById('p2p-amount-taka-input')?.value || '0');
+      const rawAmount = window.getP2PInputTaka();
       const enteredPin = (document.getElementById('p2p-security-pin')?.value || '').trim();
+      const fmtP2PAmt = (tk) => window.formatP2PDisplayFromTaka(tk);
 
       if (isNaN(rawAmount) || rawAmount < window.p2pTransferSettings.minTransferTaka) {
-        alert(`সর্বনিম্ন ট্রান্সফার পরিমাণ ৳${window.p2pTransferSettings.minTransferTaka}!`);
+        window.showProAlert({ type: 'warning', title: 'Amount Too Low', message: `Minimum transfer amount is ${fmtP2PAmt(window.p2pTransferSettings.minTransferTaka)}.` });
         return;
       }
       if (rawAmount > window.p2pTransferSettings.maxTransferTaka) {
-        alert(`সর্বোচ্চ ট্রান্সফার পরিমাণ ৳${window.p2pTransferSettings.maxTransferTaka}!`);
+        window.showProAlert({ type: 'warning', title: 'Amount Exceeds Limit', message: `Maximum transfer amount is ${fmtP2PAmt(window.p2pTransferSettings.maxTransferTaka)}.` });
         return;
       }
 
       if (!enteredPin || enteredPin.length !== 4) {
-        alert("দয়া করে আপনার ৪ সংখ্যার সিকিউরিটি পিনটি লিখুন!");
+        window.showProAlert({ type: 'warning', title: 'Security PIN Required', message: 'Please enter your 4-digit Security PIN to continue.' });
         return;
       }
 
@@ -13721,33 +13794,34 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const totalDeductionCoins = Math.round(totalDeductionTaka * 10000);
 
       if (totalDeductionCoins > availTransferableCoins) {
-        alert(`পর্যাপ্ত ট্রান্সফারযোগ্য ব্যালেন্স নেই!
-
-আপনার ট্রান্সফারযোগ্য ব্যালেন্স: ৳${(availTransferableCoins/10000).toFixed(2)}
-ফি সহ প্রয়োজন: ৳${totalDeductionTaka}`);
+        window.showProAlert({
+          type: 'error',
+          title: 'Insufficient Transferable Balance',
+          message: 'Your available transferable balance is not enough to cover this transfer and fee.',
+          rows: [
+            { label: 'Transferable Balance', value: fmtP2PAmt(availTransferableCoins / 10000) },
+            { label: 'Required (incl. fee)', value: fmtP2PAmt(totalDeductionTaka), accent: 'font-bold text-rose-600' }
+          ]
+        });
         return;
       }
 
       // Pro Fintech Confirmation Dialog
-      const isEnLang = (window.currentLang === 'en');
-      const isUsdCurr = (window.currentCurrency === 'USD');
-      const fmtP2PAmt = (tk) => isUsdCurr ? `$${(tk / 120).toFixed(2)} (৳${Number(tk).toFixed(2)})` : `৳${Number(tk).toFixed(2)}`;
+      const isEnLang = true;
       const confirmed = await window.showProConfirm({
         type: 'confirm',
         icon: '⇄',
-        title: isEnLang ? 'Confirm P2P Transfer' : 'P2P ট্রান্সফার নিশ্চিত করুন',
-        message: isEnLang
-          ? `Are you sure you want to send ${fmtP2PAmt(rawAmount)} to @${receiver.name}?`
-          : `আপনি কি নিশ্চিত যে @${receiver.name}-কে ৳${rawAmount} ট্রান্সফার করতে চান?`,
+        title: 'Confirm P2P Transfer',
+        message: `Are you sure you want to send ${fmtP2PAmt(rawAmount)} to @${receiver.name}?`,
         rows: [
-          { label: isEnLang ? 'Recipient' : 'প্রাপক', value: `@${receiver.name}` },
-          { label: isEnLang ? 'Transfer Amount' : 'ট্রান্সফার পরিমাণ', value: fmtP2PAmt(rawAmount) },
-          { label: isEnLang ? `Transfer Fee (${feePercent}%)` : `ট্রান্সফার ফি (${feePercent}%)`, value: fmtP2PAmt(feeTaka), accent: 'font-bold text-amber-600' },
-          { label: isEnLang ? 'Receiver Gets' : 'প্রাপক পাবে', value: fmtP2PAmt(rawAmount), accent: 'font-bold text-emerald-600' },
-          { label: isEnLang ? 'Total Deduction' : 'আপনার মোট কাটা হবে', value: fmtP2PAmt(totalDeductionTaka), highlight: true, accent: 'font-black text-[#f97316]' }
+          { label: 'Recipient', value: `@${receiver.name}` },
+          { label: 'Transfer Amount', value: fmtP2PAmt(rawAmount) },
+          { label: `Transfer Fee (${feePercent}%)`, value: fmtP2PAmt(feeTaka), accent: 'font-bold text-amber-600' },
+          { label: 'Receiver Gets', value: fmtP2PAmt(rawAmount), accent: 'font-bold text-emerald-600' },
+          { label: 'Total Deduction', value: fmtP2PAmt(totalDeductionTaka), highlight: true, accent: 'font-black text-[#f97316]' }
         ],
-        okText: isEnLang ? 'Confirm Transfer' : 'কনফার্ম করুন',
-        cancelText: isEnLang ? 'Cancel' : 'বাতিল'
+        okText: 'Confirm Transfer',
+        cancelText: 'Cancel'
       });
       if (!confirmed) return;
 
