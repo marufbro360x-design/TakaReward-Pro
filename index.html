@@ -5615,7 +5615,30 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
     // Global Currency Switcher State & Formatting Engine (BDT / USD / COINS)
     // Conversion standard: 10,000 Coins = ৳1 BDT | 600,000 Coins = $1.00 USD (৳60)
-    window.currentCurrency = localStorage.getItem('tr_currency') || 'BDT';
+    (function initSmartGeoCurrencyAndLang() {
+      let detectedCode = '';
+      try {
+        const cachedGeo = JSON.parse(localStorage.getItem('tr_detected_country') || 'null');
+        if (cachedGeo && cachedGeo.code) detectedCode = String(cachedGeo.code).toLowerCase();
+      } catch (e) {}
+      let tz = '';
+      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      const likelyBD = detectedCode ? (detectedCode === 'bd') : (tz === 'Asia/Dhaka' || tz === 'Asia/Dacca' || (navigator.language || '').toLowerCase().startsWith('bn'));
+
+      if (localStorage.getItem('tr_currency_manual') === '1' && localStorage.getItem('tr_currency')) {
+        window.currentCurrency = localStorage.getItem('tr_currency');
+      } else {
+        window.currentCurrency = likelyBD ? 'BDT' : 'USD';
+        try { localStorage.setItem('tr_currency', window.currentCurrency); } catch (e) {}
+      }
+
+      if (localStorage.getItem('tr_lang_manual') === '1' && localStorage.getItem('tr_lang')) {
+        window.currentLang = localStorage.getItem('tr_lang');
+      } else {
+        window.currentLang = likelyBD ? 'bn' : 'en';
+        try { localStorage.setItem('tr_lang', window.currentLang); } catch (e) {}
+      }
+    })();
 
     window.formatAppCurrencyFromCoins = function(coinsAmount, opts = {}) {
       const coins = Math.max(0, Number(coinsAmount) || 0);
@@ -5732,7 +5755,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
     window.setAppCurrency = function(curr, e) {
-      if (e) e.stopPropagation();
+      if (e) {
+        e.stopPropagation();
+        try { localStorage.setItem('tr_currency_manual', '1'); } catch (err) {}
+      }
       window.currentCurrency = curr;
       try {
         localStorage.setItem('tr_currency', curr);
@@ -5745,6 +5771,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (window.renderLiveActivityTicker) window.renderLiveActivityTicker();
       if (window.renderStartedOffersGrid) window.renderStartedOffersGrid();
       if (typeof renderCombinedMyOffersHistory === 'function') renderCombinedMyOffersHistory();
+      if (typeof window.renderP2PHistory === 'function') window.renderP2PHistory();
       if (window.offerwallGGState && window.offerwallGGState.activeModalOffer) {
         const activeOffer = window.offerwallGGState.activeModalOffer;
         const takaEl = document.getElementById('ow-modal-taka');
@@ -5753,6 +5780,417 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (typeof renderOfferwallModalStepsList === 'function') renderOfferwallModalStepsList(activeOffer.goals, activeOffer);
       }
     };
+
+
+    // ================= GLOBAL EN / BN LANGUAGE ENGINE (USER-SIDE ONLY, ADMIN STAYS BENGALI) =================
+    const TR_BN_TO_EN_EXACT = {
+      "নোটিফিকেশন ইনবক্স": "Notification Inbox",
+      "সবগুলো পড়া হয়েছে (Mark As Read)": "Mark All as Read",
+      "সবগুলো পড়া হয়েছে (MARK AS READ)": "Mark All as Read",
+      "বন্ধ করুন": "Close",
+      "বাতিল": "Cancel",
+      "সংরক্ষণ করুন (Save)": "Save Changes",
+      "সংরক্ষণ করুন (SAVE)": "Save Changes",
+      "আমি সম্মত (Agree)": "I Agree",
+      "প্রোফাইল ছবি পরিবর্তন করুন": "Change Profile Photo",
+      "প্রিমিয়াম অবতার সিলেক্ট করুন:": "Select a Premium Avatar:",
+      "অথবা নিজের ছবি আপলোড করুন:": "Or upload your own photo:",
+      "টাকা উত্তোলনের হিস্ট্রি": "Withdrawal History",
+      "হিস্ট্রি লোড হচ্ছে...": "Loading history...",
+      "এখনও কোনো টাকা উত্তোলনের হিস্ট্রি নেই।": "No withdrawal history yet.",
+      "হিস্ট্রি লোড করা যায়নি, আবার চেষ্টা করুন।": "Could not load history, please try again.",
+      "রেফারেল তালিকা লোড হচ্ছে...": "Loading referral list...",
+      "আপনার রেফার্ড বন্ধুদের তালিকা": "Your Referred Friends",
+      "১ম টাস্ক কমপ্লিট = Active": "1st Task Complete = Active",
+      "Active রেফার": "Active Referral",
+      "Pending (১ম কাজ বাকি)": "Pending (1st Task Left)",
+      "PENDING (১ম কাজ বাকি)": "PENDING (1ST TASK LEFT)",
+      "১০,০০০ কয়েন": "10,000 Coins",
+      "১০,০০০ কয়েন আনলক বোনাস": "10,000 Coins Unlock Bonus",
+      "আজীবন ১০% কমিশন": "10% Lifetime Commission",
+      "+ তার প্রতিটি কাজের": "+ on every task they complete:",
+      "হিসেবে কাউন্ট হবে এবং আপনি পাবেন": "and you will receive",
+      "আপনার রেফারে জয়েন করা বন্ধু অন্তত ১টি অফারওয়াল বা মাইক্রো-টাস্ক কমপ্লিট করলেই": "Once your referred friend completes at least 1 offerwall or micro-task, they count as an",
+      "প্রতিটি কাজে ১০% কমিশন চালু": "10% lifetime commission active",
+      "জয়েন: সম্প্রতি": "Joined: Recently",
+      "P2P ব্যালেন্স ট্রান্সফার": "P2P Balance Transfer",
+      "P2P ট্রান্সফার হিস্ট্রি": "P2P Transfer History",
+      "আপনার পাঠানো এবং প্রাপ্ত ট্রান্সফারের হিসাব": "Your sent and received transfer records",
+      "ট্রান্সফারযোগ্য ব্যালেন্স": "Transferable Balance",
+      "ব্যালেন্স পাঠানোর তথ্য": "Send Balance Details",
+      "আপনার যেকোনো বন্ধু বা ইউজারের আইডি দিয়ে সরাসরি ব্যালেন্স ট্রান্সফার করুন। শুধুমাত্র অফারওয়াল ও ভেরিফায়েড টাস্ক আর্নিং ট্রান্সফারযোগ্য।": "Transfer balance directly using any friend's User ID, Referral Code, or Email. Only offerwall and verified task earnings are transferable.",
+      "১. প্রাপকের তথ্য (Receiver User ID / Referral Code / Email):": "1. Recipient (User ID / Referral Code / Email):",
+      "২. ট্রান্সফার পরিমাণ (টাকা):": "2. Transfer Amount:",
+      "৩. সিকিউরিটি পিন (৪ সংখ্যার PIN):": "3. Security PIN (4-Digit PIN):",
+      "যাচাই করুন": "Verify",
+      "ভেরিফায়েড": "Verified",
+      "সর্বোচ্চ (Max)": "Max",
+      "সবগুলো": "All",
+      "পাঠানো ➔": "Sent ➔",
+      "প্রাপ্ত ⮜": "Received ⮜",
+      "এখনও কোনো P2P ট্রান্সফার হিস্ট্রি নেই।": "No P2P transfer history yet.",
+      "কনফার্ম ও ট্রান্সফার সম্পন্ন করুন": "Confirm & Complete Transfer",
+      "পিন পরিবর্তন / নতুন পিন সেট": "Change / Set Security PIN",
+      "ট্রান্সফার ফি (2%):": "Transfer Fee (2%):",
+      "প্রাপক পাবে (Receiver Gets):": "Receiver Gets:",
+      "আপনার মোট কাটা হবে (Total Deduction):": "Total Deduction:",
+      "ব্যালেন্স সোর্স ও ট্রান্সফার নীতিমালা (Hard Rules):": "Balance Source & Transfer Rules:",
+      "অফারওয়াল ও ভেরিফায়েড টাস্ক আর্নিং:": "Offerwall & Verified Task Earnings:",
+      "ট্রান্সফার ও উইথড্র দুটোই করা যায়।": "Eligible for both P2P transfer and withdrawal.",
+      "প্রাপ্ত P2P ব্যালেন্স:": "Received P2P Balance:",
+      "একবার রিসিভ করলে সরাসরি বিকাশ/নগদে ক্যাশআউট করা যাবে, কিন্তু পুনরায় অন্যকে ট্রান্সফার করা যাবে না।": "Can be withdrawn directly once received, but cannot be re-transferred to another user.",
+      "সাইন-আপ বোনাস (৳৩) ও রেফারেল কমিশন:": "Sign-up Bonus & Referral Commission:",
+      "শুধুমাত্র ক্যাশআউট করা যায়, ট্রান্সফার করা যায় না।": "Eligible for cashout only, not P2P transfer.",
+      "অটোমেটিক রিভার্সাল পলিসি অ্যাক্টিভ": "Automatic Reversal Policy Active",
+      "পেমেন্ট প্রসেসিং লাইভ নোটিশ": "Payment Processing Notice",
+      "আপনার উইথড্রল রিকোয়েস্ট সফলভাবে সিস্টেমে যুক্ত হয়েছে। আমাদের টিম": "Your withdrawal request has been submitted. Our team will verify and process it within",
+      "সর্বোচ্চ ২৪ ঘণ্টার মধ্যে": "up to 24 hours",
+      "পেমেন্ট যাচাই করে সরাসরি আপনার বিকাশ/নগদ অ্যাকাউন্টে টাকা পাঠিয়ে দেবে। অনুগ্রহ করে ধৈর্য ধরে অপেক্ষা করুন!": "and send the payout directly to your account. Thank you for your patience!",
+      "প্রাইভেসি পলিসি ও অ্যাপের নিয়মাবলি": "Privacy Policy & Platform Rules",
+      "১. এক ফোন এক অ্যাকাউন্ট:": "1. One Device, One Account:",
+      "একটি ডিভাইসে শুধুমাত্র একটি অ্যাকাউন্ট চালানো যাবে। ফেক রেফারেল বা একাধিক আইডি ব্যবহার করলে কোনো পূর্ব নোটিশ ছাড়াই অ্যাকাউন্ট ব্যান হবে।": "Only one account is allowed per device. Fake referrals or multiple accounts will result in an immediate ban without notice.",
+      "২. টাস্ক ভেরিফিকেশন:": "2. Task Verification:",
+      "কাজের শর্ত অনুযায়ী সঠিক স্ক্রিনশট ও তথ্য জমা দিতে হবে। ফেক বা এডিটেড ছবি দিলে টাস্ক রিজেক্ট হবে।": "Submit genuine screenshots and accurate info per task rules. Fake or edited proofs will be rejected.",
+      "৩. পেমেন্ট শর্ত:": "3. Payment Terms:",
+      "উইথড্র শুধুমাত্র পার্সোনাল বিকাশ ও নগদ নম্বরে প্রযোজ্য। রিকোয়েস্ট পাঠানোর সর্বোচ্চ ২৪ ঘণ্টার মধ্যে পেমেন্ট প্রসেস করা হয়।": "Withdrawals are verified and processed within 24 hours via supported local and crypto methods.",
+      "৪. হেল্প ও সাপোর্ট:": "4. Help & Support:",
+      "যেকোনো সহায়তার জন্য আমাদের অফিসিয়াল টেলিগ্রাম সাপোর্টে যোগাযোগ করুন:": "For any assistance, contact our official Telegram support:",
+      "কাজের সহজ ধাপসমূহ (Instructions):": "Simple Task Steps (Instructions):",
+      "কাজের রিওয়ার্ড:": "Task Reward:",
+      "কাজ করার নিয়ম দেখুন (ভিডিও গাইড)": "Watch Task Guide (Video)",
+      "১. অফার লিংকে গিয়ে সাইন-আপ করুন ➔": "1. Open Offer Link & Complete ➔",
+      "২. সাইন-আপ সফল হওয়ার স্ক্রিনশট দিন:": "2. Upload Completion Screenshot:",
+      "৩. আপনার ব্যবহৃত ইমেইল বা নম্বর (প্রুফ নোট):": "3. Email or Account Used (Proof Note):",
+      "প্রুফ জমা দিন (Submit Proof)": "Submit Proof",
+      "🎉 স্বাগতম অফার!": "🎉 Welcome Offer!",
+      "TakaReward Pro প্ল্যাটফর্মে আপনাকে স্বাগতম! ভেরিফায়েড টাস্ক পূরণ করে ও বন্ধুদের রেফার করে আয় শুরু করুন।": "Welcome to TakaReward Pro! Complete verified tasks & offers and refer friends to start earning.",
+      "🏆 ভিআইপি রিওয়ার্ড লেভেল": "🏆 VIP Reward Levels",
+      "প্রতিটি সফল কাজের সাথে সাথে আপনার ভিআইপি র‍্যাঙ্ক বাড়বে এবং অতিরিক্ত রিওয়ার্ড আনলক হবে!": "Your VIP rank rises with every completed offer, unlocking extra rewards!",
+      "✓ সম্পন্ন (Paid)": "✓ Completed (Paid)",
+      "⏳ প্রক্রিয়াধীন (Pending)": "⏳ Pending",
+      "✕ বাতিল ও রিফান্ড": "✕ Rejected & Refunded",
+      "পাঠানো": "Sent",
+      "প্রাপ্ত": "Received",
+      "যেমন: 100": "e.g. 100",
+      "যেমন: TR12345 বা Firebase UID বা Email": "e.g. TR12345 or Firebase UID or Email",
+      "যেমন: demo@gmail.com বা 017...": "e.g. demo@gmail.com or username"
+    };
+
+    const _origTextNodeMap = new WeakMap();
+    const _origPlaceholderMap = new WeakMap();
+
+    function normalizeBnUnicode(s) {
+      return String(s || "")
+        .replace(/\u09AF\u09BC/g, "\u09DF") // য় -> য়
+        .replace(/\u09A1\u09BC/g, "\u09DC") // ড় -> ড়
+        .replace(/\u09A2\u09BC/g, "\u09DD"); // ঢ় -> ঢ়
+    }
+    function bnDigitsToAscii(s) {
+      const map = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+      return String(s || "").replace(/[০-৯]/g, ch => map[ch] || ch);
+    }
+
+    window.translateNotifText = function(rawText) {
+      const text = String(rawText || "");
+      if (window.currentLang !== 'en' || !/[\u0980-\u09FF]/.test(text)) return text;
+
+      const norm = normalizeBnUnicode(text);
+      if (TR_BN_TO_EN_EXACT[norm.trim()]) return TR_BN_TO_EN_EXACT[norm.trim()];
+
+      let out = norm;
+      const rules = [
+        [/🔔\s*নোটিফিকেশন/g, "🔔 Notification"],
+        [/💸\s*পেমেন্ট সম্পন্ন হয়েছে!?/g, "💸 Payment Completed!"],
+        [/⚠️\s*ক্যাশআউট বাতিল ও রিফান্ড/g, "⚠️ Cashout Rejected & Refunded"],
+        [/🎉\s*রেফারেল উইথড্রল বোনাস!?/g, "🎉 Referral Withdrawal Bonus!"],
+        [/🔥\s*Active রেফারেল আনলক ও কমিশন!?/g, "🔥 Active Referral Unlocked & Commission!"],
+        [/💸\s*[১1][০0]%\s*রেফারেল কমিশন!?/g, "💸 10% Referral Commission!"],
+        [/🎉\s*([A-Za-z0-9.\s]+?)\s*অফার সম্পন্ন!?/g, "🎉 $1 Offer Completed!"],
+        [/⚠️\s*([A-Za-z0-9.\s]+?)\s*অফার রিভার্সাল/g, "⚠️ $1 Offer Reversal"],
+        [/আপনার ক্যাশআউট রিকোয়েস্ট সফলভাবে পেমেন্ট করা হয়েছে।\s*আমাদের সাথে কাজ করার জন্য ধন্যবাদ!?/g, "Your cashout request has been paid successfully. Thank you for earning with us!"],
+        [/আপনার উইথড্রল রিকোয়েস্টটি বাতিল করা হয়েছে এবং\s*([\d,০-৯]+)\s*কয়েন আপনার ওয়ালেটে ফেরত দেওয়া হয়েছে।\s*কারণ:\s*/g, (_, c) => `Your withdrawal request was canceled and ${bnDigitsToAscii(c)} Coins have been refunded to your wallet. Reason: `],
+        [/ভুল বা বন্ধ মোবাইল নম্বর/g, "Invalid or inactive account/number"],
+        [/আপনার রেফার করা ফ্রেন্ড\s*\(([^)]+)\)\s*প্রথমবার ক্যাশআউট করায় আপনি\s*[^\s]+\s*টাকা\s*\(([^)]+)\)\s*ক্যাশ বোনাস পেয়েছেন!?/g, (_, u, c) => `Your referred friend (${u}) completed their first cashout, earning you a ${bnDigitsToAscii(c).replace(/কয়েন/g, 'Coins')} bonus!`],
+        [/অফারের\s*([\d,০-৯]+)\s*কয়েন আপনার ওয়ালেটে যুক্ত হয়েছে।/g, (_, c) => `offer credited ${bnDigitsToAscii(c)} Coins to your wallet.`],
+        [/অফারটি রিভার্স হওয়ায়\s*([\d,০-৯]+)\s*কয়েন কর্তন করা হয়েছে।/g, (_, c) => `offer was reversed and ${bnDigitsToAscii(c)} Coins were deducted.`],
+        [/এখন সাময়িকভাবে বন্ধ আছে, অনুগ্রহ করে চালু থাকা মেথড ব্যবহার করুন।/g, "is temporarily unavailable. Please use an active payout method."],
+        [/বর্তমানে সাময়িকভাবে বন্ধ আছে।/g, "is currently under maintenance."],
+        [/সব অফারওয়াল বর্তমানে মেইনটেন্যান্সে আছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন!?/g, "Offerwalls are currently under maintenance. Please check back shortly!"],
+        [/কনফার্ম ও ট্রান্সফার সম্পন্ন করুন\s*➔?/g, "Confirm & Complete Transfer ➔"],
+        [/ট্রান্সফার প্রসেসিং হচ্ছে\.\.\./g, "Processing transfer..."],
+        [/TxID কপি হয়েছে!?/g, "TxID copied to clipboard!"],
+        [/কয়েন/g, "Coins"]
+      ];
+      for (const [rx, rep] of rules) out = out.replace(rx, rep);
+      return bnDigitsToAscii(out);
+    };
+
+    // ================= PRO FINTECH DIALOG ENGINE =================
+    window._nativeAlert = window.alert.bind(window);
+    window._proDialogResolver = null;
+
+    window.openProDialog = function(opts = {}) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('tr-pro-dialog-modal');
+        const card = document.getElementById('tr-pro-dialog-card');
+        if (!modal || !card) {
+          resolve(true);
+          return;
+        }
+        window._proDialogResolver = resolve;
+
+        const isEn = (window.currentLang === 'en');
+        const type = opts.type || 'info';
+        const iconWrap = document.getElementById('tr-pro-dialog-icon-wrap');
+        const iconEl = document.getElementById('tr-pro-dialog-icon');
+        const titleEl = document.getElementById('tr-pro-dialog-title');
+        const subEl = document.getElementById('tr-pro-dialog-subtitle');
+        const rowsEl = document.getElementById('tr-pro-dialog-rows');
+        const cancelBtn = document.getElementById('tr-pro-dialog-cancel-btn');
+        const okBtn = document.getElementById('tr-pro-dialog-ok-btn');
+
+        const styles = {
+          success: { bg: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600', icon: '✓', btn: 'from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-emerald-500/20' },
+          warning: { bg: 'bg-amber-50 dark:bg-amber-950/40 text-amber-600', icon: '!', btn: 'from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 shadow-amber-500/20' },
+          error:   { bg: 'bg-rose-50 dark:bg-rose-950/40 text-rose-600', icon: '✕', btn: 'from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 shadow-rose-500/20' },
+          confirm: { bg: 'bg-orange-50 dark:bg-orange-950/40 text-[#f97316]', icon: '⇄', btn: 'from-[#f97316] to-orange-500 hover:from-orange-600 hover:to-orange-500 shadow-orange-500/20' },
+          info:    { bg: 'bg-blue-50 dark:bg-blue-950/40 text-blue-600', icon: 'i', btn: 'from-[#f97316] to-orange-500 hover:from-orange-600 hover:to-orange-500 shadow-orange-500/20' }
+        };
+        const st = styles[type] || styles.info;
+
+        iconWrap.className = `w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-2xl font-black shadow-sm ${st.bg}`;
+        iconEl.textContent = opts.icon || st.icon;
+        titleEl.textContent = opts.title || (isEn ? 'Notice' : 'নোটিশ');
+        subEl.textContent = opts.message || '';
+        subEl.classList.toggle('hidden', !opts.message);
+
+        if (Array.isArray(opts.rows) && opts.rows.length > 0) {
+          rowsEl.innerHTML = opts.rows.map(r => `
+            <div class="flex items-center justify-between gap-2 ${r.highlight ? 'pt-2 mt-1 border-t border-slate-200 dark:border-slate-700 font-extrabold text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'}">
+              <span>${r.label}</span>
+              <span class="${r.accent || 'font-bold text-slate-900 dark:text-white'}">${r.value}</span>
+            </div>
+          `).join('');
+          rowsEl.classList.remove('hidden');
+        } else {
+          rowsEl.innerHTML = '';
+          rowsEl.classList.add('hidden');
+        }
+
+        okBtn.className = `flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r ${st.btn} text-white font-extrabold text-xs shadow-md cursor-pointer transition`;
+        okBtn.textContent = opts.okText || (isEn ? 'OK' : 'ঠিক আছে');
+
+        if (opts.showCancel) {
+          cancelBtn.textContent = opts.cancelText || (isEn ? 'Cancel' : 'বাতিল');
+          cancelBtn.classList.remove('hidden');
+        } else {
+          cancelBtn.classList.add('hidden');
+        }
+
+        const closeWith = (val) => {
+          card.classList.add('scale-95', 'opacity-0');
+          setTimeout(() => {
+            modal.classList.add('hidden');
+            const fn = window._proDialogResolver;
+            window._proDialogResolver = null;
+            if (fn) fn(val);
+          }, 140);
+        };
+
+        okBtn.onclick = () => closeWith(true);
+        cancelBtn.onclick = () => closeWith(false);
+        modal.onclick = (ev) => {
+          if (ev.target === modal) closeWith(false);
+        };
+
+        modal.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          card.classList.remove('scale-95', 'opacity-0');
+        });
+      });
+    };
+
+    window.showProAlert = function(optsOrMsg, maybeType) {
+      if (typeof optsOrMsg === 'string') {
+        const raw = optsOrMsg;
+        const isErr = /⚠️|ব্যর্থ|সমস্যা|ভুল|error|failed/i.test(raw);
+        const isOk = /✅|🎉|সফল|কপি|success/i.test(raw);
+        const isEn = (window.currentLang === 'en');
+        const cleaned = isEn && window.translateNotifText ? window.translateNotifText(raw) : raw;
+        return window.openProDialog({
+          type: maybeType || (isErr ? 'error' : (isOk ? 'success' : 'info')),
+          title: isErr ? (isEn ? 'Action Failed' : 'সতর্কতা') : (isOk ? (isEn ? 'Success' : 'সফল হয়েছে') : (isEn ? 'Notice' : 'নোটিশ')),
+          message: cleaned,
+          showCancel: false
+        });
+      }
+      return window.openProDialog({ ...optsOrMsg, showCancel: false });
+    };
+
+    window.showProConfirm = function(opts) {
+      return window.openProDialog({ ...opts, type: opts.type || 'confirm', showCancel: true });
+    };
+
+    // Upgrade native window.alert across the site to the sleek Pro Dialog
+    window.alert = function(msg) {
+      if (document.getElementById('tr-pro-dialog-modal')) {
+        window.showProAlert(String(msg ?? ''));
+      } else {
+        window._nativeAlert(msg);
+      }
+    };
+
+    function translateDynamicFragmentToEn(str) {
+      const trimmed = str.trim();
+      if (!trimmed || !/[\u0980-\u09FF]/.test(trimmed)) return null;
+      if (TR_BN_TO_EN_EXACT[trimmed]) return str.replace(trimmed, TR_BN_TO_EN_EXACT[trimmed]);
+
+      if (/^\d+\s*জন$/.test(trimmed)) return trimmed.replace(/\s*জন$/, ' Users');
+      if (/^\d+\s*টি$/.test(trimmed)) return trimmed.replace(/\s*টি$/, ' items');
+      if (/^মিনিমাম\s*৳([\d,]+)\s*·\s*ম্যাক্সিমাম\s*৳([\d,]+)$/.test(trimmed)) {
+        return trimmed.replace(/^মিনিমাম\s*৳([\d,]+)\s*·\s*ম্যাক্সিমাম\s*৳([\d,]+)$/, (_, mn, mx) => {
+          if (window.currentCurrency === 'USD') {
+            const mnU = (parseFloat(mn.replace(/,/g, '')) / 120).toFixed(2);
+            const mxU = (parseFloat(mx.replace(/,/g, '')) / 120).toFixed(2);
+            return `Min $${mnU} · Max $${mxU} (৳${mn}–৳${mx})`;
+          }
+          return `Min ৳${mn} · Max ৳${mx}`;
+        });
+      }
+      if (/^৳[০-৯,]+$/.test(trimmed)) {
+        const asciiAmt = bnDigitsToAscii(trimmed.slice(1)).replace(/,/g, '');
+        if (window.currentCurrency === 'USD') {
+          const usd = (parseFloat(asciiAmt) / 120).toFixed(2);
+          return `৳${asciiAmt} ($${usd})`;
+        }
+        return `৳${asciiAmt}`;
+      }
+      if (/Active\s*\(\+১০k\s*&\s*১০%\)/i.test(trimmed)) {
+        return trimmed.replace(/Active\s*\(\+১০k\s*&\s*১০%\)/i, 'Active (+10k & 10%)');
+      }
+      const notifTr = window.translateNotifText(trimmed);
+      if (notifTr !== trimmed) return str.replace(trimmed, notifTr);
+      return null;
+    }
+
+    window.applyAppLanguage = function(lang) {
+      const targetLang = (lang === 'en') ? 'en' : 'bn';
+      window.currentLang = targetLang;
+      document.documentElement.lang = targetLang;
+
+      const curText = document.getElementById('desk-lang-current-text');
+      if (curText) curText.innerText = targetLang === 'en' ? 'English' : 'বাংলা';
+      const chkEn = document.getElementById('lang-check-en');
+      const chkBn = document.getElementById('lang-check-bn');
+      if (chkEn) chkEn.classList.toggle('hidden', targetLang !== 'en');
+      if (chkBn) chkBn.classList.toggle('hidden', targetLang !== 'bn');
+
+      const adminModal = document.getElementById('admin-modal');
+      const adminEditModal = document.getElementById('admin-edit-task-modal');
+      const isInsideAdmin = (node) => {
+        const el = node.nodeType === 1 ? node : node.parentElement;
+        if (!el) return false;
+        if (adminModal && adminModal.contains(el)) return true;
+        if (adminEditModal && adminEditModal.contains(el)) return true;
+        return false;
+      };
+
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.parentElement) continue;
+        const tag = node.parentElement.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT') continue;
+        if (isInsideAdmin(node)) continue;
+
+        if (targetLang === 'en') {
+          const val = node.nodeValue || '';
+          if (/[\u0980-\u09FF]/.test(val)) {
+            if (!_origTextNodeMap.has(node)) _origTextNodeMap.set(node, val);
+            const translated = translateDynamicFragmentToEn(val);
+            if (translated !== null && translated !== val) {
+              node.nodeValue = translated;
+            }
+          }
+        } else {
+          if (_origTextNodeMap.has(node)) {
+            node.nodeValue = _origTextNodeMap.get(node);
+          }
+        }
+      }
+
+      document.querySelectorAll('input[placeholder], textarea[placeholder]').forEach((el) => {
+        if (isInsideAdmin(el)) return;
+        if (targetLang === 'en') {
+          const ph = el.getAttribute('placeholder') || '';
+          if (/[\u0980-\u09FF]/.test(ph)) {
+            if (!_origPlaceholderMap.has(el)) _origPlaceholderMap.set(el, ph);
+            const tr = translateDynamicFragmentToEn(ph);
+            if (tr !== null) el.setAttribute('placeholder', tr);
+          }
+        } else if (_origPlaceholderMap.has(el)) {
+          el.setAttribute('placeholder', _origPlaceholderMap.get(el));
+        }
+      });
+
+      const p2pBtn = document.getElementById('p2p-submit-btn');
+      if (p2pBtn && !p2pBtn.disabled) {
+        p2pBtn.innerText = targetLang === 'en' ? 'Confirm & Complete Transfer ➔' : 'কনফার্ম ও ট্রান্সফার সম্পন্ন করুন ➔';
+      }
+      if (typeof window.renderP2PHistory === 'function') window.renderP2PHistory();
+      if (typeof window.refreshNotifTimes === 'function') window.refreshNotifTimes();
+    };
+
+    window.toggleDeskLangMenu = function(e) {
+      if (e) e.stopPropagation();
+      const sub = document.getElementById('desk-lang-submenu');
+      const chev = document.getElementById('desk-lang-chevron');
+      if (!sub) return;
+      const opening = sub.classList.contains('hidden');
+      sub.classList.toggle('hidden');
+      if (chev) chev.style.transform = opening ? 'rotate(180deg)' : '';
+    };
+
+    window.setAppLanguage = function(lang, e) {
+      if (e) {
+        e.stopPropagation();
+        try { localStorage.setItem('tr_lang_manual', '1'); } catch (err) {}
+      }
+      const cleanLang = (lang === 'en') ? 'en' : 'bn';
+      try { localStorage.setItem('tr_lang', cleanLang); } catch (err) {}
+      window.applyAppLanguage(cleanLang);
+      const sub = document.getElementById('desk-lang-submenu');
+      const chev = document.getElementById('desk-lang-chevron');
+      if (sub) sub.classList.add('hidden');
+      if (chev) chev.style.transform = '';
+    };
+
+    (function setupAutoLangObserver() {
+      let timer = null;
+      const run = () => {
+        if (window.currentLang === 'en') window.applyAppLanguage('en');
+        else window.applyAppLanguage('bn');
+      };
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', run);
+      } else {
+        setTimeout(run, 0);
+      }
+      try {
+        const obs = new MutationObserver((mutations) => {
+          if (window.currentLang !== 'en') return;
+          const adminModal = document.getElementById('admin-modal');
+          const hasUserChange = mutations.some((m) => !(adminModal && adminModal.contains(m.target)));
+          if (!hasUserChange) return;
+          if (timer) clearTimeout(timer);
+          timer = setTimeout(() => {
+            timer = null;
+            if (window.currentLang === 'en') window.applyAppLanguage('en');
+          }, 90);
+        });
+        obs.observe(document.body, { childList: true, subtree: true });
+      } catch (e) {}
+    })();
 
     window.offerwallGGState = {
       games: [...window.DEFAULT_OFFERWALL_GG_GAMES],
@@ -7786,6 +8224,21 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         flagImg.src = `https://flagcdn.com/w20/${codeLower}.png`;
       }
       localStorage.setItem('tr_detected_country', JSON.stringify({ name: countryName, code: codeLower }));
+      const isBDCountry = (codeLower === 'bd');
+      try {
+        if (localStorage.getItem('tr_currency_manual') !== '1') {
+          const autoCurr = isBDCountry ? 'BDT' : 'USD';
+          if (window.currentCurrency !== autoCurr && typeof window.setAppCurrency === 'function') {
+            window.setAppCurrency(autoCurr);
+          }
+        }
+        if (localStorage.getItem('tr_lang_manual') !== '1') {
+          const autoLang = isBDCountry ? 'bn' : 'en';
+          if (window.currentLang !== autoLang && typeof window.setAppLanguage === 'function') {
+            window.setAppLanguage(autoLang);
+          }
+        }
+      } catch (geoPrefErr) {}
     };
 
     window.detectUserCountryByIP = async function(showNotice = false) {
@@ -9751,10 +10204,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               itemsHtml += `
                 <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl text-xs space-y-1">
                   <div class="flex items-center justify-between font-bold text-emerald-800">
-                    <span>${n.title || "🔔 নোটিফিকেশন"}</span>
+                    <span>${window.translateNotifText ? window.translateNotifText(n.title || "🔔 নোটিফিকেশন") : (n.title || "🔔 নোটিফিকেশন")}</span>
                     <span class="text-[10px] text-emerald-600">${formatNotifTimeLabel(n)}</span>
                   </div>
-                  <p class="text-slate-600 text-[11px]">${n.message || ""}</p>
+                  <p class="text-slate-600 text-[11px]">${window.translateNotifText ? window.translateNotifText(n.message || "") : (n.message || "")}</p>
                 </div>
               `;
             });
@@ -13275,19 +13728,33 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return;
       }
 
-      // Confirmation Prompt
-      const confMsg = `আপনি কি নিশ্চিত যে @${receiver.name}-কে ৳${rawAmount} ট্রান্সফার করতে চান?
-
-• ট্রান্সফার পরিমাণ: ৳${rawAmount}
-• ট্রান্সফার ফি (${feePercent}%): ৳${feeTaka.toFixed(2)}
-• আপনার মোট কাটা হবে: ৳${totalDeductionTaka}
-• প্রাপক পাবে: ৳${rawAmount}`;
-      if (!confirm(confMsg)) return;
+      // Pro Fintech Confirmation Dialog
+      const isEnLang = (window.currentLang === 'en');
+      const isUsdCurr = (window.currentCurrency === 'USD');
+      const fmtP2PAmt = (tk) => isUsdCurr ? `$${(tk / 120).toFixed(2)} (৳${Number(tk).toFixed(2)})` : `৳${Number(tk).toFixed(2)}`;
+      const confirmed = await window.showProConfirm({
+        type: 'confirm',
+        icon: '⇄',
+        title: isEnLang ? 'Confirm P2P Transfer' : 'P2P ট্রান্সফার নিশ্চিত করুন',
+        message: isEnLang
+          ? `Are you sure you want to send ${fmtP2PAmt(rawAmount)} to @${receiver.name}?`
+          : `আপনি কি নিশ্চিত যে @${receiver.name}-কে ৳${rawAmount} ট্রান্সফার করতে চান?`,
+        rows: [
+          { label: isEnLang ? 'Recipient' : 'প্রাপক', value: `@${receiver.name}` },
+          { label: isEnLang ? 'Transfer Amount' : 'ট্রান্সফার পরিমাণ', value: fmtP2PAmt(rawAmount) },
+          { label: isEnLang ? `Transfer Fee (${feePercent}%)` : `ট্রান্সফার ফি (${feePercent}%)`, value: fmtP2PAmt(feeTaka), accent: 'font-bold text-amber-600' },
+          { label: isEnLang ? 'Receiver Gets' : 'প্রাপক পাবে', value: fmtP2PAmt(rawAmount), accent: 'font-bold text-emerald-600' },
+          { label: isEnLang ? 'Total Deduction' : 'আপনার মোট কাটা হবে', value: fmtP2PAmt(totalDeductionTaka), highlight: true, accent: 'font-black text-[#f97316]' }
+        ],
+        okText: isEnLang ? 'Confirm Transfer' : 'কনফার্ম করুন',
+        cancelText: isEnLang ? 'Cancel' : 'বাতিল'
+      });
+      if (!confirmed) return;
 
       const submitBtn = document.getElementById('p2p-submit-btn');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerText = "ট্রান্সফার প্রসেসিং হচ্ছে...";
+        submitBtn.innerText = isEnLang ? "Processing transfer..." : "ট্রান্সফার প্রসেসিং হচ্ছে...";
       }
 
       const txid = `TX-P2P-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -13328,11 +13795,19 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
         playCoinChime();
         triggerConfettiBlast();
-        alert(`🎉 ট্রান্সফার সফল হয়েছে!
-
-${data.message}
-ফি: ৳${feeTaka.toFixed(2)}
-TxID: ${txid}`);
+        window.showProAlert({
+          type: 'success',
+          icon: '🎉',
+          title: isEnLang ? 'Transfer Successful!' : 'ট্রান্সফার সফল হয়েছে!',
+          message: isEnLang
+            ? `${fmtP2PAmt(rawAmount)} has been transferred to @${receiver.name}.`
+            : (data.message || `৳${rawAmount} সফলভাবে @${receiver.name}-কে পাঠানো হয়েছে।`),
+          rows: [
+            { label: isEnLang ? 'Transfer Fee' : 'ট্রান্সফার ফি', value: fmtP2PAmt(feeTaka) },
+            { label: 'TxID', value: txid, accent: 'font-mono text-[11px] font-bold text-slate-700 dark:text-slate-200' }
+          ],
+          okText: isEnLang ? 'Done' : 'ঠিক আছে'
+        });
 
         // Reset form
         document.getElementById('p2p-amount-taka-input').value = '';
@@ -13344,11 +13819,15 @@ TxID: ${txid}`);
 
       } catch (err) {
         console.error("P2P Transfer execution error:", err);
-        alert("⚠️ ট্রান্সফার ব্যর্থ হয়েছে: " + err.message);
+        window.showProAlert({
+          type: 'error',
+          title: isEnLang ? 'Transfer Failed' : 'ট্রান্সফার ব্যর্থ হয়েছে',
+          message: err.message
+        });
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerText = "কনফার্ম ও ট্রান্সফার সম্পন্ন করুন ➔";
+          submitBtn.innerText = (window.currentLang === 'en') ? "Confirm & Complete Transfer ➔" : "কনফার্ম ও ট্রান্সফার সম্পন্ন করুন ➔";
         }
       }
     };
@@ -13442,7 +13921,8 @@ TxID: ${txid}`);
           try {
             const parsedD = window._parseP2PDate ? window._parseP2PDate(tx.createdAt) : (typeof tx.createdAt.toDate === 'function' ? tx.createdAt.toDate() : new Date(tx.createdAt));
             if (parsedD && !isNaN(parsedD.getTime())) {
-              dateStr = parsedD.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+              const histLocale = (window.currentLang === 'en') ? 'en-US' : 'bn-BD';
+              dateStr = parsedD.toLocaleDateString(histLocale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
             }
           } catch(e) {}
         }
@@ -13454,7 +13934,7 @@ TxID: ${txid}`);
                 ${typeBadge}
                 <strong class="text-slate-900 dark:text-white">${isSent ? 'To: ' : 'From: '} @${otherName}</strong>
               </div>
-              <strong class="${amountColor} font-black text-sm">${sign}৳${(tx.amountTaka || 0).toFixed(2)}</strong>
+              <strong class="${amountColor} font-black text-sm">${sign}${window.formatAppCurrencyFromCoins ? window.formatAppCurrencyFromCoins((tx.amountTaka || 0) * 10000) : ('৳' + (tx.amountTaka || 0).toFixed(2))}</strong>
             </div>
             <div class="flex items-center justify-between text-[10px] text-slate-400 font-mono">
               <div class="flex items-center gap-1.5">
@@ -14338,5 +14818,26 @@ TxID: ${txid}`);
       </div>
     </div>
   </div>
+
+  <!-- ================= PRO FINTECH DIALOG MODAL (ALERT / CONFIRM) ================= -->
+  <div id="tr-pro-dialog-modal" class="hidden fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm transition-opacity duration-200">
+    <div id="tr-pro-dialog-card" class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-700/80 overflow-hidden transform transition-all duration-200 scale-95 opacity-0">
+      <div class="p-6 text-center space-y-4">
+        <div id="tr-pro-dialog-icon-wrap" class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-2xl shadow-sm bg-orange-50 dark:bg-orange-950/40 text-[#f97316]">
+          <span id="tr-pro-dialog-icon">✨</span>
+        </div>
+        <div class="space-y-1.5">
+          <h3 id="tr-pro-dialog-title" class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">Notice</h3>
+          <p id="tr-pro-dialog-subtitle" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed whitespace-pre-line"></p>
+        </div>
+        <div id="tr-pro-dialog-rows" class="hidden bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 rounded-2xl p-3.5 space-y-2 text-left text-xs"></div>
+        <div id="tr-pro-dialog-actions" class="flex items-center gap-2.5 pt-1">
+          <button type="button" id="tr-pro-dialog-cancel-btn" class="hidden flex-1 py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer transition">Cancel</button>
+          <button type="button" id="tr-pro-dialog-ok-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#f97316] to-orange-500 hover:from-orange-600 hover:to-orange-500 text-white font-extrabold text-xs shadow-md shadow-orange-500/20 cursor-pointer transition">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
