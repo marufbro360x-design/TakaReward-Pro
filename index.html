@@ -9699,7 +9699,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenTimeWallLogs(uid) {
-      const q = query(collection(db, "timewall_logs"), where("userId", "==", uid), limit(50));
+      const q = query(collection(db, "timewall_logs"), where("userId", "==", uid));
       onSnapshot(q, (snapshot) => {
         timewallCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9743,7 +9743,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenCointoLogs(uid) {
-      const q = query(collection(db, "cointo_logs"), where("userId", "==", uid), limit(50));
+      const q = query(collection(db, "cointo_logs"), where("userId", "==", uid));
       onSnapshot(q, (snapshot) => {
         cointoCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9787,7 +9787,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenOfferwallGGLogs(uid) {
-      const q = query(collection(db, "offerwall_gg_logs"), where("userId", "==", uid), limit(50));
+      const q = query(collection(db, "offerwall_gg_logs"), where("userId", "==", uid));
       onSnapshot(q, (snapshot) => {
         offerwallGGCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9831,7 +9831,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenGaintwallLogs(uid) {
-      const q = query(collection(db, "gaintwall_logs"), where("userId", "==", uid), limit(50));
+      const q = query(collection(db, "gaintwall_logs"), where("userId", "==", uid));
       onSnapshot(q, (snapshot) => {
         gaintwallCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9875,7 +9875,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenOfferzyLogs(uid) {
-      const q = query(collection(db, "offerzy_logs"), where("userId", "==", uid), limit(50));
+      const q = query(collection(db, "offerzy_logs"), where("userId", "==", uid));
       onSnapshot(q, (snapshot) => {
         offerzyCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9919,7 +9919,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenPubscaleLogs(uid) {
-      const q = query(collection(db, "pubscale_logs"), where("userId", "==", uid), limit(50));
+      const q = query(collection(db, "pubscale_logs"), where("userId", "==", uid));
       onSnapshot(q, (snapshot) => {
         pubscaleCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -9963,7 +9963,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenNotikLogs(uid) {
-      const q = query(collection(db, "notik_logs"), where("userId", "==", uid), limit(50));
+      const q = query(collection(db, "notik_logs"), where("userId", "==", uid));
       onSnapshot(q, (snapshot) => {
         notikCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -10023,7 +10023,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
     function listenCpxLogs(uid) {
-      const q = query(collection(db, "cpx_logs"), where("userId", "==", uid), limit(50));
+      const q = query(collection(db, "cpx_logs"), where("userId", "==", uid));
       onSnapshot(q, (snapshot) => {
         cpxCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -10067,7 +10067,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     }
 
     function listenAyetLogs(uid) {
-      const q = query(collection(db, "ayet_logs"), where("userId", "==", uid), limit(50));
+      const q = query(collection(db, "ayet_logs"), where("userId", "==", uid));
       onSnapshot(q, (snapshot) => {
         ayetCompletionsList = [];
         snapshot.forEach((docItem) => {
@@ -10114,7 +10114,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (window.desktopActiveTab === 'myoffers') {
         window.ensureOfferwallLogListenersStarted(uid);
       }
-      const q = query(collection(db, "submissions"), where("userId", "==", uid), limit(50));
+      const q = query(collection(db, "submissions"), where("userId", "==", uid));
       onSnapshot(q, (snapshot) => {
         manualSubmissionsList = [];
         snapshot.forEach((docItem) => {
@@ -10218,7 +10218,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         }, 30000);
 
         // Filtered queries comply strictly with hardened firestore.rules (no permission-denied for regular users)
-        const qPersonal = query(collection(db, "notifications"), where("userId", "==", targetUid), limit(25));
+        const qPersonal = query(collection(db, "notifications"), where("userId", "==", targetUid));
         unsubPersonalNotifs = onSnapshot(qPersonal, (snapshot) => {
           personalNotifs = [];
           snapshot.forEach((docSnap) => {
@@ -10229,7 +10229,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           console.warn("Personal notifications listener notice:", err);
         });
 
-        const qGlobal = query(collection(db, "notifications"), where("userId", "==", null), limit(15));
+        const qGlobal = query(collection(db, "notifications"), where("userId", "==", null));
         unsubGlobalNotifs = onSnapshot(qGlobal, (snapshot) => {
           globalNotifs = [];
           snapshot.forEach((docSnap) => {
@@ -10635,7 +10635,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       listContainer.innerHTML = `<p class="text-slate-400 text-center py-4 text-xs">হিস্ট্রি লোড হচ্ছে...</p>`;
 
       try {
-        const q = query(collection(db, "withdrawals"), where("userId", "==", currentUser.uid), limit(30));
+        const q = query(collection(db, "withdrawals"), where("userId", "==", currentUser.uid));
         const snapshot = await getDocs(q);
         if (snapshot.empty) {
           listContainer.innerHTML = `<p class="text-slate-400 text-center py-6 text-xs bg-slate-50 border rounded-2xl">এখনও কোনো টাকা উত্তোলনের হিস্ট্রি নেই।</p>`;
@@ -13911,8 +13911,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (!currentUser) return;
       if (unsubP2PHistory) unsubP2PHistory();
 
-      const qSent = query(collection(db, "balance_transfers"), where("senderId", "==", currentUser.uid), limit(25));
-      const qRecv = query(collection(db, "balance_transfers"), where("receiverId", "==", currentUser.uid), limit(25));
+      const qSent = query(collection(db, "balance_transfers"), where("senderId", "==", currentUser.uid));
+      const qRecv = query(collection(db, "balance_transfers"), where("receiverId", "==", currentUser.uid));
 
       let sentRecords = [];
       let recvRecords = [];
