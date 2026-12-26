@@ -1435,25 +1435,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </button>
                   </div>
                 </div>
-                <div class="rounded-xl overflow-hidden">
-                  <button type="button" id="desk-lang-toggle-btn" onclick="toggleDeskLangMenu(event)" class="w-full flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer transition">
-                    <span class="font-semibold">Language</span>
-                    <span class="text-xs font-bold text-[#f97316] flex items-center gap-1">
-                      <span id="desk-lang-current-text">বাংলা</span>
-                      <span id="desk-lang-chevron" class="text-[10px] transition-transform duration-200">⌄</span>
-                    </span>
-                  </button>
-                  <div id="desk-lang-submenu" class="hidden mt-1 space-y-0.5 bg-slate-50/70 dark:bg-slate-800/60 rounded-xl p-1 border border-slate-100 dark:border-slate-700/60">
-                    <button type="button" onclick="setAppLanguage('en', event)" id="lang-opt-en" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 cursor-pointer transition">
-                      <span class="flex items-center gap-2"><span>🌐</span><span>English</span></span>
-                      <span id="lang-check-en" class="text-[#f97316] font-black hidden">✓</span>
-                    </button>
-                    <button type="button" onclick="setAppLanguage('bn', event)" id="lang-opt-bn" class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-semibold hover:bg-white dark:hover:bg-slate-700 cursor-pointer transition">
-                      <span class="flex items-center gap-2"><span>🇧🇩</span><span>বাংলা</span></span>
-                      <span id="lang-check-bn" class="text-[#f97316] font-black">✓</span>
-                    </button>
-                  </div>
-                </div>
                 <div onclick="toggleTheme()" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 transition cursor-pointer">
                   <span>Theme</span>
                   <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1">Dark / Light 🌙</span>
@@ -5790,6 +5771,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (window.renderLiveActivityTicker) window.renderLiveActivityTicker();
       if (window.renderStartedOffersGrid) window.renderStartedOffersGrid();
       if (typeof renderCombinedMyOffersHistory === 'function') renderCombinedMyOffersHistory();
+      if (typeof window.renderP2PHistory === 'function') window.renderP2PHistory();
       if (window.offerwallGGState && window.offerwallGGState.activeModalOffer) {
         const activeOffer = window.offerwallGGState.activeModalOffer;
         const takaEl = document.getElementById('ow-modal-taka');
@@ -5897,34 +5879,165 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     const _origTextNodeMap = new WeakMap();
     const _origPlaceholderMap = new WeakMap();
 
+    function normalizeBnUnicode(s) {
+      return String(s || "")
+        .replace(/\u09AF\u09BC/g, "\u09DF") // য় -> য়
+        .replace(/\u09A1\u09BC/g, "\u09DC") // ড় -> ড়
+        .replace(/\u09A2\u09BC/g, "\u09DD"); // ঢ় -> ঢ়
+    }
+    function bnDigitsToAscii(s) {
+      const map = { '০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9' };
+      return String(s || "").replace(/[০-৯]/g, ch => map[ch] || ch);
+    }
+
     window.translateNotifText = function(rawText) {
       const text = String(rawText || "");
       if (window.currentLang !== 'en' || !/[\u0980-\u09FF]/.test(text)) return text;
 
-      if (TR_BN_TO_EN_EXACT[text.trim()]) return TR_BN_TO_EN_EXACT[text.trim()];
+      const norm = normalizeBnUnicode(text);
+      if (TR_BN_TO_EN_EXACT[norm.trim()]) return TR_BN_TO_EN_EXACT[norm.trim()];
 
-      let out = text;
+      let out = norm;
       const rules = [
         [/🔔\s*নোটিফিকেশন/g, "🔔 Notification"],
-        [/💸\s*পেমেন্ট সম্পন্ন হয়েছে!/g, "💸 Payment Completed!"],
+        [/💸\s*পেমেন্ট সম্পন্ন হয়েছে!?/g, "💸 Payment Completed!"],
         [/⚠️\s*ক্যাশআউট বাতিল ও রিফান্ড/g, "⚠️ Cashout Rejected & Refunded"],
-        [/🎉\s*রেফারেল উইথড্রল বোনাস!/g, "🎉 Referral Withdrawal Bonus!"],
-        [/🔥\s*Active রেফারেল আনলক ও কমিশন!/g, "🔥 Active Referral Unlocked & Commission!"],
-        [/💸\s*১০%\s*রেফারেল কমিশন!/g, "💸 10% Referral Commission!"],
-        [/🎉\s*([A-Za-z0-9.\s]+?)\s*অফার সম্পন্ন!/g, "🎉 $1 Offer Completed!"],
+        [/🎉\s*রেফারেল উইথড্রল বোনাস!?/g, "🎉 Referral Withdrawal Bonus!"],
+        [/🔥\s*Active রেফারেল আনলক ও কমিশন!?/g, "🔥 Active Referral Unlocked & Commission!"],
+        [/💸\s*[১1][০0]%\s*রেফারেল কমিশন!?/g, "💸 10% Referral Commission!"],
+        [/🎉\s*([A-Za-z0-9.\s]+?)\s*অফার সম্পন্ন!?/g, "🎉 $1 Offer Completed!"],
         [/⚠️\s*([A-Za-z0-9.\s]+?)\s*অফার রিভার্সাল/g, "⚠️ $1 Offer Reversal"],
-        [/আপনার ক্যাশআউট রিকোয়েস্ট সফলভাবে পেমেন্ট করা হয়েছে। আমাদের সাথে কাজ করার জন্য ধন্যবাদ!/g, "Your cashout request has been paid successfully. Thank you for earning with us!"],
-        [/আপনার উইথড্রল রিকোয়েস্টটি বাতিল করা হয়েছে এবং\s*([\d,]+)\s*কয়েন আপনার ওয়ালেটে ফেরত দেওয়া হয়েছে।\s*কারণ:\s*/g, "Your withdrawal request was canceled and $1 Coins have been refunded to your wallet. Reason: "],
+        [/আপনার ক্যাশআউট রিকোয়েস্ট সফলভাবে পেমেন্ট করা হয়েছে।\s*আমাদের সাথে কাজ করার জন্য ধন্যবাদ!?/g, "Your cashout request has been paid successfully. Thank you for earning with us!"],
+        [/আপনার উইথড্রল রিকোয়েস্টটি বাতিল করা হয়েছে এবং\s*([\d,০-৯]+)\s*কয়েন আপনার ওয়ালেটে ফেরত দেওয়া হয়েছে।\s*কারণ:\s*/g, (_, c) => `Your withdrawal request was canceled and ${bnDigitsToAscii(c)} Coins have been refunded to your wallet. Reason: `],
         [/ভুল বা বন্ধ মোবাইল নম্বর/g, "Invalid or inactive account/number"],
-        [/আপনার রেফার করা ফ্রেন্ড\s*\(([^)]+)\)\s*প্রথমবার ক্যাশআউট করায় আপনি\s*[^\s]+\s*টাকা\s*\(([^)]+)\)\s*ক্যাশ বোনাস পেয়েছেন!/g, "Your referred friend ($1) completed their first cashout, earning you a $2 bonus!"],
-        [/অফারের\s*([\d,]+)\s*কয়েন আপনার ওয়ালেটে যুক্ত হয়েছে।/g, "offer credited $1 Coins to your wallet."],
-        [/অফারটি রিভার্স হওয়ায়\s*([\d,]+)\s*কয়েন কর্তন করা হয়েছে।/g, "offer was reversed and $1 Coins were deducted."],
+        [/আপনার রেফার করা ফ্রেন্ড\s*\(([^)]+)\)\s*প্রথমবার ক্যাশআউট করায় আপনি\s*[^\s]+\s*টাকা\s*\(([^)]+)\)\s*ক্যাশ বোনাস পেয়েছেন!?/g, (_, u, c) => `Your referred friend (${u}) completed their first cashout, earning you a ${bnDigitsToAscii(c).replace(/কয়েন/g, 'Coins')} bonus!`],
+        [/অফারের\s*([\d,০-৯]+)\s*কয়েন আপনার ওয়ালেটে যুক্ত হয়েছে।/g, (_, c) => `offer credited ${bnDigitsToAscii(c)} Coins to your wallet.`],
+        [/অফারটি রিভার্স হওয়ায়\s*([\d,০-৯]+)\s*কয়েন কর্তন করা হয়েছে।/g, (_, c) => `offer was reversed and ${bnDigitsToAscii(c)} Coins were deducted.`],
         [/এখন সাময়িকভাবে বন্ধ আছে, অনুগ্রহ করে চালু থাকা মেথড ব্যবহার করুন।/g, "is temporarily unavailable. Please use an active payout method."],
         [/বর্তমানে সাময়িকভাবে বন্ধ আছে।/g, "is currently under maintenance."],
-        [/সব অফারওয়াল বর্তমানে মেইনটেন্যান্সে আছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন!/g, "Offerwalls are currently under maintenance. Please check back shortly!"]
+        [/সব অফারওয়াল বর্তমানে মেইনটেন্যান্সে আছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন!?/g, "Offerwalls are currently under maintenance. Please check back shortly!"],
+        [/কনফার্ম ও ট্রান্সফার সম্পন্ন করুন\s*➔?/g, "Confirm & Complete Transfer ➔"],
+        [/ট্রান্সফার প্রসেসিং হচ্ছে\.\.\./g, "Processing transfer..."],
+        [/TxID কপি হয়েছে!?/g, "TxID copied to clipboard!"],
+        [/কয়েন/g, "Coins"]
       ];
       for (const [rx, rep] of rules) out = out.replace(rx, rep);
-      return out;
+      return bnDigitsToAscii(out);
+    };
+
+    // ================= PRO FINTECH DIALOG ENGINE =================
+    window._nativeAlert = window.alert.bind(window);
+    window._proDialogResolver = null;
+
+    window.openProDialog = function(opts = {}) {
+      return new Promise((resolve) => {
+        const modal = document.getElementById('tr-pro-dialog-modal');
+        const card = document.getElementById('tr-pro-dialog-card');
+        if (!modal || !card) {
+          resolve(true);
+          return;
+        }
+        window._proDialogResolver = resolve;
+
+        const isEn = (window.currentLang === 'en');
+        const type = opts.type || 'info';
+        const iconWrap = document.getElementById('tr-pro-dialog-icon-wrap');
+        const iconEl = document.getElementById('tr-pro-dialog-icon');
+        const titleEl = document.getElementById('tr-pro-dialog-title');
+        const subEl = document.getElementById('tr-pro-dialog-subtitle');
+        const rowsEl = document.getElementById('tr-pro-dialog-rows');
+        const cancelBtn = document.getElementById('tr-pro-dialog-cancel-btn');
+        const okBtn = document.getElementById('tr-pro-dialog-ok-btn');
+
+        const styles = {
+          success: { bg: 'bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600', icon: '✓', btn: 'from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 shadow-emerald-500/20' },
+          warning: { bg: 'bg-amber-50 dark:bg-amber-950/40 text-amber-600', icon: '!', btn: 'from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 shadow-amber-500/20' },
+          error:   { bg: 'bg-rose-50 dark:bg-rose-950/40 text-rose-600', icon: '✕', btn: 'from-rose-500 to-red-600 hover:from-rose-600 hover:to-red-700 shadow-rose-500/20' },
+          confirm: { bg: 'bg-orange-50 dark:bg-orange-950/40 text-[#f97316]', icon: '⇄', btn: 'from-[#f97316] to-orange-500 hover:from-orange-600 hover:to-orange-500 shadow-orange-500/20' },
+          info:    { bg: 'bg-blue-50 dark:bg-blue-950/40 text-blue-600', icon: 'i', btn: 'from-[#f97316] to-orange-500 hover:from-orange-600 hover:to-orange-500 shadow-orange-500/20' }
+        };
+        const st = styles[type] || styles.info;
+
+        iconWrap.className = `w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-2xl font-black shadow-sm ${st.bg}`;
+        iconEl.textContent = opts.icon || st.icon;
+        titleEl.textContent = opts.title || (isEn ? 'Notice' : 'নোটিশ');
+        subEl.textContent = opts.message || '';
+        subEl.classList.toggle('hidden', !opts.message);
+
+        if (Array.isArray(opts.rows) && opts.rows.length > 0) {
+          rowsEl.innerHTML = opts.rows.map(r => `
+            <div class="flex items-center justify-between gap-2 ${r.highlight ? 'pt-2 mt-1 border-t border-slate-200 dark:border-slate-700 font-extrabold text-slate-900 dark:text-white' : 'text-slate-600 dark:text-slate-300'}">
+              <span>${r.label}</span>
+              <span class="${r.accent || 'font-bold text-slate-900 dark:text-white'}">${r.value}</span>
+            </div>
+          `).join('');
+          rowsEl.classList.remove('hidden');
+        } else {
+          rowsEl.innerHTML = '';
+          rowsEl.classList.add('hidden');
+        }
+
+        okBtn.className = `flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r ${st.btn} text-white font-extrabold text-xs shadow-md cursor-pointer transition`;
+        okBtn.textContent = opts.okText || (isEn ? 'OK' : 'ঠিক আছে');
+
+        if (opts.showCancel) {
+          cancelBtn.textContent = opts.cancelText || (isEn ? 'Cancel' : 'বাতিল');
+          cancelBtn.classList.remove('hidden');
+        } else {
+          cancelBtn.classList.add('hidden');
+        }
+
+        const closeWith = (val) => {
+          card.classList.add('scale-95', 'opacity-0');
+          setTimeout(() => {
+            modal.classList.add('hidden');
+            const fn = window._proDialogResolver;
+            window._proDialogResolver = null;
+            if (fn) fn(val);
+          }, 140);
+        };
+
+        okBtn.onclick = () => closeWith(true);
+        cancelBtn.onclick = () => closeWith(false);
+        modal.onclick = (ev) => {
+          if (ev.target === modal) closeWith(false);
+        };
+
+        modal.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          card.classList.remove('scale-95', 'opacity-0');
+        });
+      });
+    };
+
+    window.showProAlert = function(optsOrMsg, maybeType) {
+      if (typeof optsOrMsg === 'string') {
+        const raw = optsOrMsg;
+        const isErr = /⚠️|ব্যর্থ|সমস্যা|ভুল|error|failed/i.test(raw);
+        const isOk = /✅|🎉|সফল|কপি|success/i.test(raw);
+        const isEn = (window.currentLang === 'en');
+        const cleaned = isEn && window.translateNotifText ? window.translateNotifText(raw) : raw;
+        return window.openProDialog({
+          type: maybeType || (isErr ? 'error' : (isOk ? 'success' : 'info')),
+          title: isErr ? (isEn ? 'Action Failed' : 'সতর্কতা') : (isOk ? (isEn ? 'Success' : 'সফল হয়েছে') : (isEn ? 'Notice' : 'নোটিশ')),
+          message: cleaned,
+          showCancel: false
+        });
+      }
+      return window.openProDialog({ ...optsOrMsg, showCancel: false });
+    };
+
+    window.showProConfirm = function(opts) {
+      return window.openProDialog({ ...opts, type: opts.type || 'confirm', showCancel: true });
+    };
+
+    // Upgrade native window.alert across the site to the sleek Pro Dialog
+    window.alert = function(msg) {
+      if (document.getElementById('tr-pro-dialog-modal')) {
+        window.showProAlert(String(msg ?? ''));
+      } else {
+        window._nativeAlert(msg);
+      }
     };
 
     function translateDynamicFragmentToEn(str) {
@@ -5935,7 +6048,22 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (/^\d+\s*জন$/.test(trimmed)) return trimmed.replace(/\s*জন$/, ' Users');
       if (/^\d+\s*টি$/.test(trimmed)) return trimmed.replace(/\s*টি$/, ' items');
       if (/^মিনিমাম\s*৳([\d,]+)\s*·\s*ম্যাক্সিমাম\s*৳([\d,]+)$/.test(trimmed)) {
-        return trimmed.replace(/^মিনিমাম\s*৳([\d,]+)\s*·\s*ম্যাক্সিমাম\s*৳([\d,]+)$/, 'Min ৳$1 · Max ৳$2');
+        return trimmed.replace(/^মিনিমাম\s*৳([\d,]+)\s*·\s*ম্যাক্সিমাম\s*৳([\d,]+)$/, (_, mn, mx) => {
+          if (window.currentCurrency === 'USD') {
+            const mnU = (parseFloat(mn.replace(/,/g, '')) / 120).toFixed(2);
+            const mxU = (parseFloat(mx.replace(/,/g, '')) / 120).toFixed(2);
+            return `Min $${mnU} · Max $${mxU} (৳${mn}–৳${mx})`;
+          }
+          return `Min ৳${mn} · Max ৳${mx}`;
+        });
+      }
+      if (/^৳[০-৯,]+$/.test(trimmed)) {
+        const asciiAmt = bnDigitsToAscii(trimmed.slice(1)).replace(/,/g, '');
+        if (window.currentCurrency === 'USD') {
+          const usd = (parseFloat(asciiAmt) / 120).toFixed(2);
+          return `৳${asciiAmt} ($${usd})`;
+        }
+        return `৳${asciiAmt}`;
       }
       if (/Active\s*\(\+১০k\s*&\s*১০%\)/i.test(trimmed)) {
         return trimmed.replace(/Active\s*\(\+১০k\s*&\s*১০%\)/i, 'Active (+10k & 10%)');
@@ -6005,6 +6133,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         }
       });
 
+      const p2pBtn = document.getElementById('p2p-submit-btn');
+      if (p2pBtn && !p2pBtn.disabled) {
+        p2pBtn.innerText = targetLang === 'en' ? 'Confirm & Complete Transfer ➔' : 'কনফার্ম ও ট্রান্সফার সম্পন্ন করুন ➔';
+      }
+      if (typeof window.renderP2PHistory === 'function') window.renderP2PHistory();
       if (typeof window.refreshNotifTimes === 'function') window.refreshNotifTimes();
     };
 
@@ -13595,19 +13728,33 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return;
       }
 
-      // Confirmation Prompt
-      const confMsg = `আপনি কি নিশ্চিত যে @${receiver.name}-কে ৳${rawAmount} ট্রান্সফার করতে চান?
-
-• ট্রান্সফার পরিমাণ: ৳${rawAmount}
-• ট্রান্সফার ফি (${feePercent}%): ৳${feeTaka.toFixed(2)}
-• আপনার মোট কাটা হবে: ৳${totalDeductionTaka}
-• প্রাপক পাবে: ৳${rawAmount}`;
-      if (!confirm(confMsg)) return;
+      // Pro Fintech Confirmation Dialog
+      const isEnLang = (window.currentLang === 'en');
+      const isUsdCurr = (window.currentCurrency === 'USD');
+      const fmtP2PAmt = (tk) => isUsdCurr ? `$${(tk / 120).toFixed(2)} (৳${Number(tk).toFixed(2)})` : `৳${Number(tk).toFixed(2)}`;
+      const confirmed = await window.showProConfirm({
+        type: 'confirm',
+        icon: '⇄',
+        title: isEnLang ? 'Confirm P2P Transfer' : 'P2P ট্রান্সফার নিশ্চিত করুন',
+        message: isEnLang
+          ? `Are you sure you want to send ${fmtP2PAmt(rawAmount)} to @${receiver.name}?`
+          : `আপনি কি নিশ্চিত যে @${receiver.name}-কে ৳${rawAmount} ট্রান্সফার করতে চান?`,
+        rows: [
+          { label: isEnLang ? 'Recipient' : 'প্রাপক', value: `@${receiver.name}` },
+          { label: isEnLang ? 'Transfer Amount' : 'ট্রান্সফার পরিমাণ', value: fmtP2PAmt(rawAmount) },
+          { label: isEnLang ? `Transfer Fee (${feePercent}%)` : `ট্রান্সফার ফি (${feePercent}%)`, value: fmtP2PAmt(feeTaka), accent: 'font-bold text-amber-600' },
+          { label: isEnLang ? 'Receiver Gets' : 'প্রাপক পাবে', value: fmtP2PAmt(rawAmount), accent: 'font-bold text-emerald-600' },
+          { label: isEnLang ? 'Total Deduction' : 'আপনার মোট কাটা হবে', value: fmtP2PAmt(totalDeductionTaka), highlight: true, accent: 'font-black text-[#f97316]' }
+        ],
+        okText: isEnLang ? 'Confirm Transfer' : 'কনফার্ম করুন',
+        cancelText: isEnLang ? 'Cancel' : 'বাতিল'
+      });
+      if (!confirmed) return;
 
       const submitBtn = document.getElementById('p2p-submit-btn');
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.innerText = "ট্রান্সফার প্রসেসিং হচ্ছে...";
+        submitBtn.innerText = isEnLang ? "Processing transfer..." : "ট্রান্সফার প্রসেসিং হচ্ছে...";
       }
 
       const txid = `TX-P2P-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -13648,11 +13795,19 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
         playCoinChime();
         triggerConfettiBlast();
-        alert(`🎉 ট্রান্সফার সফল হয়েছে!
-
-${data.message}
-ফি: ৳${feeTaka.toFixed(2)}
-TxID: ${txid}`);
+        window.showProAlert({
+          type: 'success',
+          icon: '🎉',
+          title: isEnLang ? 'Transfer Successful!' : 'ট্রান্সফার সফল হয়েছে!',
+          message: isEnLang
+            ? `${fmtP2PAmt(rawAmount)} has been transferred to @${receiver.name}.`
+            : (data.message || `৳${rawAmount} সফলভাবে @${receiver.name}-কে পাঠানো হয়েছে।`),
+          rows: [
+            { label: isEnLang ? 'Transfer Fee' : 'ট্রান্সফার ফি', value: fmtP2PAmt(feeTaka) },
+            { label: 'TxID', value: txid, accent: 'font-mono text-[11px] font-bold text-slate-700 dark:text-slate-200' }
+          ],
+          okText: isEnLang ? 'Done' : 'ঠিক আছে'
+        });
 
         // Reset form
         document.getElementById('p2p-amount-taka-input').value = '';
@@ -13664,11 +13819,15 @@ TxID: ${txid}`);
 
       } catch (err) {
         console.error("P2P Transfer execution error:", err);
-        alert("⚠️ ট্রান্সফার ব্যর্থ হয়েছে: " + err.message);
+        window.showProAlert({
+          type: 'error',
+          title: isEnLang ? 'Transfer Failed' : 'ট্রান্সফার ব্যর্থ হয়েছে',
+          message: err.message
+        });
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
-          submitBtn.innerText = "কনফার্ম ও ট্রান্সফার সম্পন্ন করুন ➔";
+          submitBtn.innerText = (window.currentLang === 'en') ? "Confirm & Complete Transfer ➔" : "কনফার্ম ও ট্রান্সফার সম্পন্ন করুন ➔";
         }
       }
     };
@@ -13762,7 +13921,8 @@ TxID: ${txid}`);
           try {
             const parsedD = window._parseP2PDate ? window._parseP2PDate(tx.createdAt) : (typeof tx.createdAt.toDate === 'function' ? tx.createdAt.toDate() : new Date(tx.createdAt));
             if (parsedD && !isNaN(parsedD.getTime())) {
-              dateStr = parsedD.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+              const histLocale = (window.currentLang === 'en') ? 'en-US' : 'bn-BD';
+              dateStr = parsedD.toLocaleDateString(histLocale, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
             }
           } catch(e) {}
         }
@@ -13774,7 +13934,7 @@ TxID: ${txid}`);
                 ${typeBadge}
                 <strong class="text-slate-900 dark:text-white">${isSent ? 'To: ' : 'From: '} @${otherName}</strong>
               </div>
-              <strong class="${amountColor} font-black text-sm">${sign}৳${(tx.amountTaka || 0).toFixed(2)}</strong>
+              <strong class="${amountColor} font-black text-sm">${sign}${window.formatAppCurrencyFromCoins ? window.formatAppCurrencyFromCoins((tx.amountTaka || 0) * 10000) : ('৳' + (tx.amountTaka || 0).toFixed(2))}</strong>
             </div>
             <div class="flex items-center justify-between text-[10px] text-slate-400 font-mono">
               <div class="flex items-center gap-1.5">
@@ -14658,5 +14818,26 @@ TxID: ${txid}`);
       </div>
     </div>
   </div>
+
+  <!-- ================= PRO FINTECH DIALOG MODAL (ALERT / CONFIRM) ================= -->
+  <div id="tr-pro-dialog-modal" class="hidden fixed inset-0 z-[99999] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm transition-opacity duration-200">
+    <div id="tr-pro-dialog-card" class="w-full max-w-sm bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-700/80 overflow-hidden transform transition-all duration-200 scale-95 opacity-0">
+      <div class="p-6 text-center space-y-4">
+        <div id="tr-pro-dialog-icon-wrap" class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-2xl shadow-sm bg-orange-50 dark:bg-orange-950/40 text-[#f97316]">
+          <span id="tr-pro-dialog-icon">✨</span>
+        </div>
+        <div class="space-y-1.5">
+          <h3 id="tr-pro-dialog-title" class="text-base font-extrabold text-slate-900 dark:text-white tracking-tight">Notice</h3>
+          <p id="tr-pro-dialog-subtitle" class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed whitespace-pre-line"></p>
+        </div>
+        <div id="tr-pro-dialog-rows" class="hidden bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 rounded-2xl p-3.5 space-y-2 text-left text-xs"></div>
+        <div id="tr-pro-dialog-actions" class="flex items-center gap-2.5 pt-1">
+          <button type="button" id="tr-pro-dialog-cancel-btn" class="hidden flex-1 py-2.5 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs cursor-pointer transition">Cancel</button>
+          <button type="button" id="tr-pro-dialog-ok-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#f97316] to-orange-500 hover:from-orange-600 hover:to-orange-500 text-white font-extrabold text-xs shadow-md shadow-orange-500/20 cursor-pointer transition">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>
