@@ -12,6 +12,7 @@ const timewallHandler = require("../lib/postbacks/timewall");
 const offerwallHandler = require("../lib/postbacks/offerwall");
 const cpxHandler = require("../lib/postbacks/cpx");
 const ayetHandler = require("../lib/postbacks/ayet");
+const pixylabsHandler = require("../lib/postbacks/pixylabs");
 
 const ROUTES = {
   notik: { handler: notikHandler, originalPath: "/api/notik-postback" },
@@ -22,7 +23,8 @@ const ROUTES = {
   timewall: { handler: timewallHandler, originalPath: "/api/timewall" },
   offerwall: { handler: offerwallHandler, originalPath: "/api/offerwall" },
   cpx: { handler: cpxHandler, originalPath: "/api/cpx-postback" },
-  ayet: { handler: ayetHandler, originalPath: "/api/ayet-postback" }
+  ayet: { handler: ayetHandler, originalPath: "/api/ayet-postback" },
+  pixylabs: { handler: pixylabsHandler, originalPath: "/api/pixylabs-postback" }
 };
 
 // Reconstruct original pre-rewrite URL so full-URL HMAC verifiers (e.g. NoTik, ayeT-Studios) match 100%
