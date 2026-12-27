@@ -1803,12 +1803,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <span class="absolute top-2.5 right-2.5 bg-[#22c55e] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
                     <div class="flex-1 flex flex-col items-center justify-center gap-1.5">
                       <div class="flex items-center gap-2">
-                        <div class="w-7 h-7 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#0f172a] border border-amber-400/50 flex items-center justify-center p-1.5 shadow-sm shrink-0">
-                          <svg viewBox="0 0 40 40" class="w-full h-full">
-                            <path d="M8 22L20 11L32 22L28 26L20 18.5L12 26L8 22Z" fill="#EFC53F"/>
-                            <path d="M8 30L20 19L32 30L28 34L20 26.5L12 34L8 30Z" fill="#22C55E"/>
-                          </svg>
-                        </div>
+                        <img src="https://offerwall.gg/themes/offerwall/assets/img/logo/mark.svg?v=1788167104" alt="Offerwall.GG" class="w-8 h-8 sm:w-11 sm:h-11 object-contain drop-shadow-2xs shrink-0" loading="lazy" decoding="async" />
                         <div class="text-left leading-tight">
                           <span class="font-black text-xs sm:text-base text-slate-900 dark:text-white tracking-tight block">Offerwall</span>
                           <span class="text-[10px] sm:text-xs font-black text-[#22c55e] tracking-wider block">.GG</span>
@@ -2087,12 +2082,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
                 <div onclick="openOfferwallGG()" data-partner-key="offerwall_gg" data-partner-section="survey" class="relative w-[128px] min-w-[128px] sm:w-[175px] sm:min-w-[175px] h-[148px] sm:h-44 rounded-2xl p-4 flex flex-col items-center justify-between cursor-pointer border border-emerald-300/80 bg-gradient-to-b from-white via-white to-[#ecfdf5] dark:from-slate-900 dark:to-emerald-950/30 shadow-2xs hover:shadow-md transition shrink-0 snap-start">
                   <div class="flex-1 flex items-center justify-center gap-2">
-                    <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[#0f172a] border border-amber-400/50 flex items-center justify-center p-1.5 shadow-xs shrink-0">
-                      <svg viewBox="0 0 40 40" class="w-full h-full">
-                        <path d="M8 22L20 11L32 22L28 26L20 18.5L12 26L8 22Z" fill="#EFC53F"/>
-                        <path d="M8 30L20 19L32 30L28 34L20 26.5L12 34L8 30Z" fill="#22C55E"/>
-                      </svg>
-                    </div>
+                    <img src="https://offerwall.gg/themes/offerwall/assets/img/logo/mark.svg?v=1788167104" alt="Offerwall.GG" class="w-8 h-8 sm:w-9 sm:h-9 object-contain drop-shadow-2xs shrink-0" loading="lazy" decoding="async" />
                     <div class="text-left leading-tight">
                       <span class="font-black text-xs sm:text-sm text-slate-900 dark:text-white block">Offerwall</span>
                       <span class="text-[10px] font-black text-[#22c55e] block">.GG</span>
@@ -14750,20 +14740,42 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     // ================= OFFERWALL MANAGEMENT (REAL-TIME FIRESTORE CONTROL) =================
     window.OFFERWALL_CATALOG = [
       { key: 'pubscale', name: 'PubScale', type: 'Offerwall', defaultBadge: 'LIVE', color: '#14b8a6' },
-      { key: 'notik', name: 'NoTik', type: 'Offer + Survey', defaultBadge: 'LIVE', color: '#0d9488' },
+      { key: 'pixylabs', name: 'PixyLabs', type: 'Offer + Survey', defaultBadge: 'LIVE', color: '#ec4899' },
       { key: 'offerwall_gg', name: 'Offerwall.GG', type: 'Offer + Survey', defaultBadge: 'LIVE', color: '#22c55e' },
       { key: 'gaintwall', name: 'Gaintwall', type: 'Offer + Survey', defaultBadge: 'LIVE', color: '#7c3aed' },
-      { key: 'offerzy', name: 'Offerzy', type: 'Offer + Survey', defaultBadge: 'LIVE', color: '#f97316' },
       { key: 'cointo', name: 'Cointo Media', type: 'Offer + Survey', defaultBadge: 'LIVE', color: '#10b981' },
+      { key: 'offerzy', name: 'Offerzy', type: 'Offer + Survey', defaultBadge: 'LIVE', color: '#f97316' },
+      { key: 'notik', name: 'NoTik', type: 'Offer + Survey', defaultBadge: 'LIVE', color: '#0d9488' },
       { key: 'timewall', name: 'TimeWall', type: 'Offer + Survey', defaultBadge: 'LIVE', color: '#2eb85c' },
-      { key: 'cpx', name: 'CPX Research', type: 'Survey Partner', defaultBadge: 'LIVE', color: '#10b981' },
       { key: 'ayet', name: 'ayeT-Studios', type: 'Offer + Survey', defaultBadge: 'LIVE', color: '#f59e0b' },
-      { key: 'pixylabs', name: 'PixyLabs', type: 'Offer + Survey', defaultBadge: 'LIVE', color: '#ec4899' },
-      { key: 'bitcotasks', name: 'Bitcotasks', type: 'Offerwall', defaultBadge: '', color: '#f59e0b' },
+      { key: 'cpx', name: 'CPX Research', type: 'Survey Partner', defaultBadge: 'LIVE', color: '#10b981' },
       { key: 'torox', name: 'Torox', type: 'Offerwall', defaultBadge: '', color: '#7c3aed' },
       { key: 'gemiad', name: 'GemiAd', type: 'Offerwall', defaultBadge: '', color: '#9333ea' },
-      { key: 'lootably', name: 'Lootably', type: 'Offerwall', defaultBadge: '', color: '#e11d48' }
+      { key: 'lootably', name: 'Lootably', type: 'Offerwall', defaultBadge: '', color: '#e11d48' },
+      { key: 'bitcotasks', name: 'Bitcotasks', type: 'Offerwall', defaultBadge: '', color: '#f59e0b' }
     ];
+
+    window.normalizeOfferwallOrder = function(rawOrder) {
+      const defaultKeys = window.OFFERWALL_CATALOG.map(c => c.key);
+      const validSet = new Set(defaultKeys);
+      const seen = new Set();
+      const result = [];
+      if (Array.isArray(rawOrder)) {
+        rawOrder.forEach(k => {
+          if (typeof k === 'string' && validSet.has(k) && !seen.has(k)) {
+            seen.add(k);
+            result.push(k);
+          }
+        });
+      }
+      defaultKeys.forEach(k => {
+        if (!seen.has(k)) {
+          seen.add(k);
+          result.push(k);
+        }
+      });
+      return result;
+    };
 
     function buildDefaultOfferwallSettings() {
       const partners = {};
@@ -14778,6 +14790,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       return {
         globalEnabled: true,
         globalMaintenanceMessage: 'সব অফারওয়াল বর্তমানে মেইনটেন্যান্সে আছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন!',
+        partnerOrder: window.OFFERWALL_CATALOG.map(c => c.key),
         partners
       };
     }
@@ -14811,6 +14824,21 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     window.applyOfferwallSettingsToUI = function() {
       const cfg = window.offerwallSettings || buildDefaultOfferwallSettings();
       const globalOn = cfg.globalEnabled !== false;
+      // Apply dynamic Admin partnerOrder to Offer Partners carousel
+      const offerContainer = document.getElementById('desk-offerwall-partners-scroll');
+      if (offerContainer) {
+        const orderedKeys = window.normalizeOfferwallOrder(cfg.partnerOrder);
+        const cardMap = new Map();
+        Array.from(offerContainer.children).forEach(el => {
+          const k = el.getAttribute && el.getAttribute('data-partner-key');
+          if (k) cardMap.set(k, el);
+        });
+        orderedKeys.forEach(k => {
+          const el = cardMap.get(k);
+          if (el) offerContainer.appendChild(el);
+        });
+      }
+
       const cards = document.querySelectorAll('[data-partner-key]');
       cards.forEach(card => {
         const key = card.getAttribute('data-partner-key');
@@ -14913,7 +14941,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const filterStatus = document.getElementById('admin-ow-filter-status')?.value || 'all';
       const searchVal = (document.getElementById('admin-ow-search')?.value || '').trim().toLowerCase();
 
-      const items = window.OFFERWALL_CATALOG.filter(item => {
+      const orderedKeys = window.normalizeOfferwallOrder(cfg.partnerOrder);
+      const catalogByKey = new Map(window.OFFERWALL_CATALOG.map(c => [c.key, c]));
+      const orderedCatalog = orderedKeys.map(k => catalogByKey.get(k)).filter(Boolean);
+
+      const items = orderedCatalog.filter(item => {
         const p = (cfg.partners && cfg.partners[item.key]) || { enabled: true };
         const isOn = p.enabled !== false;
         if (filterStatus === 'on' && !isOn) return false;
@@ -14936,6 +14968,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const badgeText = p.badge !== undefined ? p.badge : (item.defaultBadge || '');
         const noticeText = p.notice || '';
 
+        const orderIdx = orderedKeys.indexOf(item.key);
+        const totalPartners = orderedKeys.length;
+        const posOptions = Array.from({ length: totalPartners }, (_, idx) =>
+          `<option value="${idx}" ${idx === orderIdx ? 'selected' : ''}>#${idx + 1}</option>`
+        ).join('');
+
         return `
           <div class="bg-white border ${isOn ? 'border-slate-200' : 'border-rose-200 bg-rose-50/20'} rounded-2xl p-4 shadow-2xs space-y-3 transition">
             <div class="flex items-center justify-between gap-2">
@@ -14951,10 +14989,21 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   </span>
                 </div>
               </div>
-              <label class="inline-flex items-center cursor-pointer select-none shrink-0" title="চালু / বন্ধ করুন">
-                <input type="checkbox" class="sr-only peer" ${isOn ? 'checked' : ''} onchange="adminQuickToggleOfferwall('${item.key}', this.checked)">
-                <div class="relative w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-slate-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
-              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <div class="inline-flex items-center bg-slate-50 border border-slate-200 rounded-xl p-0.5 gap-0.5" title="সিরিয়াল পরিবর্তন করুন">
+                  <select onchange="adminSetOfferwallPosition('${item.key}', parseInt(this.value, 10))" class="bg-transparent text-[11px] font-black text-slate-700 pl-1.5 pr-0.5 py-0.5 outline-none cursor-pointer">${posOptions}</select>
+                  <button type="button" onclick="adminMoveOfferwallOrder('${item.key}', -1)" ${orderIdx <= 0 ? 'disabled' : ''} class="w-6 h-6 rounded-lg flex items-center justify-center text-slate-600 hover:bg-white hover:text-slate-900 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer" title="আগে নিন">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+                  </button>
+                  <button type="button" onclick="adminMoveOfferwallOrder('${item.key}', 1)" ${orderIdx >= totalPartners - 1 ? 'disabled' : ''} class="w-6 h-6 rounded-lg flex items-center justify-center text-slate-600 hover:bg-white hover:text-slate-900 disabled:opacity-30 disabled:cursor-not-allowed transition cursor-pointer" title="পরে নিন">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  </button>
+                </div>
+                <label class="inline-flex items-center cursor-pointer select-none shrink-0" title="চালু / বন্ধ করুন">
+                  <input type="checkbox" class="sr-only peer" ${isOn ? 'checked' : ''} onchange="adminQuickToggleOfferwall('${item.key}', this.checked)">
+                  <div class="relative w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-slate-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                </label>
+              </div>
             </div>
 
             <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
@@ -15006,6 +15055,41 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       await window.saveAdminOfferwallSettings(true);
     };
 
+    window.adminMoveOfferwallOrder = async function(key, delta) {
+      if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) {
+        alert("শুধুমাত্র মাস্টার অ্যাডমিন এটি পরিবর্তন করতে পারবেন!");
+        return;
+      }
+      const order = window.normalizeOfferwallOrder(window.offerwallSettings.partnerOrder);
+      const idx = order.indexOf(key);
+      if (idx === -1) return;
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= order.length) return;
+      [order[idx], order[targetIdx]] = [order[targetIdx], order[idx]];
+      window.offerwallSettings.partnerOrder = order;
+      window.applyOfferwallSettingsToUI();
+      window.renderAdminOfferwallManager();
+      await window.saveAdminOfferwallSettings(true);
+    };
+
+    window.adminSetOfferwallPosition = async function(key, targetIdx) {
+      if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) {
+        alert("শুধুমাত্র মাস্টার অ্যাডমিন এটি পরিবর্তন করতে পারবেন!");
+        return;
+      }
+      const order = window.normalizeOfferwallOrder(window.offerwallSettings.partnerOrder);
+      const idx = order.indexOf(key);
+      if (idx === -1 || isNaN(targetIdx)) return;
+      const clamped = Math.max(0, Math.min(order.length - 1, targetIdx));
+      if (clamped === idx) return;
+      order.splice(idx, 1);
+      order.splice(clamped, 0, key);
+      window.offerwallSettings.partnerOrder = order;
+      window.applyOfferwallSettingsToUI();
+      window.renderAdminOfferwallManager();
+      await window.saveAdminOfferwallSettings(true);
+    };
+
     window.adminToggleAllOfferwalls = async function(enableAll) {
       if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) {
         alert("শুধুমাত্র মাস্টার অ্যাডমিন এটি পরিবর্তন করতে পারবেন!");
@@ -15051,6 +15135,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               globalMaintenanceMessage: (typeof d.globalMaintenanceMessage === 'string' && d.globalMaintenanceMessage.trim())
                 ? d.globalMaintenanceMessage.trim()
                 : defaults.globalMaintenanceMessage,
+              partnerOrder: window.normalizeOfferwallOrder(d.partnerOrder),
               partners: mergedPartners
             };
           } else {
@@ -15087,6 +15172,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         await setDoc(doc(db, "offerwall_settings", "config"), {
           globalEnabled: window.offerwallSettings.globalEnabled !== false,
           globalMaintenanceMessage: window.offerwallSettings.globalMaintenanceMessage,
+          partnerOrder: window.normalizeOfferwallOrder(window.offerwallSettings.partnerOrder),
           partners: window.offerwallSettings.partners,
           updatedAt: serverTimestamp()
         }, { merge: true });
