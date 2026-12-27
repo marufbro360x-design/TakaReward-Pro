@@ -22,8 +22,8 @@
             <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#fff;font-family:sans-serif;text-align:center;padding:20px;">
               <div style="max-width:400px;background:#1e293b;padding:30px;border-radius:24px;box-shadow:0 20px 25px -5px rgba(0,0,0,0.5);border:1px solid #334155;">
                 <div style="font-size:50px;margin-bottom:15px;">⚠️</div>
-                <h2 style="font-size:20px;font-weight:bold;color:#f87171;">নকল বা কপি করা ওয়েবসাইট!</h2>
-                <p style="font-size:13px;color:#94a3b8;margin-top:10px;line-height:1.6;">এই ওয়েবসাইটটি অবৈধভাবে নকল করা হয়েছে। আমাদের আসল ও নিরাপদ আর্নিং সাইটে যেতে নিচের বাটনে ক্লিক করুন:</p>
+                <h2 style="font-size:20px;font-weight:bold;color:#f87171;">Unauthorized Copy Detected!</h2>
+                <p style="font-size:13px;color:#94a3b8;margin-top:10px;line-height:1.6;">This website is an unauthorized copy. আমাদের আসল ও নিরাপদ আর্নিং সাইটে যেতে নিচের বাটনে ক্লিক করুন:</p>
                 <a href="https://takarewardpro.com" style="display:inline-block;margin-top:20px;background:#00c244;color:#fff;font-weight:bold;padding:12px 24px;border-radius:50px;text-decoration:none;box-shadow:0 4px 12px rgba(0,194,68,0.4);">অফিসিয়াল সাইটে যান (takarewardpro.com) ➔</a>
               </div>
             </div>
@@ -127,7 +127,7 @@
       var btn = e && (e.currentTarget || (e.target && e.target.closest ? e.target.closest('button') : e.target));
       if (btn && !btn.dataset.origHtml) {
         btn.dataset.origHtml = btn.innerHTML;
-        btn.innerHTML = '<span>⏳ গুগল কানেক্ট হচ্ছে...</span>';
+        btn.innerHTML = '<span>⏳ Connecting Google...</span>';
       }
       window.__pendingAuthAction = { type: 'google' };
     };
@@ -843,7 +843,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           deferredAppInstallPrompt = null;
         });
       } else {
-        alert("📲 ব্রাউজারের ৩-ডট (Three dots) মেনুতে গিয়ে 'Install App' বা 'Add to Home screen'-এ চাপ দিন!");
+        alert("📲 Open your browser menu (three dots) and tap 'Install App' or 'Add to Home screen'.");
       }
     }
   </script>
@@ -1426,12 +1426,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       </span>
                       <span id="curr-check-USD" class="text-[#f97316] font-black hidden">✓</span>
                     </button>
-                    <button type="button" onclick="setAppCurrency('BDT', event)" id="curr-opt-BDT" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold bg-[#fff3eb] dark:bg-orange-950/40 text-[#f97316] transition cursor-pointer">
+                    <button type="button" onclick="setAppCurrency(window.localCountryCurrencyCode || 'BDT', event)" id="curr-opt-LOCAL" class="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold bg-[#fff3eb] dark:bg-orange-950/40 text-[#f97316] transition cursor-pointer">
                       <span class="flex items-center gap-2.5">
-                        <span class="w-5 h-5 inline-flex items-center justify-center font-extrabold text-[#f97316] text-sm">৳</span>
-                        <span>BDT</span>
+                        <span id="curr-local-sym" class="w-5 h-5 inline-flex items-center justify-center font-extrabold text-[#f97316] text-sm">৳</span>
+                        <span id="curr-local-code">BDT</span>
                       </span>
-                      <span id="curr-check-BDT" class="text-[#f97316] font-black">✓</span>
+                      <span id="curr-check-LOCAL" class="text-[#f97316] font-black">✓</span>
                     </button>
                   </div>
                 </div>
@@ -2359,7 +2359,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               <h3 class="section-title text-xl sm:text-2xl flex items-center gap-2">
                 <span>👥</span> Affiliate &amp; Lifetime Referral Program
               </h3>
-              <p class="text-xs text-[var(--text-3)] mt-1 leading-relaxed">আপনার রেফারে জয়েন করা বন্ধু অন্তত ১টি অফারওয়াল বা মাইক্রো-টাস্ক কমপ্লিট করলেই <b>Active রেফার</b> হিসেবে কাউন্ট হবে এবং আপনি পাবেন <b>১০,০০০ কয়েন আনলক বোনাস</b> + তার প্রতিটি কাজের <b>আজীবন ১০% কমিশন</b>!</p>
+              <p class="text-xs text-[var(--text-3)] mt-1 leading-relaxed">When a friend joins with your link and completes at least 1 Offerwall or মাইক্রো-টাস্ক কমপ্লিট করলেই <b>Active রেফার</b> হিসেবে কাউন্ট হবে এবং আপনি পাবেন <b>১০,০০০ কয়েন আনলক বোনাস</b> + তার প্রতিটি কাজের <b>আজীবন ১০% কমিশন</b>!</p>
             </div>
 
             <div class="card p-4 sm:p-6 space-y-4">
@@ -2370,7 +2370,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     Task Commission: <span class="text-brand-500 font-black">10% Lifetime</span>
                   </div>
                   <div class="bg-emerald-500/10 border border-emerald-500/20 text-slate-700 dark:text-slate-200 px-2.5 py-1.5 rounded-xl text-center">
-                    Active Unlock: <span class="text-emerald-600 dark:text-emerald-400 font-black">১০,০০০ কয়েন</span>
+                    Active Unlock: <span class="text-emerald-600 dark:text-emerald-400 font-black">10,000 Coins</span>
                   </div>
                 </div>
               </div>
@@ -2405,12 +2405,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             <div class="card p-4 sm:p-5 space-y-3">
               <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
                 <h4 class="font-extrabold text-sm text-[var(--text)] flex items-center gap-2">
-                  <span>📋</span> আপনার রেফার্ড বন্ধুদের তালিকা
+                  <span>📋</span> Your Referred Friends
                 </h4>
-                <span class="text-[11px] font-bold text-[var(--text-3)]">১ম টাস্ক কমপ্লিট = Active</span>
+                <span class="text-[11px] font-bold text-[var(--text-3)]">1st Task Complete = Active</span>
               </div>
               <div id="desk-referral-list-container" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
-                <p class="text-xs text-[var(--text-3)] text-center py-6">রেফারেল তালিকা লোড হচ্ছে...</p>
+                <p class="text-xs text-[var(--text-3)] text-center py-6">Loading referral list...</p>
               </div>
             </div>
           </section>
@@ -2787,18 +2787,18 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <div>
                   <div class="flex items-center gap-2">
                     <img src="https://i.ibb.co.com/FLByYyHC/Whats-App-Image-2026-11-04-at-9-23-19-PM.jpg" alt="P2P Balance Transfer" class="w-9 h-9 rounded-2xl object-cover shadow-xs shrink-0 border border-orange-200/80 dark:border-orange-800/40" border="0"  loading="lazy" decoding="async" />
-                    <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">P2P ব্যালেন্স ট্রান্সফার</h3>
+                    <h3 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">P2P Balance Transfer</h3>
                     <span class="bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400 text-[10px] font-black px-2 py-0.5 rounded-full border border-emerald-300 dark:border-emerald-800">INSTANT &amp; SECURE</span>
                   </div>
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-xl leading-relaxed">
-                    আপনার যেকোনো বন্ধু বা ইউজারের আইডি দিয়ে সরাসরি ব্যালেন্স ট্রান্সফার করুন। শুধুমাত্র অফারওয়াল ও ভেরিফায়েড টাস্ক আর্নিং ট্রান্সফারযোগ্য।
+                    Transfer balance directly to any friend using their User ID, Referral Code, or Email. Only offerwall & verified task earnings are transferable.
                   </p>
                 </div>
 
                 <div class="bg-white dark:bg-slate-900 border-2 border-orange-400/80 rounded-2xl p-4 text-right shadow-xs shrink-0 min-w-[240px]">
-                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">ট্রান্সফারযোগ্য ব্যালেন্স</span>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 block">Transferable Balance</span>
                   <div class="text-2xl font-black text-[#f97316] font-display mt-0.5">
-                    ৳ <span id="p2p-transferable-taka">0.00</span>
+                    <span id="p2p-transferable-taka">$0.00</span>
                   </div>
                   <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 font-mono mt-0.5 block">
                     🪙 <span id="p2p-transferable-coins">0</span> Coins
@@ -2810,17 +2810,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
                 <div class="card p-6 bg-white dark:bg-[var(--surface)] border border-slate-100 dark:border-[var(--border)] rounded-3xl shadow-2xs space-y-5">
                   <h4 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
-                    <span>📤</span> ব্যালেন্স পাঠানোর তথ্য
+                    <span>📤</span> Send Balance Details
                   </h4>
 
                   <div class="space-y-2">
                     <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">
-                      ১. প্রাপকের তথ্য (Receiver User ID / Referral Code / Email):
+                      1. Recipient (User ID / Referral Code / Email):
                     </label>
                     <div class="flex gap-2">
-                      <input id="p2p-receiver-input" type="text" placeholder="যেমন: TR12345 বা Firebase UID বা Email" class="flex-1 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold outline-none focus:border-[#f97316] transition" />
+                      <input id="p2p-receiver-input" type="text" placeholder="e.g. TR12345, Firebase UID, or Email" class="flex-1 bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-bold outline-none focus:border-[#f97316] transition" />
                       <button type="button" onclick="verifyReceiverUser()" id="p2p-verify-btn" class="bg-slate-900 hover:bg-black text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition cursor-pointer shrink-0 shadow-2xs">
-                        যাচাই করুন
+                        Verify
                       </button>
                     </div>
 
@@ -2833,7 +2833,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                         </div>
                       </div>
                       <span class="bg-emerald-600 text-white font-black text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider shrink-0 flex items-center gap-1 shadow-2xs">
-                        <span>✓</span> ভেরিফায়েড
+                        <span>✓</span> Verified
                       </span>
                     </div>
                   </div>
@@ -2910,9 +2910,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                       <div>
                         <h4 class="font-extrabold text-sm sm:text-base text-slate-900 dark:text-white flex items-center gap-2">
-                          <span>📋</span> P2P ট্রান্সফার হিস্ট্রি
+                          <span>📋</span> P2P Transfer History
                         </h4>
-                        <p class="text-[11px] text-slate-400 mt-0.5">আপনার পাঠানো এবং প্রাপ্ত ট্রান্সফারের হিসাব</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Your sent and received transfer records</p>
                       </div>
                       <span id="p2p-history-count-badge" class="bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-black px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-700">0টি</span>
                     </div>
@@ -2924,12 +2924,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     </div>
 
                     <div id="p2p-history-list" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
-                      <p class="text-center py-10 text-xs text-slate-400">এখনও কোনো P2P ট্রান্সফার হিস্ট্রি নেই।</p>
+                      <p class="text-center py-10 text-xs text-slate-400">No P2P transfer history yet.</p>
                     </div>
                   </div>
 
                   <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                    <span>অটোমেটিক রিভার্সাল পলিসি অ্যাক্টিভ</span>
+                    <span>Automatic Reversal Protection Active</span>
                     <span class="text-emerald-600 font-bold">✓ SSL Encrypted</span>
                   </div>
                 </div>
@@ -3171,7 +3171,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-3.5 shadow-2xl text-slate-900 max-h-[85vh] flex flex-col justify-between">
         <div class="flex items-center justify-between border-b pb-2">
           <h3 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
-            <span>🔔</span> নোটিফিকেশন ইনবক্স
+            <span>🔔</span> Notification Inbox
           </h3>
           <button onclick="closeNotificationModal()" class="text-slate-400 hover:text-slate-800 text-lg font-bold cursor-pointer">✕</button>
         </div>
@@ -3179,23 +3179,23 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         <div id="notification-list" class="flex-1 overflow-y-auto space-y-2 pr-1 hide-scrollbar">
           <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl text-xs space-y-1">
             <div class="flex items-center justify-between font-bold text-emerald-800">
-              <span>🎉 স্বাগতম অফার!</span>
+              <span>🎉 Welcome to TakaReward Pro!</span>
               <span class="text-[10px] text-emerald-600">Active</span>
             </div>
-            <p class="text-slate-600 text-[11px]">TakaReward Pro প্ল্যাটফর্মে আপনাকে স্বাগতম! ভেরিফায়েড টাস্ক পূরণ করে ও বন্ধুদের রেফার করে আয় শুরু করুন।</p>
+            <p class="text-slate-600 text-[11px]">Welcome to TakaReward Pro! Complete verified offers and invite friends to start earning.</p>
           </div>
 
           <div class="bg-blue-50 border border-blue-200 p-3 rounded-2xl text-xs space-y-1">
             <div class="flex items-center justify-between font-bold text-blue-800">
-              <span>🏆 ভিআইপি রিওয়ার্ড লেভেল</span>
+              <span>🏆 VIP Reward Levels</span>
               <span class="text-[10px] text-blue-600">Live</span>
             </div>
-            <p class="text-slate-600 text-[11px]">প্রতিটি সফল কাজের সাথে সাথে আপনার ভিআইপি র‍্যাঙ্ক বাড়বে এবং অতিরিক্ত রিওয়ার্ড আনলক হবে!</p>
+            <p class="text-slate-600 text-[11px]">Every completed offer increases your VIP rank and unlocks extra rewards!</p>
           </div>
         </div>
 
         <button onclick="markAllNotificationsRead()" class="w-full bg-slate-900 hover:bg-black text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
-          সবগুলো পড়া হয়েছে (Mark As Read)
+          Mark All as Read
         </button>
       </div>
     </div>
@@ -3204,7 +3204,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-4 shadow-2xl text-slate-900">
         <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
           <h3 class="font-extrabold text-sm text-slate-900 flex items-center gap-1.5">
-            <span>📷</span> প্রোফাইল ছবি পরিবর্তন করুন
+            <span>📷</span> Update Profile Photo
           </h3>
           <button type="button" onclick="closeProfileEditModal()" class="text-slate-400 hover:text-slate-800 text-lg font-bold cursor-pointer">✕</button>
         </div>
@@ -3216,7 +3216,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           </div>
 
           <div class="space-y-2.5">
-            <label class="font-bold text-slate-700 block">প্রিমিয়াম অবতার সিলেক্ট করুন:</label>
+            <label class="font-bold text-slate-700 block">Choose a Premium Avatar:</label>
             <div class="grid grid-cols-4 gap-3 pt-0.5">
               <img onclick="selectPresetAvatar('/assets/avatars/avatar-1.webp', this)" src="/assets/avatars/avatar-1.webp" alt="Avatar 1" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 object-cover shadow-xs bg-slate-50 transition duration-150" loading="lazy" decoding="async" />
               <img onclick="selectPresetAvatar('/assets/avatars/avatar-2.webp', this)" src="/assets/avatars/avatar-2.webp" alt="Avatar 2" class="avatar-opt cursor-pointer w-14 h-14 mx-auto rounded-full border-2 border-slate-200 hover:border-[#f97316] hover:scale-105 object-cover shadow-xs bg-slate-50 transition duration-150" loading="lazy" decoding="async" />
@@ -3230,14 +3230,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           </div>
 
           <div class="space-y-1.5 pt-2 border-t border-slate-100">
-            <label class="font-bold text-slate-700 block">অথবা নিজের ছবি আপলোড করুন:</label>
+            <label class="font-bold text-slate-700 block">Or upload your own photo:</label>
             <input id="edit-custom-file" type="file" accept="image/*" class="w-full border border-slate-200 rounded-xl p-2 text-xs file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-orange-50 file:text-[#f97316] hover:file:bg-orange-100 cursor-pointer" />
           </div>
         </div>
 
         <div class="pt-1 flex gap-2">
           <button type="button" onclick="saveUserProfile()" id="btn-save-profile" class="flex-1 bg-[#f97316] hover:bg-orange-600 text-white font-extrabold py-2.5 rounded-xl text-xs uppercase tracking-wider shadow cursor-pointer transition">
-            সংরক্ষণ করুন (Save)
+            Save Changes
           </button>
           <button type="button" onclick="closeProfileEditModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs cursor-pointer transition">
             বাতিল
@@ -3250,32 +3250,32 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-3 shadow-2xl text-slate-900 max-h-[85vh] flex flex-col justify-between">
         <div class="flex items-center justify-between border-b pb-2">
           <h3 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
-            <span>🛡️</span> প্রাইভেসি পলিসি ও অ্যাপের নিয়মাবলি
+            <span>🛡️</span> Privacy Policy & Terms
           </h3>
           <button onclick="closePrivacyModal()" class="text-slate-400 hover:text-slate-800 text-lg font-bold cursor-pointer">✕</button>
         </div>
 
         <div class="flex-1 overflow-y-auto space-y-2.5 text-xs text-slate-700 leading-relaxed pr-1 hide-scrollbar">
           <div class="bg-slate-50 p-2.5 rounded-xl border">
-            <strong class="text-slate-900 block mb-1">১. এক ফোন এক অ্যাকাউন্ট:</strong>
+            <strong class="text-slate-900 block mb-1">1. One Account Per Device:</strong>
             একটি ডিভাইসে শুধুমাত্র একটি অ্যাকাউন্ট চালানো যাবে। ফেক রেফারেল বা একাধিক আইডি ব্যবহার করলে কোনো পূর্ব নোটিশ ছাড়াই অ্যাকাউন্ট ব্যান হবে।
           </div>
           <div class="bg-slate-50 p-2.5 rounded-xl border">
-            <strong class="text-slate-900 block mb-1">২. টাস্ক ভেরিফিকেশন:</strong>
-            কাজের শর্ত অনুযায়ী সঠিক স্ক্রিনশট ও তথ্য জমা দিতে হবে। ফেক বা এডিটেড ছবি দিলে টাস্ক রিজেক্ট হবে।
+            <strong class="text-slate-900 block mb-1">2. Task Verification:</strong>
+            Submit accurate screenshots and proof matching the task instructions. Edited or fake proofs will be rejected.
           </div>
           <div class="bg-slate-50 p-2.5 rounded-xl border">
-            <strong class="text-slate-900 block mb-1">৩. পেমেন্ট শর্ত:</strong>
-            উইথড্র শুধুমাত্র পার্সোনাল বিকাশ ও নগদ নম্বরে প্রযোজ্য। রিকোয়েস্ট পাঠানোর সর্বোচ্চ ২৪ ঘণ্টার মধ্যে পেমেন্ট প্রসেস করা হয়।
+            <strong class="text-slate-900 block mb-1">3. Payout Terms:</strong>
+            Withdrawals are processed within 24 hours via supported Crypto (USDT/USDC/Binance Pay) or local payout methods.
           </div>
           <div class="bg-slate-50 p-2.5 rounded-xl border">
-            <strong class="text-slate-900 block mb-1">৪. হেল্প ও সাপোর্ট:</strong>
-            যেকোনো সহায়তার জন্য আমাদের অফিসিয়াল টেলিগ্রাম সাপোর্টে যোগাযোগ করুন: <code class="text-sky-600 font-bold">@RewardProAdmin</code>
+            <strong class="text-slate-900 block mb-1">4. Help & Support:</strong>
+            For any assistance, contact our official Telegram support: <code class="text-sky-600 font-bold">@RewardProAdmin</code>
           </div>
         </div>
 
         <button onclick="closePrivacyModal()" class="w-full emerald-primary text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
-          আমি সম্মত (Agree)
+          I Agree
         </button>
       </div>
     </div>
@@ -3284,14 +3284,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       <div class="bg-white rounded-3xl w-full max-w-sm p-5 space-y-3.5 shadow-2xl text-slate-900 max-h-[85vh] flex flex-col justify-between">
         <div class="flex items-center justify-between border-b pb-2.5">
           <h3 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
-            <span>📋</span> টাকা উত্তোলনের হিস্ট্রি
+            <span>📋</span> Withdrawal History
           </h3>
           <button onclick="closeWithdrawHistoryModal()" class="text-slate-400 hover:text-slate-800 text-lg font-bold cursor-pointer">✕</button>
         </div>
 
         <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3 text-xs text-blue-900 space-y-1 leading-relaxed shadow-xs">
           <div class="font-extrabold flex items-center gap-1 text-blue-700">
-            <span>ℹ️</span> পেমেন্ট প্রসেসিং লাইভ নোটিশ
+            <span>ℹ️</span> Live Payout Processing Notice
           </div>
           <p class="text-[11px] text-blue-800">
             আপনার উইথড্রল রিকোয়েস্ট সফলভাবে সিস্টেমে যুক্ত হয়েছে। আমাদের টিম <strong>সর্বোচ্চ ২৪ ঘণ্টার মধ্যে</strong> পেমেন্ট যাচাই করে সরাসরি আপনার বিকাশ/নগদ অ্যাকাউন্টে টাকা পাঠিয়ে দেবে। অনুগ্রহ করে ধৈর্য ধরে অপেক্ষা করুন!
@@ -3299,7 +3299,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
 
         <div id="user-withdraw-history-list" class="flex-1 overflow-y-auto space-y-2 py-1 hide-scrollbar">
-          <p class="text-slate-400 text-center py-4 text-xs">হিস্ট্রি লোড হচ্ছে...</p>
+          <p class="text-slate-400 text-center py-4 text-xs">Loading history...</p>
         </div>
 
         <button onclick="closeWithdrawHistoryModal()" class="w-full bg-slate-900 hover:bg-black text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
@@ -3316,13 +3316,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         </div>
 
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3 flex items-center justify-between">
-          <span class="text-xs text-slate-600 font-bold">কাজের রিওয়ার্ড:</span>
+          <span class="text-xs text-slate-600 font-bold">Task Reward:</span>
           <span id="modal-task-reward" class="text-emerald-700 font-black text-sm">৳0.00</span>
         </div>
 
         <div class="space-y-1.5">
           <span class="text-[11px] font-black text-slate-700 flex items-center gap-1.5">
-            <span>📋</span> কাজের সহজ ধাপসমূহ (Instructions):
+            <span>📋</span> Task Instructions:
           </span>
           <div id="modal-task-instructions-container" class="space-y-1.5 text-xs text-slate-700 max-h-48 overflow-y-auto pr-1">
             
@@ -3331,25 +3331,25 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
         <a id="modal-video-btn" href="#" target="_blank" class="hidden text-center w-full bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition">
           <span class="text-base">▶️</span>
-          <span>কাজ করার নিয়ম দেখুন (ভিডিও গাইড)</span>
+          <span>Watch Tutorial (Video Guide)</span>
         </a>
 
         <a id="modal-cpa-btn" href="#" target="_blank" class="block text-center w-full bg-slate-900 hover:bg-black text-white font-extrabold py-3 rounded-xl text-xs uppercase tracking-wider shadow">
-          ১. অফার লিংকে গিয়ে সাইন-আপ করুন ➔
+          1. Open Offer Link & Complete ➔
         </a>
 
         <div class="space-y-2 pt-1 border-t">
-          <label class="text-[11px] font-bold text-slate-700 block">২. সাইন-আপ সফল হওয়ার স্ক্রিনশট দিন:</label>
+          <label class="text-[11px] font-bold text-slate-700 block">2. Upload Completion Screenshot:</label>
           <input id="proof-file" type="file" accept="image/*" class="w-full border rounded-xl p-2 text-xs file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700" />
         </div>
 
         <div class="space-y-1">
-          <label class="text-[11px] font-bold text-slate-700 block">৩. আপনার ব্যবহৃত ইমেইল বা নম্বর (প্রুফ নোট):</label>
-          <input id="proof-notes" type="text" placeholder="যেমন: demo@gmail.com বা 017..." class="w-full border rounded-xl p-2.5 text-xs outline-none focus:border-emerald-500" />
+          <label class="text-[11px] font-bold text-slate-700 block">3. Email or Account Used (Proof Note):</label>
+          <input id="proof-notes" type="text" placeholder="e.g. demo@gmail.com" class="w-full border rounded-xl p-2.5 text-xs outline-none focus:border-emerald-500" />
         </div>
 
         <button onclick="submitTaskProof()" id="btn-submit-proof" class="w-full emerald-primary text-white font-black py-3 rounded-xl text-xs uppercase tracking-wider shadow cursor-pointer">
-          প্রুফ জমা দিন (Submit Proof)
+          Submit Proof
         </button>
       </div>
     </div>
@@ -4140,12 +4140,18 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </div>
               </div>
 
-              <div class="flex items-center justify-between pt-1">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
                 <div>
                   <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
                     <img src="https://i.ibb.co.com/Txwq04pQ/Cashout.jpg" class="w-5 h-5 rounded-lg object-contain inline-block shrink-0" alt="Cashout"  loading="lazy" decoding="async" /> ক্যাশআউট রিকোয়েস্ট
                   </h4>
-                  <p class="text-[11px] text-slate-400">বিকাশ ও ক্রিপ্টো (USDT/USDC) পেমেন্ট সম্পন্ন করে অনুমোদন করুন</p>
+                  <p class="text-[11px] text-slate-400">বিকাশ ও ক্রিপ্টো (USDT/USDC) পেমেন্ট সম্পন্ন, হোল্ড বা মার্ক করুন</p>
+                </div>
+                <div id="admin-wd-filter-bar" class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <button type="button" onclick="setAdminWithdrawFilter('all')" id="admin-wdf-all" class="px-2.5 py-1 rounded-xl font-black bg-slate-900 text-white cursor-pointer transition">সব (<span id="admin-wdf-cnt-all">0</span>)</button>
+                  <button type="button" onclick="setAdminWithdrawFilter('active')" id="admin-wdf-active" class="px-2.5 py-1 rounded-xl font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">পেন্ডিং (<span id="admin-wdf-cnt-active">0</span>)</button>
+                  <button type="button" onclick="setAdminWithdrawFilter('held')" id="admin-wdf-held" class="px-2.5 py-1 rounded-xl font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 cursor-pointer transition">⏸️ হোল্ড (<span id="admin-wdf-cnt-held">0</span>)</button>
+                  <button type="button" onclick="setAdminWithdrawFilter('marked')" id="admin-wdf-marked" class="px-2.5 py-1 rounded-xl font-bold bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100 cursor-pointer transition">🏷️ মার্কড (<span id="admin-wdf-cnt-marked">0</span>)</button>
                 </div>
               </div>
               <div id="admin-withdraw-list" class="space-y-2.5 text-xs"></div>
@@ -4156,7 +4162,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h4 class="font-black text-sm text-slate-900 flex items-center gap-2">
-                    <img src="https://i.ibb.co.com/FLByYyHC/Whats-App-Image-2026-11-04-at-9-23-19-PM.jpg" class="w-5 h-5 rounded-lg object-cover inline-block shrink-0" alt="P2P"  loading="lazy" decoding="async" /> P2P ব্যালেন্স ট্রান্সফার ও লেজার ম্যানেজমেন্ট
+                    <img src="https://i.ibb.co.com/FLByYyHC/Whats-App-Image-2026-11-04-at-9-23-19-PM.jpg" class="w-5 h-5 rounded-lg object-cover inline-block shrink-0" alt="P2P"  loading="lazy" decoding="async" /> P2P Balance Transfer ও লেজার ম্যানেজমেন্ট
                   </h4>
                   <p class="text-[11px] text-slate-400">সকল P2P লেনদেনের হিসাব, সিস্টেম লিমিট ও কমিশন কনফিগারেশন</p>
                 </div>
@@ -4592,13 +4598,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             <h3 class="font-extrabold text-base flex items-center gap-2">
               <span>📋</span> My Offers &amp; Completed Tasks History
             </h3>
-            <p class="text-[11px] text-slate-400 mt-0.5">আপনার সম্পন্ন করা অটো অফার এবং জমা দেওয়া প্রুফ টাস্কের তালিকা</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Your completed offerwall tasks and submitted proofs</p>
           </div>
           <button type="button" onclick="closeDesktopMyOffersModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800 flex items-center justify-center font-bold cursor-pointer">✕</button>
         </div>
 
         <div id="desk-myoffers-list-container" class="flex-1 overflow-y-auto space-y-2.5 pr-1 hide-scrollbar">
-          <p class="text-slate-400 text-center py-8 text-xs">হিস্ট্রি লোড হচ্ছে...</p>
+          <p class="text-slate-400 text-center py-8 text-xs">Loading history...</p>
         </div>
 
         <button type="button" onclick="closeDesktopMyOffersModal()" class="w-full bg-slate-900 dark:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider cursor-pointer">
@@ -5615,20 +5621,127 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
     // Global Currency Switcher State & Formatting Engine (BDT / USD / COINS)
     // Conversion standard: 10,000 Coins = ৳1 BDT | 600,000 Coins = $1.00 USD (৳60)
+    // Global Country -> Local Currency Catalog (1 USD = 1,200,000 Coins = 120 BDT)
+    window.TR_COUNTRY_CURRENCY_MAP = {
+      BD: { code: 'BDT', sym: '৳', rate: 120, dec: 1 },
+      IN: { code: 'INR', sym: '₹', rate: 85, dec: 1 },
+      ID: { code: 'IDR', sym: 'Rp', rate: 16200, dec: 0 },
+      PK: { code: 'PKR', sym: '₨', rate: 278, dec: 0 },
+      PH: { code: 'PHP', sym: '₱', rate: 58, dec: 1 },
+      GB: { code: 'GBP', sym: '£', rate: 0.79, dec: 2 },
+      UK: { code: 'GBP', sym: '£', rate: 0.79, dec: 2 },
+      DE: { code: 'EUR', sym: '€', rate: 0.95, dec: 2 },
+      FR: { code: 'EUR', sym: '€', rate: 0.95, dec: 2 },
+      IT: { code: 'EUR', sym: '€', rate: 0.95, dec: 2 },
+      ES: { code: 'EUR', sym: '€', rate: 0.95, dec: 2 },
+      NL: { code: 'EUR', sym: '€', rate: 0.95, dec: 2 },
+      BE: { code: 'EUR', sym: '€', rate: 0.95, dec: 2 },
+      AT: { code: 'EUR', sym: '€', rate: 0.95, dec: 2 },
+      PT: { code: 'EUR', sym: '€', rate: 0.95, dec: 2 },
+      IE: { code: 'EUR', sym: '€', rate: 0.95, dec: 2 },
+      FI: { code: 'EUR', sym: '€', rate: 0.95, dec: 2 },
+      GR: { code: 'EUR', sym: '€', rate: 0.95, dec: 2 },
+      BR: { code: 'BRL', sym: 'R$', rate: 6.0, dec: 2 },
+      NG: { code: 'NGN', sym: '₦', rate: 1550, dec: 0 },
+      TR: { code: 'TRY', sym: '₺', rate: 35, dec: 1 },
+      EG: { code: 'EGP', sym: 'E£', rate: 50, dec: 1 },
+      MY: { code: 'MYR', sym: 'RM', rate: 4.45, dec: 2 },
+      VN: { code: 'VND', sym: '₫', rate: 25400, dec: 0 },
+      TH: { code: 'THB', sym: '฿', rate: 34.5, dec: 1 },
+      SA: { code: 'SAR', sym: 'SAR ', rate: 3.75, dec: 2 },
+      AE: { code: 'AED', sym: 'AED ', rate: 3.67, dec: 2 },
+      QA: { code: 'QAR', sym: 'QAR ', rate: 3.64, dec: 2 },
+      KW: { code: 'KWD', sym: 'KWD ', rate: 0.31, dec: 2 },
+      OM: { code: 'OMR', sym: 'OMR ', rate: 0.38, dec: 2 },
+      CA: { code: 'CAD', sym: 'C$', rate: 1.43, dec: 2 },
+      AU: { code: 'AUD', sym: 'A$', rate: 1.60, dec: 2 },
+      JP: { code: 'JPY', sym: '¥', rate: 157, dec: 0 },
+      KR: { code: 'KRW', sym: '₩', rate: 1450, dec: 0 },
+      MX: { code: 'MXN', sym: 'MX$', rate: 20.2, dec: 1 },
+      ZA: { code: 'ZAR', sym: 'R', rate: 18.5, dec: 1 },
+      KE: { code: 'KES', sym: 'KSh', rate: 129, dec: 0 },
+      GH: { code: 'GHS', sym: '₵', rate: 15.0, dec: 1 },
+      NP: { code: 'NPR', sym: 'रू', rate: 136, dec: 0 },
+      LK: { code: 'LKR', sym: 'Rs', rate: 295, dec: 0 },
+      US: { code: 'USD', sym: '$', rate: 1, dec: 2 }
+    };
+
+    window.TR_CURRENCY_META_BY_CODE = { USD: { code: 'USD', sym: '$', rate: 1, dec: 2 }, COINS: { code: 'COINS', sym: '🪙', rate: 1200000, dec: 0 } };
+    Object.values(window.TR_COUNTRY_CURRENCY_MAP).forEach((m) => {
+      if (!window.TR_CURRENCY_META_BY_CODE[m.code]) window.TR_CURRENCY_META_BY_CODE[m.code] = { ...m };
+    });
+
+    window.getCurrencyMeta = function(code) {
+      const key = String(code || window.currentCurrency || 'USD').toUpperCase();
+      return window.TR_CURRENCY_META_BY_CODE[key] || { code: 'USD', sym: '$', rate: 1, dec: 2 };
+    };
+
+    window.getLocalCurrencyForCountry = function(countryCode) {
+      const cc = String(countryCode || '').toUpperCase();
+      return window.TR_COUNTRY_CURRENCY_MAP[cc] || { code: 'USD', sym: '$', rate: 1, dec: 2 };
+    };
+
+    // Load cached 24h FX rates if available (non-blocking background refresh)
+    (function loadCachedFxRates() {
+      try {
+        const raw = JSON.parse(localStorage.getItem('tr_fx_rates_v1') || 'null');
+        if (raw && raw.rates && (Date.now() - (raw.ts || 0)) < 86400000) {
+          Object.keys(window.TR_CURRENCY_META_BY_CODE).forEach((code) => {
+            if (code !== 'USD' && code !== 'COINS' && code !== 'BDT' && raw.rates[code] > 0) {
+              window.TR_CURRENCY_META_BY_CODE[code].rate = Number(raw.rates[code]);
+            }
+          });
+          return;
+        }
+      } catch (e) {}
+      setTimeout(() => {
+        fetch('https://open.er-api.com/v6/latest/USD', { cache: 'no-store' })
+          .then(r => r.ok ? r.json() : null)
+          .then(data => {
+            if (!data || !data.rates) return;
+            try { localStorage.setItem('tr_fx_rates_v1', JSON.stringify({ ts: Date.now(), rates: data.rates })); } catch (e) {}
+            Object.keys(window.TR_CURRENCY_META_BY_CODE).forEach((code) => {
+              if (code !== 'USD' && code !== 'COINS' && code !== 'BDT' && data.rates[code] > 0) {
+                window.TR_CURRENCY_META_BY_CODE[code].rate = Number(data.rates[code]);
+              }
+            });
+            if (typeof window.syncCurrencyMenuUI === 'function') window.syncCurrencyMenuUI();
+          })
+          .catch(() => {});
+      }, 1500);
+    })();
+
+    // Auto-select Local Currency by country unless user manually chose; Language is always English
     (function initSmartGeoCurrencyAndLang() {
       let detectedCode = '';
       try {
         const cachedGeo = JSON.parse(localStorage.getItem('tr_detected_country') || 'null');
-        if (cachedGeo && cachedGeo.code) detectedCode = String(cachedGeo.code).toLowerCase();
+        if (cachedGeo && cachedGeo.code) detectedCode = String(cachedGeo.code).toUpperCase();
       } catch (e) {}
-      let tz = '';
-      try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-      const likelyBD = detectedCode ? (detectedCode === 'bd') : (tz === 'Asia/Dhaka' || tz === 'Asia/Dacca' || (navigator.language || '').toLowerCase().startsWith('bn'));
+      if (!detectedCode) {
+        let tz = '';
+        try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+        if (tz === 'Asia/Dhaka' || tz === 'Asia/Dacca') detectedCode = 'BD';
+        else if (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta') detectedCode = 'IN';
+        else if (tz === 'Asia/Jakarta' || tz === 'Asia/Makassar' || tz === 'Asia/Jayapura') detectedCode = 'ID';
+        else if (tz === 'Asia/Karachi') detectedCode = 'PK';
+        else if (tz === 'Asia/Manila') detectedCode = 'PH';
+        else if (tz === 'Europe/London') detectedCode = 'GB';
+        else if (tz.startsWith('America/Sao_Paulo')) detectedCode = 'BR';
+        else if (tz === 'Africa/Lagos') detectedCode = 'NG';
+        else if (tz === 'Asia/Kuala_Lumpur') detectedCode = 'MY';
+        else if (tz === 'Asia/Ho_Chi_Minh' || tz === 'Asia/Saigon') detectedCode = 'VN';
+        else if (tz === 'Asia/Bangkok') detectedCode = 'TH';
+        else detectedCode = 'US';
+      }
+
+      const localMeta = window.getLocalCurrencyForCountry(detectedCode);
+      window.localCountryCurrencyCode = localMeta.code;
 
       if (localStorage.getItem('tr_currency_manual') === '1' && localStorage.getItem('tr_currency')) {
         window.currentCurrency = localStorage.getItem('tr_currency');
       } else {
-        window.currentCurrency = likelyBD ? 'BDT' : 'USD';
+        window.currentCurrency = localMeta.code;
         try { localStorage.setItem('tr_currency', window.currentCurrency); } catch (e) {}
       }
 
@@ -5638,7 +5751,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
     window.formatAppCurrencyFromCoins = function(coinsAmount, opts = {}) {
       const coins = Math.max(0, Number(coinsAmount) || 0);
-      const curr = window.currentCurrency || 'BDT';
+      const curr = String(window.currentCurrency || 'USD').toUpperCase();
       if (curr === 'COINS') {
         if (opts.compact && coins >= 1000000) {
           return '🪙 ' + (coins / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
@@ -5647,15 +5760,24 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
       if (curr === 'USD') {
         const usd = coins / 1200000;
-        const formatted = usd >= 100 ? Math.round(usd).toLocaleString() : (usd >= 1 ? usd.toFixed(2) : (usd > 0 ? usd.toFixed(3).replace(/0$/, '') : '0.00'));
+        const formatted = opts.exactDecimals !== undefined
+          ? usd.toFixed(opts.exactDecimals)
+          : (usd >= 100 ? Math.round(usd).toLocaleString() : (usd >= 1 ? usd.toFixed(2) : (usd > 0 ? usd.toFixed(3).replace(/0$/, '') : '0.00')));
         return (opts.noSymbol ? '' : '$') + formatted;
       }
-      // Default: BDT
-      const taka = coins / 10000;
-      const formatted = opts.exactDecimals
-        ? taka.toFixed(opts.exactDecimals)
-        : (taka >= 100 ? Math.round(taka).toLocaleString() : (taka > 0 ? Number(taka.toFixed(1)) : '0.0'));
-      return (opts.noSymbol ? '' : '৳') + formatted;
+      const meta = window.getCurrencyMeta(curr);
+      const val = (coins / 1200000) * meta.rate;
+      let formatted;
+      if (opts.exactDecimals !== undefined) {
+        formatted = val.toFixed(opts.exactDecimals);
+      } else if (meta.dec === 0 || val >= 100) {
+        formatted = Math.round(val).toLocaleString();
+      } else if (val > 0) {
+        formatted = meta.dec === 2 ? val.toFixed(2) : Number(val.toFixed(1));
+      } else {
+        formatted = meta.dec === 2 ? '0.00' : (meta.dec === 1 ? '0.0' : '0');
+      }
+      return (opts.noSymbol ? '' : meta.sym) + formatted;
     };
 
     window.formatAppCurrencyFromTaka = function(takaAmount, opts = {}) {
@@ -5682,28 +5804,46 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
     window.syncCurrencyMenuUI = function() {
-      const curr = window.currentCurrency || 'BDT';
+      const curr = String(window.currentCurrency || 'USD').toUpperCase();
+      const localCode = String(window.localCountryCurrencyCode || 'BDT').toUpperCase();
+      const localMeta = window.getCurrencyMeta(localCode);
+      const activeMeta = window.getCurrencyMeta(curr);
+
       const curTextEl = document.getElementById('desk-currency-current-text');
       if (curTextEl) {
-        curTextEl.innerText = curr === 'COINS' ? '🪙 Coins' : (curr === 'USD' ? '$ USD' : '৳ BDT');
+        curTextEl.innerText = curr === 'COINS' ? '🪙 Coins' : `${activeMeta.sym.trim()} ${activeMeta.code}`;
       }
-      ['COINS', 'USD', 'BDT'].forEach(code => {
+
+      const localBtn = document.getElementById('curr-opt-LOCAL');
+      const localSymEl = document.getElementById('curr-local-sym');
+      const localCodeEl = document.getElementById('curr-local-code');
+      const localChk = document.getElementById('curr-check-LOCAL');
+      if (localBtn) {
+        if (localCode === 'USD') {
+          localBtn.classList.add('hidden');
+        } else {
+          localBtn.classList.remove('hidden');
+          if (localSymEl) localSymEl.innerText = localMeta.sym.trim();
+          if (localCodeEl) localCodeEl.innerText = localMeta.code;
+          const isLocalActive = (curr === localCode);
+          localBtn.className = isLocalActive
+            ? "w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold bg-[#fff3eb] dark:bg-orange-950/40 text-[#f97316] transition cursor-pointer"
+            : "w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#fff3eb] dark:hover:bg-slate-700/60 transition cursor-pointer";
+          if (localChk) localChk.classList.toggle('hidden', !isLocalActive);
+        }
+      }
+
+      ['COINS', 'USD'].forEach(code => {
         const optBtn = document.getElementById('curr-opt-' + code);
         const chk = document.getElementById('curr-check-' + code);
         if (optBtn) {
-          if (code === curr) {
-            optBtn.className = "w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold bg-[#fff3eb] dark:bg-orange-950/40 text-[#f97316] transition cursor-pointer";
-          } else {
-            optBtn.className = "w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#fff3eb] dark:hover:bg-slate-700/60 transition cursor-pointer";
-          }
+          optBtn.className = (code === curr)
+            ? "w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-bold bg-[#fff3eb] dark:bg-orange-950/40 text-[#f97316] transition cursor-pointer"
+            : "w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-[#fff3eb] dark:hover:bg-slate-700/60 transition cursor-pointer";
         }
-        if (chk) {
-          if (code === curr) chk.classList.remove('hidden');
-          else chk.classList.add('hidden');
-        }
+        if (chk) chk.classList.toggle('hidden', code !== curr);
       });
 
-      // Sync top header balance symbol + value & profile balance symbol + value
       const userCoins = (typeof userData !== 'undefined' && userData && userData.coins) ? Number(userData.coins) : 0;
       const symEl = document.getElementById('desk-app-currency-sym');
       const valEl = document.getElementById('desk-app-taka');
@@ -5721,24 +5861,19 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (dashSymEl) dashSymEl.innerText = '🪙';
         if (dashValEl) dashValEl.innerText = Math.round(userCoins).toLocaleString() + ' Coins';
         if (dashPurchEl) dashPurchEl.innerText = '🪙 0 Coins';
-      } else if (curr === 'USD') {
-        const usdStr = (userCoins / 1200000).toFixed(2);
-        if (symEl) symEl.innerText = '$';
-        if (valEl) valEl.innerText = usdStr;
-        if (pSymEl) pSymEl.innerText = '$';
-        if (pValEl) pValEl.innerText = usdStr;
-        if (dashSymEl) dashSymEl.innerText = '$';
-        if (dashValEl) dashValEl.innerText = usdStr;
-        if (dashPurchEl) dashPurchEl.innerText = '$ 0.00';
       } else {
-        const bdtStr = (userCoins / 10000).toFixed(1);
-        if (symEl) symEl.innerText = '৳';
-        if (valEl) valEl.innerText = bdtStr;
-        if (pSymEl) pSymEl.innerText = '৳';
-        if (pValEl) pValEl.innerText = bdtStr;
-        if (dashSymEl) dashSymEl.innerText = '৳';
-        if (dashValEl) dashValEl.innerText = bdtStr;
-        if (dashPurchEl) dashPurchEl.innerText = '৳ 0.00';
+        const localVal = (userCoins / 1200000) * activeMeta.rate;
+        const valStr = activeMeta.dec === 0
+          ? Math.round(localVal).toLocaleString()
+          : (activeMeta.dec === 2 ? localVal.toFixed(2) : localVal.toFixed(1));
+        const zeroStr = activeMeta.dec === 0 ? '0' : (activeMeta.dec === 2 ? '0.00' : '0.0');
+        if (symEl) symEl.innerText = activeMeta.sym;
+        if (valEl) valEl.innerText = valStr;
+        if (pSymEl) pSymEl.innerText = activeMeta.sym;
+        if (pValEl) pValEl.innerText = valStr;
+        if (dashSymEl) dashSymEl.innerText = activeMeta.sym;
+        if (dashValEl) dashValEl.innerText = valStr;
+        if (dashPurchEl) dashPurchEl.innerText = `${activeMeta.sym}${zeroStr}`;
       }
 
       // Sync Dashboard Featured Surveys Cards
@@ -5786,21 +5921,21 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     // ================= GLOBAL EN / BN LANGUAGE ENGINE (USER-SIDE ONLY, ADMIN STAYS BENGALI) =================
     const TR_BN_TO_EN_EXACT = {
       "নোটিফিকেশন ইনবক্স": "Notification Inbox",
-      "সবগুলো পড়া হয়েছে (Mark As Read)": "Mark All as Read",
+      "Mark All as Read": "Mark All as Read",
       "সবগুলো পড়া হয়েছে (MARK AS READ)": "Mark All as Read",
       "বন্ধ করুন": "Close",
       "বাতিল": "Cancel",
-      "সংরক্ষণ করুন (Save)": "Save Changes",
+      "Save Changes": "Save Changes",
       "সংরক্ষণ করুন (SAVE)": "Save Changes",
-      "আমি সম্মত (Agree)": "I Agree",
+      "I Agree": "I Agree",
       "প্রোফাইল ছবি পরিবর্তন করুন": "Change Profile Photo",
-      "প্রিমিয়াম অবতার সিলেক্ট করুন:": "Select a Premium Avatar:",
-      "অথবা নিজের ছবি আপলোড করুন:": "Or upload your own photo:",
+      "Choose a Premium Avatar:": "Select a Premium Avatar:",
+      "Or upload your own photo:": "Or upload your own photo:",
       "টাকা উত্তোলনের হিস্ট্রি": "Withdrawal History",
-      "হিস্ট্রি লোড হচ্ছে...": "Loading history...",
+      "Loading history...": "Loading history...",
       "এখনও কোনো টাকা উত্তোলনের হিস্ট্রি নেই।": "No withdrawal history yet.",
       "হিস্ট্রি লোড করা যায়নি, আবার চেষ্টা করুন।": "Could not load history, please try again.",
-      "রেফারেল তালিকা লোড হচ্ছে...": "Loading referral list...",
+      "Loading referral list...": "Loading referral list...",
       "আপনার রেফার্ড বন্ধুদের তালিকা": "Your Referred Friends",
       "১ম টাস্ক কমপ্লিট = Active": "1st Task Complete = Active",
       "Active রেফার": "Active Referral",
@@ -5811,16 +5946,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       "আজীবন ১০% কমিশন": "10% Lifetime Commission",
       "+ তার প্রতিটি কাজের": "+ on every task they complete:",
       "হিসেবে কাউন্ট হবে এবং আপনি পাবেন": "and you will receive",
-      "আপনার রেফারে জয়েন করা বন্ধু অন্তত ১টি অফারওয়াল বা মাইক্রো-টাস্ক কমপ্লিট করলেই": "Once your referred friend completes at least 1 offerwall or micro-task, they count as an",
+      "When a friend joins with your link and completes at least 1 Offerwall or মাইক্রো-টাস্ক কমপ্লিট করলেই": "Once your referred friend completes at least 1 offerwall or micro-task, they count as an",
       "প্রতিটি কাজে ১০% কমিশন চালু": "10% lifetime commission active",
       "জয়েন: সম্প্রতি": "Joined: Recently",
-      "P2P ব্যালেন্স ট্রান্সফার": "P2P Balance Transfer",
+      "P2P Balance Transfer": "P2P Balance Transfer",
       "P2P ট্রান্সফার হিস্ট্রি": "P2P Transfer History",
-      "আপনার পাঠানো এবং প্রাপ্ত ট্রান্সফারের হিসাব": "Your sent and received transfer records",
-      "ট্রান্সফারযোগ্য ব্যালেন্স": "Transferable Balance",
+      "Your sent and received transfer records": "Your sent and received transfer records",
+      "Transferable Balance": "Transferable Balance",
       "ব্যালেন্স পাঠানোর তথ্য": "Send Balance Details",
-      "আপনার যেকোনো বন্ধু বা ইউজারের আইডি দিয়ে সরাসরি ব্যালেন্স ট্রান্সফার করুন। শুধুমাত্র অফারওয়াল ও ভেরিফায়েড টাস্ক আর্নিং ট্রান্সফারযোগ্য।": "Transfer balance directly using any friend's User ID, Referral Code, or Email. Only offerwall and verified task earnings are transferable.",
-      "১. প্রাপকের তথ্য (Receiver User ID / Referral Code / Email):": "1. Recipient (User ID / Referral Code / Email):",
+      "Transfer balance directly to any friend using their User ID, Referral Code, or Email. Only offerwall & verified task earnings are transferable.": "Transfer balance directly using any friend's User ID, Referral Code, or Email. Only offerwall and verified task earnings are transferable.",
+      "1. Recipient (User ID / Referral Code / Email):": "1. Recipient (User ID / Referral Code / Email):",
       "২. ট্রান্সফার পরিমাণ (টাকা):": "2. Transfer Amount:",
       "৩. সিকিউরিটি পিন (৪ সংখ্যার PIN):": "3. Security PIN (4-Digit PIN):",
       "যাচাই করুন": "Verify",
@@ -5829,7 +5964,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       "সবগুলো": "All",
       "পাঠানো ➔": "Sent ➔",
       "প্রাপ্ত ⮜": "Received ⮜",
-      "এখনও কোনো P2P ট্রান্সফার হিস্ট্রি নেই।": "No P2P transfer history yet.",
+      "No P2P transfer history yet.": "No P2P transfer history yet.",
       "কনফার্ম ও ট্রান্সফার সম্পন্ন করুন": "Confirm & Complete Transfer",
       "পিন পরিবর্তন / নতুন পিন সেট": "Change / Set Security PIN",
       "ট্রান্সফার ফি (2%):": "Transfer Fee (2%):",
@@ -5848,25 +5983,25 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       "সর্বোচ্চ ২৪ ঘণ্টার মধ্যে": "up to 24 hours",
       "পেমেন্ট যাচাই করে সরাসরি আপনার বিকাশ/নগদ অ্যাকাউন্টে টাকা পাঠিয়ে দেবে। অনুগ্রহ করে ধৈর্য ধরে অপেক্ষা করুন!": "and send the payout directly to your account. Thank you for your patience!",
       "প্রাইভেসি পলিসি ও অ্যাপের নিয়মাবলি": "Privacy Policy & Platform Rules",
-      "১. এক ফোন এক অ্যাকাউন্ট:": "1. One Device, One Account:",
+      "1. One Account Per Device:": "1. One Device, One Account:",
       "একটি ডিভাইসে শুধুমাত্র একটি অ্যাকাউন্ট চালানো যাবে। ফেক রেফারেল বা একাধিক আইডি ব্যবহার করলে কোনো পূর্ব নোটিশ ছাড়াই অ্যাকাউন্ট ব্যান হবে।": "Only one account is allowed per device. Fake referrals or multiple accounts will result in an immediate ban without notice.",
-      "২. টাস্ক ভেরিফিকেশন:": "2. Task Verification:",
-      "কাজের শর্ত অনুযায়ী সঠিক স্ক্রিনশট ও তথ্য জমা দিতে হবে। ফেক বা এডিটেড ছবি দিলে টাস্ক রিজেক্ট হবে।": "Submit genuine screenshots and accurate info per task rules. Fake or edited proofs will be rejected.",
-      "৩. পেমেন্ট শর্ত:": "3. Payment Terms:",
-      "উইথড্র শুধুমাত্র পার্সোনাল বিকাশ ও নগদ নম্বরে প্রযোজ্য। রিকোয়েস্ট পাঠানোর সর্বোচ্চ ২৪ ঘণ্টার মধ্যে পেমেন্ট প্রসেস করা হয়।": "Withdrawals are verified and processed within 24 hours via supported local and crypto methods.",
-      "৪. হেল্প ও সাপোর্ট:": "4. Help & Support:",
-      "যেকোনো সহায়তার জন্য আমাদের অফিসিয়াল টেলিগ্রাম সাপোর্টে যোগাযোগ করুন:": "For any assistance, contact our official Telegram support:",
+      "2. Task Verification:": "2. Task Verification:",
+      "Submit accurate screenshots and proof matching the task instructions. Edited or fake proofs will be rejected.": "Submit genuine screenshots and accurate info per task rules. Fake or edited proofs will be rejected.",
+      "3. Payout Terms:": "3. Payment Terms:",
+      "Withdrawals are processed within 24 hours via supported Crypto (USDT/USDC/Binance Pay) or local payout methods.": "Withdrawals are verified and processed within 24 hours via supported local and crypto methods.",
+      "4. Help & Support:": "4. Help & Support:",
+      "For any assistance, contact our official Telegram support:": "For any assistance, contact our official Telegram support:",
       "কাজের সহজ ধাপসমূহ (Instructions):": "Simple Task Steps (Instructions):",
-      "কাজের রিওয়ার্ড:": "Task Reward:",
+      "Task Reward:": "Task Reward:",
       "কাজ করার নিয়ম দেখুন (ভিডিও গাইড)": "Watch Task Guide (Video)",
-      "১. অফার লিংকে গিয়ে সাইন-আপ করুন ➔": "1. Open Offer Link & Complete ➔",
-      "২. সাইন-আপ সফল হওয়ার স্ক্রিনশট দিন:": "2. Upload Completion Screenshot:",
-      "৩. আপনার ব্যবহৃত ইমেইল বা নম্বর (প্রুফ নোট):": "3. Email or Account Used (Proof Note):",
-      "প্রুফ জমা দিন (Submit Proof)": "Submit Proof",
+      "1. Open Offer Link & Complete ➔": "1. Open Offer Link & Complete ➔",
+      "2. Upload Completion Screenshot:": "2. Upload Completion Screenshot:",
+      "3. Email or Account Used (Proof Note):": "3. Email or Account Used (Proof Note):",
+      "Submit Proof": "Submit Proof",
       "🎉 স্বাগতম অফার!": "🎉 Welcome Offer!",
-      "TakaReward Pro প্ল্যাটফর্মে আপনাকে স্বাগতম! ভেরিফায়েড টাস্ক পূরণ করে ও বন্ধুদের রেফার করে আয় শুরু করুন।": "Welcome to TakaReward Pro! Complete verified tasks & offers and refer friends to start earning.",
+      "Welcome to TakaReward Pro! Complete verified offers and invite friends to start earning.": "Welcome to TakaReward Pro! Complete verified tasks & offers and refer friends to start earning.",
       "🏆 ভিআইপি রিওয়ার্ড লেভেল": "🏆 VIP Reward Levels",
-      "প্রতিটি সফল কাজের সাথে সাথে আপনার ভিআইপি র‍্যাঙ্ক বাড়বে এবং অতিরিক্ত রিওয়ার্ড আনলক হবে!": "Your VIP rank rises with every completed offer, unlocking extra rewards!",
+      "Every completed offer increases your VIP rank and unlocks extra rewards!": "Your VIP rank rises with every completed offer, unlocking extra rewards!",
       "✓ সম্পন্ন (Paid)": "✓ Completed (Paid)",
       "⏳ প্রক্রিয়াধীন (Pending)": "⏳ Pending",
       "✕ বাতিল ও রিফান্ড": "✕ Rejected & Refunded",
@@ -8224,13 +8359,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         flagImg.src = `https://flagcdn.com/w20/${codeLower}.png`;
       }
       localStorage.setItem('tr_detected_country', JSON.stringify({ name: countryName, code: codeLower }));
-      const isBDCountry = (codeLower === 'bd');
       try {
+        const localMeta = window.getLocalCurrencyForCountry(codeLower);
+        window.localCountryCurrencyCode = localMeta.code;
         if (localStorage.getItem('tr_currency_manual') !== '1') {
-          const autoCurr = isBDCountry ? 'BDT' : 'USD';
-          if (window.currentCurrency !== autoCurr && typeof window.setAppCurrency === 'function') {
-            window.setAppCurrency(autoCurr);
+          if (window.currentCurrency !== localMeta.code && typeof window.setAppCurrency === 'function') {
+            window.setAppCurrency(localMeta.code);
+          } else if (typeof window.syncCurrencyMenuUI === 'function') {
+            window.syncCurrencyMenuUI();
           }
+        } else if (typeof window.syncCurrencyMenuUI === 'function') {
+          window.syncCurrencyMenuUI();
         }
         window.currentLang = 'en';
       } catch (geoPrefErr) {}
@@ -9488,14 +9627,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const mAv = document.getElementById('user-avatar');
         if (mAv) mAv.src = finalPhoto;
         if (typeof syncDesktopUI === 'function') syncDesktopUI(userData, currentUser);
-        if (saveBtn) { saveBtn.innerText = 'সংরক্ষণ করুন (Save)'; saveBtn.disabled = false; }
+        if (saveBtn) { saveBtn.innerText = 'Save Changes'; saveBtn.disabled = false; }
         closeProfileEditModal();
         playCoinChime();
         triggerConfettiBlast();
         alert("প্রোফাইল ছবি সফলভাবে আপডেট করা হয়েছে!");
       } catch (err) {
         alert("প্রোফাইল ছবি আপডেট করতে সমস্যা: " + err.message);
-        if (saveBtn) { saveBtn.innerText = 'সংরক্ষণ করুন (Save)'; saveBtn.disabled = false; }
+        if (saveBtn) { saveBtn.innerText = 'Save Changes'; saveBtn.disabled = false; }
       }
     };
 
@@ -10632,7 +10771,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (!currentUser) return;
       document.getElementById('withdraw-history-modal').classList.remove('hidden');
       const listContainer = document.getElementById('user-withdraw-history-list');
-      listContainer.innerHTML = `<p class="text-slate-400 text-center py-4 text-xs">হিস্ট্রি লোড হচ্ছে...</p>`;
+      listContainer.innerHTML = `<p class="text-slate-400 text-center py-4 text-xs">Loading history...</p>`;
 
       try {
         const q = query(collection(db, "withdrawals"), where("userId", "==", currentUser.uid));
@@ -10728,7 +10867,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           proofImage: compressedBase64
         });
 
-        submitBtn.innerText = 'প্রুফ জমা দিন (Submit Proof)';
+        submitBtn.innerText = 'Submit Proof';
         submitBtn.disabled = false;
         closeProofModal();
 
@@ -10737,7 +10876,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         alert("আপনার প্রুফ সফলভাবে জমা হয়েছে! অ্যাডমিন অনুমোদন করার সাথে সাথে কয়েন যোগ হবে।");
       } catch (err) {
         alert("প্রুফ আপলোডে সমস্যা: " + err.message);
-        submitBtn.innerText = 'প্রুফ জমা দিন (Submit Proof)';
+        submitBtn.innerText = 'Submit Proof';
         submitBtn.disabled = false;
       }
     };
@@ -12235,23 +12374,150 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (currentUser?.email?.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
       if (_adminWithdrawalsStarted) return;
       _adminWithdrawalsStarted = true;
+      window._adminWithdrawFilter = window._adminWithdrawFilter || 'all';
+      window._adminPendingWithdrawals = [];
+
+      window.setAdminWithdrawFilter = function(mode) {
+        window._adminWithdrawFilter = mode || 'all';
+        ['all', 'active', 'held', 'marked'].forEach(k => {
+          const btn = document.getElementById('admin-wdf-' + k);
+          if (!btn) return;
+          if (k === window._adminWithdrawFilter) {
+            btn.className = "px-2.5 py-1 rounded-xl font-black bg-slate-900 text-white cursor-pointer transition shadow-2xs";
+          } else if (k === 'held') {
+            btn.className = "px-2.5 py-1 rounded-xl font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 cursor-pointer transition";
+          } else if (k === 'marked') {
+            btn.className = "px-2.5 py-1 rounded-xl font-bold bg-purple-50 text-purple-800 border border-purple-200 hover:bg-purple-100 cursor-pointer transition";
+          } else {
+            btn.className = "px-2.5 py-1 rounded-xl font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition";
+          }
+        });
+        if (typeof window._renderAdminWithdrawList === 'function') window._renderAdminWithdrawList();
+      };
+
+      window.adminToggleWithdrawHold = async function(wId, isCurrentlyHeld) {
+        if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
+        try {
+          if (isCurrentlyHeld) {
+            await updateDoc(doc(db, "withdrawals", wId), {
+              isHeld: false,
+              holdReason: "",
+              heldAt: null
+            });
+          } else {
+            const reason = prompt("হোল্ড করার কারণ লিখুন (ঐচ্ছিক):", "যাচাই চলছে (২৪–৪৮ ঘণ্টা হোল্ড)");
+            if (reason === null) return;
+            await updateDoc(doc(db, "withdrawals", wId), {
+              isHeld: true,
+              holdReason: (reason || "অ্যাডমিন হোল্ড").trim(),
+              heldAt: new Date().toISOString()
+            });
+          }
+        } catch (err) {
+          alert("হোল্ড আপডেট করতে সমস্যা হয়েছে: " + err.message);
+        }
+      };
+
+      window.adminToggleWithdrawMark = async function(wId, isCurrentlyMarked, existingNote) {
+        if (!currentUser || currentUser.email.toLowerCase() !== MASTER_ADMIN_EMAIL.toLowerCase()) return;
+        try {
+          if (isCurrentlyMarked) {
+            const action = prompt("নোট এডিট করুন অথবা মার্ক সরাতে খালি রেখে OK চাপুন:", existingNote || "");
+            if (action === null) return;
+            const trimmed = action.trim();
+            if (!trimmed) {
+              await updateDoc(doc(db, "withdrawals", wId), {
+                adminMarked: false,
+                adminNote: "",
+                markedAt: null
+              });
+            } else {
+              await updateDoc(doc(db, "withdrawals", wId), {
+                adminMarked: true,
+                adminNote: trimmed,
+                markedAt: new Date().toISOString()
+              });
+            }
+          } else {
+            const note = prompt("মার্ক / নোট লিখুন (যেমন: Gaintwall চেক চলছে, সন্দেহজনক):", "🔍 যাচাই প্রয়োজন");
+            if (note === null) return;
+            await updateDoc(doc(db, "withdrawals", wId), {
+              adminMarked: true,
+              adminNote: (note || "মার্ক করা হয়েছে").trim(),
+              markedAt: new Date().toISOString()
+            });
+          }
+        } catch (err) {
+          alert("মার্ক আপডেট করতে সমস্যা হয়েছে: " + err.message);
+        }
+      };
+
+      const getAdminWdTs = (w) => {
+        if (!w || !w.createdAt) return 0;
+        if (typeof w.createdAt.toMillis === 'function') return w.createdAt.toMillis();
+        if (typeof w.createdAt.seconds === 'number') return w.createdAt.seconds * 1000;
+        const p = Date.parse(w.createdAt);
+        return Number.isFinite(p) ? p : 0;
+      };
+
+      const formatAdminWdTime = (ts) => {
+        if (!ts || ts <= 0) return 'সময় অজানা';
+        try {
+          const d = new Date(ts);
+          const dateStr = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+          const timeStr = d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: true });
+          const diffMin = Math.max(0, Math.floor((Date.now() - ts) / 60000));
+          let rel = 'এইমাত্র';
+          if (diffMin >= 1440) rel = `${Math.floor(diffMin / 1440)} দিন আগে`;
+          else if (diffMin >= 60) rel = `${Math.floor(diffMin / 60)} ঘণ্টা ${diffMin % 60} মি. আগে`;
+          else if (diffMin >= 1) rel = `${diffMin} মি. আগে`;
+          return `${dateStr}, ${timeStr} (${rel})`;
+        } catch (e) {
+          return 'সময় অজানা';
+        }
+      };
+
       const q = query(collection(db, "withdrawals"), where("status", "==", "Pending"));
       onSnapshot(q, (snap) => {
-        const box = document.getElementById('admin-withdraw-list');
         const countBadge = document.getElementById('pending-withdraw-count');
         if (countBadge) countBadge.innerText = `${snap.size}`;
-        if (!box) return;
 
-        if (snap.empty) {
-          box.innerHTML = `<div class="text-center py-10 bg-slate-50 border border-dashed border-slate-200 rounded-3xl"><span class="text-3xl block mb-2">💸</span><p class="text-xs font-bold text-slate-700">কোনো পেন্ডিং ক্যাশআউট রিকোয়েস্ট নেই।</p></div>`;
+        const list = [];
+        snap.forEach((d) => list.push({ id: d.id, ...d.data() }));
+        list.sort((a, b) => getAdminWdTs(b) - getAdminWdTs(a));
+        window._adminPendingWithdrawals = list;
+        window._renderAdminWithdrawList();
+      });
+
+      window._renderAdminWithdrawList = function() {
+        const box = document.getElementById('admin-withdraw-list');
+        if (!box) return;
+        const pendingList = window._adminPendingWithdrawals || [];
+
+        const heldCount = pendingList.filter(w => Boolean(w.isHeld)).length;
+        const markedCount = pendingList.filter(w => Boolean(w.adminMarked)).length;
+        const activeCount = pendingList.length - heldCount;
+        const setCnt = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = String(v); };
+        setCnt('admin-wdf-cnt-all', pendingList.length);
+        setCnt('admin-wdf-cnt-active', activeCount);
+        setCnt('admin-wdf-cnt-held', heldCount);
+        setCnt('admin-wdf-cnt-marked', markedCount);
+
+        const filt = window._adminWithdrawFilter || 'all';
+        const filteredList = pendingList.filter(w => {
+          if (filt === 'held') return Boolean(w.isHeld);
+          if (filt === 'marked') return Boolean(w.adminMarked);
+          if (filt === 'active') return !w.isHeld;
+          return true;
+        });
+
+        if (filteredList.length === 0) {
+          box.innerHTML = `<div class="text-center py-10 bg-slate-50 border border-dashed border-slate-200 rounded-3xl"><span class="text-3xl block mb-2">💸</span><p class="text-xs font-bold text-slate-700">${pendingList.length === 0 ? 'কোনো পেন্ডিং ক্যাশআউট রিকোয়েস্ট নেই।' : 'এই ফিল্টারে কোনো রিকোয়েস্ট নেই।'}</p></div>`;
           return;
         }
 
         box.innerHTML = '';
-        const pendingList = [];
-        snap.forEach((d) => pendingList.push({ id: d.id, ...d.data() }));
-
-        pendingList.forEach((w) => {
+        filteredList.forEach((w) => {
           const wId = w.id;
           const isBkash = w.method === 'bKash';
           const isUsdt = w.method === 'USDT';
@@ -12348,10 +12614,32 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           const escWId = escapeHtmlSafe(wId);
           const copyLabelText = isCryptoWd ? 'ওয়ালেট অ্যাড্রেস' : 'নম্বর';
           const isBanned = Boolean(matchedUser?.isBlocked || matchedUser?.isSuspended);
+          const isWdHeld = Boolean(w.isHeld);
+          const isWdMarked = Boolean(w.adminMarked);
+          const escHoldReason = escapeHtmlSafe(w.holdReason || 'অ্যাডমিন হোল্ড (যাচাই চলছে)');
+          const escAdminNote = escapeHtmlSafe(w.adminNote || '');
+          const wdTimeLabel = formatAdminWdTime(getAdminWdTs(w));
+          const cardBorderFinal = isWdHeld ? 'border-2 border-amber-400 bg-amber-50/30' : (isWdMarked && !isHigh ? 'border-2 border-purple-400 bg-purple-50/20' : borderCls);
+
+          const holdBannerHtml = isWdHeld ? `
+            <div class="bg-amber-100/95 border border-amber-300 text-amber-950 rounded-2xl px-3 py-2 text-[11px] font-bold flex items-center justify-between gap-2">
+              <span>⏸️ <strong>হোল্ডে রাখা হয়েছে:</strong> ${escHoldReason}</span>
+              <button type="button" data-wid="${escWId}" onclick="adminToggleWithdrawHold(this.dataset.wid, true)" class="text-[10px] bg-white hover:bg-amber-50 border border-amber-300 text-amber-900 font-black px-2 py-0.5 rounded-lg cursor-pointer shrink-0">▶️ আনহোল্ড</button>
+            </div>
+          ` : '';
+
+          const markBannerHtml = isWdMarked ? `
+            <div class="bg-purple-50 border border-purple-200 text-purple-900 rounded-2xl px-3 py-1.5 text-[11px] font-bold flex items-center justify-between gap-2">
+              <span>🏷️ <strong>মার্কড:</strong> ${escAdminNote || 'মার্ক করা হয়েছে'}</span>
+              <button type="button" data-wid="${escWId}" data-note="${escAdminNote}" onclick="adminToggleWithdrawMark(this.dataset.wid, true, this.dataset.note)" class="text-[10px] bg-white hover:bg-purple-100 border border-purple-200 text-purple-800 font-bold px-2 py-0.5 rounded-lg cursor-pointer shrink-0">✏️ এডিট</button>
+            </div>
+          ` : '';
 
           box.innerHTML += `
-            <div class="${borderCls} p-4 rounded-3xl flex flex-col gap-3 shadow-xs">
+            <div class="${cardBorderFinal} p-4 rounded-3xl flex flex-col gap-3 shadow-xs">
               ${fraudBannerHtml}
+              ${holdBannerHtml}
+              ${markBannerHtml}
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-3 min-w-0">
                   ${adminLogoHtml}
@@ -12359,6 +12647,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <div class="flex items-center gap-1.5 flex-wrap">
                       <strong class="text-slate-900 text-xs font-black truncate">${escWName}</strong>
                       ${adminNetBadge}
+                      ${isWdHeld ? '<span class="bg-amber-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full">⏸️ HELD</span>' : ''}
+                      ${isWdMarked ? '<span class="bg-purple-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full">🏷️ MARKED</span>' : ''}
                       ${isCbRiskLive ? '<span class="bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full animate-pulse">⚠️ CHARGEBACK RISK</span>' : ''}
                       ${isLinkedCbLive ? `<span class="bg-orange-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full">🔒 HELD ৳${(heldCoinsLive / 10000).toFixed(2).replace(/\.00$/, '')}</span>` : ''}
                       ${isBanned ? '<span class="bg-red-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full">🚫 BANNED</span>' : ''}
@@ -12370,7 +12660,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                         📋 কপি
                       </button>
                     </div>
-                    <div class="text-[10px] text-slate-500 font-mono mt-1 flex flex-wrap gap-x-2.5">
+                    <div class="text-[10px] text-slate-500 font-mono mt-1 flex flex-wrap gap-x-2.5 gap-y-0.5">
+                      <span class="text-slate-700 font-bold">🕒 ${wdTimeLabel}</span>
                       <span>🌐 IP: ${ipDisplay}</span>
                       <span>📱 Dev: ${devDisplay}</span>
                     </div>
@@ -12380,14 +12671,20 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <button type="button" data-uid="${escWUid}" data-name="${escWName}" data-email="${escWEmail}" data-phone="${escWPhone}" onclick="inspectUserHistory(this.dataset.uid, this.dataset.name, this.dataset.email, this.dataset.phone)" class="bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold px-3 py-1.5 rounded-xl text-xs flex items-center justify-center gap-1 shadow-xs transition cursor-pointer">
                     🔍 অডিট
                   </button>
+                  <button type="button" data-wid="${escWId}" data-held="${isWdHeld ? '1' : '0'}" onclick="adminToggleWithdrawHold(this.dataset.wid, this.dataset.held === '1')" class="${isWdHeld ? 'bg-amber-500 text-white border-amber-600' : 'bg-amber-50 hover:bg-amber-100 text-amber-800 border-amber-200'} border font-bold px-3 py-1 rounded-xl text-[10px] cursor-pointer transition">
+                    ${isWdHeld ? '▶️ আনহোল্ড' : '⏸️ হোল্ড'}
+                  </button>
+                  <button type="button" data-wid="${escWId}" data-marked="${isWdMarked ? '1' : '0'}" data-note="${escAdminNote}" onclick="adminToggleWithdrawMark(this.dataset.wid, this.dataset.marked === '1', this.dataset.note)" class="${isWdMarked ? 'bg-purple-600 text-white border-purple-700' : 'bg-purple-50 hover:bg-purple-100 text-purple-800 border-purple-200'} border font-bold px-3 py-1 rounded-xl text-[10px] cursor-pointer transition">
+                    ${isWdMarked ? '🔖 মার্কড' : '🏷️ মার্ক'}
+                  </button>
                   <button type="button" data-uid="${escWUid}" data-name="${escWName}" data-banned="${isBanned ? '1' : '0'}" onclick="adminToggleUserBlock(this.dataset.uid, this.dataset.name, this.dataset.banned === '1')" class="${isBanned ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-red-50 text-red-700 border-red-200'} border font-bold px-3 py-1 rounded-xl text-[10px] cursor-pointer transition">
                     ${isBanned ? '✓ আনব্যান' : '🚫 ব্যান'}
                   </button>
                 </div>
               </div>
               <div class="flex gap-2 pt-2 border-t border-slate-100">
-                <button type="button" data-wid="${escWId}" data-uid="${escWUid}" onclick="adminMarkPaid(this.dataset.wid, this.dataset.uid)" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs py-2.5 rounded-xl shadow-xs transition cursor-pointer">
-                  পেমেন্ট সম্পন্ন ✓
+                <button type="button" data-wid="${escWId}" data-uid="${escWUid}" data-held="${isWdHeld ? '1' : '0'}" onclick="if(this.dataset.held==='1' && !confirm('এই রিকোয়েস্টটি হোল্ডে রাখা আছে! তবুও কি পেমেন্ট সম্পন্ন করতে চান?')) return; adminMarkPaid(this.dataset.wid, this.dataset.uid)" class="flex-1 ${isWdHeld ? 'bg-emerald-600/50 hover:bg-emerald-600' : 'bg-emerald-600 hover:bg-emerald-700'} text-white font-black text-xs py-2.5 rounded-xl shadow-xs transition cursor-pointer">
+                  ${isWdHeld ? '⏸️ হোল্ডে আছে (পেমেন্ট সম্পন্ন ✓)' : 'পেমেন্ট সম্পন্ন ✓'}
                 </button>
                 <button type="button" data-wid="${escWId}" data-uid="${escWUid}" data-refund="${Number(refundCoins) || 0}" onclick="adminRejectWithdraw(this.dataset.wid, this.dataset.uid, Number(this.dataset.refund))" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-black text-xs py-2.5 rounded-xl shadow-xs transition cursor-pointer">
                   ✕ বাতিল ও রিফান্ড
@@ -12396,7 +12693,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             </div>
           `;
         });
-      });
+      };
     }
 
     // ================= TASK MANAGEMENT & WORKER LIMITS =================
@@ -13396,21 +13693,23 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     let unsubAdminTransfers = null;
 
     window.formatP2PDisplayFromTaka = function(takaVal) {
-      const curr = window.currentCurrency || 'BDT';
+      const curr = String(window.currentCurrency || 'USD').toUpperCase();
       const tk = Math.max(0, Number(takaVal) || 0);
-      if (curr === 'USD') return '$' + (tk / 120).toFixed(2);
       if (curr === 'COINS') return '🪙 ' + Math.round(tk * 10000).toLocaleString();
-      return '৳' + tk.toFixed(2);
+      const meta = window.getCurrencyMeta(curr);
+      const val = (tk / 120) * meta.rate;
+      const str = meta.dec === 0 ? Math.round(val).toLocaleString() : val.toFixed(2);
+      return meta.sym + str;
     };
 
     window.getP2PInputTaka = function() {
       const input = document.getElementById('p2p-amount-taka-input');
       const rawVal = parseFloat(input?.value || '0');
       if (isNaN(rawVal) || rawVal <= 0) return 0;
-      const curr = window.currentCurrency || 'BDT';
-      if (curr === 'USD') return parseFloat((rawVal * 120).toFixed(2));
+      const curr = String(window.currentCurrency || 'USD').toUpperCase();
       if (curr === 'COINS') return parseFloat((rawVal / 10000).toFixed(2));
-      return parseFloat(rawVal.toFixed(2));
+      const meta = window.getCurrencyMeta(curr);
+      return parseFloat(((rawVal / meta.rate) * 120).toFixed(2));
     };
 
     window.syncP2PSettingsUI = function() {
@@ -13418,7 +13717,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const minT = (s.minTransferTaka !== undefined && !isNaN(Number(s.minTransferTaka))) ? Number(s.minTransferTaka) : 20;
       const maxT = (s.maxTransferTaka !== undefined && !isNaN(Number(s.maxTransferTaka))) ? Number(s.maxTransferTaka) : 5000;
       const feeP = (s.feePercent !== undefined && !isNaN(Number(s.feePercent))) ? Math.max(0, Number(s.feePercent)) : 2.0;
-      const curr = window.currentCurrency || 'BDT';
+      const curr = String(window.currentCurrency || 'USD').toUpperCase();
+      const meta = window.getCurrencyMeta(curr);
 
       const symEl = document.getElementById('p2p-input-currency-sym');
       const inputEl = document.getElementById('p2p-amount-taka-input');
@@ -13433,24 +13733,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const pillCls = "bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-[11px] px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer transition";
       const maxBtnHtml = `<button type="button" onclick="setP2PMaxAmount()" class="bg-orange-50 dark:bg-orange-950/30 hover:bg-orange-100 text-[#f97316] font-extrabold text-[11px] px-3 py-1 rounded-lg border border-orange-200 dark:border-orange-900/50 cursor-pointer transition">Max</button>`;
 
-      if (curr === 'USD') {
-        const minUsd = (minT / 120).toFixed(2);
-        const maxUsd = (maxT / 120).toFixed(2);
-        if (symEl) symEl.innerText = '$';
-        if (inputEl) { inputEl.placeholder = 'e.g. 1.00'; inputEl.step = '0.01'; }
-        if (minmaxEl) minmaxEl.innerText = `Min $${minUsd} · Max $${maxUsd}`;
-        if (presetsWrap) {
-          const usdCandidates = [0.25, 0.50, 1, 2, 4, 5, 10, 25];
-          const maxU = maxT / 120;
-          const minU = minT / 120;
-          let picked = usdCandidates.filter(v => v >= minU && v <= maxU).slice(0, 5);
-          if (picked.length === 0) picked = [Number(maxU.toFixed(2))];
-          presetsWrap.innerHTML = picked.map(v => {
-            const lbl = v < 1 ? `$${v.toFixed(2)}` : `$${v}`;
-            return `<button type="button" onclick="setP2PAmount(${v})" class="${pillCls}">${lbl}</button>`;
-          }).join('') + maxBtnHtml;
-        }
-      } else if (curr === 'COINS') {
+      if (curr === 'COINS') {
         const minC = Math.round(minT * 10000);
         const maxC = Math.round(maxT * 10000);
         if (symEl) symEl.innerText = '🪙';
@@ -13466,17 +13749,38 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           }).join('') + maxBtnHtml;
         }
       } else {
-        if (symEl) symEl.innerText = '৳';
-        if (inputEl) { inputEl.placeholder = 'e.g. 100'; inputEl.step = '0.01'; }
-        if (minmaxEl) minmaxEl.innerText = `Min ৳${minT.toLocaleString()} · Max ৳${maxT.toLocaleString()}`;
+        const minLocal = (minT / 120) * meta.rate;
+        const maxLocal = (maxT / 120) * meta.rate;
+        if (symEl) symEl.innerText = meta.sym.trim();
+        if (inputEl) {
+          inputEl.step = meta.dec === 0 ? '1' : '0.01';
+          const sampleVal = meta.dec === 0 ? Math.max(1, Math.round(meta.rate)) : Number(Math.max(1, meta.rate).toFixed(2));
+          inputEl.placeholder = `e.g. ${sampleVal}`;
+        }
+        if (minmaxEl) {
+          const mnTxt = meta.dec === 0 ? Math.max(1, Math.round(minLocal)).toLocaleString() : minLocal.toFixed(2);
+          const mxTxt = meta.dec === 0 ? Math.round(maxLocal).toLocaleString() : maxLocal.toFixed(2);
+          minmaxEl.innerText = `Min ${meta.sym}${mnTxt} · Max ${meta.sym}${mxTxt}`;
+        }
         if (presetsWrap) {
-          const bdtCandidates = [20, 50, 100, 200, 500, 1000];
-          let picked = bdtCandidates.filter(v => v >= minT && v <= maxT).slice(0, 5);
-          if (picked.length === 0) picked = [maxT];
-          presetsWrap.innerHTML = picked.map(v => `<button type="button" onclick="setP2PAmount(${v})" class="${pillCls}">৳${v}</button>`).join('') + maxBtnHtml;
+          let candidates;
+          if (curr === 'BDT') candidates = [20, 50, 100, 200, 500, 1000];
+          else if (meta.rate <= 2) candidates = [0.25, 0.50, 1, 2, 4, 5, 10];
+          else if (meta.rate <= 10) candidates = [1, 2, 5, 10, 20, 50];
+          else if (meta.rate <= 150) candidates = [20, 50, 100, 200, 500];
+          else if (meta.rate <= 500) candidates = [50, 100, 250, 500, 1000];
+          else if (meta.rate <= 3000) candidates = [500, 1000, 2000, 5000, 10000];
+          else candidates = [5000, 10000, 25000, 50000, 100000];
+          let picked = candidates.filter(v => v >= minLocal && v <= maxLocal).slice(0, 5);
+          if (picked.length === 0) picked = [meta.dec === 0 ? Math.round(maxLocal) : Number(maxLocal.toFixed(2))];
+          presetsWrap.innerHTML = picked.map(v => {
+            const lbl = v >= 1000 ? `${meta.sym}${Math.round(v/1000)}K` : (v < 1 ? `${meta.sym}${v.toFixed(2)}` : `${meta.sym}${v}`);
+            return `<button type="button" onclick="setP2PAmount(${v})" class="${pillCls}">${lbl}</button>`;
+          }).join('') + maxBtnHtml;
         }
       }
 
+      if (typeof window.loadUserP2PTransferableBalance === 'function') window.loadUserP2PTransferableBalance();
       if (typeof window.updateP2PCalculations === 'function') window.updateP2PCalculations();
     };
 
@@ -13558,7 +13862,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       const takaEl = document.getElementById('p2p-transferable-taka');
       const coinsEl = document.getElementById('p2p-transferable-coins');
-      if (takaEl) takaEl.innerText = finalTransferableTaka;
+      if (takaEl) takaEl.innerText = typeof window.formatP2PDisplayFromTaka === "function" ? window.formatP2PDisplayFromTaka(finalTransferableCoins / 10000) : ("৳" + finalTransferableTaka);
       if (coinsEl) coinsEl.innerText = finalTransferableCoins.toLocaleString();
 
       return finalTransferableCoins;
@@ -13665,16 +13969,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
 
       if (maxTaka < minLimit) maxTaka = 0;
-      const curr = window.currentCurrency || 'BDT';
+      const curr = String(window.currentCurrency || 'USD').toUpperCase();
       if (maxTaka <= 0) {
         window.setP2PAmount(0);
-      } else if (curr === 'USD') {
-        const maxUsd = Math.floor((maxTaka / 120) * 100) / 100;
-        window.setP2PAmount(maxUsd.toFixed(2));
       } else if (curr === 'COINS') {
         window.setP2PAmount(Math.floor(maxTaka * 10000));
       } else {
-        window.setP2PAmount(maxTaka.toFixed(2));
+        const meta = window.getCurrencyMeta(curr);
+        const maxLocal = (maxTaka / 120) * meta.rate;
+        if (meta.dec === 0) window.setP2PAmount(Math.floor(maxLocal));
+        else window.setP2PAmount((Math.floor(maxLocal * 100) / 100).toFixed(2));
       }
     };
 
