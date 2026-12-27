@@ -82,6 +82,10 @@
     {
       "source": "/api/ayet-postback",
       "destination": "/api/postback?net=ayet"
+    },
+    {
+      "source": "/api/pixylabs-postback",
+      "destination": "/api/postback?net=pixylabs"
     }
   ]
 }
