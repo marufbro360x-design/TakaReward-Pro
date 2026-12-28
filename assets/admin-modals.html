@@ -1,0 +1,1118 @@
+<div id="admin-modal" class="fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-2 sm:p-3.5 hidden backdrop-blur-md transition-all duration-300">
+      <div id="admin-dashboard-container" class="nx-shell rounded-[26px] sm:rounded-[30px] w-full max-w-[1440px] max-h-[96vh] h-[96vh] flex flex-col md:flex-row overflow-hidden transition-all duration-300 p-2 sm:p-3.5 gap-3">
+
+          <aside class="nx-sidebar w-full md:w-[248px] rounded-[22px] flex md:flex-col justify-between shrink-0 overflow-x-auto md:overflow-y-auto p-2.5 md:p-4 gap-2">
+            <div class="flex md:flex-col gap-3 w-full">
+              
+              <div class="hidden md:flex items-center gap-3 px-2 pt-1 pb-3 border-b border-slate-200/70">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#4f6bff] to-[#7c5cff] p-0.5 shadow-md shadow-indigo-500/25 shrink-0">
+                  <img src="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg" alt="TakaReward Pro Logo" class="w-full h-full rounded-[14px] object-cover" loading="lazy" decoding="async" />
+                </div>
+                <div class="min-w-0">
+                  <h3 class="font-black text-[15px] tracking-tight text-slate-900 leading-tight truncate">TakaReward</h3>
+                  <span class="inline-flex items-center gap-1 text-[10px] font-extrabold text-[#3b5bfd] bg-indigo-50 px-2 py-0.5 rounded-full mt-0.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> MASTER ADMIN
+                  </span>
+                </div>
+              </div>
+
+              <nav class="flex md:flex-col gap-1.5 w-full">
+                
+                <button type="button" onclick="switchAdminTab('overview')" id="atab-btn-overview" class="atab-nav-btn nx-nav-btn nx-nav-active flex-1 md:flex-initial">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-xl bg-white/90 text-[#3b5bfd] flex items-center justify-center shadow-2xs shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
+                    </span>
+                    <span class="truncate">ওভারভিউ ও গ্রাফ</span>
+                  </span>
+                </button>
+
+                <button type="button" onclick="switchAdminTab('proofs')" id="atab-btn-proofs" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-xl bg-rose-50 text-rose-500 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                    </span>
+                    <span class="truncate">পেন্ডিং প্রুফ</span>
+                  </span>
+                  <span id="pending-proofs-count" class="bg-rose-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
+                </button>
+
+                <button type="button" onclick="switchAdminTab('add')" id="atab-btn-add" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+                    </span>
+                    <span class="truncate">নতুন টাস্ক</span>
+                  </span>
+                </button>
+
+                <button type="button" onclick="switchAdminTab('manage')" id="atab-btn-manage" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </span>
+                    <span class="truncate">টাস্ক ম্যানেজার</span>
+                  </span>
+                </button>
+
+                <button type="button" onclick="switchAdminTab('browsing')" id="atab-btn-browsing" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </span>
+                    <span class="truncate">ব্রাউজিং টাস্ক</span>
+                  </span>
+                  <span id="admin-browsing-tasks-count" class="bg-amber-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
+                </button>
+
+                <button type="button" onclick="switchAdminTab('offerwalls')" id="atab-btn-offerwalls" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </span>
+                    <span class="truncate">অফারওয়াল</span>
+                  </span>
+                  <span id="admin-offerwalls-live-count" class="bg-violet-600 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">13/13</span>
+                </button>
+
+                <button type="button" onclick="switchAdminTab('withdraw')" id="atab-btn-withdraw" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    </span>
+                    <span class="truncate">ক্যাশআউট</span>
+                  </span>
+                  <span id="pending-withdraw-count" class="bg-emerald-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
+                </button>
+
+                <button type="button" onclick="switchAdminTab('transfers')" id="atab-btn-transfers" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                    </span>
+                    <span class="truncate">P2P ট্রান্সফার</span>
+                  </span>
+                  <span id="admin-transfers-count" class="bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full shadow-2xs shrink-0">0</span>
+                </button>
+
+                <button type="button" onclick="switchAdminTab('users')" id="atab-btn-users" class="atab-nav-btn nx-nav-btn nx-nav-idle flex-1 md:flex-initial">
+                  <span class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-7 h-7 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </span>
+                    <span class="truncate">ইউজার ডাটাবেজ</span>
+                  </span>
+                </button>
+              </nav>
+            </div>
+
+            <div class="hidden md:flex items-center gap-2.5 p-2.5 rounded-2xl bg-gradient-to-br from-[#f4f7ff] to-[#ebf1ff] border border-white shadow-2xs mt-3">
+              <div class="relative shrink-0">
+                <img src="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg" class="w-9 h-9 rounded-full border-2 border-white object-cover shadow-xs" loading="lazy" decoding="async" />
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-white absolute -bottom-0.5 -right-0.5"></span>
+              </div>
+              <div class="min-w-0">
+                <strong class="text-xs font-extrabold text-slate-900 block truncate">MD Maruf Khan</strong>
+                <span class="text-[10px] text-[#3b5bfd] font-bold block">Super Admin</span>
+              </div>
+            </div>
+          </aside>
+
+          <div class="flex-1 flex flex-col min-w-0 overflow-hidden gap-3">
+
+            <header class="flex items-center justify-between gap-2.5 px-1 pt-0.5 shrink-0">
+              
+              <div class="nx-topbar-pill flex-1 max-w-md flex items-center gap-2 px-3.5 py-2 rounded-2xl">
+                <svg class="w-4 h-4 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="nx-admin-quick-search" type="text" placeholder="ইউজার নাম বা ইমেইল খুঁজুন..." onkeydown="if(event.key==='Enter'){switchAdminTab('users'); const uIn=document.getElementById('admin-user-search-input'); if(uIn){uIn.value=this.value; if(typeof filterAdminUsers==='function') filterAdminUsers();}}" class="w-full bg-transparent text-xs font-semibold text-slate-700 placeholder:text-slate-400 focus:outline-none" />
+                <span class="hidden sm:inline text-[10px] font-bold text-slate-400 bg-slate-100/90 px-1.5 py-0.5 rounded-md border border-slate-200/70">↵</span>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="toggleAdminViewMode()" id="btn-admin-view-mode" class="nx-topbar-pill hover:bg-white text-slate-700 px-3 py-2 rounded-2xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer" title="ডেস্কটপ এবং মোবাইল ভিউ পরিবর্তন করুন">
+                  <span id="admin-mode-icon" class="text-sm leading-none">📱</span>
+                  <span id="admin-mode-text" class="hidden sm:inline">মোবাইল ভিউ</span>
+                </button>
+                <button type="button" onclick="toggleAdminModal()" class="nx-topbar-pill w-9 h-9 rounded-2xl hover:bg-rose-50 hover:text-rose-600 text-slate-500 flex items-center justify-center font-extrabold text-sm transition cursor-pointer" title="ড্যাশবোর্ড বন্ধ করুন">
+                  ✕
+                </button>
+              </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto pr-1 pb-2 space-y-4">
+
+            <div id="admin-view-overview" class="space-y-4">
+
+              <div class="nx-card px-5 py-4 sm:px-6 sm:py-5 relative overflow-hidden flex items-center justify-between gap-4 bg-gradient-to-r from-white/95 via-[#f7faff] to-[#edf3ff]">
+                <div class="relative z-10 max-w-xl">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#3b5bfd] bg-indigo-50/90 border border-indigo-100 px-2.5 py-0.5 rounded-full mb-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> লাইভ কন্ট্রোল সেন্টার
+                  </span>
+                  <h2 class="text-lg sm:text-2xl font-black text-slate-900 tracking-tight leading-snug">
+                    স্বাগতম, Maruf 👋
+                  </h2>
+                  <p class="text-xs sm:text-[13px] text-slate-500 font-medium mt-0.5">
+                    আপনার সব অফারওয়াল রেভিনিউ, পেআউট, ক্যাশআউট এবং ইউজার গ্রোথের রিয়েল-টাইম ওভারভিউ।
+                  </p>
+                </div>
+
+                <div class="hidden sm:flex items-center gap-4 shrink-0 relative z-10">
+                  <svg class="w-32 h-20 drop-shadow-sm" viewBox="0 0 180 100" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="nxBlock1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffffff"/>
+                        <stop offset="100%" stop-color="#dce6ff"/>
+                      </linearGradient>
+                      <linearGradient id="nxBlock2" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#6b84ff"/>
+                        <stop offset="100%" stop-color="#4f6bff"/>
+                      </linearGradient>
+                    </defs>
+                    <rect x="18" y="42" width="64" height="44" rx="14" fill="url(#nxBlock1)" stroke="#ffffff" stroke-width="2"/>
+                    <rect x="64" y="16" width="84" height="58" rx="16" fill="url(#nxBlock1)" stroke="#ffffff" stroke-width="2"/>
+                    <rect x="86" y="38" width="10" height="22" rx="4" fill="url(#nxBlock2)"/>
+                    <rect x="102" y="28" width="10" height="32" rx="4" fill="#8fa4ff"/>
+                    <rect x="118" y="33" width="10" height="27" rx="4" fill="url(#nxBlock2)"/>
+                    <circle cx="48" cy="64" r="10" fill="#4f6bff" fill-opacity="0.18"/>
+                    <circle cx="48" cy="64" r="5" fill="#4f6bff"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+                
+                <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 mb-2">
+                      <span class="w-8 h-8 rounded-xl bg-blue-50 text-[#3b5bfd] border border-blue-100/80 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                      </span>
+                      <span class="text-[11px] font-bold text-slate-500 truncate">মোট ইউজার</span>
+                    </div>
+                    <strong id="admin-stat-users" class="text-xl font-black text-slate-900 tracking-tight block">0</strong>
+                  </div>
+                  <svg class="w-16 h-10 shrink-0 hidden sm:block" viewBox="0 0 64 36" fill="none">
+                    <path d="M2 30 C14 28, 18 18, 28 21 C38 24, 46 10, 62 6" stroke="#3b5bfd" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M2 30 C14 28, 18 18, 28 21 C38 24, 46 10, 62 6 L62 36 L2 36 Z" fill="#3b5bfd" fill-opacity="0.1"/>
+                  </svg>
+                </div>
+
+                <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 mb-2">
+                      <span class="w-8 h-8 rounded-xl bg-violet-50 text-violet-600 border border-violet-100/80 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                      </span>
+                      <span class="text-[11px] font-bold text-slate-500 truncate">আজকের অ্যাক্টিভ</span>
+                    </div>
+                    <strong id="admin-stat-active-today" class="text-xl font-black text-violet-700 tracking-tight block">0 জন</strong>
+                  </div>
+                  <svg class="w-16 h-10 shrink-0 hidden sm:block" viewBox="0 0 64 36" fill="none">
+                    <path d="M2 28 C12 24, 20 26, 30 16 C40 8, 50 18, 62 8" stroke="#7c3aed" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M2 28 C12 24, 20 26, 30 16 C40 8, 50 18, 62 8 L62 36 L2 36 Z" fill="#7c3aed" fill-opacity="0.1"/>
+                  </svg>
+                </div>
+
+                <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 mb-2">
+                      <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-100/80 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                      </span>
+                      <span class="text-[11px] font-bold text-slate-500 truncate">মোট পেইড আউট</span>
+                    </div>
+                    <strong id="admin-stat-paid" class="text-xl font-black text-emerald-700 tracking-tight block">৳0</strong>
+                  </div>
+                  <svg class="w-16 h-10 shrink-0 hidden sm:block" viewBox="0 0 64 36" fill="none">
+                    <path d="M2 31 C16 25, 24 22, 34 15 C44 8, 52 14, 62 5" stroke="#10b981" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M2 31 C16 25, 24 22, 34 15 C44 8, 52 14, 62 5 L62 36 L2 36 Z" fill="#10b981" fill-opacity="0.1"/>
+                  </svg>
+                </div>
+
+                <div class="nx-card nx-card-hover p-4 flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 mb-2">
+                      <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 border border-amber-100/80 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      </span>
+                      <span class="text-[11px] font-bold text-slate-500 truncate">পেন্ডিং ক্যাশআউট</span>
+                    </div>
+                    <strong id="admin-stat-pending" class="text-xl font-black text-amber-600 tracking-tight block">৳0</strong>
+                  </div>
+                  <svg class="w-16 h-10 shrink-0 hidden sm:block" viewBox="0 0 64 36" fill="none">
+                    <path d="M2 24 C14 29, 24 14, 34 20 C44 26, 52 12, 62 14" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round"/>
+                    <path d="M2 24 C14 29, 24 14, 34 20 C44 26, 52 12, 62 14 L62 36 L2 36 Z" fill="#f59e0b" fill-opacity="0.1"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div id="admin-profit-tracker-card" class="nx-card p-4 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                  <div>
+                    <h4 class="font-black text-sm sm:text-base text-slate-900 flex items-center gap-2.5">
+                      <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#eef4ff] to-[#dfe9ff] text-[#3b5bfd] border border-indigo-100 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M18 9l-5 5-4-4-3 3"/></svg>
+                      </span>
+                      <span>লাইভ প্রফিট ও রেভিনিউ অ্যানালিটিক্স</span>
+                    </h4>
+                    <p class="text-[11px] text-slate-400 font-medium mt-0.5 ml-10">সব অফারওয়ালের আয়, ইউজার কয়েন খরচ, পেইড উইথড্র এবং নেট প্রফিটের রিয়েল-টাইম হিসাব</p>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    
+                    <label class="nx-soft-inset inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[11px] font-bold text-slate-600" title="আপনার প্রকৃত ১ ডলারের বাংলা টাকা রেট দিন">
+                      <span>$1 = ৳</span>
+                      <input id="admin-profit-usd-rate" type="number" min="80" max="200" step="1" value="120" onchange="updateAdminProfitUsdRate(this.value)" class="w-12 bg-white border border-slate-200/80 rounded-lg px-1.5 py-0.5 text-center font-black text-slate-900 focus:outline-none focus:border-[#4f6bff]" />
+                    </label>
+
+                    <div class="nx-soft-inset inline-flex p-1 rounded-xl text-[11px] font-bold gap-0.5">
+                      <button type="button" id="pt-range-today" onclick="setAdminProfitRange('today')" class="px-3 py-1 rounded-lg bg-[#4f6bff] text-white shadow-xs transition cursor-pointer">আজ</button>
+                      <button type="button" id="pt-range-7d" onclick="setAdminProfitRange('7d')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">৭ দিন</button>
+                      <button type="button" id="pt-range-30d" onclick="setAdminProfitRange('30d')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">৩০ দিন</button>
+                      <button type="button" id="pt-range-all" onclick="setAdminProfitRange('all')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">সর্বমোট</button>
+                    </div>
+
+                    <button type="button" id="admin-profit-refresh-btn" onclick="window.refreshAdminProfitTracker && window.refreshAdminProfitTracker(true)" class="nx-soft-inset inline-flex items-center gap-1 rounded-xl px-3 py-1.5 text-[11px] font-bold text-[#3b5bfd] hover:bg-indigo-50 cursor-pointer transition">
+                      <span>🔄 রিফ্রেশ</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                  <div class="bg-gradient-to-br from-emerald-50/90 to-white border border-emerald-100 p-4 rounded-2xl shadow-2xs">
+                    <span class="text-[10px] font-extrabold text-emerald-700 uppercase tracking-wide block">মোট অফারওয়াল রেভিনিউ</span>
+                    <strong id="pt-gross-bdt" class="text-lg sm:text-xl font-black text-emerald-900 block mt-1">৳0.00</strong>
+                    <span id="pt-gross-usd" class="text-[11px] font-bold text-emerald-600">$0.00 USD</span>
+                  </div>
+
+                  <div class="bg-gradient-to-br from-rose-50/90 to-white border border-rose-100 p-4 rounded-2xl shadow-2xs">
+                    <span class="text-[10px] font-extrabold text-rose-700 uppercase tracking-wide block">ইউজার কয়েন খরচ + উইথড্র</span>
+                    <strong id="pt-cost-bdt" class="text-lg sm:text-xl font-black text-rose-900 block mt-1">৳0.00</strong>
+                    <span id="pt-paid-sub" class="text-[11px] font-bold text-rose-600">পেইড উইথড্র: ৳0</span>
+                  </div>
+
+                  <div id="pt-net-card" class="bg-gradient-to-br from-indigo-50/90 to-white border border-indigo-100 p-4 rounded-2xl shadow-2xs">
+                    <div class="flex items-center justify-between gap-1">
+                      <span class="text-[10px] font-extrabold text-indigo-700 uppercase tracking-wide">আনুমানিক নেট প্রফিট</span>
+                      <span id="pt-margin-badge" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">0%</span>
+                    </div>
+                    <strong id="pt-net-bdt" class="text-lg sm:text-xl font-black text-indigo-900 block mt-1">৳0.00</strong>
+                    <span id="pt-cashflow-sub" class="text-[11px] font-bold text-indigo-600">ক্যাশ-ফ্লো: ৳0.00</span>
+                  </div>
+
+                  <div class="bg-gradient-to-br from-slate-50/90 to-white border border-slate-200/80 p-4 rounded-2xl shadow-2xs">
+                    <span class="text-[10px] font-extrabold text-slate-500 uppercase tracking-wide block">কনভার্শন ও রিভার্সাল</span>
+                    <strong id="pt-conv-count" class="text-lg sm:text-xl font-black text-slate-900 block mt-1">0টি</strong>
+                    <span id="pt-rev-sub" class="text-[11px] font-bold text-slate-500">চার্জব্যাক: 0টি</span>
+                  </div>
+                </div>
+
+                <div class="bg-[#f8faff] border border-indigo-100/70 rounded-2xl p-4 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h5 class="text-xs font-extrabold text-slate-800">গত ৭ দিনের রেভিনিউ বনাম ইউজার খরচ (৳)</h5>
+                      <p class="text-[10px] text-slate-400 font-medium">সব অফারওয়ালের লাইভ পোস্টব্যাক থেকে স্বয়ংক্রিয়ভাবে আপডেট হয়</p>
+                    </div>
+                    <div class="flex items-center gap-3 text-[11px] font-bold">
+                      <span class="inline-flex items-center gap-1.5 text-[#3b5bfd]"><span class="w-2.5 h-2.5 rounded-full bg-[#4f6bff]"></span> রেভিনিউ (৳)</span>
+                      <span class="inline-flex items-center gap-1.5 text-violet-600"><span class="w-2.5 h-2.5 rounded-full bg-[#9b7bff]"></span> ইউজার খরচ (৳)</span>
+                    </div>
+                  </div>
+                  <div id="nx-profit-area-chart" class="w-full overflow-x-auto"></div>
+                </div>
+
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between">
+                    <h5 class="text-xs font-extrabold text-slate-800 flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-[#4f6bff]"></span> নেটওয়ার্ক অনুযায়ী আয় ও লাভের হিসাব
+                    </h5>
+                    <span id="pt-last-updated" class="text-[10px] font-bold text-slate-400 bg-slate-100/80 px-2.5 py-0.5 rounded-full">লাইভ সিঙ্ক চালু</span>
+                  </div>
+
+                  <div class="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white">
+                    <table class="w-full text-left border-collapse text-xs">
+                      <thead>
+                        <tr class="bg-[#f6f8fd] text-[10px] uppercase font-extrabold text-slate-500 border-b border-slate-200/70">
+                          <th class="py-3 px-3.5">নেটওয়ার্ক</th>
+                          <th class="py-3 px-2 text-right">কনভার্শন</th>
+                          <th class="py-3 px-2 text-right">রেভিনিউ ($)</th>
+                          <th class="py-3 px-2 text-right">রেভিনিউ (৳)</th>
+                          <th class="py-3 px-2 text-right">ইউজার খরচ (৳)</th>
+                          <th class="py-3 px-3.5 text-right">নেট লাভ (৳)</th>
+                        </tr>
+                      </thead>
+                      <tbody id="pt-network-table-body" class="divide-y divide-slate-100 text-slate-700 font-semibold">
+                        <tr>
+                          <td colspan="6" class="py-5 text-center text-slate-400 text-xs">অফারওয়াল লগ লোড হচ্ছে...</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+
+              <div id="nx-monthly-offerwall-card" class="nx-card p-4 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+                  <div>
+                    <h4 class="font-black text-sm sm:text-base text-slate-900 flex items-center gap-2.5">
+                      <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-[#eef4ff] to-[#e0eaff] text-[#3b5bfd] border border-indigo-100 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+                      </span>
+                      <span>মাসভিত্তিক টপ অফারওয়াল রেভিনিউ চার্ট</span>
+                    </h4>
+                    <p id="nx-mo-subtitle" class="text-[11px] text-slate-400 font-medium mt-0.5 ml-10">কোন অফারওয়াল থেকে এই মাসে সবচেয়ে বেশি আয় হচ্ছে তার লাইভ শেয়ার ও র‍্যাংকিং</p>
+                  </div>
+
+                  <div class="nx-soft-inset inline-flex p-1 rounded-xl text-[11px] font-bold gap-0.5 self-start sm:self-auto">
+                    <button type="button" id="nx-mo-btn-this" onclick="setAdminMonthlyChartMode('this_month')" class="px-3 py-1 rounded-lg bg-[#4f6bff] text-white shadow-xs transition cursor-pointer">এই মাস</button>
+                    <button type="button" id="nx-mo-btn-prev" onclick="setAdminMonthlyChartMode('last_month')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">গত মাস</button>
+                    <button type="button" id="nx-mo-btn-all" onclick="setAdminMonthlyChartMode('all_time')" class="px-3 py-1 rounded-lg text-slate-600 hover:text-slate-900 transition cursor-pointer">সর্বমোট</button>
+                  </div>
+                </div>
+
+                <div id="nx-monthly-offerwall-chart" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center pt-1">
+                  <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div class="text-xs text-slate-400 py-8">অফারওয়াল ডাটা লোড হচ্ছে...</div>
+                  </div>
+                  <div class="lg:col-span-7 space-y-2.5"></div>
+                </div>
+              </div>
+
+              <div id="admin-challenge-payout-card" class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h4 class="font-black text-sm sm:text-base text-slate-900 flex items-center gap-2">
+                      <span>🏆</span> রিয়েল-টাইম চ্যালেঞ্জ পেআউট ডেস্ক (USDT)
+                    </h4>
+                    <p class="text-[11px] text-slate-500 mt-0.5">এক ক্লিকে আজকের Daily ($10/$5/$2/$0.50) ও সাপ্তাহিক Affiliate (5%/3%/2%/1%) বিজয়ীদের কয়েন ও নোটিফিকেশন পাঠান (ডাবল-পেআউট লকসহ)</p>
+                  </div>
+                  <button type="button" onclick="window.refreshAdminChallengePreview && window.refreshAdminChallengePreview()" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl transition cursor-pointer">
+                    🔄 রিফ্রেশ
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  
+                  <div class="bg-orange-50/60 border border-orange-200/80 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-black text-slate-800">Daily Challenge (<span id="admin-chal-daily-key">--</span>)</div>
+                        <div id="admin-chal-daily-summary" class="text-[11px] text-orange-700 font-semibold">লোড হচ্ছে...</div>
+                      </div>
+                      <button type="button" id="btn-admin-pay-daily" onclick="window.adminDistributeDailyChallenge && window.adminDistributeDailyChallenge()" class="bg-[#f97316] hover:bg-orange-600 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs transition cursor-pointer shrink-0">
+                        💸 Pay Daily Winners
+                      </button>
+                    </div>
+                    <div id="admin-chal-daily-list" class="space-y-1.5 max-h-48 overflow-y-auto text-xs bg-white rounded-xl p-2 border border-orange-100">
+                      <p class="text-slate-400 text-center py-3">কোনো কোয়ালিফাইড উইনার নেই।</p>
+                    </div>
+                  </div>
+
+                  <div class="bg-emerald-50/60 border border-emerald-200/80 rounded-2xl p-3.5 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <div>
+                        <div class="text-xs font-black text-slate-800">Weekly Affiliate (<span id="admin-chal-weekly-key">--</span>)</div>
+                        <div id="admin-chal-weekly-summary" class="text-[11px] text-emerald-700 font-semibold">লোড হচ্ছে...</div>
+                      </div>
+                      <button type="button" id="btn-admin-pay-weekly" onclick="window.adminDistributeWeeklyAffiliate && window.adminDistributeWeeklyAffiliate()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs transition cursor-pointer shrink-0">
+                        💸 Pay Weekly Winners
+                      </button>
+                    </div>
+                    <div id="admin-chal-weekly-list" class="space-y-1.5 max-h-48 overflow-y-auto text-xs bg-white rounded-xl p-2 border border-emerald-100">
+                      <p class="text-slate-400 text-center py-3">কোনো কোয়ালিফাইড অ্যাফিলিয়েট উইনার নেই।</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+
+                <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs space-y-3">
+                  <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
+                    <span>🔥</span> আজকের লাইভ পারফরম্যান্স
+                  </h4>
+                  <div class="grid grid-cols-2 gap-2 text-center text-xs">
+                    <div class="bg-slate-50 border border-slate-200 p-3 rounded-2xl">
+                      <span class="text-[10px] text-slate-400 font-bold block uppercase">আজকের মোট কাজ জমা</span>
+                      <strong id="today-total-subs" class="text-base font-black text-slate-800">0</strong>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl">
+                      <span class="text-[10px] text-emerald-600 font-bold block uppercase">আজকে অনুমোদিত (Approved)</span>
+                      <strong id="today-approved-subs" class="text-base font-black text-emerald-700">0</strong>
+                    </div>
+                    <div class="bg-red-50 border border-red-200 p-3 rounded-2xl">
+                      <span class="text-[10px] text-red-500 font-bold block uppercase">আজকে বাতিল (Rejected)</span>
+                      <strong id="today-rejected-subs" class="text-base font-black text-red-700">0</strong>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 p-3 rounded-2xl">
+                      <span class="text-[10px] text-amber-600 font-bold block uppercase">আজকের বিতরণকৃত রিওয়ার্ড</span>
+                      <strong id="today-rewards-distributed" class="text-base font-black text-amber-800">৳0</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-xs space-y-3">
+                  <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
+                    <span>🎯</span> কোন টাস্কে কতজন কাজ করেছে
+                  </h4>
+                  <div id="overview-task-breakdown-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
+                    <p class="text-xs text-slate-400 text-center py-6">টাস্ক ডাটা লোড হচ্ছে...</p>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div id="admin-view-proofs" class="space-y-3 hidden">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
+                    <img src="https://i.ibb.co.com/jv85XLJr/Pending-Proof.jpg" class="w-5 h-5 rounded-lg object-contain inline-block shrink-0" alt="Pending Proof"  loading="lazy" decoding="async" /> পেন্ডিং প্রুফ ভেরিফিকেশন
+                  </h4>
+                  <p class="text-[11px] text-slate-400">ইউজারদের জমা দেওয়া স্ক্রিনশট ও জিমেইল দেখে কয়েন অনুমোদন করুন</p>
+                </div>
+              </div>
+              <div id="admin-submissions-list" class="space-y-2.5 text-xs"></div>
+            </div>
+
+            <div id="admin-view-add" class="bg-white border border-slate-200 rounded-3xl p-5 space-y-4 hidden shadow-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
+                <div>
+                  <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
+                    <img src="https://i.ibb.co.com/MHvfRnH/New-Task.jpg" class="w-5 h-5 rounded-lg object-contain inline-block shrink-0" alt="New Task"  loading="lazy" decoding="async" /> নতুন অফার ও টাস্ক পাবলিশার
+                  </h4>
+                  <p class="text-[11px] text-slate-400">স্পেশাল ভেরিফায়েড ও স্ক্রিনশট প্রুফ টাস্ক তৈরি করুন</p>
+                </div>
+              </div>
+
+              <div id="admin-manual-task-creator-box" class="space-y-3.5 pt-1">
+                <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-2xl text-xs text-emerald-900 font-bold flex items-center gap-2">
+                  <span>📝</span>
+                  <span>ম্যানুয়াল প্রুফ টাস্ক: এই অফারগুলোতে ইউজার কাজ শেষে স্ক্রিনশট ও প্রুফ নোট জমা দেবে এবং আপনি পেন্ডিং প্রুফ থেকে Approve করবেন।</span>
+                </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700">কাজের নাম (Title):</label>
+                <input id="admin-title" type="text" placeholder="যেমন: Asian Games সার্ভে ও সাইন-আপ" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs mt-1 outline-none focus:border-emerald-500 focus:bg-white transition" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700">ক্যাটাগরি:</label>
+                  <input id="admin-cat" type="text" placeholder="Sign In / App / Special" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs mt-1 outline-none focus:border-emerald-500 focus:bg-white" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700">ইউজার রিওয়ার্ড টাকা (৳):</label>
+                  <input id="admin-taka" type="number" placeholder="যেমন: 20" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs mt-1 outline-none focus:border-emerald-500 focus:bg-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="text-[11px] font-bold text-slate-700">CPA অফার লিংক:</label>
+                <input id="admin-link" type="url" placeholder="https://..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs mt-1 outline-none focus:border-emerald-500 focus:bg-white" />
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
+                    <span>📝</span> কাজের সহজ নির্দেশনা (ধাপে ধাপে):
+                  </label>
+                  <button type="button" onclick="adminAddInstructionStep('publish')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 px-2.5 py-1 rounded-xl text-[11px] font-black transition flex items-center gap-1 cursor-pointer shadow-2xs">
+                    <span>➕</span> আরও স্টেপ যোগ করুন
+                  </button>
+                </div>
+                <div id="admin-instructions-list" class="space-y-2">
+                  
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700">টিউটোরিয়াল ভিডিও লিংক (ঐচ্ছিক):</label>
+                  <input id="admin-video-link" type="url" placeholder="https://youtube.com/watch?v=..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs mt-1 outline-none" />
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-700">টাস্কের ছবি/লোগো (ঐচ্ছিক):</label>
+                  <input id="admin-task-image-file" type="file" accept="image/*" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-1.5 text-xs mt-1 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-emerald-50 file:text-emerald-700" />
+                </div>
+              </div>
+
+              <div class="bg-sky-50/70 border border-sky-200 p-3.5 rounded-2xl space-y-2">
+                <div class="flex items-center justify-between">
+                  <label class="text-xs font-black text-sky-950 flex items-center gap-1.5">
+                    <span>🎯</span> কাজের ইউজার লিমিট (Worker Limit):
+                  </label>
+                  <label class="flex items-center gap-1.5 text-xs font-bold text-sky-800 cursor-pointer">
+                    <input id="admin-unlimited-workers" type="checkbox" onchange="toggleLimitInput('admin')" class="w-4 h-4 rounded text-sky-600 accent-sky-600 cursor-pointer" />
+                    <span>আনলিমিটেড ইউজার</span>
+                  </label>
+                </div>
+                <div id="admin-limit-input-container">
+                  <input id="admin-worker-limit" type="number" placeholder="কতজন ইউজার এই কাজ করতে পারবে? (যেমন: 50)" class="w-full bg-white border border-sky-300 rounded-xl p-2.5 text-xs outline-none focus:border-sky-500 font-bold" />
+                  <p class="text-[10px] text-sky-700 mt-1">লিমিট পূর্ণ হয়ে গেলে কাজটি স্বয়ংক্রিয়ভাবে বন্ধ হয়ে যাবে।</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300 p-3 rounded-2xl">
+                <input id="admin-pin-task" type="checkbox" class="w-4 h-4 text-amber-600 rounded cursor-pointer accent-amber-600" />
+                <label for="admin-pin-task" class="text-xs font-black text-amber-900 cursor-pointer flex items-center gap-1.5">
+                  <span>📌</span> এই টাস্কটি সবার ওপরে পিন করে রাখুন (Featured / Top Priority)
+                </label>
+              </div>
+
+              <button onclick="adminPublishTask()" id="admin-publish-btn" class="w-full emerald-primary hover:bg-emerald-600 text-white font-extrabold py-3.5 rounded-2xl text-xs uppercase tracking-wider shadow-md cursor-pointer transition">
+                ম্যানুয়াল প্রুফ টাস্ক পাবলিশ করুন 🚀
+              </button>
+              </div>
+            </div>
+
+            <div id="admin-view-manage" class="space-y-3 hidden">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
+                    <img src="https://i.ibb.co.com/G3PfCNcK/Task-Manager.jpg" class="w-5 h-5 rounded-lg object-contain inline-block shrink-0" alt="Task Manager"  loading="lazy" decoding="async" /> অ্যাক্টিভ টাস্ক ম্যানেজার
+                  </h4>
+                  <p class="text-[11px] text-slate-400">প্রতিটি কাজের অনুমোদন, রিজেক্ট ও লিমিট হিসেব দেখুন</p>
+                </div>
+              </div>
+              <div id="admin-task-list" class="space-y-3 text-xs"></div>
+            </div>
+
+            <div id="admin-view-browsing" class="space-y-4 hidden">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-black text-sm text-slate-900 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-orange-100 text-[#f97316] flex items-center justify-center text-sm shrink-0">🌐</span>
+                    <span>ব্রাউজিং ও ট্রাফিক টাস্ক ম্যানেজার (Browsing Tasks Control)</span>
+                  </h4>
+                  <p class="text-[11px] text-slate-400 mt-0.5">নতুন ব্রাউজিং টাস্ক যোগ করুন, ডিলিট করুন এবং কোন টাস্ক থেকে কয়টি ক্লিক ও কত আর্নিং হয়েছে তার পূর্ণ হিসাব দেখুন</p>
+                </div>
+                <button type="button" onclick="restoreDefaultBrowsingTasks()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] px-3 py-1.5 rounded-xl border border-slate-200 cursor-pointer transition self-start sm:self-auto">
+                  🔄 ডিফল্ট টাস্ক রিস্টোর করুন
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                  <span class="text-[10px] font-bold text-slate-400 block uppercase">মোট অ্যাক্টিভ ব্রাউজিং টাস্ক</span>
+                  <strong id="admin-br-stat-active" class="text-base font-black text-slate-900">0টি</strong>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                  <span class="text-[10px] font-bold text-slate-400 block uppercase">সর্বমোট ক্লিক / ভিজিট</span>
+                  <strong id="admin-br-stat-clicks" class="text-base font-black text-blue-600">0টি ক্লিক</strong>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                  <span class="text-[10px] font-bold text-slate-400 block uppercase">ইউজারদের মোট ব্রাউজিং আর্নিং</span>
+                  <strong id="admin-br-stat-earned" class="text-base font-black text-emerald-600">৳0.00</strong>
+                  <span id="admin-br-stat-earned-coins" class="text-[10px] font-bold text-slate-400 block">0 Coins</span>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                  <span class="text-[10px] font-bold text-slate-400 block uppercase">আজকের ক্লিক ও আর্নিং</span>
+                  <strong id="admin-br-stat-today" class="text-base font-black text-[#f97316]">0টি (৳0.00)</strong>
+                </div>
+              </div>
+
+              <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3.5">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                  <h5 class="font-black text-xs text-slate-900 flex items-center gap-1.5">
+                    <span>➕</span> নতুন ব্রাউজিং / ডিরেক্ট লিংক টাস্ক যোগ করুন
+                  </h5>
+                  <span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full">Frameless Timer Ad</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">টাস্কের নাম (Title):</label>
+                    <input id="admin-br-title" type="text" placeholder="যেমন: Sponsored Direct Link Browsing Task — Visit & Engage" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold outline-none focus:border-orange-500 focus:bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">প্রোভাইডার / ব্যাজ নাম:</label>
+                    <select id="admin-br-provider" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-bold outline-none focus:border-orange-500">
+                      <option value="Sponsored">Sponsored</option>
+                      <option value="Offerzy">Offerzy</option>
+                      <option value="PubScale">PubScale</option>
+                      <option value="NoTik">NoTik</option>
+                      <option value="Offerwall.GG">Offerwall.GG</option>
+                      <option value="Cointo Media">Cointo Media</option>
+                      <option value="Gaintwall">Gaintwall</option>
+                      <option value="Direct Link">Direct Link</option>
+                      <option value="Partner Site">Partner Site</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+                  <div class="sm:col-span-2">
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">টার্গেট ওয়েবসাইট বা অ্যাড লিংক (Target URL):</label>
+                    <input id="admin-br-url" type="url" placeholder="https://..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-semibold outline-none focus:border-orange-500 focus:bg-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">টাইমার সময় (সেকেন্ড):</label>
+                    <input id="admin-br-seconds" type="number" value="15" min="5" max="120" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-bold outline-none focus:border-orange-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">রিওয়ার্ড কয়েন (500 = ৳0.05):</label>
+                    <input id="admin-br-coins" type="number" value="500" step="100" min="100" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2.5 text-xs font-bold outline-none focus:border-orange-500" />
+                  </div>
+                </div>
+
+                <button type="button" id="admin-br-publish-btn" onclick="adminPublishBrowsingTask()" class="w-full bg-[#f97316] hover:bg-orange-600 text-white font-extrabold py-3 rounded-2xl text-xs uppercase tracking-wider shadow-sm cursor-pointer transition">
+                  ➕ নতুন ব্রাউজিং টাস্ক যোগ করুন
+                </button>
+              </div>
+
+              <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                  <h5 class="font-black text-xs text-slate-900 flex items-center gap-1.5">
+                    <span>📊</span> সকল ব্রাউজিং টাস্কের তালিকা, ক্লিক সংখ্যা ও আর্নিং রিপোর্ট
+                  </h5>
+                  <span class="text-[10px] font-bold text-slate-400">লাইভ আপডেট</span>
+                </div>
+                <div id="admin-browsing-tasks-list" class="space-y-2.5 text-xs">
+                  <p class="text-center py-6 text-slate-400">ব্রাউজিং টাস্ক লোড হচ্ছে...</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="admin-view-withdraw" class="space-y-4 hidden">
+              
+              <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                  <div>
+                    <h5 class="font-black text-xs sm:text-sm text-slate-900 flex items-center gap-1.5">
+                      <span>⚙️</span> পেমেন্ট ও উইথড্র সেটিংস (USDT রেট, ফি ও লিমিট)
+                    </h5>
+                    <p id="admin-wd-rate-preview" class="text-[10px] font-bold text-emerald-700 mt-0.5">
+                      বর্তমান রেট: $1.00 USDT/USDC = ৳120 = 1,200,000 Coins
+                    </p>
+                  </div>
+                  <button type="button" onclick="saveAdminWithdrawSettings()" id="admin-wd-save-btn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] px-4 py-2 rounded-xl shadow-xs cursor-pointer transition">
+                    সেটিংস সেভ করুন
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                  <div class="bg-emerald-50/60 border border-emerald-200/70 rounded-2xl p-2.5">
+                    <label class="block text-[10px] font-black text-emerald-800 mb-1">USDT/USDC রেট (প্রতি $1 = কত ৳ টাকা):</label>
+                    <input id="admin-wd-usdt-rate" type="number" step="0.5" min="50" max="500" value="120" oninput="updateAdminWithdrawRatePreview()" class="w-full bg-white border border-emerald-200 rounded-xl p-2 font-black text-slate-900 outline-none focus:border-emerald-500" />
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-2.5">
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">ক্রিপ্টো মিনিমাম উইথড্র ($ USD):</label>
+                    <input id="admin-wd-crypto-min" type="number" step="0.5" min="0.5" max="500" value="2" class="w-full bg-white border border-slate-200 rounded-xl p-2 font-bold outline-none focus:border-orange-500" />
+                  </div>
+                  <div class="bg-slate-50 border border-slate-200/70 rounded-2xl p-2.5">
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">bKash মিনিমাম উইথড্র (৳ টাকা):</label>
+                    <input id="admin-wd-bkash-min" type="number" step="10" min="10" max="50000" value="200" class="w-full bg-white border border-slate-200 rounded-xl p-2 font-bold outline-none focus:border-orange-500" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">bKash ফি (% শতকরা):</label>
+                    <input id="admin-wd-bkash-fee" type="number" step="0.1" min="0" max="50" value="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 font-bold outline-none focus:border-orange-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">Polygon নেটওয়ার্ক ফি ($):</label>
+                    <input id="admin-wd-polygon-fee" type="number" step="0.05" min="0" max="50" value="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 font-bold outline-none focus:border-orange-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">BEP20 (BSC) ফি ($):</label>
+                    <input id="admin-wd-bep20-fee" type="number" step="0.05" min="0" max="50" value="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 font-bold outline-none focus:border-orange-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">Binance Pay ফি ($):</label>
+                    <input id="admin-wd-binance-fee" type="number" step="0.05" min="0" max="50" value="0" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 font-bold outline-none focus:border-orange-500" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs pt-1 border-t border-slate-100">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">bKash:</label>
+                    <select id="admin-wd-en-bkash" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-1.5 text-[11px] font-bold outline-none">
+                      <option value="true">চালু (ON)</option>
+                      <option value="false">বন্ধ (OFF)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">USDT:</label>
+                    <select id="admin-wd-en-usdt" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-1.5 text-[11px] font-bold outline-none">
+                      <option value="true">চালু (ON)</option>
+                      <option value="false">বন্ধ (OFF)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">USDC:</label>
+                    <select id="admin-wd-en-usdc" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-1.5 text-[11px] font-bold outline-none">
+                      <option value="true">চালু (ON)</option>
+                      <option value="false">বন্ধ (OFF)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">Polygon:</label>
+                    <select id="admin-wd-en-polygon" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-1.5 text-[11px] font-bold outline-none">
+                      <option value="true">চালু (ON)</option>
+                      <option value="false">বন্ধ (OFF)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">BEP20 (BSC):</label>
+                    <select id="admin-wd-en-bep20" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-1.5 text-[11px] font-bold outline-none">
+                      <option value="true">চালু (ON)</option>
+                      <option value="false">বন্ধ (OFF)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">Binance Pay:</label>
+                    <select id="admin-wd-en-binance" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-1.5 text-[11px] font-bold outline-none">
+                      <option value="true">চালু (ON)</option>
+                      <option value="false">বন্ধ (OFF)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="pt-2.5 border-t border-rose-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-rose-50/70 border border-rose-200/80 rounded-2xl p-2.5">
+                  <div>
+                    <div class="text-[11px] font-black text-rose-800 flex items-center gap-1.5">🛡️ অ্যাডমিন চার্জব্যাক প্রোটেকশন (Auto-Hold)</div>
+                    <p class="text-[10px] text-rose-700/90 font-medium">কোনো ইউজারের অ্যাকাউন্টে চার্জব্যাক/রিভার্সাল এলেই অটো ফ্ল্যাগ হয়ে ক্যাশআউট ও P2P হোল্ড হয়ে যাবে।</p>
+                  </div>
+                  <select id="admin-wd-auto-cb-hold" class="bg-white border border-rose-300 text-rose-900 rounded-xl px-2.5 py-1.5 text-[11px] font-black outline-none shrink-0 cursor-pointer">
+                    <option value="true">চালু (ON — অটো হোল্ড)</option>
+                    <option value="false">বন্ধ (OFF — শুধু লাল সতর্কতা)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+                <div>
+                  <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
+                    <img src="https://i.ibb.co.com/Txwq04pQ/Cashout.jpg" class="w-5 h-5 rounded-lg object-contain inline-block shrink-0" alt="Cashout"  loading="lazy" decoding="async" /> ক্যাশআউট রিকোয়েস্ট
+                  </h4>
+                  <p class="text-[11px] text-slate-400">বিকাশ ও ক্রিপ্টো (USDT/USDC) পেমেন্ট সম্পন্ন, হোল্ড বা মার্ক করুন</p>
+                </div>
+                <div id="admin-wd-filter-bar" class="inline-flex items-center gap-0.5 bg-slate-100 p-1 rounded-2xl border border-slate-200/70 text-[11px]">
+                  <button type="button" onclick="setAdminWithdrawFilter('all')" id="admin-wdf-all" class="px-3 py-1.5 rounded-xl font-extrabold bg-white text-slate-900 shadow-2xs cursor-pointer transition">সব <span id="admin-wdf-cnt-all" class="ml-0.5 text-[10px] text-slate-400 font-bold">0</span></button>
+                  <button type="button" onclick="setAdminWithdrawFilter('active')" id="admin-wdf-active" class="px-3 py-1.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 cursor-pointer transition">পেন্ডিং <span id="admin-wdf-cnt-active" class="ml-0.5 text-[10px] opacity-75">0</span></button>
+                  <button type="button" onclick="setAdminWithdrawFilter('held')" id="admin-wdf-held" class="px-3 py-1.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 cursor-pointer transition">হোল্ড <span id="admin-wdf-cnt-held" class="ml-0.5 text-[10px] opacity-75">0</span></button>
+                  <button type="button" onclick="setAdminWithdrawFilter('marked')" id="admin-wdf-marked" class="px-3 py-1.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 cursor-pointer transition">মার্কড <span id="admin-wdf-cnt-marked" class="ml-0.5 text-[10px] opacity-75">0</span></button>
+                </div>
+              </div>
+              <div id="admin-withdraw-list" class="space-y-2.5 text-xs"></div>
+            </div>
+
+            
+            <div id="admin-view-transfers" class="space-y-4 hidden">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-black text-sm text-slate-900 flex items-center gap-2">
+                    <img src="https://i.ibb.co.com/FLByYyHC/Whats-App-Image-2026-11-04-at-9-23-19-PM.jpg" class="w-5 h-5 rounded-lg object-cover inline-block shrink-0" alt="P2P"  loading="lazy" decoding="async" /> P2P Balance Transfer ও লেজার ম্যানেজমেন্ট
+                  </h4>
+                  <p class="text-[11px] text-slate-400">সকল P2P লেনদেনের হিসাব, সিস্টেম লিমিট ও কমিশন কনফিগারেশন</p>
+                </div>
+                
+                <div class="w-full sm:w-64">
+                  <input id="admin-transfer-search-input" oninput="filterAdminTransfers()" type="text" placeholder="🔍 TxID বা UID দিয়ে খুঁজুন..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold outline-none focus:border-orange-500 shadow-2xs" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                  <span class="text-[10px] font-bold text-slate-400 block uppercase">মোট ট্রান্সফার</span>
+                  <strong id="admin-p2p-total-count" class="text-base font-black text-slate-900">0টি</strong>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                  <span class="text-[10px] font-bold text-slate-400 block uppercase">মোট ট্রান্সফার ভলিউম</span>
+                  <strong id="admin-p2p-total-volume" class="text-base font-black text-[#f97316]">৳0.00</strong>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                  <span class="text-[10px] font-bold text-slate-400 block uppercase">সংগৃহীত ট্রান্সফার ফি</span>
+                  <strong id="admin-p2p-total-fees" class="text-base font-black text-emerald-600">৳0.00</strong>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+                  <span class="text-[10px] font-bold text-slate-400 block uppercase">আজকের ট্রান্সফার</span>
+                  <strong id="admin-p2p-today-count" class="text-base font-black text-blue-600">0টি</strong>
+                </div>
+              </div>
+
+              <div class="bg-white border border-slate-200 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
+                <div class="flex items-center justify-between border-b pb-2.5">
+                  <h5 class="font-black text-xs text-slate-900 flex items-center gap-1.5">
+                    <span>⚙️</span> ট্রান্সফার লিমিট ও ফি সেটিংস (Admin Settings)
+                  </h5>
+                  <button type="button" onclick="saveAdminTransferSettings()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-[11px] px-3.5 py-1.5 rounded-xl shadow-xs cursor-pointer transition">
+                    সেটিংস সেভ করুন
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">সিস্টেম স্ট্যাটাস:</label>
+                    <select id="admin-p2p-status-toggle" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 font-bold outline-none">
+                      <option value="true">অ্যাক্টিভ (Enabled)</option>
+                      <option value="false">বন্ধ (Disabled)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">সর্বনিম্ন ট্রান্সফার (৳):</label>
+                    <input id="admin-p2p-min-amount" type="number" value="20" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 font-bold outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">সর্বোচ্চ ট্রান্সফার (৳):</label>
+                    <input id="admin-p2p-max-amount" type="number" value="5000" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 font-bold outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-600 mb-1">ফি শতকরা (%):</label>
+                    <input id="admin-p2p-fee-percent" type="number" step="0.5" value="2" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-2 font-bold outline-none" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-gradient-to-r from-orange-50/80 via-amber-50/50 to-white border border-orange-200/80 rounded-3xl p-4 sm:p-5 shadow-xs space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-200/60 pb-2.5">
+                  <div>
+                    <h5 class="font-black text-xs text-slate-900 flex items-center gap-1.5">
+                      <span>💸</span> অ্যাডমিন সরাসরি ব্যালেন্স ট্রান্সফার / বোনাস সেন্ড (Admin Direct Transfer)
+                    </h5>
+                    <p class="text-[10px] text-slate-500">যেকোনো ইউজারের UID, রেফারেল কোড বা ইমেইলে ফি ছাড়া সরাসরি ব্যালেন্স পাঠান এবং ট্রান্সফার পারমিশন কন্ট্রোল করুন</p>
+                  </div>
+                  <button type="button" onclick="toggleAdminModal(); desktopSwitchTab('withdraw'); switchRjWithdrawCategory('p2p');" class="bg-white hover:bg-orange-50 text-[#f97316] border border-orange-300 font-extrabold text-[11px] px-3 py-1.5 rounded-xl shadow-2xs cursor-pointer transition">
+                    🔄 ইউজার P2P পেজ দেখুন ➔
+                  </button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs items-end">
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-700 mb-1">প্রাপকের UID / রেফারেল কোড / ইমেইল:</label>
+                    <input id="admin-direct-p2p-receiver" type="text" placeholder="UID, TR-... বা Email" class="w-full bg-white border border-slate-200 rounded-xl p-2 font-bold outline-none focus:border-orange-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-700 mb-1">ট্রান্সফার পরিমাণ (৳ টাকা):</label>
+                    <input id="admin-direct-p2p-amount" type="number" min="1" placeholder="যেমন: 100" class="w-full bg-white border border-slate-200 rounded-xl p-2 font-bold outline-none focus:border-orange-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-bold text-slate-700 mb-1">পারমিশন রুল (Balance Permission):</label>
+                    <select id="admin-direct-p2p-permission" class="w-full bg-white border border-slate-200 rounded-xl p-2 font-bold outline-none focus:border-orange-500">
+                      <option value="withdraw_only">শুধু উইথড্র করা যাবে (Transfer: NO)</option>
+                      <option value="both">উইথড্র + P2P ট্রান্সফার দুটোই (Transfer: YES)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <button type="button" id="admin-direct-p2p-btn" onclick="executeAdminDirectTransfer()" class="w-full bg-[#f97316] hover:bg-orange-600 text-white font-black py-2.5 px-4 rounded-xl shadow-sm cursor-pointer transition text-xs">
+                      ব্যালেন্স পাঠান ➔
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xs">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-extrabold text-[11px] uppercase">
+                      <tr>
+                        <th class="p-3">TxID</th>
+                        <th class="p-3">প্রেরক (Sender)</th>
+                        <th class="p-3">প্রাপক (Receiver)</th>
+                        <th class="p-3">পরিমাণ</th>
+                        <th class="p-3">ফি</th>
+                        <th class="p-3">স্ট্যাটাস</th>
+                        <th class="p-3 text-right">তারিখ ও সময়</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-transfers-table-body" class="divide-y divide-slate-100 font-medium">
+                      <tr><td colspan="7" class="text-center py-6 text-slate-400">ট্রান্সফার ডাটা লোড হচ্ছে...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div id="admin-view-users" class="space-y-3 hidden">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
+                    <img src="https://i.ibb.co.com/4Z7msF2R/User-Database.jpg" class="w-5 h-5 rounded-lg object-contain inline-block shrink-0" alt="User Database"  loading="lazy" decoding="async" /> ইউজার ডাটাবেজ ও ওয়ালেট
+                  </h4>
+                  <p class="text-[11px] text-slate-400">সকল ইউজারের ব্যালেন্স, রেফারেল এবং কাজের হিসাব</p>
+                </div>
+                
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                  <button type="button" id="admin-cb-filter-btn" onclick="toggleAdminChargebackFilter()" class="shrink-0 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-2.5 py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer flex items-center gap-1" title="শুধু চার্জব্যাক রিস্ক বা নেগেটিভ ব্যালেন্স ইউজার দেখুন">
+                    <span>⚠️ CB Risk</span>
+                    <span id="admin-cb-risk-count" class="bg-rose-600 text-white text-[9px] font-black px-1.5 py-0.2 rounded-full">0</span>
+                  </button>
+                  <div class="w-full sm:w-64">
+                    <input id="admin-user-search-input" oninput="filterAdminUsers()" type="text" placeholder="🔍 নাম, ইমেইল বা UID দিয়ে খুঁজুন..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-1.5 text-xs font-bold outline-none focus:border-emerald-500 shadow-2xs" />
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-xs">
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left text-xs">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-slate-500 font-extrabold text-[11px] uppercase">
+                      <tr>
+                        <th class="p-3">ইউজার</th>
+                        <th class="p-3">UID</th>
+                        <th class="p-3">কয়েন ব্যালেন্স</th>
+                        <th class="p-3">টাকা (৳)</th>
+                        <th class="p-3">রেফারেল</th>
+                        <th class="p-3">সম্পন্ন কাজ</th>
+                        <th class="p-3 text-right">অ্যাকশন</th>
+                      </tr>
+                    </thead>
+                    <tbody id="admin-users-table-body" class="divide-y divide-slate-100 font-medium">
+                      <tr><td colspan="7" class="text-center py-6 text-slate-400">ইউজার ডাটা লোড হচ্ছে...</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div id="admin-view-offerwalls" class="space-y-4 hidden">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h4 class="font-black text-sm text-slate-900 flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-lg bg-violet-100 text-violet-700 flex items-center justify-center text-xs">🧩</span>
+                    অফারওয়াল ও সার্ভে পার্টনার ম্যানেজার
+                  </h4>
+                  <p class="text-[11px] text-slate-400">এক ক্লিকে যেকোনো অফারওয়াল চালু/বন্ধ, হাইড, মেইনটেন্যান্স নোটিশ ও ব্যাজ নিয়ন্ত্রণ করুন (রিয়েল-টাইম)</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="adminToggleAllOfferwalls(true)" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer">
+                    ✅ সব চালু
+                  </button>
+                  <button type="button" onclick="adminToggleAllOfferwalls(false)" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-xl text-[11px] font-black transition cursor-pointer">
+                    ⛔ সব বন্ধ
+                  </button>
+                  <button type="button" id="admin-ow-save-btn" onclick="saveAdminOfferwallSettings()" class="bg-violet-600 hover:bg-violet-700 text-white px-4 py-1.5 rounded-xl text-xs font-black shadow-sm transition cursor-pointer">
+                    💾 সেটিংস সেভ করুন
+                  </button>
+                </div>
+              </div>
+
+              <!-- Global Master Control + Summary -->
+              <div class="bg-white border border-slate-200 rounded-3xl p-4 shadow-xs space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center text-lg shrink-0">⚡</div>
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <h5 class="font-black text-xs sm:text-sm text-slate-900">মাস্টার অফারওয়াল কন্ট্রোল (Global Switch)</h5>
+                        <span id="admin-ow-global-pill" class="bg-emerald-100 text-emerald-700 text-[10px] font-black px-2 py-0.5 rounded-full">সব চালু</span>
+                      </div>
+                      <p class="text-[11px] text-slate-400">এটি বন্ধ করলে সব অফারওয়াল একসাথে মেইনটেন্যান্স মোডে চলে যাবে</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1.5 text-[11px] font-black">
+                      <span class="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-xl">চালু: <span id="admin-ow-stat-on">13</span></span>
+                      <span class="bg-rose-50 text-rose-700 border border-rose-200 px-2.5 py-1 rounded-xl">বন্ধ: <span id="admin-ow-stat-off">0</span></span>
+                    </div>
+                    <label class="inline-flex items-center cursor-pointer select-none">
+                      <input type="checkbox" id="admin-ow-global-toggle" class="sr-only peer" checked onchange="onAdminOfferwallGlobalToggle(this.checked)">
+                      <div class="relative w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border after:border-slate-300 after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500"></div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+                  <div class="md:col-span-2">
+                    <label class="block text-[11px] font-extrabold text-slate-600 mb-1">গ্লোবাল মেইনটেন্যান্স মেসেজ (সব বন্ধ থাকলে ইউজার যা দেখবে)</label>
+                    <input id="admin-ow-global-msg" type="text" value="সব অফারওয়াল বর্তমানে মেইনটেন্যান্সে আছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন!" placeholder="মেইনটেন্যান্স মেসেজ লিখুন..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-semibold text-slate-800 outline-none focus:border-violet-500" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-extrabold text-slate-600 mb-1">ফিল্টার / খুঁজুন</label>
+                    <div class="flex items-center gap-1.5">
+                      <select id="admin-ow-filter-status" onchange="renderAdminOfferwallManager()" class="bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-700 outline-none focus:border-violet-500">
+                        <option value="all">সব পার্টনার</option>
+                        <option value="on">শুধু চালু (ON)</option>
+                        <option value="off">শুধু বন্ধ (OFF)</option>
+                      </select>
+                      <input id="admin-ow-search" type="text" oninput="renderAdminOfferwallManager()" placeholder="🔍 নাম..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold text-slate-700 outline-none focus:border-violet-500" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Partner Cards Grid -->
+              <div id="admin-offerwalls-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                <div class="col-span-full text-center py-8 text-xs font-bold text-slate-400">অফারওয়াল সেটিংস লোড হচ্ছে...</div>
+              </div>
+            </div>
+
+          </main>
+          </div>
+      </div>
+    </div>
+
+<div id="admin-edit-task-modal" class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-3 hidden backdrop-blur-sm">
+      <div class="bg-white rounded-3xl w-full max-w-md p-5 max-h-[92vh] flex flex-col justify-between shadow-2xl text-slate-900 space-y-3">
+        <div class="flex items-center justify-between border-b pb-2">
+          <h4 class="font-black text-sm text-slate-900 flex items-center gap-1.5">
+            <span>✏️</span> টাস্ক এডিট করুন
+          </h4>
+          <button onclick="adminCloseEditTaskModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+        </div>
+        <div class="space-y-2.5 text-xs overflow-y-auto pr-1">
+          <div>
+            <label class="font-bold text-slate-700">কাজের নাম:</label>
+            <input id="edit-task-title" type="text" class="w-full border rounded-xl p-2 mt-1 outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="font-bold text-slate-700">ক্যাটাগরি:</label>
+              <input id="edit-task-cat" type="text" class="w-full border rounded-xl p-2 mt-1 outline-none" />
+            </div>
+            <div>
+              <label class="font-bold text-slate-700">টাকা (৳):</label>
+              <input id="edit-task-taka" type="number" class="w-full border rounded-xl p-2 mt-1 outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700">অফার লিংক:</label>
+            <input id="edit-task-link" type="url" class="w-full border rounded-xl p-2 mt-1 outline-none" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="font-bold text-slate-700 flex items-center gap-1.5 text-xs">
+                <span>📝</span> কাজের সহজ নির্দেশনা (ধাপে ধাপে):
+              </label>
+              <button type="button" onclick="adminAddInstructionStep('edit')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 px-2 py-0.5 rounded-lg text-[10px] font-black transition flex items-center gap-1 cursor-pointer shadow-2xs">
+                <span>➕</span> স্টেপ যোগ করুন
+              </button>
+            </div>
+            <div id="edit-instructions-list" class="space-y-2 max-h-40 overflow-y-auto pr-1">
+              
+            </div>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700">টিউটোরিয়াল ভিডিও লিংক:</label>
+            <input id="edit-task-video" type="url" class="w-full border rounded-xl p-2 mt-1 outline-none" />
+          </div>
+          <div>
+            <label class="font-bold text-slate-700">নতুন ছবি/লোগো (ঐচ্ছিক):</label>
+            <input id="edit-task-image-file" type="file" accept="image/*" class="w-full border rounded-xl p-1.5 mt-1 text-[11px]" />
+          </div>
+
+          <div class="bg-sky-50 border border-sky-200 p-2.5 rounded-xl space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-black text-sky-950">ইউজার লিমিট:</label>
+              <label class="flex items-center gap-1 text-[11px] font-bold text-sky-800">
+                <input id="edit-unlimited-workers" type="checkbox" onchange="toggleLimitInput('edit')" class="w-3.5 h-3.5 accent-sky-600" />
+                <span>আনলিমিটেড</span>
+              </label>
+            </div>
+            <input id="edit-task-limit" type="number" placeholder="লিমিট সংখ্যা (যেমন: 50)" class="w-full bg-white border border-sky-300 rounded-xl p-2 text-xs font-bold" />
+          </div>
+
+          <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 p-2.5 rounded-xl">
+            <input id="edit-task-pin" type="checkbox" class="w-4 h-4 text-amber-600 rounded cursor-pointer accent-amber-600" />
+            <label for="edit-task-pin" class="text-xs font-black text-amber-900 cursor-pointer">
+              📌 এই টাস্কটি সবার ওপরে পিন করে রাখুন
+            </label>
+          </div>
+        </div>
+        <div class="flex gap-2 pt-2 border-t">
+          <button onclick="adminCloseEditTaskModal()" class="flex-1 bg-slate-200 text-slate-700 py-2.5 rounded-xl text-xs font-bold cursor-pointer">বাতিল</button>
+          <button onclick="adminSaveEditedTask()" id="btn-save-edited-task" class="flex-1 emerald-primary text-white py-2.5 rounded-xl text-xs font-bold shadow-xs cursor-pointer">সংরক্ষণ করুন</button>
+        </div>
+      </div>
+    </div>
