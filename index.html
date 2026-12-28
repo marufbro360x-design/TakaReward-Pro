@@ -1485,14 +1485,27 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           if (!document.documentElement.classList.contains('tr-authed-boot')) return;
           try {
             var cName = localStorage.getItem('tr_cached_name');
+            var cSym = localStorage.getItem('tr_cached_bal_sym');
+            var cVal = localStorage.getItem('tr_cached_bal_val');
             var cTaka = localStorage.getItem('tr_cached_taka');
             var cAv = localStorage.getItem('tr_cached_avatar');
+            var cAdmin = localStorage.getItem('tr_cached_is_admin');
             var nEl = document.getElementById('desk-user-name');
             if (nEl && cName) nEl.textContent = cName;
+            var sEl = document.getElementById('desk-app-currency-sym');
             var tEl = document.getElementById('desk-app-taka');
-            if (tEl && cTaka !== null) tEl.textContent = cTaka;
+            if (cVal !== null && cSym !== null) {
+              if (sEl) sEl.textContent = cSym;
+              if (tEl) tEl.textContent = cVal;
+            } else if (tEl && cTaka !== null) {
+              tEl.textContent = cTaka;
+            }
             var aEl = document.getElementById('desk-user-avatar');
             if (aEl && cAv) aEl.src = cAv;
+            if (cAdmin === '1') {
+              var admBtn = document.getElementById('desk-admin-btn');
+              if (admBtn) admBtn.classList.remove('hidden');
+            }
           } catch(e) {}
         })();
       </script>
@@ -4715,7 +4728,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (chk) chk.classList.toggle('hidden', code !== curr);
       });
 
-      const userCoins = (typeof userData !== 'undefined' && userData && userData.coins) ? Number(userData.coins) : 0;
+      let userCoins = (typeof userData !== 'undefined' && userData && userData.coins !== undefined) ? Number(userData.coins) : null;
+      if (userCoins === null || isNaN(userCoins)) {
+        try {
+          const cc = localStorage.getItem('tr_cached_coins');
+          userCoins = cc !== null ? (Number(cc) || 0) : 0;
+        } catch(e) { userCoins = 0; }
+      }
       const symEl = document.getElementById('desk-app-currency-sym');
       const valEl = document.getElementById('desk-app-taka');
       const pSymEl = document.getElementById('desk-profile-currency-sym');
@@ -4725,13 +4744,20 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const dashPurchEl = document.getElementById('desk-dash-purchase-bal');
 
       if (curr === 'COINS') {
+        const coinStr = Math.round(userCoins).toLocaleString() + ' Coins';
         if (symEl) symEl.innerText = '';
-        if (valEl) valEl.innerText = Math.round(userCoins).toLocaleString() + ' Coins';
+        if (valEl) valEl.innerText = coinStr;
         if (pSymEl) pSymEl.innerText = '🪙';
         if (pValEl) pValEl.innerText = Math.round(userCoins).toLocaleString();
         if (dashSymEl) dashSymEl.innerText = '🪙';
-        if (dashValEl) dashValEl.innerText = Math.round(userCoins).toLocaleString() + ' Coins';
+        if (dashValEl) dashValEl.innerText = coinStr;
         if (dashPurchEl) dashPurchEl.innerText = '🪙 0 Coins';
+        try {
+          if (localStorage.getItem('tr_cached_uid')) {
+            localStorage.setItem('tr_cached_bal_sym', '');
+            localStorage.setItem('tr_cached_bal_val', coinStr);
+          }
+        } catch(e) {}
       } else {
         const localVal = (userCoins / 1200000) * activeMeta.rate;
         const valStr = activeMeta.dec === 0
@@ -4745,6 +4771,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (dashSymEl) dashSymEl.innerText = activeMeta.sym;
         if (dashValEl) dashValEl.innerText = valStr;
         if (dashPurchEl) dashPurchEl.innerText = `${activeMeta.sym}${zeroStr}`;
+        try {
+          if (localStorage.getItem('tr_cached_uid')) {
+            localStorage.setItem('tr_cached_bal_sym', activeMeta.sym);
+            localStorage.setItem('tr_cached_bal_val', valStr);
+          }
+        } catch(e) {}
       }
 
       // Sync Dashboard Featured Surveys Cards
@@ -7209,6 +7241,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           localStorage.removeItem('tr_cached_taka');
           localStorage.removeItem('tr_cached_name');
           localStorage.removeItem('tr_cached_avatar');
+          localStorage.removeItem('tr_cached_bal_sym');
+          localStorage.removeItem('tr_cached_bal_val');
+          localStorage.removeItem('tr_cached_is_admin');
         } catch(e) {}
         await signOut(auth);
         window.location.reload();
@@ -7332,14 +7367,45 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
     // Trigger IP country detection automatically on load
     if (window.syncCurrencyMenuUI) window.syncCurrencyMenuUI();
+    let _trResizeTimer = null;
     window.addEventListener('resize', () => {
-      if (window.renderOfferwallGGAllSections) window.renderOfferwallGGAllSections();
+      clearTimeout(_trResizeTimer);
+      _trResizeTimer = setTimeout(() => {
+        if (window.renderOfferwallGGAllSections) window.renderOfferwallGGAllSections();
+      }, 150);
     });
     window.detectUserCountryByIP(false);
-    if (window.renderOfferwallGGAllSections) window.renderOfferwallGGAllSections();
-    if (window.renderOfferwallGGSurveysSection) window.renderOfferwallGGSurveysSection();
-    if (window.renderOfferwallGGBrowsingTasks) window.renderOfferwallGGBrowsingTasks();
-    if (window.renderOfferwallGGLiveEarnings) window.renderOfferwallGGLiveEarnings();
+
+    // Synchronously hydrate localStorage SWR offer cache BEFORE first render to prevent fallback card flash
+    let _hasCachedLiveOffers = false;
+    let _isBootAuthed = false;
+    try {
+      const _cUid = localStorage.getItem('tr_cached_uid');
+      _isBootAuthed = Boolean(_cUid && _cUid.length > 5);
+      if (_isBootAuthed) {
+        let _cCC = 'BD';
+        try {
+          const _det = JSON.parse(localStorage.getItem('tr_detected_country') || '{}');
+          if (_det && _det.code) _cCC = String(_det.code).toUpperCase();
+        } catch(e) {}
+        const _rawSwr = localStorage.getItem(`tr_offers_swr_v2_${_cUid}_${_cCC}`);
+        if (_rawSwr) {
+          const _parsedSwr = JSON.parse(_rawSwr);
+          if (_parsedSwr && _parsedSwr.data && (Date.now() - (_parsedSwr.ts || 0)) < 1800000) {
+            applyOfferwallApiPayload(_parsedSwr.data);
+            _hasCachedLiveOffers = true;
+          }
+        }
+      }
+    } catch(e) {}
+
+    // If authed with no cached offers yet, keep sleek .tr-skel skeletons until early /api/offers resolves
+    if (_hasCachedLiveOffers || !_isBootAuthed) {
+      if (window.renderOfferwallGGAllSections) window.renderOfferwallGGAllSections();
+      if (window.renderOfferwallGGSurveysSection) window.renderOfferwallGGSurveysSection();
+      if (window.renderOfferwallGGBrowsingTasks) window.renderOfferwallGGBrowsingTasks();
+      if (window.renderOfferwallGGLiveEarnings) window.renderOfferwallGGLiveEarnings();
+    }
 
     // ==========================================
     // REWARDJOY 1:1 DESKTOP WITHDRAW & WALLET ENGINE
@@ -8205,8 +8271,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const dLevel = document.getElementById('desk-user-level');
       const dAdminBtn = document.getElementById('desk-admin-btn');
 
-      if (dTaka) dTaka.innerText = taka;
-      if (typeof window.syncCurrencyMenuUI === 'function') window.syncCurrencyMenuUI();
+      if (typeof window.syncCurrencyMenuUI === 'function') {
+        window.syncCurrencyMenuUI();
+      } else if (dTaka) {
+        dTaka.innerText = taka;
+      }
       if (!window.getCustomDefaultAvatar) {
         window.getCustomDefaultAvatar = function(seed) {
           const s = String(seed || Math.random());
@@ -8325,9 +8394,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         // 1. Instantly show the app screen with cached balance & tasks
         syncDesktopUI(userData, typeof user !== 'undefined' ? user : currentUser);
 
-        // 2. Admin Check (silently prefetch Admin HTML only for Master Admin)
+        // 2. Admin Check (cache admin flag for 0ms header stability + silently prefetch Admin HTML)
         if (user.email && user.email.toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase()) {
+          try { localStorage.setItem('tr_cached_is_admin', '1'); } catch(e) {}
           setTimeout(() => { if (typeof window.ensureAdminModalsLoaded === 'function') window.ensureAdminModalsLoaded(); }, 1200);
+        } else {
+          try { localStorage.removeItem('tr_cached_is_admin'); } catch(e) {}
+          document.getElementById('desk-admin-btn')?.classList.add('hidden');
         }
 
         // 3. Fail-safe User Profile Creation in Firestore (background)
