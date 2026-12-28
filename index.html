@@ -8285,10 +8285,16 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           return `/assets/avatars/avatar-${idx}.webp`;
         };
       }
-      const effectivePhoto = uData?.photoURL || user?.photoURL || window.getCustomDefaultAvatar(user?.uid);
+      let _savedAv = '';
+      try { _savedAv = localStorage.getItem('tr_cached_avatar') || ''; } catch(e) {}
+      const effectivePhoto = uData?.photoURL || _savedAv || user?.photoURL || window.getCustomDefaultAvatar(user?.uid);
       if (dAvatar && effectivePhoto) {
         dAvatar.src = effectivePhoto;
-        try { if (effectivePhoto.length < 180000) localStorage.setItem('tr_cached_avatar', effectivePhoto); } catch(e) {}
+        try {
+          if (uData?.photoURL && uData.photoURL.length < 180000) {
+            localStorage.setItem('tr_cached_avatar', uData.photoURL);
+          }
+        } catch(e) {}
       }
       if (dName) dName.innerText = (uData?.name || user.displayName || 'User');
 
@@ -8384,11 +8390,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             const cachedCoins = localStorage.getItem('tr_cached_coins');
             const cachedName = localStorage.getItem('tr_cached_name');
             const cachedCode = localStorage.getItem('tr_cached_invite');
+            const cachedAvatar = localStorage.getItem('tr_cached_avatar');
             if (cachedUid === user.uid && cachedCoins !== null) {
               userData = {
                 coins: Number(cachedCoins) || 0,
                 name: cachedName || user.displayName || 'User',
-                myInviteCode: cachedCode || ''
+                myInviteCode: cachedCode || '',
+                photoURL: cachedAvatar || ''
               };
             }
           } catch(e) {}
@@ -8578,8 +8586,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           photoURL: finalPhoto
         });
         if (userData) userData.photoURL = finalPhoto;
-        const mAv = document.getElementById('user-avatar');
-        if (mAv) mAv.src = finalPhoto;
+        try { if (finalPhoto && finalPhoto.length < 180000) localStorage.setItem('tr_cached_avatar', finalPhoto); } catch(e) {}
         if (typeof syncDesktopUI === 'function') syncDesktopUI(userData, currentUser);
         if (saveBtn) { saveBtn.innerText = 'Save Changes'; saveBtn.disabled = false; }
         closeProfileEditModal();
