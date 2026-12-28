@@ -103,6 +103,34 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js" crossorigin>
+  <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js" crossorigin>
+  <style id="tr-instant-boot-style">
+    html.tr-authed-boot #landingView,
+    html.tr-authed-boot #landingThemeBtn { display: none !important; }
+    html.tr-authed-boot #desktop-screen-app { display: flex !important; }
+  </style>
+  <script>
+    (function(){
+      try {
+        var uid = localStorage.getItem('tr_cached_uid');
+        if (uid && uid.length > 5) {
+          document.documentElement.classList.add('tr-authed-boot');
+          // Early parallel /api/offers prefetch at t=0ms while Firebase ESM loads
+          var cc = 'BD';
+          try {
+            var det = JSON.parse(localStorage.getItem('tr_detected_country') || '{}');
+            if (det && det.code) cc = String(det.code).toUpperCase();
+          } catch(e) {}
+          window.__trEarlyOffersMeta = { uid: uid, cc: cc };
+          window.__trEarlyOffersPromise = fetch('/api/offers?userId=' + encodeURIComponent(uid) + '&country=' + encodeURIComponent(cc), {
+            headers: { 'Accept': 'application/json' }
+          }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+        }
+      } catch(e) {}
+    })();
+  </script>
   <link rel="preconnect" href="https://takareward-bd.firebaseapp.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
@@ -141,7 +169,9 @@
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Sora:wght@400;500;600;700;800&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
   
   <style>
 
@@ -1450,6 +1480,22 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           </div>
         </div>
       </header>
+      <script>
+        (function(){
+          if (!document.documentElement.classList.contains('tr-authed-boot')) return;
+          try {
+            var cName = localStorage.getItem('tr_cached_name');
+            var cTaka = localStorage.getItem('tr_cached_taka');
+            var cAv = localStorage.getItem('tr_cached_avatar');
+            var nEl = document.getElementById('desk-user-name');
+            if (nEl && cName) nEl.textContent = cName;
+            var tEl = document.getElementById('desk-app-taka');
+            if (tEl && cTaka !== null) tEl.textContent = cTaka;
+            var aEl = document.getElementById('desk-user-avatar');
+            if (aEl && cAv) aEl.src = cAv;
+          } catch(e) {}
+        })();
+      </script>
 
       <div id="rj-mobile-drawer-backdrop" onclick="closeMobileRjDrawer()" class="rj-drawer-backdrop md:hidden"></div>
 
@@ -6529,14 +6575,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (cachedCountry && cachedCountry.code) countryCode = cachedCountry.code.toUpperCase();
       } catch (e) {}
 
-      // Instant 0ms render from session cache if fresh (< 3 min) and authenticated, while revalidating in background
-      const cacheKey = `tr_offers_swr_v1_${uid}_${countryCode}`;
+      // Instant 0ms render from persistent localStorage SWR cache (< 30 min) across new tabs, while revalidating live
+      const cacheKey = `tr_offers_swr_v2_${uid}_${countryCode}`;
       if (uid && uid !== "guest") {
         try {
-          const rawCache = sessionStorage.getItem(cacheKey);
+          const rawCache = localStorage.getItem(cacheKey) || sessionStorage.getItem(`tr_offers_swr_v1_${uid}_${countryCode}`);
           if (rawCache) {
             const parsed = JSON.parse(rawCache);
-            if (parsed && parsed.data && (Date.now() - (parsed.ts || 0)) < 180000) {
+            if (parsed && parsed.data && (Date.now() - (parsed.ts || 0)) < 1800000) {
               applyOfferwallApiPayload(parsed.data);
               window.renderOfferwallGGAllSections();
               window.renderOfferwallGGSurveysSection();
@@ -6548,18 +6594,25 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
 
       try {
-        const res = await fetch(`/api/offers?userId=${encodeURIComponent(uid)}&country=${encodeURIComponent(countryCode)}`, {
-          headers: { "Accept": "application/json" }
-        });
-        if (res.ok) {
-          const json = await res.json();
-          if (json && json.success && json.data) {
-            applyOfferwallApiPayload(json.data);
-            if (uid && uid !== "guest") {
-              try {
-                sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: json.data }));
-              } catch (e) {}
-            }
+        let json = null;
+        if (window.__trEarlyOffersPromise && window.__trEarlyOffersMeta &&
+            window.__trEarlyOffersMeta.uid === uid && window.__trEarlyOffersMeta.cc === countryCode) {
+          const p = window.__trEarlyOffersPromise;
+          window.__trEarlyOffersPromise = null;
+          json = await p;
+        }
+        if (!json) {
+          const res = await fetch(`/api/offers?userId=${encodeURIComponent(uid)}&country=${encodeURIComponent(countryCode)}`, {
+            headers: { "Accept": "application/json" }
+          });
+          if (res.ok) json = await res.json();
+        }
+        if (json && json.success && json.data) {
+          applyOfferwallApiPayload(json.data);
+          if (uid && uid !== "guest") {
+            try {
+              localStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: json.data }));
+            } catch (e) {}
           }
         }
       } catch (err) {
@@ -8367,6 +8420,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
     window.handleDesktopLogout = async function() {
       try {
+        document.documentElement.classList.remove('tr-authed-boot');
+        try {
+          localStorage.removeItem('tr_cached_uid');
+          localStorage.removeItem('tr_cached_coins');
+          localStorage.removeItem('tr_cached_taka');
+          localStorage.removeItem('tr_cached_name');
+          localStorage.removeItem('tr_cached_avatar');
+        } catch(e) {}
         await signOut(auth);
         window.location.reload();
       } catch (e) {
@@ -9341,6 +9402,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const landingThemeBtn = document.getElementById('landingThemeBtn');
 
       if (!user) {
+        document.documentElement.classList.remove('tr-authed-boot');
+        try { localStorage.removeItem('tr_cached_uid'); } catch(e) {}
         if (landing) landing.classList.remove('hidden');
         if (app) app.classList.add('hidden');
         if (landingThemeBtn) landingThemeBtn.classList.remove('hidden');
@@ -9351,6 +9414,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (landing) landing.classList.add('hidden');
       if (app) app.classList.remove('hidden');
       if (landingThemeBtn) landingThemeBtn.classList.add('hidden');
+      document.documentElement.classList.remove('tr-authed-boot');
 
       const coins = uData?.coins || 0;
       const taka = (coins / 10000).toFixed(1);
@@ -9514,6 +9578,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
               localStorage.setItem('tr_cached_taka', userTaka);
               if (userData.name) localStorage.setItem('tr_cached_name', userData.name);
               if (userData.myInviteCode) localStorage.setItem('tr_cached_invite', userData.myInviteCode);
+              if (avatarImg && avatarImg.length < 500) localStorage.setItem('tr_cached_avatar', avatarImg);
             } catch(e) {}
 
             const inviteCodeEl = document.getElementById('my-invite-code');
