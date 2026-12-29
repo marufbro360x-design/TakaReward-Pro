@@ -248,7 +248,7 @@ async function processTransfer(body) {
       status: 403,
       data: {
         success: false,
-        error: "⚠️ চার্জব্যাক/রিভার্সাল সিকিউরিটি রিভিউয়ের কারণে আপনার P2P ট্রান্সফার সাময়িকভাবে হোল্ড করা হয়েছে। অনুগ্রহ করে অ্যাডমিন সাপোর্টে যোগাযোগ করুন।"
+        error: "⚠️ Your P2P transfers are temporarily on hold due to a chargeback/reversal security review. Please contact support."
       }
     };
   }
@@ -260,7 +260,7 @@ async function processTransfer(body) {
   const pinLockedUntil = Number(secretData.pinLockedUntil || 0);
   if (pinLockedUntil > nowMs) {
     const minsLeft = Math.max(1, Math.ceil((pinLockedUntil - nowMs) / 60000));
-    return { status: 429, data: { success: false, error: `অনেকবার ভুল পিন দেওয়ায় নিরাপত্তা লক চালু হয়েছে। ${minsLeft} মিনিট পর আবার চেষ্টা করুন।` } };
+    return { status: 429, data: { success: false, error: `Too many incorrect PIN attempts. Security lock active—please try again in ${minsLeft} minute(s).` } };
   }
 
   const storedPinHash = secretData.securityPinHash || senderData.securityPinHash || "";
@@ -580,7 +580,7 @@ async function processTransfer(body) {
           name: senderNotifPath,
           fields: {
             userId: { stringValue: senderId },
-            title: { stringValue: "💸 P2P ট্রান্সফার সফল!" },
+            title: { stringValue: "💸 P2P Transfer Successful!" },
             message: { stringValue: `৳${rawAmountTaka} has been successfully transferred to @${receiverData.name || "User"}. Fee: ৳${feeTaka}. (TxID: ${idempotencyKey})` },
             time: { stringValue: "Just now" },
             createdAt: { timestampValue: nowIso }
@@ -593,7 +593,7 @@ async function processTransfer(body) {
           name: receiverNotifPath,
           fields: {
             userId: { stringValue: receiverId },
-            title: { stringValue: "💰 P2P ব্যালেন্স গ্রহণ!" },
+            title: { stringValue: "💰 P2P Balance Received!" },
             message: { stringValue: `You have received ৳${rawAmountTaka} from @${senderData.name || "User"}. (TxID: ${idempotencyKey})` },
             time: { stringValue: "Just now" },
             createdAt: { timestampValue: nowIso }

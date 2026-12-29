@@ -231,7 +231,7 @@ async function commitWrites(token, writes) {
   if (!res.ok) {
     const errText = await res.text();
     if (res.status === 409 || /FAILED_PRECONDITION|ABORTED/i.test(errText)) {
-      const conflictErr = new Error("আরেকটি রিকোয়েস্ট প্রসেস হচ্ছে, ১ সেকেন্ড পর আবার চেষ্টা করুন।");
+      const conflictErr = new Error("Another request is being processed. Please try again in a second.");
       conflictErr.statusCode = 409;
       throw conflictErr;
     }
@@ -378,7 +378,7 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
   if (existingDoc && existingDoc.fields) {
     const isBlocked = getFieldBool(existingDoc.fields, "isBlocked") || getFieldBool(existingDoc.fields, "isSuspended");
     if (isBlocked) {
-      return { status: 403, body: { success: false, blocked: true, error: "🚫 আপনার অ্যাকাউন্টটি ব্যান/স্থগিত করা হয়েছে। সাপোর্টে যোগাযোগ করুন।" } };
+      return { status: 403, body: { success: false, blocked: true, error: "🚫 Your account has been suspended. Please contact support." } };
     }
     return { status: 200, body: { success: true, alreadyExists: true } };
   }
@@ -400,7 +400,7 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
           success: false,
           blocked: true,
           reason: "VPN_BLOCKED",
-          error: "🛡️ VPN বা Proxy চালু রেখে নতুন অ্যাকাউন্ট খোলা যাবে না! অনুগ্রহ করে VPN বন্ধ করে আসল ইন্টারনেট দিয়ে চেষ্টা করুন।"
+          error: "🛡️ VPN or Proxy detected! Please turn off your VPN/Proxy and use your regular internet connection to create an account."
         }
       };
     }
@@ -424,7 +424,7 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
           success: false,
           blocked: true,
           reason: "DUPLICATE_DEVICE",
-          error: "🚫 এই ডিভাইসে ইতিমধ্যে একটি অ্যাকাউন্ট খোলা আছে! ১টি ফোনে ১টির বেশি অ্যাকাউন্ট খোলা নিষিদ্ধ — অনুগ্রহ করে আপনার আগের ইমেইল দিয়ে লগইন করুন।"
+          error: "🚫 An account already exists on this device. Multiple accounts per device are not allowed—please sign in with your existing email."
         }
       };
     }
@@ -436,7 +436,7 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
           success: false,
           blocked: true,
           reason: "CROSS_BROWSER_DEVICE",
-          error: "🚫 অন্য ব্রাউজার বা ইনকগনিটো ব্যবহার করেও এই ডিভাইসে নতুন অ্যাকাউন্ট খোলা যাবে না! অনুগ্রহ করে আপনার আগের অ্যাকাউন্টে লগইন করুন।"
+          error: "🚫 New accounts cannot be created on this device using another browser or incognito mode. Please sign in to your existing account."
         }
       };
     }
@@ -460,7 +460,7 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
           blocked: true,
           reason: "IP_LIMIT",
           ip: clientIp,
-          error: `🚫 এই ইন্টারনেট/IP (${clientIp}) থেকে গত ২৪ ঘণ্টায় ইতিমধ্যে একটি অ্যাকাউন্ট খোলা হয়েছে! অনুগ্রহ করে অন্য ইন্টারনেট/IP ব্যবহার করুন অথবা ২৪ ঘণ্টা পর চেষ্টা করুন।`
+          error: `🚫 An account was already registered from this IP (${clientIp}) within the last 24 hours. Please try again later.`
         }
       };
     }
@@ -530,7 +530,7 @@ async function handleRegisterUser(uid, decodedEmail, body, adminToken, clientIp)
 async function handleDailyClaim(uid, adminToken, clientIp) {
   const ipRep = await checkIpReputation(clientIp);
   if (ipRep.isVpn) {
-    return { status: 403, body: { success: false, error: "🛡️ VPN বা Proxy চালু আছে! অনুগ্রহ করে VPN বন্ধ করে ডেইলি বোনাস ক্লেইম করুন।" } };
+    return { status: 403, body: { success: false, error: "🛡️ VPN or Proxy detected! Please disable VPN/Proxy to claim your daily bonus." } };
   }
   const userDoc = await getFirestoreDoc(adminToken, `users/${uid}`);
   if (!userDoc || !userDoc.fields) {
@@ -551,7 +551,7 @@ async function handleDailyClaim(uid, adminToken, clientIp) {
       status: 429,
       body: {
         success: false,
-        error: `আপনি ইতিমধ্যে আজকের বোনাস নিয়েছেন! ${remHours} ঘণ্টা পর আবার ক্লেইম করতে পারবেন।`,
+        error: `You have already claimed today's bonus! You can claim again in ${remHours} hour(s).`,
         remainingHours: remHours
       }
     };
@@ -586,7 +586,7 @@ async function handleDailyClaim(uid, adminToken, clientIp) {
       success: true,
       coinsAdded: DAILY_COINS,
       lastDailyClaimTime: now,
-      message: "🎉 অভিনন্দন! ১.০০ টাকা (১০,০০০ কয়েন) ডেইলি বোনাস আপনার একাউন্টে যোগ হয়েছে!"
+      message: "🎉 Congratulations! +10,000 Coins daily bonus has been added to your account!"
     }
   };
 }
@@ -597,7 +597,7 @@ async function handleDailyClaim(uid, adminToken, clientIp) {
 async function handleBrowsingClaim(uid, body, adminToken, clientIp) {
   const ipRep = await checkIpReputation(clientIp);
   if (ipRep.isVpn) {
-    return { status: 403, body: { success: false, error: "🛡️ VPN বা Proxy ব্যবহার করে ব্রাউজিং টাস্ক ক্লেইম করা যাবে না!" } };
+    return { status: 403, body: { success: false, error: "🛡️ VPN or Proxy detected! Please disable VPN/Proxy to claim browsing tasks." } };
   }
   const rawTaskId = String(body.taskId || "").trim();
   if (!rawTaskId || rawTaskId.length > 80) {
@@ -618,7 +618,7 @@ async function handleBrowsingClaim(uid, body, adminToken, clientIp) {
   const now = Date.now();
   const lastSurf = getFieldNumber(uFields, "lastSurfClaimTime", 0);
   if (now - lastSurf < 12000) {
-    return { status: 429, body: { success: false, error: "অনুগ্রহ করে কয়েক সেকেন্ড অপেক্ষা করে আবার চেষ্টা করুন।" } };
+    return { status: 429, body: { success: false, error: "Please wait a few seconds and try again." } };
   }
 
   const todayKey = getBdDateKey(now);
@@ -627,7 +627,7 @@ async function handleBrowsingClaim(uid, body, adminToken, clientIp) {
   if (countToday >= MAX_DAILY_BROWSING_CLAIMS) {
     return {
       status: 429,
-      body: { success: false, error: `আপনি আজকের সর্বোচ্চ ${MAX_DAILY_BROWSING_CLAIMS}টি ব্রাউজিং টাস্ক সম্পন্ন করেছেন! আগামীকাল আবার চেষ্টা করুন।` }
+      body: { success: false, error: `You have reached today's limit of ${MAX_DAILY_BROWSING_CLAIMS} browsing tasks. Please try again tomorrow.` }
     };
   }
 
@@ -640,7 +640,7 @@ async function handleBrowsingClaim(uid, body, adminToken, clientIp) {
     if (now - prevTs < dayMs) {
       return {
         status: 429,
-        body: { success: false, error: "আপনি আজ ইতিমধ্যে এই ব্রাউজিং টাস্কটি সম্পন্ন করেছেন! ২৪ ঘণ্টা পর আবার চেষ্টা করুন।" }
+        body: { success: false, error: "You have already completed this browsing task today. Please try again in 24 hours." }
       };
     }
   }
@@ -653,7 +653,7 @@ async function handleBrowsingClaim(uid, body, adminToken, clientIp) {
     const taskDoc = await getFirestoreDoc(adminToken, `tasks/${rawTaskId}`);
     if (taskDoc && taskDoc.fields && getFieldString(taskDoc.fields, "taskType") === "browsing") {
       if (taskDoc.fields.isActive && taskDoc.fields.isActive.booleanValue === false) {
-        return { status: 400, body: { success: false, error: "এই ব্রাউজিং টাস্কটি বর্তমানে বন্ধ আছে।" } };
+        return { status: 400, body: { success: false, error: "This browsing task is currently inactive." } };
       }
       rewardCoins = Math.min(5000, Math.max(100, getFieldNumber(taskDoc.fields, "rewardCoins", 500)));
       taskTitle = getFieldString(taskDoc.fields, "title", taskTitle);
@@ -661,7 +661,7 @@ async function handleBrowsingClaim(uid, body, adminToken, clientIp) {
       // Allow valid live Offerwall.GG traffic IDs with strict 500 coin cap (protected by daily cap)
       rewardCoins = 500;
     } else {
-      return { status: 400, body: { success: false, error: "অবৈধ ব্রাউজিং টাস্ক আইডি!" } };
+      return { status: 400, body: { success: false, error: "Invalid browsing task ID." } };
     }
   }
 
@@ -746,12 +746,12 @@ async function handleBrowsingClaim(uid, body, adminToken, clientIp) {
 async function handleApplyReferral(uid, body, adminToken, clientIp) {
   const ipRep = await checkIpReputation(clientIp);
   if (ipRep.isVpn) {
-    return { status: 403, body: { success: false, error: "🛡️ VPN বা Proxy বন্ধ করে আসল ইন্টারনেট দিয়ে রেফারেল কোড ব্যবহার করুন।" } };
+    return { status: 403, body: { success: false, error: "🛡️ Please turn off VPN/Proxy before applying a referral code." } };
   }
   let code = String(body.inviteCode || "").trim().replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
   if (/^\d{5}$/.test(code)) code = "TR" + code;
   if (!code || code.length < 4 || code.length > 20) {
-    return { status: 400, body: { success: false, error: "অনুগ্রহ করে একটি সঠিক রেফারেল কোড দিন!" } };
+    return { status: 400, body: { success: false, error: "Please enter a valid referral code." } };
   }
 
   const userDoc = await getFirestoreDoc(adminToken, `users/${uid}`);
@@ -760,26 +760,26 @@ async function handleApplyReferral(uid, body, adminToken, clientIp) {
   }
   const uFields = userDoc.fields;
   if (getFieldString(uFields, "referredBy", "")) {
-    return { status: 400, body: { success: false, error: "আপনি ইতিমধ্যে একটি রেফারেল কোড ব্যবহার করেছেন!" } };
+    return { status: 400, body: { success: false, error: "You have already applied a referral code." } };
   }
   if (getFieldString(uFields, "myInviteCode", "").toUpperCase() === code) {
-    return { status: 400, body: { success: false, error: "আপনি নিজের রেফারেল কোড নিজে ব্যবহার করতে পারবেন না!" } };
+    return { status: 400, body: { success: false, error: "You cannot use your own referral code." } };
   }
 
   const matches = await queryFirestoreEq(adminToken, "users", "myInviteCode", code, 1);
   if (!matches.length) {
-    return { status: 404, body: { success: false, error: "এই রেফারেল কোডটি পাওয়া যায়নি! সঠিক কোড দিন।" } };
+    return { status: 404, body: { success: false, error: "Referral code not found. Please check and try again." } };
   }
   const referrer = matches[0];
   if (referrer.id === uid) {
-    return { status: 400, body: { success: false, error: "আপনি নিজের রেফারেল কোড নিজে ব্যবহার করতে পারবেন না!" } };
+    return { status: 400, body: { success: false, error: "You cannot use your own referral code." } };
   }
 
   // Anti-self-referral device check: block if same deviceId already claimed a referral bonus
   const userDeviceId = getFieldString(uFields, "deviceId", "") || String(body.deviceId || "").trim();
   const refDeviceId = getFieldString(referrer.fields, "deviceId", "");
   if (userDeviceId && refDeviceId && userDeviceId === refDeviceId) {
-    return { status: 403, body: { success: false, error: "একই ডিভাইস থেকে নিজের রেফারেল কোড ব্যবহার করা যাবে না!" } };
+    return { status: 403, body: { success: false, error: "You cannot apply a referral code from the same device." } };
   }
 
   const userPrecondition = userDoc.updateTime ? { updateTime: userDoc.updateTime } : { exists: true };
@@ -820,7 +820,7 @@ async function handleApplyReferral(uid, body, adminToken, clientIp) {
       success: true,
       coinsAdded: 30000,
       referredBy: code,
-      message: "🎉 অভিনন্দন! আপনার একাউন্টে ৩০,০০০ কয়েন যুক্ত হয়েছে এবং আপনার রেফারার ১০,০০০ কয়েন পেয়েছেন!"
+      message: "🎉 Congratulations! +30,000 Coins have been added to your account and your referrer received +10,000 Coins!"
     }
   };
 }
@@ -886,7 +886,7 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   const source = String(body.source || "web").trim();
 
   if (!["bKash", "Nagad", "USDT", "USDC"].includes(method)) {
-    return { status: 400, body: { success: false, error: "এটি এখন বন্ধ আছে, অনুগ্রহ করে bKash, USDT অথবা USDC ব্যবহার করুন।" } };
+    return { status: 400, body: { success: false, error: "This payout method is currently unavailable. Please use bKash, USDT, or USDC." } };
   }
 
   // Load authoritative Admin Payment & Withdraw Settings from Firestore
@@ -894,44 +894,44 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   const coinsPerUsd = Math.round(cfg.usdtBdtRate * 10000);
 
   if (method === "bKash" && !cfg.bkashEnabled) {
-    return { status: 400, body: { success: false, error: "bKash উইথড্র সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে পরে চেষ্টা করুন।" } };
+    return { status: 400, body: { success: false, error: "bKash withdrawals are temporarily unavailable. Please try again later." } };
   }
   if (method === "USDT" && !cfg.usdtEnabled) {
-    return { status: 400, body: { success: false, error: "USDT উইথড্র সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে অন্য মেথড ব্যবহার করুন।" } };
+    return { status: 400, body: { success: false, error: "USDT withdrawals are temporarily unavailable. Please use another method." } };
   }
   if (method === "USDC" && !cfg.usdcEnabled) {
-    return { status: 400, body: { success: false, error: "USDC উইথড্র সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে অন্য মেথড ব্যবহার করুন।" } };
+    return { status: 400, body: { success: false, error: "USDC withdrawals are temporarily unavailable. Please use another method." } };
   }
 
   if (isCrypto) {
     if (!["BEP20", "Polygon", "Binance Pay"].includes(network)) {
-      return { status: 400, body: { success: false, error: "শুধুমাত্র BEP20 (BSC), Polygon অথবা Binance Pay সিলেক্ট করুন।" } };
+      return { status: 400, body: { success: false, error: "Please select BEP20 (BSC), Polygon, or Binance Pay." } };
     }
     if ((network === "Polygon" && !cfg.polygonEnabled) ||
         (network === "BEP20" && !cfg.bep20Enabled) ||
         (network === "Binance Pay" && !cfg.binancePayEnabled)) {
-      return { status: 400, body: { success: false, error: `${network} নেটওয়ার্ক সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে অন্য নেটওয়ার্ক সিলেক্ট করুন।` } };
+      return { status: 400, body: { success: false, error: `${network} network is temporarily unavailable. Please select another network.` } };
     }
     if (network === "Binance Pay") {
       const isValidBinancePay = /^\d{6,20}$/.test(phone) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(phone);
       if (!isValidBinancePay) {
-        return { status: 400, body: { success: false, error: `সঠিক Binance Pay ID (UID) অথবা Binance ইমেইল দিন।` } };
+        return { status: 400, body: { success: false, error: `Please enter a valid Binance Pay ID (UID) or Binance email.` } };
       }
     } else if (!/^0x[a-fA-F0-9]{40}$/.test(phone)) {
-      return { status: 400, body: { success: false, error: `সঠিক ${method} (${network}) ওয়ালেট অ্যাড্রেস দিন (0x দিয়ে শুরু ৪২ ক্যারেক্টার)।` } };
+      return { status: 400, body: { success: false, error: `Please enter a valid ${method} (${network}) wallet address (42 characters starting with 0x).` } };
     }
     const minCryptoCoins = Math.round(cfg.cryptoMinUsd * coinsPerUsd);
     if (coinsToWithdraw < minCryptoCoins || coinsToWithdraw > 500000000) {
-      return { status: 400, body: { success: false, error: `সর্বনিম্ন ক্রিপ্টো উইথড্র $${cfg.cryptoMinUsd.toFixed(2)} ${method} (${minCryptoCoins.toLocaleString()} coins)!` } };
+      return { status: 400, body: { success: false, error: `Minimum crypto withdrawal is $${cfg.cryptoMinUsd.toFixed(2)} ${method} (${minCryptoCoins.toLocaleString()} Coins).` } };
     }
   } else {
     if (!/^01[3-9]\d{8}$/.test(phone)) {
-      return { status: 400, body: { success: false, error: "সঠিক ১১ ডিজিটের পার্সোনাল মোবাইল নম্বর দিন (013-019 দিয়ে শুরু)।" } };
+      return { status: 400, body: { success: false, error: "Please enter a valid 11-digit personal mobile number (starting with 013-019)." } };
     }
     const minTaka = source === "mobile" ? Math.min(105, cfg.bkashMinBdt) : cfg.bkashMinBdt;
     const minCoins = Math.round(minTaka * 10000);
     if (coinsToWithdraw < minCoins || coinsToWithdraw > 500000000) {
-      return { status: 400, body: { success: false, error: `সর্বনিম্ন উইথড্র ${minTaka} টাকা (${minCoins.toLocaleString()} coins)!` } };
+      return { status: 400, body: { success: false, error: `Minimum withdrawal is ৳${minTaka} (${minCoins.toLocaleString()} Coins).` } };
     }
   }
 
@@ -941,7 +941,7 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
   }
   const uFields = userDoc.fields;
   if (getFieldBool(uFields, "isBlocked") || getFieldBool(uFields, "isSuspended")) {
-    return { status: 403, body: { success: false, error: "আপনার অ্যাকাউন্টটি সাময়িকভাবে স্থগিত রয়েছে। সাপোর্টে যোগাযোগ করুন।" } };
+    return { status: 403, body: { success: false, error: "Your account is temporarily suspended. Please contact support." } };
   }
 
   const currentCoins = getFieldNumber(uFields, "coins", 0);
@@ -960,7 +960,7 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
       body: {
         success: false,
         chargebackBlocked: true,
-        error: "⚠️ আপনার অ্যাকাউন্টে চার্জব্যাকের কারণে নেগেটিভ ব্যালেন্স রয়েছে। ব্যালেন্স সমন্বয় না হওয়া পর্যন্ত ক্যাশআউট করা যাবে না।"
+        error: "⚠️ Your account has a negative balance due to a chargeback. Cashout is disabled until the balance is settled."
       }
     };
   }
@@ -970,7 +970,7 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
       body: {
         success: false,
         chargebackBlocked: true,
-        error: "⚠️ চার্জব্যাক/রিভার্সাল সিকিউরিটি রিভিউয়ের জন্য আপনার ক্যাশআউট সাময়িকভাবে হোল্ড করা হয়েছে। অনুগ্রহ করে অ্যাডমিন সাপোর্টে যোগাযোগ করুন।"
+        error: "⚠️ Your cashout is temporarily on hold due to a chargeback/reversal security review. Please contact support."
       }
     };
   }
@@ -982,7 +982,7 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
       status: 400,
       body: {
         success: false,
-        error: `⚠️ P2P চার্জব্যাক রিভিউয়ের জন্য আপনার ৳${heldTk} (${heldCoins.toLocaleString()} কয়েন) সাময়িকভাবে হোল্ড রয়েছে। আপনি বাকি সর্বোচ্চ ৳${availTk} (${availableWithdrawCoins.toLocaleString()} কয়েন) ক্যাশআউট করতে পারবেন।`
+        error: `⚠️ ${heldCoins.toLocaleString()} Coins are temporarily on hold for P2P chargeback review. You can withdraw up to ${availableWithdrawCoins.toLocaleString()} Coins.`
       }
     };
   }
@@ -991,7 +991,7 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
       status: 400,
       body: {
         success: false,
-        error: `পর্যাপ্ত কয়েন নেই! আপনার কাছে ${currentCoins.toLocaleString()} কয়েন আছে।`
+        error: `Insufficient balance! You currently have ${currentCoins.toLocaleString()} Coins.`
       }
     };
   }
@@ -1009,13 +1009,13 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
     feeAmount = Number(feeAmount.toFixed(2));
     netUsdAmount = Number((usdAmount - feeAmount).toFixed(2));
     if (netUsdAmount <= 0) {
-      return { status: 400, body: { success: false, error: `উইথড্র অ্যামাউন্ট নেটওয়ার্ক ফি ($${feeAmount.toFixed(2)}) এর চেয়ে বেশি হতে হবে।` } };
+      return { status: 400, body: { success: false, error: `Withdrawal amount must be greater than the network fee ($${feeAmount.toFixed(2)}).` } };
     }
   } else {
     feeAmount = Number(((takaAmount * cfg.bkashFeePercent) / 100).toFixed(2));
     netTakaAmount = Number((takaAmount - feeAmount).toFixed(2));
     if (netTakaAmount <= 0) {
-      return { status: 400, body: { success: false, error: `উইথড্র অ্যামাউন্ট ট্রানজেকশন ফি এর চেয়ে বেশি হতে হবে।` } };
+      return { status: 400, body: { success: false, error: `Withdrawal amount must be greater than the transaction fee.` } };
     }
   }
 
@@ -1116,8 +1116,8 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
     }
   ]);
 
-  const cryptoFeeNote = feeAmount > 0 ? ` (ফি $${feeAmount.toFixed(2)} বাদে)` : "";
-  const bkashFeeNote = feeAmount > 0 ? ` (ফি ৳${feeAmount} বাদে)` : "";
+  const cryptoFeeNote = feeAmount > 0 ? ` (after $${feeAmount.toFixed(2)} fee)` : "";
+  const bkashFeeNote = feeAmount > 0 ? ` (after ৳${feeAmount} fee)` : "";
 
   return {
     status: 200,
@@ -1133,8 +1133,8 @@ async function handleRequestWithdraw(uid, body, adminToken, clientIp) {
       network: network,
       coinsDeducted: coinsToWithdraw,
       message: isCrypto
-        ? `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে $${netUsdAmount.toFixed(2)} ${method}${cryptoFeeNote} (${network}) আপনার অ্যাকাউন্টে (${phone.length > 16 ? phone.slice(0, 6) + "..." + phone.slice(-4) : phone}) পাঠানো হবে।`
-        : `✅ উইথড্রল রিকোয়েস্ট সফল হয়েছে! সর্বোচ্চ ২৪ ঘণ্টার মধ্যে ৳${netTakaAmount}${bkashFeeNote} আপনার ${method} একাউন্টে (${phone}) পাঠানো হবে।`
+        ? `✅ Withdrawal request submitted! $${netUsdAmount.toFixed(2)} ${method}${cryptoFeeNote} (${network}) will be sent to your account (${phone.length > 16 ? phone.slice(0, 6) + "..." + phone.slice(-4) : phone}) within 24 hours.`
+        : `✅ Withdrawal request submitted! ৳${netTakaAmount}${bkashFeeNote} will be sent to your ${method} account (${phone}) within 24 hours.`
     }
   };
 }
@@ -1160,7 +1160,7 @@ async function handleSetSecurityPin(uid, body, adminToken) {
   const pin = String(body.pin || "").trim();
   const currentPin = String(body.currentPin || "").trim();
   if (!/^\d{4}$/.test(pin)) {
-    return { status: 400, body: { success: false, error: "দয়া করে ঠিক ৪ সংখ্যার একটি সিকিউরিটি পিন দিন (যেমন: 1234)।" } };
+    return { status: 400, body: { success: false, error: "Please enter a valid 4-digit security PIN (e.g., 1234)." } };
   }
 
   const [secretDoc, userDoc] = await Promise.all([
@@ -1177,10 +1177,10 @@ async function handleSetSecurityPin(uid, body, adminToken) {
 
   if (existingHash) {
     if (!/^\d{4}$/.test(currentPin)) {
-      return { status: 400, body: { success: false, error: "পিন পরিবর্তন করতে আপনার বর্তমান ৪ সংখ্যার পিন দিন।" } };
+      return { status: 400, body: { success: false, error: "Please enter your current 4-digit PIN to change it." } };
     }
     if (sha256Hex(currentPin) !== existingHash) {
-      return { status: 401, body: { success: false, error: "বর্তমান পিনটি সঠিক নয়! আবার চেষ্টা করুন।" } };
+      return { status: 401, body: { success: false, error: "Current PIN is incorrect. Please try again." } };
     }
   }
 
@@ -1215,7 +1215,7 @@ async function handleSetSecurityPin(uid, body, adminToken) {
     body: {
       success: true,
       hasSecurityPin: true,
-      message: "✅ আপনার ৪ সংখ্যার সিকিউরিটি পিন সফলভাবে সংরক্ষিত হয়েছে!"
+      message: "✅ Your 4-digit security PIN has been saved successfully!"
     }
   };
 }
@@ -1224,7 +1224,7 @@ async function handleSetSecurityPin(uid, body, adminToken) {
 async function handleLookupP2PReceiver(uid, body, adminToken) {
   const input = String(body.query || "").trim();
   if (!input || input.length > 120) {
-    return { status: 400, body: { success: false, error: "সঠিক User ID, রেফারেল কোড বা ইমেইল দিন।" } };
+    return { status: 400, body: { success: false, error: "Please enter a valid User ID, referral code, or email." } };
   }
 
   let rUid = null;
@@ -1261,15 +1261,15 @@ async function handleLookupP2PReceiver(uid, body, adminToken) {
   }
 
   if (!rFields || !rUid) {
-    return { status: 404, body: { success: false, error: "⚠️ কোনো ইউজার পাওয়া যায়নি! সঠিক User ID বা রেফারেল কোড দিন।" } };
+    return { status: 404, body: { success: false, error: "⚠️ No user found! Please check the User ID or referral code." } };
   }
 
   if (rUid === uid) {
-    return { status: 400, body: { success: false, error: "⚠️ আপনি নিজের অ্যাকাউন্টে নিজে ব্যালেন্স ট্রান্সফার করতে পারবেন না!" } };
+    return { status: 400, body: { success: false, error: "⚠️ You cannot transfer balance to your own account." } };
   }
 
   if (getFieldBool(rFields, "isBlocked", false) || getFieldBool(rFields, "isSuspended", false)) {
-    return { status: 403, body: { success: false, error: "⚠️ এই ইউজার অ্যাকাউন্টটি বর্তমানে সাসপেন্ড রয়েছে!" } };
+    return { status: 403, body: { success: false, error: "⚠️ This user account is currently suspended." } };
   }
 
   return {
@@ -1377,10 +1377,10 @@ async function handleSubmitTask(uid, body, adminToken, clientIp) {
     return { status: 400, body: { success: false, error: "Invalid task ID." } };
   }
   if (!proofNotes || proofNotes.length > 500) {
-    return { status: 400, body: { success: false, error: "প্রুফ নোটস ১ থেকে ৫০০ অক্ষরের মধ্যে হতে হবে।" } };
+    return { status: 400, body: { success: false, error: "Proof notes must be between 1 and 500 characters." } };
   }
   if (!proofImage || proofImage.length > 950000) {
-    return { status: 400, body: { success: false, error: "স্ক্রিনশট পাওয়া যায়নি বা সাইজ অনেক বড়।" } };
+    return { status: 400, body: { success: false, error: "Screenshot is missing or exceeds the maximum file size." } };
   }
 
   const [userDoc, taskDoc, existingSubs] = await Promise.all([
@@ -1394,15 +1394,15 @@ async function handleSubmitTask(uid, body, adminToken, clientIp) {
   }
   const uFields = userDoc.fields;
   if (getFieldBool(uFields, "isBlocked", false) || getFieldBool(uFields, "isSuspended", false)) {
-    return { status: 403, body: { success: false, error: "আপনার অ্যাকাউন্টটি সাসপেন্ড রয়েছে।" } };
+    return { status: 403, body: { success: false, error: "Your account is currently suspended." } };
   }
 
   if (!taskDoc || !taskDoc.fields) {
-    return { status: 404, body: { success: false, error: "এই টাস্কটি আর সক্রিয় নেই।" } };
+    return { status: 404, body: { success: false, error: "This task is no longer active." } };
   }
   const tFields = taskDoc.fields;
   if (getFieldString(tFields, "status", "Active") === "Paused") {
-    return { status: 400, body: { success: false, error: "এই টাস্কটি বর্তমানে সাময়িকভাবে বন্ধ আছে।" } };
+    return { status: 400, body: { success: false, error: "This task is temporarily paused." } };
   }
 
   // Duplicate proofNotes check & per-user pending spam lock
@@ -1413,7 +1413,7 @@ async function handleSubmitTask(uid, body, adminToken, clientIp) {
     if (getFieldString(sf, "proofNotes", "").trim().toLowerCase() === normNotes) {
       return {
         status: 409,
-        body: { success: false, error: "⚠️ এই ইমেইল বা নম্বরটি দিয়ে ইতিমধ্যে এই টাস্কে কাজ জমা দেওয়া হয়েছে!\n\nএকই তথ্য দিয়ে ডুপ্লিকেট সাবমিশন সম্পূর্ণ নিষিদ্ধ।" }
+        body: { success: false, error: "⚠️ A submission with this email or number already exists for this task.\n\nDuplicate submissions are strictly prohibited." }
       };
     }
     if (getFieldString(sf, "userId", "") === uid && getFieldString(sf, "status", "") === "Pending") {
@@ -1423,7 +1423,7 @@ async function handleSubmitTask(uid, body, adminToken, clientIp) {
   if (userPendingCount >= 2) {
     return {
       status: 429,
-      body: { success: false, error: "⚠️ এই টাস্কে আপনার আগের সাবমিশন এখনও Pending রয়েছে। অনুগ্রহ করে অ্যাডমিন অনুমোদনের জন্য অপেক্ষা করুন।" }
+      body: { success: false, error: "⚠️ You already have a pending submission for this task. Please wait for admin approval." }
     };
   }
 
@@ -1468,7 +1468,7 @@ async function handleSubmitTask(uid, body, adminToken, clientIp) {
     body: {
       success: true,
       submissionId: subId,
-      message: "আপনার প্রুফ সফলভাবে জমা হয়েছে! অ্যাডমিন অনুমোদন করার সাথে সাথে কয়েন যোগ হবে।"
+      message: "Your proof has been submitted successfully! Coins will be credited once approved by admin."
     }
   };
 }
