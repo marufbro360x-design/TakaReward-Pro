@@ -209,13 +209,16 @@ function cointoMatchesUserCountry(countries, targetCountry) {
 function getCointoPopularityScore(rawOffer, normalized) {
   const epc = Number(rawOffer?.epc || rawOffer?.cr || rawOffer?.conversion_rate || 0);
   const convs = Number(rawOffer?.conversions || rawOffer?.clicks || rawOffer?.popularity || 0);
+  const rating = Number(rawOffer?.rating || rawOffer?.stars || 0);
   const payout = Number(normalized?.payoutUsd || 0);
-  // Prefer proven high-EPC / popular 1-step offers; avoid unrealistic deposit traps dominating the top
-  const practicalPayoutBoost = payout > 0 && payout <= 5 ? payout * 10 : (payout > 5 ? 35 : 2);
-  return (epc * 100) + (convs * 0.5) + practicalPayoutBoost;
+  const isSingleStep = normalized?.type === "singlestep" && !normalized?.multipleConversions;
+  // Boost 1-step offers first, plus popular/high-rating offers (so top Multi-Reward offers like PlataCash/BoRewards also show)
+  const singleStepBoost = isSingleStep ? 120 : 0;
+  const practicalPayoutBoost = payout > 0 && payout <= 5 ? payout * 12 : (payout > 5 ? 38 : 4);
+  return singleStepBoost + (epc * 100) + (convs * 0.5) + (rating * 15) + practicalPayoutBoost;
 }
 
-// Fetch live offers from Cointo Offers API (strictly user's country + 1-step popular offers + stale-while-revalidate cache)
+// Fetch live offers from Cointo Offers API (strictly user's country + Popular 1-step first & top Multi-Reward + SWR cache)
 async function fetchCointoOffers(userId, country) {
   const targetCountry = country ? String(country).toUpperCase().trim() : "";
   const cacheKey = targetCountry || "ALL";
@@ -230,7 +233,7 @@ async function fetchCointoOffers(userId, country) {
     const url = new URL(COINTO_API_BASE);
     url.searchParams.set("site_key", COINTO_PUBLIC_KEY);
     url.searchParams.set("site_secret", COINTO_SECRET_KEY);
-    url.searchParams.set("limit", "80");
+    url.searchParams.set("limit", "100");
     Object.entries(queryObj).forEach(([k, v]) => {
       if (v !== undefined && v !== null && v !== "") {
         url.searchParams.set(k, String(v));
@@ -238,7 +241,7 @@ async function fetchCointoOffers(userId, country) {
     });
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 4500);
+    const timer = setTimeout(() => controller.abort(), 5500);
     try {
       const res = await fetch(url.toString(), {
         method: "GET",
@@ -264,10 +267,15 @@ async function fetchCointoOffers(userId, country) {
   };
 
   try {
-    // Single lightweight country-scoped call (never dumps unfiltered foreign offers to every user)
-    const rawList = await fetchFromCointoUrl(targetCountry ? { country: targetCountry } : {});
+    // 1. Try user-country scoped call first (fast & lightweight)
+    let rawList = await fetchFromCointoUrl(targetCountry ? { country: targetCountry } : {});
 
-    // If Cointo API is down/timed out, serve stale cache if available so UI stays fast & populated
+    // 2. Fallback: if Cointo's ?country= param returned empty array, fetch general feed & filter strictly by country in code
+    if (Array.isArray(rawList) && rawList.length === 0 && targetCountry) {
+      rawList = await fetchFromCointoUrl({});
+    }
+
+    // If Cointo API is down/timed out, serve stale cache if available
     if (rawList === null) {
       if (cached && (now - cached.ts) < COINTO_STALE_TTL_MS) {
         return cached.rawItems.map((raw, idx) => normalizeCointoOffer(raw, userId, idx));
@@ -286,12 +294,15 @@ async function fetchCointoOffers(userId, country) {
 
       const normalized = normalizeCointoOffer(rawOffer, userId, idx);
 
-      // 1. Strict user-country / worldwide filter
+      // Strict user-country / worldwide filter (blocks foreign [US]-only offers from showing in BD, etc.)
       if (!cointoMatchesUserCountry(normalized.countries, targetCountry)) return;
 
-      // 2. Strictly 1-Step (singlestep) offers only
-      if (normalized.type !== "singlestep" || normalized.multipleConversions || (Array.isArray(normalized.goals) && normalized.goals.length > 1)) {
-        return;
+      // Also skip titles explicitly tagged for a different country like "[US]" or "(US)" when user is not in that country
+      if (targetCountry) {
+        const tagMatch = String(normalized.name || "").match(/[\[(]([A-Z]{2})[\])]/);
+        if (tagMatch && tagMatch[1] && tagMatch[1] !== targetCountry && tagMatch[1] !== "WW") {
+          return;
+        }
       }
 
       scoredEntries.push({
@@ -301,7 +312,7 @@ async function fetchCointoOffers(userId, country) {
       });
     });
 
-    // Rank by popularity / practical 1-step score and keep top 20 cleanest offers
+    // Rank: 1-step & popular offers first, then top Multi-Reward offers — keep top 20 cleanest offers
     scoredEntries.sort((a, b) => b.score - a.score);
     const topEntries = scoredEntries.slice(0, 20);
 
