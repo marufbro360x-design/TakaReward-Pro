@@ -110,6 +110,27 @@
     html.tr-authed-boot #landingView,
     html.tr-authed-boot #landingThemeBtn { display: none !important; }
     html.tr-authed-boot #desktop-screen-app { display: flex !important; }
+    /* Lock PC carousel dimensions at 0ms before Tailwind Play CDN compiles utilities */
+    #desk-offerwall-partners-scroll { display: flex; overflow-x: auto; gap: 0.75rem; }
+    @media (min-width: 640px) {
+      #desk-offerwall-partners-scroll { gap: 1rem; }
+    }
+    @media (min-width: 768px) {
+      #desk-games-list.md\:flex,
+      #desk-tasks-list.md\:flex {
+        display: flex;
+        overflow-x: auto;
+        gap: 1rem;
+        padding-top: 0.25rem;
+        padding-bottom: 0.5rem;
+      }
+      #desk-games-list.md\:flex > *,
+      #desk-tasks-list.md\:flex > * {
+        width: 172px;
+        min-width: 172px;
+        flex-shrink: 0;
+      }
+    }
   </style>
   <script>
     (function(){
@@ -128,6 +149,56 @@
             headers: { 'Accept': 'application/json' }
           }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
         }
+        // Zero-flash CSS-only Offer Partners pre-paint (uses flex order + display:none; no mid-body DOM blocking!)
+        var rawOw = localStorage.getItem('tr_cached_offerwall_settings_v1');
+        if (rawOw) {
+          var ow = JSON.parse(rawOw);
+          if (ow && typeof ow === 'object') {
+            var cssRules = [];
+            if (Array.isArray(ow.partnerOrder)) {
+              ow.partnerOrder.forEach(function(k, idx) {
+                if (typeof k === 'string' && /^[a-z0-9_]+$/i.test(k)) {
+                  cssRules.push('[data-partner-key="' + k + '"]{order:' + idx + ';}');
+                }
+              });
+            }
+            if (ow.partners && typeof ow.partners === 'object') {
+              Object.keys(ow.partners).forEach(function(k) {
+                if (!/^[a-z0-9_]+$/i.test(k)) return;
+                var p = ow.partners[k];
+                if (p && p.enabled === false && p.offMode !== 'maintenance') {
+                  cssRules.push('[data-partner-key="' + k + '"]{display:none!important;}');
+                }
+              });
+            }
+            if (cssRules.length) {
+              var st = document.createElement('style');
+              st.id = 'tr-cached-partners-style';
+              st.textContent = cssRules.join('');
+              document.head.appendChild(st);
+            }
+          }
+        }
+        // Sync Live Earnings country pill right after DOM parses (non-blocking)
+        document.addEventListener('DOMContentLoaded', function() {
+          try {
+            var rawGeo = localStorage.getItem('tr_detected_country');
+            if (!rawGeo) return;
+            var geo = JSON.parse(rawGeo);
+            var code = (geo && geo.code) ? String(geo.code).toLowerCase().trim() : '';
+            var name = (geo && geo.name) ? String(geo.name).trim() : '';
+            var nameEl = document.getElementById('live-earnings-country-name');
+            var flagEl = document.getElementById('live-earnings-country-flag');
+            var globeEl = document.getElementById('live-earnings-country-globe');
+            if (nameEl && name) nameEl.textContent = name;
+            if (flagEl && code.length === 2) {
+              flagEl.src = 'https://flagcdn.com/w20/' + code + '.png';
+              flagEl.alt = code.toUpperCase();
+              flagEl.classList.remove('hidden');
+              if (globeEl) globeEl.classList.add('hidden');
+            }
+          } catch(e) {}
+        }, { once: true });
       } catch(e) {}
     })();
   </script>
@@ -1759,12 +1830,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </button>
 
                 <div id="desk-games-list" class="grid grid-cols-3 gap-2.5 sm:gap-4 md:flex md:overflow-x-auto md:pb-2 md:pt-1 md:snap-x hide-scrollbar scroll-smooth">
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
                 </div>
 
                 <button type="button" onclick="scrollRjCarousel('desk-games-list', 1)" class="hidden md:group-hover:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg items-center justify-center text-slate-700 dark:text-slate-200 hover:scale-110 transition cursor-pointer">
@@ -1812,12 +1883,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </button>
 
                 <div id="desk-tasks-list" class="grid grid-cols-3 gap-2.5 sm:gap-4 md:flex md:overflow-x-auto md:pb-2 md:pt-1 md:snap-x hide-scrollbar scroll-smooth">
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
                 </div>
 
                 <button type="button" onclick="scrollRjCarousel('desk-tasks-list', 1)" class="hidden md:group-hover:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg items-center justify-center text-slate-700 dark:text-slate-200 hover:scale-110 transition cursor-pointer">
@@ -2008,78 +2079,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 
               </div>
             </div>
-            <script>
-              (function () {
-                try {
-                  var rawCfg = localStorage.getItem('tr_cached_offerwall_settings_v1');
-                  if (rawCfg) {
-                    var cfg = JSON.parse(rawCfg);
-                    var container = document.getElementById('desk-offerwall-partners-scroll');
-                    if (cfg && typeof cfg === 'object' && container) {
-                      var partners = (cfg.partners && typeof cfg.partners === 'object') ? cfg.partners : {};
-                      var cards = Array.from(container.children);
-                      var cardMap = {};
-                      cards.forEach(function (el) {
-                        var k = el.getAttribute('data-partner-key');
-                        if (!k) return;
-                        cardMap[k] = el;
-                        var p = partners[k];
-                        if (p && p.enabled === false) {
-                          if (p.offMode === 'maintenance') {
-                            el.classList.remove('hidden');
-                            el.classList.add('opacity-70');
-                          } else {
-                            el.classList.add('hidden');
-                          }
-                        } else if (p && p.enabled === true) {
-                          el.classList.remove('hidden');
-                        }
-                      });
-                      if (Array.isArray(cfg.partnerOrder) && cfg.partnerOrder.length) {
-                        var prevSnap = container.style.scrollSnapType;
-                        var prevBeh = container.style.scrollBehavior;
-                        container.style.scrollSnapType = 'none';
-                        container.style.scrollBehavior = 'auto';
-                        var frag = document.createDocumentFragment();
-                        var seen = {};
-                        cfg.partnerOrder.forEach(function (k) {
-                          if (cardMap[k] && !seen[k]) {
-                            frag.appendChild(cardMap[k]);
-                            seen[k] = true;
-                          }
-                        });
-                        cards.forEach(function (el) {
-                          var k = el.getAttribute('data-partner-key');
-                          if (k && !seen[k]) frag.appendChild(el);
-                        });
-                        container.appendChild(frag);
-                        container.scrollLeft = 0;
-                        container.style.scrollSnapType = prevSnap;
-                        container.style.scrollBehavior = prevBeh;
-                      }
-                    }
-                  }
-                } catch (e) {}
-                try {
-                  var rawGeo = localStorage.getItem('tr_detected_country');
-                  if (rawGeo) {
-                    var geo = JSON.parse(rawGeo);
-                    var code = (geo && geo.code) ? String(geo.code).toLowerCase().trim() : '';
-                    var name = (geo && geo.name) ? String(geo.name).trim() : '';
-                    var nameEl = document.getElementById('live-earnings-country-name');
-                    var flagEl = document.getElementById('live-earnings-country-flag');
-                    var globeEl = document.getElementById('live-earnings-country-globe');
-                    if (nameEl && name) nameEl.textContent = name;
-                    if (flagEl && code.length === 2) {
-                      flagEl.src = 'https://flagcdn.com/w20/' + code + '.png';
-                      flagEl.alt = code.toUpperCase();
-                      flagEl.classList.remove('hidden');
-                      if (globeEl) globeEl.classList.add('hidden');
-                    }
-                  }
-                } catch (e) {}
-              })();
-            </script>
           </section>
 
           <section id="desk-view-surveys" class="space-y-6 hidden">
@@ -13906,6 +13905,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     window.applyOfferwallSettingsToUI = function() {
       const cfg = window.offerwallSettings || buildDefaultOfferwallSettings();
       const globalOn = cfg.globalEnabled !== false;
+      // Drop initial CSS-only pre-paint style once live settings apply
+      const _preStyle = document.getElementById('tr-cached-partners-style');
+      if (_preStyle) _preStyle.remove();
+
       // Apply dynamic Admin partnerOrder to Offer Partners carousel (zero scroll-jump guard)
       const offerContainer = document.getElementById('desk-offerwall-partners-scroll');
       if (offerContainer) {
