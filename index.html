@@ -5464,11 +5464,23 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "gaintwall");
       window.offerwallGGState.gaintwallOffers = apiGaintwallRaw.map(go => ({ ...go, provider: "gaintwall" }));
 
+      const isSurveyLikeOffer = (o) => {
+        if (!o) return false;
+        if (o.isSurvey) return true;
+        const cats = Array.isArray(o.categories) ? o.categories.map(c => String(c || "").toLowerCase()) : [];
+        if (cats.includes("surveys") || cats.includes("survey")) return true;
+        const nm = String(o.name || o.title || "").toLowerCase();
+        return /\bsurvey\b|theoremreach|cpx\s*research|bitlabs|pollfish/.test(nm);
+      };
       const seenOfferNames = new Set();
       const mergedOffers = [];
-      const nonGameApiOffers = [...apiSignups, ...apiAll].filter(o => !o.isGame && !["offerzy", "notik", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
-      const gameApiOffers = [...apiSignups, ...apiAll].filter(o => o.isGame && !["offerzy", "notik", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase()));
-      for (const o of [...nonGameApiOffers, ...window.DEFAULT_OFFERWALL_GG_OFFERS, ...gameApiOffers]) {
+      const nonGameApiOffers = [...apiSignups, ...apiAll].filter(o =>
+        !o.isGame &&
+        !isSurveyLikeOffer(o) &&
+        !["offerzy", "notik", "cointo", "gaintwall"].includes(String(o.provider || "").toLowerCase())
+      );
+      for (const o of [...nonGameApiOffers, ...window.DEFAULT_OFFERWALL_GG_OFFERS]) {
+        if (o.isGame || isSurveyLikeOffer(o)) continue;
         const k = String(o.name || "").toLowerCase().trim();
         if (k && !seenOfferNames.has(k)) {
           seenOfferNames.add(k);
@@ -5716,7 +5728,19 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         isFirestoreTask: false
       }));
 
+      const gameNamesSet = new Set(gamesList.map(g => String(g.name || g.title || '').toLowerCase().trim()).filter(Boolean));
+      const isGameOrSurveyForAppsTab = (item) => {
+        if (!item || item.isFirestoreTask) return false;
+        if (item.isGame || item.isSurvey) return true;
+        const cats = Array.isArray(item.categories) ? item.categories.map(c => String(c || '').toLowerCase()) : [];
+        if (cats.includes('games') || cats.includes('game') || cats.includes('surveys') || cats.includes('survey')) return true;
+        const nm = String(item.name || item.title || '').toLowerCase().trim();
+        if (nm && gameNamesSet.has(nm)) return true;
+        if (/\bsurvey\b|theoremreach|cpx\s*research|bitlabs|pollfish/.test(nm)) return true;
+        return false;
+      };
       let combinedOffers = [...unattemptedFirestoreTasks, ...offerzyOffersList, ...notikOffersList, ...gaintwallOffersList, ...owOffersList, ...cointoOffersList].filter(item => {
+        if (isGameOrSurveyForAppsTab(item)) return false;
         if (!matchesDeviceFilter(item)) return false;
         if (searchQ && !String(item.name || item.title || '').toLowerCase().includes(searchQ)) return false;
         if (partnerFilter !== 'all' && String(item.provider || '').toLowerCase() !== partnerFilter) return false;
