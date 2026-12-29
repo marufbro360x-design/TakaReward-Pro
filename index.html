@@ -110,27 +110,6 @@
     html.tr-authed-boot #landingView,
     html.tr-authed-boot #landingThemeBtn { display: none !important; }
     html.tr-authed-boot #desktop-screen-app { display: flex !important; }
-    /* Lock PC carousel dimensions at 0ms before Tailwind Play CDN compiles utilities */
-    #desk-offerwall-partners-scroll { display: flex; overflow-x: auto; gap: 0.75rem; }
-    @media (min-width: 640px) {
-      #desk-offerwall-partners-scroll { gap: 1rem; }
-    }
-    @media (min-width: 768px) {
-      #desk-games-list.md\:flex,
-      #desk-tasks-list.md\:flex {
-        display: flex;
-        overflow-x: auto;
-        gap: 1rem;
-        padding-top: 0.25rem;
-        padding-bottom: 0.5rem;
-      }
-      #desk-games-list.md\:flex > *,
-      #desk-tasks-list.md\:flex > * {
-        width: 172px;
-        min-width: 172px;
-        flex-shrink: 0;
-      }
-    }
   </style>
   <script>
     (function(){
@@ -149,56 +128,6 @@
             headers: { 'Accept': 'application/json' }
           }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
         }
-        // Zero-flash CSS-only Offer Partners pre-paint (uses flex order + display:none; no mid-body DOM blocking!)
-        var rawOw = localStorage.getItem('tr_cached_offerwall_settings_v1');
-        if (rawOw) {
-          var ow = JSON.parse(rawOw);
-          if (ow && typeof ow === 'object') {
-            var cssRules = [];
-            if (Array.isArray(ow.partnerOrder)) {
-              ow.partnerOrder.forEach(function(k, idx) {
-                if (typeof k === 'string' && /^[a-z0-9_]+$/i.test(k)) {
-                  cssRules.push('[data-partner-key="' + k + '"]{order:' + idx + ';}');
-                }
-              });
-            }
-            if (ow.partners && typeof ow.partners === 'object') {
-              Object.keys(ow.partners).forEach(function(k) {
-                if (!/^[a-z0-9_]+$/i.test(k)) return;
-                var p = ow.partners[k];
-                if (p && p.enabled === false && p.offMode !== 'maintenance') {
-                  cssRules.push('[data-partner-key="' + k + '"]{display:none!important;}');
-                }
-              });
-            }
-            if (cssRules.length) {
-              var st = document.createElement('style');
-              st.id = 'tr-cached-partners-style';
-              st.textContent = cssRules.join('');
-              document.head.appendChild(st);
-            }
-          }
-        }
-        // Sync Live Earnings country pill right after DOM parses (non-blocking)
-        document.addEventListener('DOMContentLoaded', function() {
-          try {
-            var rawGeo = localStorage.getItem('tr_detected_country');
-            if (!rawGeo) return;
-            var geo = JSON.parse(rawGeo);
-            var code = (geo && geo.code) ? String(geo.code).toLowerCase().trim() : '';
-            var name = (geo && geo.name) ? String(geo.name).trim() : '';
-            var nameEl = document.getElementById('live-earnings-country-name');
-            var flagEl = document.getElementById('live-earnings-country-flag');
-            var globeEl = document.getElementById('live-earnings-country-globe');
-            if (nameEl && name) nameEl.textContent = name;
-            if (flagEl && code.length === 2) {
-              flagEl.src = 'https://flagcdn.com/w20/' + code + '.png';
-              flagEl.alt = code.toUpperCase();
-              flagEl.classList.remove('hidden');
-              if (globeEl) globeEl.classList.add('hidden');
-            }
-          } catch(e) {}
-        }, { once: true });
       } catch(e) {}
     })();
   </script>
@@ -1830,12 +1759,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </button>
 
                 <div id="desk-games-list" class="grid grid-cols-3 gap-2.5 sm:gap-4 md:flex md:overflow-x-auto md:pb-2 md:pt-1 md:snap-x hide-scrollbar scroll-smooth">
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
                 </div>
 
                 <button type="button" onclick="scrollRjCarousel('desk-games-list', 1)" class="hidden md:group-hover:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg items-center justify-center text-slate-700 dark:text-slate-200 hover:scale-110 transition cursor-pointer">
@@ -1883,12 +1812,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 </button>
 
                 <div id="desk-tasks-list" class="grid grid-cols-3 gap-2.5 sm:gap-4 md:flex md:overflow-x-auto md:pb-2 md:pt-1 md:snap-x hide-scrollbar scroll-smooth">
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
-                  <div class="w-full md:w-[172px] md:min-w-[172px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
+                  <div class="w-full md:w-[162px] md:min-w-[162px] rounded-2xl bg-[var(--surface)] border border-slate-200/70 dark:border-[var(--border)] p-1.5 sm:p-2 shrink-0 snap-start"><div class="w-full aspect-square rounded-xl tr-skel"></div><div class="mt-2 space-y-1.5 px-0.5"><div class="h-3 w-4/5 rounded tr-skel"></div><div class="h-3.5 w-1/2 rounded tr-skel"></div></div></div>
                 </div>
 
                 <button type="button" onclick="scrollRjCarousel('desk-tasks-list', 1)" class="hidden md:group-hover:flex absolute right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/95 dark:bg-slate-800/95 border border-slate-200 dark:border-slate-700 shadow-lg items-center justify-center text-slate-700 dark:text-slate-200 hover:scale-110 transition cursor-pointer">
@@ -1908,7 +1837,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
                 </button>
 
-                <div id="desk-offerwall-partners-scroll" style="overflow-anchor:none;" class="flex gap-3 sm:gap-4 overflow-x-auto pb-2 pt-1 snap-x hide-scrollbar scroll-smooth">
+                <div id="desk-offerwall-partners-scroll" class="flex gap-3 sm:gap-4 overflow-x-auto pb-2 pt-1 snap-x hide-scrollbar scroll-smooth">
                   <div onclick="openPubscale()" data-partner-key="pubscale" data-partner-section="offer" class="w-[128px] min-w-[128px] sm:w-[180px] sm:min-w-[180px] h-[148px] sm:h-48 rounded-2xl p-2.5 sm:p-5 flex flex-col items-center justify-between cursor-pointer border border-teal-300/80 dark:border-teal-800/60 bg-gradient-to-b from-white via-white to-[#e6fffa] dark:from-slate-900 dark:to-teal-950/40 shadow-2xs hover:shadow-md hover:-translate-y-1 transition shrink-0 snap-start relative">
                     <span class="absolute top-2.5 right-2.5 bg-[#14b8a6] text-white text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider shadow-2xs">LIVE</span>
                     <div class="flex-1 flex flex-col items-center justify-center">
@@ -2058,11 +1987,10 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
             <div id="desk-live-earnings-section" class="space-y-3.5 pt-2">
               <h3 class="text-[16px] sm:text-[18px] font-extrabold text-[var(--text)]">Live Earnings</h3>
               <div class="grid grid-cols-2 gap-3 max-w-md">
-                <div id="live-earnings-country-pill" class="bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3.5 py-2 flex items-center justify-between text-xs font-semibold text-[var(--text)]">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <img id="live-earnings-country-flag" src="" class="w-4 h-3 rounded-xs object-cover hidden shrink-0" alt="Flag" loading="eager" decoding="async" />
-                    <span id="live-earnings-country-globe" class="text-[13px] leading-none shrink-0">🌍</span>
-                    <span id="live-earnings-country-name" class="truncate">Global</span>
+                <div class="bg-[var(--surface)] border border-[var(--border)] rounded-xl px-3.5 py-2 flex items-center justify-between text-xs font-semibold text-[var(--text)]">
+                  <div class="flex items-center gap-2">
+                    <img src="https://flagcdn.com/w20/bd.png" class="w-4 h-3 rounded-xs object-cover" alt="BD"  loading="lazy" decoding="async" />
+                    <span>Bangladesh</span>
                   </div>
                   <span class="text-slate-400 text-[10px]">⌄</span>
                 </div>
@@ -5014,38 +4942,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         [/💸\s*পেমেন্ট সম্পন্ন হয়েছে!?/g, "💸 Payment Completed!"],
         [/💸\s*P2P ট্রান্সফার সফল!?/g, "💸 P2P Transfer Successful!"],
         [/🎉\s*P2P ব্যালেন্স পেয়েছেন!?/g, "🎉 P2P Balance Received!"],
-        [/💰\s*P2P ব্যালেন্স (?:পেয়েছেন|গ্রহণ)!?/g, "💰 P2P Balance Received!"],
-        [/⚠️\s*P2P চার্জব্যাক পার্শিয়াল হোল্ড/g, "⚠️ P2P Chargeback Partial Hold"],
-        [/✂️\s*P2P চার্জব্যাক সমন্বয় সম্পন্ন/g, "✂️ P2P Chargeback Adjustment Completed"],
-        [/🔓\s*P2P হোল্ড রিলিজ করা হয়েছে/g, "🔓 P2P Hold Released"],
-        [/🎁\s*অ্যাডমিন ব্যালেন্স ক্রেডিট!?/g, "🎁 Admin Balance Credit!"],
-        [/🔥\s*নতুন কাজ যুক্ত হয়েছে!?/g, "🔥 New Task Available!"],
+        [/💰\s*P2P ব্যালেন্স পেয়েছেন!?/g, "💰 P2P Balance Received!"],
         [/⚠️\s*ক্যাশআউট বাতিল ও রিফান্ড/g, "⚠️ Cashout Rejected & Refunded"],
         [/🎉\s*রেফারেল উইথড্রল বোনাস!?/g, "🎉 Referral Withdrawal Bonus!"],
         [/🔥\s*Active রেফারেল আনলক ও কমিশন!?/g, "🔥 Active Referral Unlocked & Commission!"],
         [/💸\s*[১1][০0]%\s*রেফারেল কমিশন!?/g, "💸 10% Referral Commission!"],
-        [/🎉\s*([A-Za-z0-9.\-\s]+?)\s*অফার সম্পন্ন!?/g, "🎉 $1 Offer Completed!"],
-        [/🎉\s*([A-Za-z0-9.\-\s]+?)\s*সার্ভে সম্পন্ন!?/g, "🎉 $1 Survey Completed!"],
-        [/⚠️\s*([A-Za-z0-9.\-\s]+?)\s*(?:অফার|সার্ভে)?\s*(?:রিভার্সাল|চার্জব্যাক)/g, "⚠️ $1 Offer Reversal"],
-        // Offer / Survey completion messages (NoTik, Offerzy, PubScale, Gaintwall, ayeT, Cointo, Offerwall.GG, CPX)
-        [/অভিনন্দন!\s*([A-Za-z0-9.\-\s]+?)\s*অফার\s*\(([^)]+)\)\s*সম্পন্ন করে আপনি\s*\+?([\d,০-৯]+)\s*(?:Coins|কয়েন)(?:\s*\([^)]*\))?\s*পেয়েছেন!?/g, (_, prov, offer, c) => `Congratulations! You completed the ${prov.trim()} offer (${offer}) and earned +${bnDigitsToAscii(c)} Coins!`],
-        [/অভিনন্দন!\s*([A-Za-z0-9.\-\s]+?)\s*অফার সম্পন্ন করে আপনি\s*\+?([\d,০-৯]+)\s*(?:Coins|কয়েন)(?:\s*\([^)]*\))?\s*পেয়েছেন!?/g, (_, prov, c) => `Congratulations! You completed a ${prov.trim()} offer and earned +${bnDigitsToAscii(c)} Coins!`],
-        [/অভিনন্দন!\s*(.+?)\s*সম্পন্ন করে আপনি\s*\+?([\d,০-৯]+)\s*(?:Coins|কয়েন)(?:\s*\([^)]*\))?\s*পেয়েছেন!?/g, (_, offer, c) => `Congratulations! You completed ${offer.trim()} and earned +${bnDigitsToAscii(c)} Coins!`],
-        // Offer / Survey reversal & chargeback messages
-        [/([A-Za-z0-9.\-\s]+?)\s*(?:অফার|টাস্ক)\s*\(([^)]+)\)\s*(?:রিভার্স|চার্জব্যাক)\s*হওয়ায়\s*([\d,০-৯]+)\s*(?:Coins|কয়েন)(?:\s*\([^)]*\))?\s*সমন্বয় করা হয়েছে।?/g, (_, prov, offer, c) => `${prov.trim()} offer (${offer}) was reversed and ${bnDigitsToAscii(c)} Coins were adjusted.`],
-        [/([A-Za-z0-9.\-\s]+?)\s*(?:অফার|টাস্ক)\s*(?:রিভার্স|চার্জব্যাক)\s*হওয়ায়\s*([\d,০-৯]+)\s*(?:Coins|কয়েন)(?:\s*\([^)]*\))?\s*সমন্বয় করা হয়েছে।?/g, (_, prov, c) => `${prov.trim()} offer was reversed and ${bnDigitsToAscii(c)} Coins were adjusted.`],
-        [/(.+?)\s*চার্জব্যাক হওয়ায়\s*([\d,০-৯]+)\s*(?:Coins|কয়েন)(?:\s*\([^)]*\))?\s*সমন্বয় করা হয়েছে।?/g, (_, offer, c) => `${offer.trim()} was reversed and ${bnDigitsToAscii(c)} Coins were adjusted.`],
-        // Referral unlock & 10% commission messages
-        [/🎉\s*(.+?)\s*[১1]ম\s*([A-Za-z0-9.\-\s]+?)\s*(?:টাস্ক|সার্ভে)\s*কমপ্লিট করে Active হয়েছে!\s*আনলক বোনাস\s*\+?([\d,০-৯]+)\s*(?:Coins|কয়েন)/g, (_, friend, prov, c) => `🎉 ${friend.trim()} completed their 1st ${prov.trim()} task and became Active! Unlock bonus: +${bnDigitsToAscii(c)} Coins.`],
-        [/🎉\s*আপনার রেফার্ড বন্ধু\s*\(([^)]+)\)\s*[১1]ম টাস্ক কমপ্লিট করে Active হয়েছে!\s*আনলক বোনাস\s*\+?([\d,০-৯]+)\s*(?:Coins|কয়েন)/g, (_, friend, c) => `🎉 Your referred friend (${friend}) completed their 1st task and became Active! Unlock bonus: +${bnDigitsToAscii(c)} Coins.`],
-        [/([A-Za-z0-9][A-Za-z0-9.\-\s]*?)\s*থেকে\s*[১1][০0]%\s*কমিশন\s*\+?([\d,০-৯]+)\s*(?:Coins|কয়েন)\s*যুক্ত হয়েছে।?/g, (_, prov, c) => `Earned +${bnDigitsToAscii(c)} Coins (10% commission) from ${prov.trim()}.`],
-        [/[১1][০0]%\s*টাস্ক কমিশন\s*\+?([\d,০-৯]+)\s*(?:Coins|কয়েন)\s*যুক্ত হয়েছে।?/g, (_, c) => `Earned +${bnDigitsToAscii(c)} Coins (10% task commission).`],
-        [/\s*এবং\s*/g, " "],
-        // Challenge & Admin & P2P messages
-        [/অভিনন্দন!\s*Daily Challenge\s*\(([^)]+)\)-এ\s*#([\d০-৯]+)\s*হয়ে আপনি\s*\+?\$([\d.]+)\s*USDT\s*\(([^)]+)\)\s*জিতেছেন!?/g, (_, dt, rk, usd, c) => `Congratulations! You placed #${bnDigitsToAscii(rk)} in the Daily Challenge (${dt}) and won +$${usd} USDT (${bnDigitsToAscii(c).replace(/কয়েন/g, 'Coins')})!`],
-        [/অভিনন্দন!\s*Weekly Affiliate Challenge\s*\(([^)]+)\)-এ\s*#([\d০-৯]+)\s*হয়ে আপনার টিমের আয়ের\s*([^\s]+)\s*\(([^)]+)\)\s*বোনাস যুক্ত হয়েছে!?/g, (_, wk, rk, lbl, usd) => `Congratulations! You placed #${bnDigitsToAscii(rk)} in the Weekly Affiliate Challenge (${wk}) and earned a ${lbl} (${usd}) team bonus!`],
-        [/অ্যাডমিন আপনার একাউন্টে\s*[^\s]+\s*\(([^)]+)\)\s*পাঠিয়েছেন।/g, (_, c) => `Admin credited ${bnDigitsToAscii(c).replace(/কয়েন/g, 'Coins')} to your account.`],
-        [/"([^"]+)"\s*টাস্কটি সম্পন্ন করে জিতে নিন\s*([^!]+)!?/g, (_, t, r) => `Complete the "${t}" task to earn ${r}!`],
+        [/🎉\s*([A-Za-z0-9.\s]+?)\s*অফার সম্পন্ন!?/g, "🎉 $1 Offer Completed!"],
+        [/⚠️\s*([A-Za-z0-9.\s]+?)\s*অফার রিভার্সাল/g, "⚠️ $1 Offer Reversal"],
         [/আপনার ক্যাশআউট রিকোয়েস্ট সফলভাবে পেমেন্ট করা হয়েছে।\s*আমাদের সাথে কাজ করার জন্য ধন্যবাদ!?/g, "Your cashout request has been paid successfully. Thank you for earning with us!"],
         [/আপনার উইথড্রল রিকোয়েস্টটি বাতিল করা হয়েছে এবং\s*([\d,০-৯]+)\s*কয়েন আপনার ওয়ালেটে ফেরত দেওয়া হয়েছে।\s*কারণ:\s*/g, (_, c) => `Your withdrawal request was canceled and ${bnDigitsToAscii(c)} Coins have been refunded to your wallet. Reason: `],
         [/ভুল বা বন্ধ মোবাইল নম্বর/g, "Invalid or inactive account/number"],
@@ -5058,7 +4961,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         [/কনফার্ম ও ট্রান্সফার সম্পন্ন করুন\s*➔?/g, "Confirm & Complete Transfer ➔"],
         [/ট্রান্সফার প্রসেসিং হচ্ছে\.\.\./g, "Processing transfer..."],
         [/TxID কপি হয়েছে!?/g, "TxID copied to clipboard!"],
-        [/আপনার রেফার্ড বন্ধু/g, "Your referred friend"],
         [/কয়েন/g, "Coins"]
       ];
       for (const [rx, rep] of rules) out = out.replace(rx, rep);
@@ -6592,7 +6494,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           await addDoc(collection(db, "notifications"), {
             userId: w.uid,
             title: `🏆 Daily Challenge #${w.rank} Winner!`,
-            message: `Congratulations! You placed #${w.rank} in the Daily Challenge (${todayKey}) and won +$${w.prizeUsd.toFixed(2)} USDT (${w.prizeCoins.toLocaleString()} Coins)!`,
+            message: `অভিনন্দন! Daily Challenge (${todayKey})-এ #${w.rank} হয়ে আপনি +$${w.prizeUsd.toFixed(2)} USDT (${w.prizeCoins.toLocaleString()} কয়েন) জিতেছেন!`,
             type: "challenge",
             read: false,
             createdAt: serverTimestamp()
@@ -6640,7 +6542,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           await addDoc(collection(db, "notifications"), {
             userId: w.uid,
             title: `🔥 Weekly Affiliate #${w.rank} Bonus!`,
-            message: `Congratulations! You placed #${w.rank} in the Weekly Affiliate Challenge (${weekKey}) and earned a ${w.bonus.label} (+$${w.bonus.usd.toFixed(2)} USDT) team bonus!`,
+            message: `অভিনন্দন! Weekly Affiliate Challenge (${weekKey})-এ #${w.rank} হয়ে আপনার টিমের আয়ের ${w.bonus.label} (+$${w.bonus.usd.toFixed(2)} USDT) বোনাস যুক্ত হয়েছে!`,
             type: "challenge",
             read: false,
             createdAt: serverTimestamp()
@@ -6933,22 +6835,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
     // ================= REAL-TIME LIVE EARNING & PAYOUT ACTIVITY TICKER =================
-    const LIVE_ACTIVITY_CACHE_KEY = 'tr_cached_live_activity_v1';
-    window._liveActivityRealItems = (() => {
-      try {
-        const raw = localStorage.getItem(LIVE_ACTIVITY_CACHE_KEY);
-        if (!raw) return [];
-        const arr = JSON.parse(raw);
-        if (!Array.isArray(arr)) return [];
-        return arr.map(it => ({
-          ...it,
-          createdAt: it.createdAtSec ? { seconds: it.createdAtSec } : null,
-          _isNew: false
-        }));
-      } catch (e) {
-        return [];
-      }
-    })();
+    window._liveActivityRealItems = [];
     const DEFAULT_LIVE_ACTIVITY_ITEMS = [
       { type: "earn", userName: "Siam***", source: "CPX Research", amountTaka: 64.5, avatarIdx: 1 },
       { type: "cashout", userName: "Tanv***", source: "bKash", amountTaka: 250, avatarIdx: 2 },
@@ -7039,26 +6926,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       _liveActivityFirstLoad = false;
       _liveActivityLastSyncMs = Date.now();
       window._liveActivityRealItems = items;
-      try {
-        const toCache = items.slice(0, 10).map(it => {
-          let sec = 0;
-          if (it.createdAt && typeof it.createdAt.toDate === "function") sec = Math.floor(it.createdAt.toDate().getTime() / 1000);
-          else if (it.createdAt && it.createdAt.seconds) sec = Number(it.createdAt.seconds) || 0;
-          return {
-            _id: it._id || "",
-            type: it.type || "earn",
-            userName: it.userName || "Member***",
-            source: it.source || "Offerwall",
-            offerName: it.offerName || "",
-            amountTaka: Number(it.amountTaka) || 0,
-            amountUsd: Number(it.amountUsd) || 0,
-            avatarIdx: it.avatarIdx || 1,
-            photoURL: typeof it.photoURL === "string" ? it.photoURL : "",
-            createdAtSec: sec
-          };
-        });
-        if (toCache.length) localStorage.setItem(LIVE_ACTIVITY_CACHE_KEY, JSON.stringify(toCache));
-      } catch (e) {}
       window.renderLiveActivityTicker();
       if (window.renderOfferwallGGLiveEarnings) window.renderOfferwallGGLiveEarnings();
       // Clear one-time pop highlight flag so timestamp re-renders don't replay animation
@@ -7429,16 +7296,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (flagImg && codeLower.length === 2) {
         flagImg.src = `https://flagcdn.com/w20/${codeLower}.png`;
       }
-      const liveNameEl = document.getElementById('live-earnings-country-name');
-      const liveFlagImg = document.getElementById('live-earnings-country-flag');
-      const liveGlobeEl = document.getElementById('live-earnings-country-globe');
-      if (liveNameEl) liveNameEl.innerText = countryName;
-      if (liveFlagImg && codeLower.length === 2) {
-        liveFlagImg.src = `https://flagcdn.com/w20/${codeLower}.png`;
-        liveFlagImg.alt = codeLower.toUpperCase();
-        liveFlagImg.classList.remove('hidden');
-        if (liveGlobeEl) liveGlobeEl.classList.add('hidden');
-      }
       localStorage.setItem('tr_detected_country', JSON.stringify({ name: countryName, code: codeLower }));
       try {
         const localMeta = window.getLocalCurrencyForCountry(codeLower);
@@ -7474,7 +7331,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           const data = await res.json();
           if (data && data.country && data.country_code) {
             window.applyDetectedCountry(data.country, data.country_code);
-            if (showNotice) alert(`Country detected automatically: ${data.country}`);
+            if (showNotice) alert(`IP ট্র্যাকিং সফল: আপনার দেশ (${data.country}) অটোমেটিক সিলেক্ট হয়েছে!`);
             return;
           }
         }
@@ -7487,7 +7344,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           const data2 = await res2.json();
           if (data2 && data2.country_name && data2.country_code) {
             window.applyDetectedCountry(data2.country_name, data2.country_code);
-            if (showNotice) alert(`Country detected automatically: ${data2.country_name}`);
+            if (showNotice) alert(`IP ট্র্যাকিং সফল: আপনার দেশ (${data2.country_name}) অটোমেটিক সিলেক্ট হয়েছে!`);
             return;
           }
         }
@@ -10203,12 +10060,12 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   if (Object.keys(refUpdates).length > 0) {
                     await updateDoc(referrerRef, refUpdates);
                     const msgParts = [];
-                    if (isFirstActivation) msgParts.push(`🎉 Your referred friend (${uData.name || 'User'}) completed their 1st task and became Active! Unlock bonus: +10,000 Coins.`);
-                    if (commissionCoins > 0) msgParts.push(`Earned +${commissionCoins.toLocaleString()} Coins (10% task commission).`);
+                    if (isFirstActivation) msgParts.push(`🎉 আপনার রেফার্ড বন্ধু (${uData.name || 'ইউজার'}) ১ম টাস্ক কমপ্লিট করে Active হয়েছে! আনলক বোনাস +১০,০০০ কয়েন`);
+                    if (commissionCoins > 0) msgParts.push(`১০% টাস্ক কমিশন +${commissionCoins.toLocaleString()} কয়েন যুক্ত হয়েছে।`);
                     await addDoc(collection(db, "notifications"), {
                       userId: referrerDoc.id,
-                      title: isFirstActivation ? "🔥 Active Referral Unlocked & Commission!" : "💸 10% Referral Commission!",
-                      message: msgParts.join(" "),
+                      title: isFirstActivation ? "🔥 Active রেফারেল আনলক ও কমিশন!" : "💸 ১০% রেফারেল কমিশন!",
+                      message: msgParts.join(" এবং "),
                       type: "referral",
                       read: false,
                       createdAt: serverTimestamp()
@@ -10316,8 +10173,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         try {
           await addDoc(collection(db, "notifications"), {
             userId: userId,
-            title: "💸 Payment Completed!",
-            message: "Your cashout request has been paid successfully. Thank you for earning with us!",
+            title: "💸 পেমেন্ট সম্পন্ন হয়েছে!",
+            message: "আপনার ক্যাশআউট রিকোয়েস্ট সফলভাবে পেমেন্ট করা হয়েছে। আমাদের সাথে কাজ করার জন্য ধন্যবাদ!",
             createdAt: serverTimestamp()
           });
         } catch(ne) {}
@@ -10354,8 +10211,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         try {
           await addDoc(collection(db, "notifications"), {
             userId: userId,
-            title: "⚠️ Cashout Rejected & Refunded",
-            message: `Your withdrawal request was canceled and ${coinsToRefund.toLocaleString()} Coins have been refunded to your wallet. Reason: ${finalReason}`,
+            title: "⚠️ ক্যাশআউট বাতিল ও রিফান্ড",
+            message: `আপনার উইথড্রল রিকোয়েস্টটি বাতিল করা হয়েছে এবং ${coinsToRefund.toLocaleString()} কয়েন আপনার ওয়ালেটে ফেরত দেওয়া হয়েছে। কারণ: ${finalReason}`,
             createdAt: serverTimestamp()
           });
         } catch(ne) {}
@@ -11904,8 +11761,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           const nTime = nNow.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hour12: true });
           await addDoc(collection(db, "notifications"), {
             userId: null,
-            title: "🔥 New Task Available!",
-            message: `Complete "${title}" to earn ${(Number(rewardTaka) * 10000).toLocaleString()} Coins!`,
+            title: "🔥 নতুন কাজ যুক্ত হয়েছে!",
+            message: `"${title}" টাস্কটি সম্পন্ন করে জিতে নিন ৳${rewardTaka}!`,
             time: nTime,
             createdAt: serverTimestamp()
           });
@@ -12328,8 +12185,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         try {
           await addDoc(collection(db, "notifications"), {
             userId: userId,
-            title: "✂️ P2P Chargeback Adjustment Completed",
-            message: `Following P2P chargeback review, your held ${amt.toLocaleString()} Coins have been adjusted. Your remaining balance is fully available for cashout.`,
+            title: "✂️ P2P চার্জব্যাক সমন্বয় সম্পন্ন",
+            message: `P2P চার্জব্যাক রিভিউ শেষে আপনার হোল্ড থাকা ৳${takaStr} (${amt.toLocaleString()} কয়েন) সমন্বয় করা হয়েছে। আপনার বাকি ব্যালেন্স এখন সম্পূর্ণ ফ্রি ও ক্যাশআউটযোগ্য।`,
             type: "chargeback_hold",
             read: false,
             createdAt: serverTimestamp()
@@ -12355,8 +12212,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         try {
           await addDoc(collection(db, "notifications"), {
             userId: userId,
-            title: "🔓 P2P Hold Released",
-            message: `Following admin review, your temporarily held balance has been fully released. You can now use and withdraw your full balance normally.`,
+            title: "🔓 P2P হোল্ড রিলিজ করা হয়েছে",
+            message: `অ্যাডমিন রিভিউ শেষে আপনার হোল্ড থাকা ৳${takaStr} সম্পূর্ণ রিলিজ (আনলক) করা হয়েছে। এখন আপনি আপনার পুরো ব্যালেন্স স্বাভাবিকভাবে ব্যবহার ও ক্যাশআউট করতে পারবেন।`,
             type: "chargeback_hold",
             read: false,
             createdAt: serverTimestamp()
@@ -13831,52 +13688,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       };
     }
 
-    const OFFERWALL_SETTINGS_CACHE_KEY = 'tr_cached_offerwall_settings_v1';
-    function loadCachedOfferwallSettings() {
-      const defaults = buildDefaultOfferwallSettings();
-      try {
-        const raw = localStorage.getItem(OFFERWALL_SETTINGS_CACHE_KEY);
-        if (!raw) return defaults;
-        const d = JSON.parse(raw);
-        if (!d || typeof d !== 'object') return defaults;
-        const mergedPartners = { ...defaults.partners };
-        if (d.partners && typeof d.partners === 'object') {
-          Object.keys(mergedPartners).forEach(k => {
-            if (d.partners[k] && typeof d.partners[k] === 'object') {
-              mergedPartners[k] = {
-                enabled: d.partners[k].enabled !== false,
-                offMode: d.partners[k].offMode === 'maintenance' ? 'maintenance' : 'hide',
-                badge: typeof d.partners[k].badge === 'string' ? d.partners[k].badge : mergedPartners[k].badge,
-                notice: typeof d.partners[k].notice === 'string' ? d.partners[k].notice : ''
-              };
-            }
-          });
-        }
-        return {
-          globalEnabled: d.globalEnabled !== false,
-          globalMaintenanceMessage: (typeof d.globalMaintenanceMessage === 'string' && d.globalMaintenanceMessage.trim())
-            ? d.globalMaintenanceMessage.trim()
-            : defaults.globalMaintenanceMessage,
-          partnerOrder: window.normalizeOfferwallOrder(d.partnerOrder),
-          partners: mergedPartners
-        };
-      } catch (e) {
-        return defaults;
-      }
-    }
-    function persistOfferwallSettingsCache(cfg) {
-      try {
-        if (!cfg || typeof cfg !== 'object') return;
-        localStorage.setItem(OFFERWALL_SETTINGS_CACHE_KEY, JSON.stringify({
-          globalEnabled: cfg.globalEnabled !== false,
-          globalMaintenanceMessage: cfg.globalMaintenanceMessage || '',
-          partnerOrder: window.normalizeOfferwallOrder(cfg.partnerOrder),
-          partners: cfg.partners || {}
-        }));
-      } catch (e) {}
-    }
-
-    window.offerwallSettings = loadCachedOfferwallSettings();
+    window.offerwallSettings = buildDefaultOfferwallSettings();
 
     window.isOfferwallAvailable = function(key, showNotice = true) {
       const cfg = window.offerwallSettings || buildDefaultOfferwallSettings();
@@ -13905,49 +13717,19 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     window.applyOfferwallSettingsToUI = function() {
       const cfg = window.offerwallSettings || buildDefaultOfferwallSettings();
       const globalOn = cfg.globalEnabled !== false;
-      // Drop initial CSS-only pre-paint style once live settings apply
-      const _preStyle = document.getElementById('tr-cached-partners-style');
-      if (_preStyle) _preStyle.remove();
-
-      // Apply dynamic Admin partnerOrder to Offer Partners carousel (zero scroll-jump guard)
+      // Apply dynamic Admin partnerOrder to Offer Partners carousel
       const offerContainer = document.getElementById('desk-offerwall-partners-scroll');
       if (offerContainer) {
         const orderedKeys = window.normalizeOfferwallOrder(cfg.partnerOrder);
-        const currentChildren = Array.from(offerContainer.children);
         const cardMap = new Map();
-        const currentKeys = [];
-        currentChildren.forEach(el => {
+        Array.from(offerContainer.children).forEach(el => {
           const k = el.getAttribute && el.getAttribute('data-partner-key');
-          if (k) {
-            cardMap.set(k, el);
-            currentKeys.push(k);
-          }
+          if (k) cardMap.set(k, el);
         });
-        const desiredKeys = orderedKeys.filter(k => cardMap.has(k));
-        const needsReorder = desiredKeys.length !== currentKeys.length || desiredKeys.some((k, i) => currentKeys[i] !== k);
-        if (needsReorder) {
-          const isInitialBoot = !window._offerwallCarouselHydratedOnce;
-          const savedScrollLeft = isInitialBoot ? 0 : offerContainer.scrollLeft;
-          const prevSnap = offerContainer.style.scrollSnapType;
-          const prevBehavior = offerContainer.style.scrollBehavior;
-          offerContainer.style.scrollSnapType = 'none';
-          offerContainer.style.scrollBehavior = 'auto';
-          const frag = document.createDocumentFragment();
-          desiredKeys.forEach(k => {
-            const el = cardMap.get(k);
-            if (el) frag.appendChild(el);
-          });
-          offerContainer.appendChild(frag);
-          offerContainer.scrollLeft = savedScrollLeft;
-          requestAnimationFrame(() => {
-            offerContainer.scrollLeft = savedScrollLeft;
-            offerContainer.style.scrollSnapType = prevSnap;
-            offerContainer.style.scrollBehavior = prevBehavior;
-          });
-        } else if (!window._offerwallCarouselHydratedOnce) {
-          offerContainer.scrollLeft = 0;
-        }
-        window._offerwallCarouselHydratedOnce = true;
+        orderedKeys.forEach(k => {
+          const el = cardMap.get(k);
+          if (el) offerContainer.appendChild(el);
+        });
       }
 
       const cards = document.querySelectorAll('[data-partner-key]');
@@ -14252,7 +14034,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           } else {
             window.offerwallSettings = defaults;
           }
-          persistOfferwallSettingsCache(window.offerwallSettings);
           window.applyOfferwallSettingsToUI();
           const viewEl = document.getElementById('admin-view-offerwalls');
           if (viewEl && !viewEl.classList.contains('hidden')) {
@@ -14265,8 +14046,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         console.warn("Offerwall settings init notice:", e);
       }
     };
-    // Hydrate Offer Partners synchronously from cache on boot (0ms, zero flash/jump) then start live listener
-    window.applyOfferwallSettingsToUI();
+    // Auto-start live offerwall_settings listener for ALL users immediately on page load
     window.loadOfferwallSettings();
 
     window.saveAdminOfferwallSettings = async function(silent = false) {
@@ -14289,7 +14069,6 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           partners: window.offerwallSettings.partners,
           updatedAt: serverTimestamp()
         }, { merge: true });
-        persistOfferwallSettingsCache(window.offerwallSettings);
         window.applyOfferwallSettingsToUI();
         if (!silent) {
           alert("✅ অফারওয়াল সেটিংস সফলভাবে সেভ ও লাইভ আপডেট হয়েছে!");
@@ -14455,8 +14234,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
         await addDoc(collection(db, "notifications"), {
           userId: receiverId,
-          title: "🎁 Admin Balance Credit!",
-          message: `Admin credited +${amountCoins.toLocaleString()} Coins to your account. (TxID: ${txid})`,
+          title: "🎁 অ্যাডমিন ব্যালেন্স ক্রেডিট!",
+          message: `অ্যাডমিন আপনার একাউন্টে ৳${amountTaka} (${amountCoins.toLocaleString()} কয়েন) পাঠিয়েছেন। (TxID: ${txid})`,
           time: "Just now",
           createdAt: serverTimestamp()
         });
