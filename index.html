@@ -1638,7 +1638,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           </div>
         </aside>
 
-        <main class="flex-1 overflow-y-auto overflow-x-hidden px-3.5 sm:px-8 py-5 sm:py-8 space-y-6 sm:space-y-8 w-full max-w-full min-w-0">
+        <main class="flex-1 overflow-y-auto overflow-x-hidden px-3.5 sm:px-8 pt-2.5 pb-5 sm:py-8 space-y-6 sm:space-y-8 w-full max-w-full min-w-0">
 
           <section id="desk-view-dashboard" class="space-y-6 hidden">
             
@@ -5332,7 +5332,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       timewallTasks: [],
       offerzyOffers: [],
       notikOffers: [],
-      cointoOffers: [...window.DEFAULT_COINTO_OFFERS],
+      cointoOffers: [],
       gaintwallOffers: [],
       offers: [...window.DEFAULT_OFFERWALL_GG_OFFERS],
       surveys: [
@@ -5440,7 +5440,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         : [...apiSignups, ...apiAll].filter(o => String(o.provider || "").toLowerCase() === "cointo");
       const seenCointoNames = new Set();
       const mergedCointo = [];
-      for (const co of [...apiCointoRaw, ...window.DEFAULT_COINTO_OFFERS]) {
+      for (const co of apiCointoRaw) {
         const ck = String(co.name || co.title || "").toLowerCase().trim();
         if (ck && !seenCointoNames.has(ck)) {
           seenCointoNames.add(ck);
@@ -5686,7 +5686,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
       unattemptedFirestoreTasks.sort((a, b) => (b.isPinned ? 1 : 0) - (a.isPinned ? 1 : 0));
 
-      const cointoOffersList = (window.offerwallGGState.cointoOffers || window.DEFAULT_COINTO_OFFERS || []).map(co => ({
+      const cointoOffersList = (window.offerwallGGState.cointoOffers || []).map(co => ({
         ...co,
         provider: 'cointo',
         isFirestoreTask: false
@@ -5716,7 +5716,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         isFirestoreTask: false
       }));
 
-      let combinedOffers = [...unattemptedFirestoreTasks, ...offerzyOffersList, ...notikOffersList, ...gaintwallOffersList, ...cointoOffersList, ...owOffersList].filter(item => {
+      let combinedOffers = [...unattemptedFirestoreTasks, ...offerzyOffersList, ...notikOffersList, ...gaintwallOffersList, ...owOffersList, ...cointoOffersList].filter(item => {
         if (!matchesDeviceFilter(item)) return false;
         if (searchQ && !String(item.name || item.title || '').toLowerCase().includes(searchQ)) return false;
         if (partnerFilter !== 'all' && String(item.provider || '').toLowerCase() !== partnerFilter) return false;
