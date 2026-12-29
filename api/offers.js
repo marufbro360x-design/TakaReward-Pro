@@ -191,13 +191,46 @@ function normalizeCointoOffer(offer, userId, idx = 0) {
   return normalizedObj;
 }
 
-// Fetch live offers from Cointo Offers API (GET https://cointomedia.com/api/v1/offers)
+// In-memory SWR cache for Cointo Media (protects against frequent Cointo server downtime/timeouts)
+const COINTO_CACHE = new Map();
+const COINTO_FRESH_TTL_MS = 10 * 60 * 1000; // 10 min fresh cache
+const COINTO_STALE_TTL_MS = 60 * 60 * 1000; // 60 min stale fallback if Cointo server is down
+
+function cointoMatchesUserCountry(countries, targetCountry) {
+  if (!targetCountry) return true;
+  const target = String(targetCountry).toUpperCase().trim();
+  if (!Array.isArray(countries) || countries.length === 0) return true;
+  return countries.some((c) => {
+    const code = String(c || "").toUpperCase().trim();
+    return code === target || code === "*" || code === "ALL" || code === "WW" || code === "GLOBAL";
+  });
+}
+
+function getCointoPopularityScore(rawOffer, normalized) {
+  const epc = Number(rawOffer?.epc || rawOffer?.cr || rawOffer?.conversion_rate || 0);
+  const convs = Number(rawOffer?.conversions || rawOffer?.clicks || rawOffer?.popularity || 0);
+  const payout = Number(normalized?.payoutUsd || 0);
+  // Prefer proven high-EPC / popular 1-step offers; avoid unrealistic deposit traps dominating the top
+  const practicalPayoutBoost = payout > 0 && payout <= 5 ? payout * 10 : (payout > 5 ? 35 : 2);
+  return (epc * 100) + (convs * 0.5) + practicalPayoutBoost;
+}
+
+// Fetch live offers from Cointo Offers API (strictly user's country + 1-step popular offers + stale-while-revalidate cache)
 async function fetchCointoOffers(userId, country) {
+  const targetCountry = country ? String(country).toUpperCase().trim() : "";
+  const cacheKey = targetCountry || "ALL";
+  const now = Date.now();
+  const cached = COINTO_CACHE.get(cacheKey);
+
+  if (cached && (now - cached.ts) < COINTO_FRESH_TTL_MS) {
+    return cached.rawItems.map((raw, idx) => normalizeCointoOffer(raw, userId, idx));
+  }
+
   const fetchFromCointoUrl = async (queryObj) => {
     const url = new URL(COINTO_API_BASE);
     url.searchParams.set("site_key", COINTO_PUBLIC_KEY);
     url.searchParams.set("site_secret", COINTO_SECRET_KEY);
-    url.searchParams.set("limit", "150");
+    url.searchParams.set("limit", "80");
     Object.entries(queryObj).forEach(([k, v]) => {
       if (v !== undefined && v !== null && v !== "") {
         url.searchParams.set(k, String(v));
@@ -205,7 +238,7 @@ async function fetchCointoOffers(userId, country) {
     });
 
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 7000);
+    const timer = setTimeout(() => controller.abort(), 4500);
     try {
       const res = await fetch(url.toString(), {
         method: "GET",
@@ -216,7 +249,7 @@ async function fetchCointoOffers(userId, country) {
         signal: controller.signal
       });
       clearTimeout(timer);
-      if (!res.ok) return [];
+      if (!res.ok) return null;
       const data = await res.json();
       const rawOffers = Array.isArray(data?.offers)
         ? data.offers
@@ -226,34 +259,63 @@ async function fetchCointoOffers(userId, country) {
       return rawOffers;
     } catch (err) {
       clearTimeout(timer);
-      return [];
+      return null;
     }
   };
 
   try {
-    // Fetch country-matched offers first; if few or empty, also merge global offers so catalogue stays full
-    const [countryList, globalList] = await Promise.all([
-      country ? fetchFromCointoUrl({ country }) : Promise.resolve([]),
-      fetchFromCointoUrl({})
-    ]);
+    // Single lightweight country-scoped call (never dumps unfiltered foreign offers to every user)
+    const rawList = await fetchFromCointoUrl(targetCountry ? { country: targetCountry } : {});
 
-    const combinedRaw = [...countryList, ...globalList];
+    // If Cointo API is down/timed out, serve stale cache if available so UI stays fast & populated
+    if (rawList === null) {
+      if (cached && (now - cached.ts) < COINTO_STALE_TTL_MS) {
+        return cached.rawItems.map((raw, idx) => normalizeCointoOffer(raw, userId, idx));
+      }
+      return [];
+    }
+
     const seenIds = new Set();
-    const normalizedList = [];
+    const scoredEntries = [];
 
-    combinedRaw.forEach((rawOffer, idx) => {
+    rawList.forEach((rawOffer, idx) => {
       if (!rawOffer) return;
-      const key = String(rawOffer.offer_id || rawOffer.id || rawOffer.name || idx);
+      const key = String(rawOffer.offer_id || rawOffer.id || rawOffer.name || idx).toLowerCase().trim();
       if (seenIds.has(key)) return;
       seenIds.add(key);
-      normalizedList.push(normalizeCointoOffer(rawOffer, userId, idx));
+
+      const normalized = normalizeCointoOffer(rawOffer, userId, idx);
+
+      // 1. Strict user-country / worldwide filter
+      if (!cointoMatchesUserCountry(normalized.countries, targetCountry)) return;
+
+      // 2. Strictly 1-Step (singlestep) offers only
+      if (normalized.type !== "singlestep" || normalized.multipleConversions || (Array.isArray(normalized.goals) && normalized.goals.length > 1)) {
+        return;
+      }
+
+      scoredEntries.push({
+        raw: rawOffer,
+        normalized,
+        score: getCointoPopularityScore(rawOffer, normalized)
+      });
     });
 
-    // Sort by highest reward first
-    normalizedList.sort((a, b) => (b.rewardCoins || 0) - (a.rewardCoins || 0));
-    return normalizedList;
+    // Rank by popularity / practical 1-step score and keep top 20 cleanest offers
+    scoredEntries.sort((a, b) => b.score - a.score);
+    const topEntries = scoredEntries.slice(0, 20);
+
+    COINTO_CACHE.set(cacheKey, {
+      ts: now,
+      rawItems: topEntries.map((e) => e.raw)
+    });
+
+    return topEntries.map((e) => e.normalized);
   } catch (err) {
     console.warn("[Cointo Offers Fetch Notice]", err.message);
+    if (cached && (now - cached.ts) < COINTO_STALE_TTL_MS) {
+      return cached.rawItems.map((raw, idx) => normalizeCointoOffer(raw, userId, idx));
+    }
     return [];
   }
 }
@@ -1071,7 +1133,7 @@ async function handleOffersRequest(params, headers = {}) {
   const offerwallGGOffers = Array.from(offersMap.values());
 
   // Merge Offerzy, Cointo & Gaintwall Live Offers into allOffers and signups
-  let allOffers = [...offerzyOffers, ...notikOffers, ...cointoOffers, ...gaintwallOffers, ...offerwallGGOffers];
+  let allOffers = [...offerzyOffers, ...notikOffers, ...gaintwallOffers, ...offerwallGGOffers, ...cointoOffers];
 
   // Sort by highest reward first
   allOffers.sort((a, b) => (b.rewardCoins || 0) - (a.rewardCoins || 0));
@@ -1151,7 +1213,7 @@ async function handleOffersRequest(params, headers = {}) {
   // If caller asked for a specific category filter
   let filteredOffers = allOffers;
   if (requestedCategory === "games") {
-    filteredOffers = games.length > 0 ? games : signupsAndOffers;
+    filteredOffers = games;
   } else if (requestedCategory === "surveys") {
     filteredOffers = surveyOffers;
   } else if (requestedCategory && requestedCategory !== "all") {
@@ -1177,7 +1239,7 @@ async function handleOffersRequest(params, headers = {}) {
       notikOffers: activeNotikOffers,
       cointoOffers: activeCointoOffers,
       gaintwallOffers: activeGaintwallOffers,
-      games: games.length > 0 ? games : signupsAndOffers,
+      games: games,
       signups: signupsAndOffers,
       surveys: [...timewallSurveys, ...dedicatedSurveys, ...surveyOffers],
       traffic: trafficTasks
