@@ -13913,14 +13913,20 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         }
       };
       if (cfg.globalEnabled === false) {
-        notify(cfg.globalMaintenanceMessage || 'সব অফারওয়াল বর্তমানে মেইনটেন্যান্সে আছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন!');
+        const gMsg = (cfg.globalMaintenanceMessage && !/[\u0980-\u09FF]/.test(cfg.globalMaintenanceMessage))
+          ? cfg.globalMaintenanceMessage.trim()
+          : 'All offerwalls are currently under maintenance. Please try again later!';
+        notify(gMsg);
         return false;
       }
       const p = cfg.partners && cfg.partners[key];
       if (p && p.enabled === false) {
         const meta = window.OFFERWALL_CATALOG.find(c => c.key === key);
-        const label = meta ? meta.name : 'এই';
-        notify((p.notice && p.notice.trim()) ? p.notice.trim() : `${label} অফারওয়াল বর্তমানে সাময়িকভাবে বন্ধ আছে। অনুগ্রহ করে অন্য পার্টনার ব্যবহার করুন!`);
+        const label = meta ? meta.name : 'This';
+        const customNotice = (p.notice && p.notice.trim() && !/[\u0980-\u09FF]/.test(p.notice))
+          ? p.notice.trim()
+          : `${label} offerwall is currently under maintenance. Please try another partner!`;
+        notify(customNotice);
         return false;
       }
       return true;
