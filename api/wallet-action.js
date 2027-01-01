@@ -1292,20 +1292,10 @@ async function handleGetMyReferrals(uid, adminToken) {
     queryFirestoreEq(adminToken, "notifications", "userId", uid, 300).catch(() => [])
   ]);
 
-  const referrals = hits.map(d => {
-    const f = d.fields || {};
-    const createdAtTs = (f.createdAt && f.createdAt.timestampValue) ? f.createdAt.timestampValue : null;
-    return {
-      id: d.id,
-      name: getFieldString(f, "name", "User"),
-      photoURL: getFieldString(f, "photoURL", ""),
-      referralActivated: getFieldBool(f, "referralActivated", false),
-      referralCommissionEarned: getFieldNumber(f, "referralCommissionEarned", 0),
-      createdAtIso: createdAtTs
-    };
-  });
+  const referrerTotalCommission = getFieldNumber(userDoc.fields, "referralCommissionEarned", 0);
 
   // Build Last 30-Day affiliate commission series (UTC+6 BD calendar days)
+  // and aggregate per-friend commission from referral notifications
   const dayBuckets = new Map();
   const orderedDays = [];
   const nowMs = Date.now();
@@ -1322,28 +1312,77 @@ async function handleGetMyReferrals(uid, adminToken) {
   }
 
   let last30DaysTotalCoins = 0;
+  const commByFromUid = new Map();
+  const parsedRefNotifs = [];
+
   for (const n of (notifHits || [])) {
     const nf = n.fields || {};
     const nType = getFieldString(nf, "type", "").toLowerCase();
     if (nType !== "referral") continue;
+
+    let cCoins = getFieldNumber(nf, "commissionCoins", 0);
+    const msg = getFieldString(nf, "message", "");
+    if (cCoins <= 0) {
+      const m = msg.match(/Earned\s*\+?([\d,]+)\s*Coins/i);
+      if (m) cCoins = parseInt(m[1].replace(/,/g, ""), 10) || 0;
+    }
+
+    const fromUid = getFieldString(nf, "fromUserId", "").trim();
+    if (cCoins > 0) {
+      if (fromUid) {
+        commByFromUid.set(fromUid, (commByFromUid.get(fromUid) || 0) + cCoins);
+      } else if (msg) {
+        parsedRefNotifs.push({ msgLower: msg.toLowerCase(), coins: cCoins });
+      }
+    }
+
     const tsIso = (nf.createdAt && nf.createdAt.timestampValue) ? nf.createdAt.timestampValue : "";
     if (!tsIso) continue;
     const tsMs = Date.parse(tsIso);
     if (!Number.isFinite(tsMs)) continue;
     const d = new Date(tsMs + BD_OFFSET_MS);
     const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
-    if (!dayBuckets.has(key)) continue;
-
-    let cCoins = getFieldNumber(nf, "commissionCoins", 0);
-    if (cCoins <= 0) {
-      const msg = getFieldString(nf, "message", "");
-      const m = msg.match(/Earned\s*\+?([\d,]+)\s*Coins/i);
-      if (m) cCoins = parseInt(m[1].replace(/,/g, ""), 10) || 0;
-    }
-    if (cCoins > 0) {
+    if (dayBuckets.has(key) && cCoins > 0) {
       dayBuckets.set(key, (dayBuckets.get(key) || 0) + cCoins);
       last30DaysTotalCoins += cCoins;
     }
+  }
+
+  const referrals = hits.map(d => {
+    const f = d.fields || {};
+    const createdAtTs = (f.createdAt && f.createdAt.timestampValue) ? f.createdAt.timestampValue : null;
+    const name = getFieldString(f, "name", "User");
+    const directGenerated = getFieldNumber(f, "referralCommissionGeneratedByMe", 0);
+    let generatedCoins = directGenerated;
+    if (generatedCoins <= 0) {
+      const byUidVal = commByFromUid.get(d.id) || 0;
+      if (byUidVal > 0) {
+        generatedCoins = byUidVal;
+      } else if (name && name.length >= 3) {
+        const lowerName = name.toLowerCase();
+        let nameSum = 0;
+        for (const pn of parsedRefNotifs) {
+          if (pn.msgLower.includes(lowerName)) nameSum += pn.coins;
+        }
+        generatedCoins = nameSum;
+      }
+    }
+    return {
+      id: d.id,
+      name,
+      photoURL: getFieldString(f, "photoURL", ""),
+      referralActivated: getFieldBool(f, "referralActivated", false),
+      referralCommissionEarned: getFieldNumber(f, "referralCommissionEarned", 0),
+      commissionGeneratedCoins: generatedCoins,
+      createdAtIso: createdAtTs
+    };
+  });
+
+  // Historical fallback: if there is exactly 1 active referral and no per-friend counter yet,
+  // attribute the referrer's total commission to that active referral so it shows accurately.
+  const activeRefs = referrals.filter(r => r.referralActivated);
+  if (activeRefs.length === 1 && activeRefs[0].commissionGeneratedCoins <= 0 && referrerTotalCommission > 0) {
+    activeRefs[0].commissionGeneratedCoins = referrerTotalCommission;
   }
 
   const last30Days = orderedDays.map(d => ({
