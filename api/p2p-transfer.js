@@ -435,11 +435,11 @@ async function processTransfer(body) {
   const unlockedSenderCoins = Math.max(0, currentSenderCoins - senderHeldCoins);
   availableTransferableCoins = Math.min(availableTransferableCoins, unlockedSenderCoins);
 
-  // Non-transferable deduction floor = (Signup bonus 30,000 if referredBy present) + (Referrals * 10,000) + (Received P2P)
+  // Non-transferable deduction floor = (Signup bonus 30,000 if referredBy present) + (Received P2P)
+  // (10,000 Coins active referral unlock bonus retired; referrers now earn 10% lifetime commission only)
   const signupBonusCoins = senderData.referredBy ? 30000 : 0;
   const nonTransferableFloor = signupBonusCoins +
-                               (parseInt(senderData.totalP2PReceived, 10) || 0) +
-                               (parseInt(senderData.referralCount, 10) || 0) * 10000;
+                               (parseInt(senderData.totalP2PReceived, 10) || 0);
   const maxSafeTransferableByFloor = Math.max(0, currentSenderCoins - nonTransferableFloor);
   availableTransferableCoins = Math.min(availableTransferableCoins, maxSafeTransferableByFloor);
 
