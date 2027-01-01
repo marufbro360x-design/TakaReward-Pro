@@ -2492,79 +2492,102 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
           </section>
 
-          <section id="desk-view-affiliate" class="space-y-5 hidden">
-            <div>
-              <h3 class="section-title text-xl sm:text-2xl flex items-center gap-2">
-                <span>👥</span> Affiliate &amp; Lifetime Referral Program
-              </h3>
-              <p class="text-xs text-[var(--text-3)] mt-1 leading-relaxed">When a friend joins with your link and completes at least 1 Offerwall or micro-task, they become an <b>Active Referral</b> and you earn a <b>10,000 Coins unlock bonus</b> + <b>10% lifetime commission</b> on every completed offer!</p>
-            </div>
-
-            <div class="card p-4 sm:p-6 space-y-4">
-              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                <span class="text-xs font-black uppercase text-[var(--text-3)] tracking-wider">Your Unique Referral Link</span>
-                <div class="grid grid-cols-2 sm:flex items-center gap-2 sm:gap-3 text-[11px] sm:text-xs font-bold">
-                  <div class="bg-orange-500/10 border border-orange-500/20 text-slate-700 dark:text-slate-200 px-2.5 py-1.5 rounded-xl text-center">
-                    Task Commission: <span class="text-brand-500 font-black">10% Lifetime</span>
-                  </div>
-                  <div class="bg-emerald-500/10 border border-emerald-500/20 text-slate-700 dark:text-slate-200 px-2.5 py-1.5 rounded-xl text-center">
-                    Active Unlock: <span class="text-emerald-600 dark:text-emerald-400 font-black">10,000 Coins</span>
-                  </div>
+          <section id="desk-view-affiliate" class="space-y-4 sm:space-y-5 hidden max-w-[1040px]">
+            <!-- Card 1: Your referral link (RewardJoy clean minimal style) -->
+            <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <h3 class="text-[15px] sm:text-[17px] font-bold text-[var(--text)] tracking-tight">Your referral link</h3>
+                <div class="flex items-center gap-2">
+                  <button type="button" onclick="shareDeskReferral('whatsapp')" title="Share on WhatsApp" aria-label="Share on WhatsApp" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 dark:hover:bg-orange-950/40 text-slate-400 hover:text-[#f97316] flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2C6.506 2 2.01 6.495 2.01 12.02c0 1.766.462 3.49 1.339 5.008L2 22l5.106-1.339a9.975 9.975 0 0 0 4.925 1.298h.004c5.524 0 10.02-4.496 10.02-10.02C22.055 6.495 17.556 2 12.031 2zm5.818 14.178c-.246.693-1.434 1.326-1.99 1.409-.51.076-1.157.108-1.869-.118-.431-.137-.984-.32-1.694-.626-2.98-1.287-4.926-4.294-5.075-4.493-.148-.199-1.212-1.613-1.212-3.077 0-1.464.767-2.183 1.039-2.481.272-.298.594-.372.792-.372.198 0 .396.002.569.01.183.009.428-.069.669.512.247.595.841 2.052.915 2.201.074.149.124.323.025.521-.099.199-.148.323-.297.496-.148.174-.313.388-.446.521-.149.149-.304.31-.13.608.173.298.77 1.271 1.653 2.058 1.136 1.013 2.094 1.328 2.391 1.477.297.149.471.124.644-.074.174-.199.743-.868.941-1.166.198-.298.396-.248.668-.149.272.099 1.733.818 2.03.967.297.149.495.223.569.347.074.124.074.719-.172 1.412z"/></svg>
+                  </button>
+                  <button type="button" onclick="shareDeskReferral('telegram')" title="Share on Telegram" aria-label="Share on Telegram" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 dark:hover:bg-orange-950/40 text-slate-400 hover:text-[#f97316] flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+                  </button>
+                  <button type="button" onclick="shareDeskReferral('facebook')" title="Share on Facebook" aria-label="Share on Facebook" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-orange-50 dark:hover:bg-orange-950/40 text-slate-400 hover:text-[#f97316] flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                  </button>
                 </div>
               </div>
 
-              <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
-                <input id="desk-referral-link" readonly type="text" class="input flex-1 font-mono font-bold text-xs sm:text-sm !py-3" value="https://takarewardpro.com/?ref=..." />
-                <button type="button" onclick="copyDeskReferralLink()" class="btn btn-primary w-full sm:w-auto !py-3 !px-6 font-bold shrink-0">
-                  <i data-lucide="copy"></i> Copy Link
-                </button>
-              </div>
-
-              <div class="pt-1 border-t border-[var(--border)] flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-3)] mr-1">Quick Share:</span>
-                <button type="button" onclick="shareDeskReferral('whatsapp')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/12 hover:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/25 text-xs font-bold transition cursor-pointer">
-                  WhatsApp
-                </button>
-                <button type="button" onclick="shareDeskReferral('telegram')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/12 hover:bg-sky-500/20 text-sky-700 dark:text-sky-300 border border-sky-500/25 text-xs font-bold transition cursor-pointer">
-                  Telegram
-                </button>
-                <button type="button" onclick="shareDeskReferral('facebook')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600/12 hover:bg-blue-600/20 text-blue-700 dark:text-blue-300 border border-blue-600/25 text-xs font-bold transition cursor-pointer">
-                  Facebook
-                </button>
-                <button type="button" onclick="shareDeskReferral('native')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-orange-500/12 hover:bg-orange-500/20 text-orange-700 dark:text-orange-300 border border-orange-500/25 text-xs font-bold transition cursor-pointer">
-                  Share Promo Text
-                </button>
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 sm:gap-3">
+                <div class="relative flex-1 flex items-center">
+                  <input id="desk-referral-link" readonly type="text" class="w-full bg-slate-50/80 dark:bg-slate-900/60 border border-slate-200/90 dark:border-slate-700 rounded-xl pl-3.5 pr-11 py-2.5 text-xs sm:text-[13px] font-medium text-slate-700 dark:text-slate-200 outline-none focus:border-[#f97316] transition" value="https://takarewardpro.com/?ref=..." />
+                  <button type="button" onclick="copyDeskReferralLink()" title="Copy referral link" aria-label="Copy referral link" class="absolute right-1.5 w-8 h-8 rounded-lg text-[#f97316] hover:bg-orange-50 dark:hover:bg-orange-950/40 flex items-center justify-center transition cursor-pointer">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                  </button>
+                </div>
+                <div class="grid grid-cols-2 sm:flex items-center gap-2.5 shrink-0">
+                  <button type="button" onclick="copyOnlyCode()" class="px-3.5 sm:px-4 py-2.5 rounded-xl border border-[#f97316] text-[#f97316] hover:bg-orange-50 dark:hover:bg-orange-950/30 text-xs sm:text-[13px] font-semibold transition whitespace-nowrap cursor-pointer text-center">
+                    Code: <span id="desk-my-invite-code" class="font-mono font-bold">TR-----</span>
+                  </button>
+                  <button type="button" onclick="shareDeskReferral('native')" class="px-4 sm:px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs sm:text-[13px] font-semibold shadow-xs transition whitespace-nowrap cursor-pointer text-center">
+                    Share promo link
+                  </button>
+                </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
-              <div class="card p-3.5 sm:p-5 text-center flex flex-col justify-between rounded-2xl">
-                <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-tight text-emerald-600 dark:text-emerald-400">Active Referrals</span>
-                <span id="desk-total-ref-count" class="text-lg sm:text-2xl font-black mt-2 font-mono text-[var(--text)] block truncate">0</span>
+            <!-- Card 2: Commission Rates (clean horizontal key-value rows) -->
+            <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-1.5 text-sm sm:text-[15px] font-semibold text-[var(--text)]">
+                  <span>Earning Commission Rate</span>
+                  <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold cursor-help" title="Earn 10% commission on every Offerwall &amp; micro-task your referred friends complete.">i</span>
+                </div>
+                <span class="text-base sm:text-lg font-bold text-[#f97316]">10%</span>
               </div>
-              <div class="card p-3.5 sm:p-5 text-center flex flex-col justify-between rounded-2xl">
-                <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-tight text-amber-600 dark:text-amber-400">Pending (1st Task Left)</span>
-                <span id="desk-pending-ref-count" class="text-lg sm:text-2xl font-black mt-2 font-mono text-amber-600 dark:text-amber-400 block truncate">0</span>
-              </div>
-              <div class="card p-3.5 sm:p-5 text-center flex flex-col justify-between rounded-2xl">
-                <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-tight text-[var(--text-3)]">Total Commission</span>
-                <span id="desk-total-ref-coins" class="text-lg sm:text-2xl font-black mt-2 font-mono text-emerald-500 block truncate">0 🪙</span>
-              </div>
-              <div onclick="copyOnlyCode()" class="card p-3.5 sm:p-5 text-center flex flex-col justify-between rounded-2xl cursor-pointer hover:border-orange-400 transition" title="Click to copy code">
-                <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-tight text-[var(--text-3)]">Invite Code</span>
-                <span id="desk-my-invite-code" class="text-base sm:text-2xl font-black mt-2 font-mono text-brand-500 block truncate">TR-----</span>
+              <div class="flex items-center justify-between gap-4">
+                <div class="text-sm sm:text-[15px] font-semibold text-[var(--text)]">Commission Duration</div>
+                <span class="text-base sm:text-lg font-bold text-[#f97316]">Lifetime</span>
               </div>
             </div>
 
-            <div class="card p-4 sm:p-5 space-y-3">
-              <div class="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
-                <h4 class="font-extrabold text-sm text-[var(--text)] flex items-center gap-2">
-                  <span>📋</span> Your Referred Friends
-                </h4>
-                <span class="text-[11px] font-bold text-[var(--text-3)]">1st Task Complete = Active</span>
+            <!-- Card 3: Last 30-Day affiliate commission chart -->
+            <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+              <div class="text-sm sm:text-[15px] font-bold text-[var(--text)]">Last 30-Day affiliate commission</div>
+              <div id="desk-ref-30d-total" class="text-xl sm:text-2xl font-extrabold text-[var(--text)] mt-1.5 mb-3 tracking-tight">৳0</div>
+              <div id="desk-ref-30d-chart" class="w-full min-h-[175px] relative select-none"></div>
+            </div>
+
+            <!-- Card 4: Affiliate Summary Rows -->
+            <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)] space-y-4">
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-sm sm:text-[15px] font-semibold text-[var(--text)]">Active Referrals</span>
+                <span id="desk-total-ref-count" class="text-base sm:text-lg font-bold text-[#f97316]">0</span>
               </div>
-              <div id="desk-referral-list-container" class="space-y-2.5 max-h-[360px] overflow-y-auto pr-1">
-                <p class="text-xs text-[var(--text-3)] text-center py-6">Loading referral list...</p>
+              <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm sm:text-[15px] font-semibold text-[var(--text)]">Pending Referrals</span>
+                  <span class="text-[11px] font-medium text-[var(--text-3)]">(1st task left)</span>
+                </div>
+                <span id="desk-pending-ref-count" class="text-base sm:text-lg font-bold text-slate-500 dark:text-slate-400">0</span>
+              </div>
+              <div class="flex items-center justify-between gap-4">
+                <span class="text-sm sm:text-[15px] font-semibold text-[var(--text)]">Affiliate Commission</span>
+                <span id="desk-total-ref-coins" class="text-base sm:text-lg font-bold text-[#f97316]">৳0</span>
+              </div>
+            </div>
+
+            <!-- Card 5: Your Referrals Table (RewardJoy style) -->
+            <div class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl p-4 sm:p-6 shadow-[0_1px_3px_rgba(15,23,42,0.04)]">
+              <div class="flex items-center justify-between gap-3 mb-4">
+                <h4 class="text-[15px] sm:text-[17px] font-bold text-[var(--text)] tracking-tight">Your Referrals</h4>
+                <button type="button" id="desk-ref-view-all-btn" onclick="toggleAffiliateViewAll()" class="text-xs sm:text-[13px] font-semibold text-blue-500 hover:text-blue-600 transition cursor-pointer">View all</button>
+              </div>
+              <div id="desk-referral-list-container" class="w-full overflow-x-auto">
+                <p class="text-xs text-[var(--text-3)] text-center py-8">Loading referrals...</p>
+              </div>
+              <div id="desk-ref-pagination" class="hidden pt-4 mt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-500 dark:text-slate-400">
+                <div class="flex items-center gap-2">
+                  <span>Rows per page:</span>
+                  <select id="desk-ref-page-size" onchange="changeAffiliatePageSize(this.value)" class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-semibold text-[var(--text)] outline-none cursor-pointer">
+                    <option value="10">10</option>
+                    <option value="20" selected>20</option>
+                    <option value="50">50</option>
+                  </select>
+                </div>
+                <div id="desk-ref-page-controls" class="flex items-center gap-1.5"></div>
               </div>
             </div>
           </section>
@@ -4900,6 +4923,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (p2pIn) p2pIn.value = '';
       }
       if (typeof window.syncP2PSettingsUI === 'function') window.syncP2PSettingsUI();
+      if (typeof window.refreshAffiliateCurrencyUI === 'function') window.refreshAffiliateCurrencyUI();
       if (typeof window.renderP2PHistory === 'function') window.renderP2PHistory();
       if (window.offerwallGGState && window.offerwallGGState.activeModalOffer) {
         const activeOffer = window.offerwallGGState.activeModalOffer;
@@ -7380,10 +7404,15 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
     window.copyDeskReferralLink = function() {
       const el = document.getElementById('desk-referral-link');
-      if (el) {
+      if (!el || !el.value) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(el.value).then(() => {
-          alert("রেফারেল লিংক কপি করা হয়েছে!");
-        });
+          if (typeof window.showRjSuccessToast === 'function') {
+            window.showRjSuccessToast('Referral link copied!');
+          } else {
+            alert('Referral link copied!');
+          }
+        }).catch(() => {});
       }
     };
 
@@ -8557,8 +8586,15 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (totalRefCount) totalRefCount.innerText = String(uData?.referralCount || 0);
       const totalEarnedRefCoins = (typeof uData?.referralCommissionEarned === 'number')
         ? uData.referralCommissionEarned
-        : ((uData?.referralCount || 0) * 10000);
-      if (totalRefCoins) totalRefCoins.innerText = Math.round(totalEarnedRefCoins).toLocaleString() + ' 🪙';
+        : 0;
+      if (totalRefCoins) {
+        totalRefCoins.innerText = typeof window.formatAppCurrencyFromCoins === 'function'
+          ? window.formatAppCurrencyFromCoins(totalEarnedRefCoins)
+          : (Math.round(totalEarnedRefCoins).toLocaleString() + ' 🪙');
+      }
+      if (typeof window.renderAffiliate30DayChart === 'function') {
+        window.renderAffiliate30DayChart();
+      }
 
       if (dAdminBtn) {
         if (user.email === 'marufbro360x@gmail.com') {
@@ -10238,7 +10274,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           dailyEarnedCoins: nextDailyCoins
         });
 
-        // Targeted Referral Unlock (1st Task -> Active + 10k bonus) & 10% Lifetime Task Commission + Weekly Affiliate Tracking
+        // Targeted Referral Activation (1st Task -> Active) & 10% Lifetime Task Commission + Weekly Affiliate Tracking
         try {
           const uSnap = uSnapBefore;
           if (uSnap.exists()) {
@@ -10251,7 +10287,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 if (referrerDoc.id !== userId) {
                   const referrerRef = doc(db, "users", referrerDoc.id);
                   const isFirstActivation = !uData.referralActivated;
-                  const unlockBonus = isFirstActivation ? 10000 : 0;
+                  const unlockBonus = 0; // 10k active unlock bonus disabled (anti-self-referral)
                   const commissionCoins = Math.round(numericCoins * 0.10);
                   const totalReferrerCredit = unlockBonus + commissionCoins;
 
@@ -10277,13 +10313,14 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   if (Object.keys(refUpdates).length > 0) {
                     await updateDoc(referrerRef, refUpdates);
                     const msgParts = [];
-                    if (isFirstActivation) msgParts.push(`🎉 Your referred friend (${uData.name || 'User'}) completed their 1st task and became Active! Unlock bonus: +10,000 Coins.`);
+                    if (isFirstActivation) msgParts.push(`🎉 Your referred friend (${uData.name || 'User'}) completed their 1st task and became an Active Referral!`);
                     if (commissionCoins > 0) msgParts.push(`Earned +${commissionCoins.toLocaleString()} Coins (10% task commission).`);
                     await addDoc(collection(db, "notifications"), {
                       userId: referrerDoc.id,
-                      title: isFirstActivation ? "🔥 Active Referral Unlocked & Commission!" : "💸 10% Referral Commission!",
+                      title: isFirstActivation ? "🔥 New Active Referral & 10% Commission!" : "💸 10% Referral Commission!",
                       message: msgParts.join(" "),
                       type: "referral",
+                      commissionCoins: commissionCoins,
                       read: false,
                       createdAt: serverTimestamp()
                     });
@@ -12763,23 +12800,269 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
     window.copyOnlyCode = function() {
-      const code = userData?.myInviteCode || document.getElementById('my-invite-code')?.innerText || '';
+      const code = userData?.myInviteCode || document.getElementById('desk-my-invite-code')?.innerText || '';
       if (!code || code === 'TR-----') return;
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(code).then(() => {
-          alert(`🎉 রেফারেল কোড কপি হয়েছে!\n\nকোড: ${code}\n\nএই কোডটি আপনার বন্ধুদের শেয়ার করুন।`);
-        }).catch(() => {
-          prompt("আপনার রেফারেল কোডটি কপি করুন:", code);
-        });
-      } else {
-        prompt("আপনার রেফারেল কোডটি কপি করুন:", code);
+          if (typeof window.showRjSuccessToast === 'function') {
+            window.showRjSuccessToast(`Invite code ${code} copied!`);
+          } else {
+            alert(`Invite code ${code} copied!`);
+          }
+        }).catch(() => {});
       }
     };
 
+    window._trAffiliateState = {
+      referrals: [],
+      last30Days: [],
+      last30DaysTotalCoins: 0,
+      page: 1,
+      pageSize: 20,
+      viewAll: false
+    };
+
+    function buildEmptyLast30Days() {
+      const arr = [];
+      const now = Date.now();
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(now - i * 86400000);
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        arr.push({ key: `${d.getFullYear()}-${m}-${day}`, label: `${m}/${day}`, coins: 0 });
+      }
+      return arr;
+    }
+
+    window.renderAffiliate30DayChart = function() {
+      const chartHost = document.getElementById('desk-ref-30d-chart');
+      const totalEl = document.getElementById('desk-ref-30d-total');
+      if (!chartHost) return;
+
+      const st = window._trAffiliateState || {};
+      const series = (Array.isArray(st.last30Days) && st.last30Days.length === 30)
+        ? st.last30Days
+        : buildEmptyLast30Days();
+      const totalCoins = Number(st.last30DaysTotalCoins || 0);
+
+      const fmtVal = (coins) => {
+        if (typeof window.formatAppCurrencyFromCoins === 'function') {
+          return window.formatAppCurrencyFromCoins(coins);
+        }
+        return '৳' + (coins / 10000).toFixed(2);
+      };
+
+      if (totalEl) totalEl.innerText = fmtVal(totalCoins);
+
+      const maxCoins = Math.max(...series.map(d => Number(d.coins || 0)), 0);
+      // Clean Y-axis scale (default to ~1.2 USD equivalent when 0, matching RewardJoy)
+      const defaultMaxCoins = 1440000;
+      const yMax = maxCoins > 0 ? Math.ceil((maxCoins * 1.2) / 1000) * 1000 : defaultMaxCoins;
+
+      const W = 760;
+      const H = 175;
+      const padL = 56;
+      const padR = 16;
+      const padT = 14;
+      const padB = 28;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const ySteps = [0, 0.25, 0.5, 0.75, 1];
+      const gridLines = ySteps.map(frac => {
+        const y = (padT + plotH - frac * plotH).toFixed(1);
+        const val = Math.round(yMax * frac);
+        const lbl = fmtVal(val);
+        return `
+          <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="currentColor" class="text-slate-100 dark:text-slate-800" stroke-width="1" />
+          <text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" class="fill-slate-400 text-[10px] font-medium">${lbl}</text>
+        `;
+      }).join('');
+
+      const pts = series.map((d, idx) => {
+        const x = padL + (idx / Math.max(series.length - 1, 1)) * plotW;
+        const y = padT + plotH - (Math.min(Number(d.coins || 0), yMax) / Math.max(yMax, 1)) * plotH;
+        return { x, y, label: d.label, coins: Number(d.coins || 0) };
+      });
+
+      const polyPoints = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaPoints = `${padL},${padT + plotH} ${polyPoints} ${(W - padR).toFixed(1)},${padT + plotH}`;
+
+      const xTickIdx = [0, 5, 10, 15, 20, 25, 29];
+      const xTicks = xTickIdx.map(i => {
+        const p = pts[i];
+        if (!p) return '';
+        return `<text x="${p.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" class="fill-slate-400 text-[10px] font-medium">${p.label}</text>`;
+      }).join('');
+
+      const dots = pts.map(p => `
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.7" fill="#ffffff" stroke="#f97316" stroke-width="1.6">
+          <title>${p.label}: ${fmtVal(p.coins)}</title>
+        </circle>
+      `).join('');
+
+      chartHost.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" class="w-full h-[165px] sm:h-[185px] overflow-visible" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="trAffGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f97316" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          ${gridLines}
+          ${maxCoins > 0 ? `<polygon points="${areaPoints}" fill="url(#trAffGrad)" />` : ''}
+          <polyline fill="none" stroke="#f97316" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${polyPoints}" />
+          ${dots}
+          ${xTicks}
+        </svg>
+      `;
+    };
+
+    window.renderAffiliateReferralsTable = function() {
+      const listContainer = document.getElementById('desk-referral-list-container');
+      const pagWrap = document.getElementById('desk-ref-pagination');
+      const pagControls = document.getElementById('desk-ref-page-controls');
+      const viewAllBtn = document.getElementById('desk-ref-view-all-btn');
+      if (!listContainer) return;
+
+      const st = window._trAffiliateState;
+      const referrals = Array.isArray(st.referrals) ? st.referrals : [];
+
+      if (viewAllBtn) {
+        viewAllBtn.innerText = st.viewAll ? 'Show paged' : 'View all';
+      }
+
+      if (referrals.length === 0) {
+        if (pagWrap) pagWrap.classList.add('hidden');
+        listContainer.innerHTML = `
+          <table class="w-full text-left border-collapse min-w-[420px]">
+            <thead>
+              <tr class="text-[11px] sm:text-xs font-medium text-slate-400 border-b border-slate-100 dark:border-slate-800">
+                <th class="pb-3 font-medium">Username</th>
+                <th class="pb-3 font-medium">Registered</th>
+                <th class="pb-3 font-medium">Status</th>
+                <th class="pb-3 font-medium text-right">Commission</th>
+              </tr>
+            </thead>
+          </table>
+          <div class="text-center py-10 px-4">
+            <p class="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">No referred friends yet</p>
+            <p class="text-[11px] sm:text-xs text-[var(--text-3)] mt-1">Share your referral link to earn 10% lifetime commission on every task they complete.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const pageSize = st.viewAll ? referrals.length : Math.max(1, Number(st.pageSize) || 20);
+      const totalPages = Math.max(1, Math.ceil(referrals.length / pageSize));
+      if (st.page > totalPages) st.page = totalPages;
+      if (st.page < 1) st.page = 1;
+
+      const startIdx = (st.page - 1) * pageSize;
+      const slice = referrals.slice(startIdx, startIdx + pageSize);
+
+      const escHtml = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      const rowsHtml = slice.map((r) => {
+        const name = escHtml(r.name || 'User');
+        const avatar = r.photoURL || window.getCustomDefaultAvatar(r.id);
+        let dateStr = '—';
+        if (r.createdAtIso) {
+          const d = new Date(r.createdAtIso);
+          if (!Number.isNaN(d.getTime())) {
+            dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          }
+        } else if (r.createdAt && r.createdAt.seconds) {
+          const d = new Date(r.createdAt.seconds * 1000);
+          dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        }
+        const isActive = r.referralActivated === true;
+
+        return `
+          <tr class="border-b border-slate-100/80 dark:border-slate-800/80 last:border-b-0 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
+            <td class="py-3 pr-3">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <img src="${avatar}" alt="" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0" loading="lazy" />
+                <span class="text-xs sm:text-[13px] font-semibold text-[var(--text)] truncate max-w-[130px] sm:max-w-[220px]">${name}</span>
+              </div>
+            </td>
+            <td class="py-3 pr-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${dateStr}</td>
+            <td class="py-3 pr-3 whitespace-nowrap">
+              ${isActive
+                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">Active</span>`
+                : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">Pending</span>`
+              }
+            </td>
+            <td class="py-3 text-right whitespace-nowrap text-xs sm:text-[13px] font-bold ${isActive ? 'text-[#f97316]' : 'text-slate-400'}">
+              ${isActive ? '10% Active' : '0% (1st task left)'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      listContainer.innerHTML = `
+        <table class="w-full text-left border-collapse min-w-[440px]">
+          <thead>
+            <tr class="text-[11px] sm:text-xs font-medium text-slate-400 border-b border-slate-100 dark:border-slate-800">
+              <th class="pb-3 pr-3 font-medium">Username</th>
+              <th class="pb-3 pr-3 font-medium">Registered</th>
+              <th class="pb-3 pr-3 font-medium">Status</th>
+              <th class="pb-3 font-medium text-right">Commission</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+
+      if (pagWrap && pagControls) {
+        if (st.viewAll) {
+          pagWrap.classList.add('hidden');
+        } else {
+          pagWrap.classList.remove('hidden');
+          const prevDisabled = st.page <= 1;
+          const nextDisabled = st.page >= totalPages;
+          pagControls.innerHTML = `
+            <button type="button" ${prevDisabled ? 'disabled' : ''} onclick="goAffiliatePage(${st.page - 1})" class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center ${prevDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer'}">&lsaquo;</button>
+            <span class="min-w-[28px] h-7 px-2 rounded-lg bg-[#f97316] text-white font-bold flex items-center justify-center">${st.page}</span>
+            <button type="button" ${nextDisabled ? 'disabled' : ''} onclick="goAffiliatePage(${st.page + 1})" class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center ${nextDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer'}">&rsaquo;</button>
+          `;
+        }
+      }
+    };
+
+    window.goAffiliatePage = function(p) {
+      window._trAffiliateState.page = Math.max(1, Number(p) || 1);
+      window.renderAffiliateReferralsTable();
+    };
+    window.changeAffiliatePageSize = function(sz) {
+      window._trAffiliateState.pageSize = Math.max(5, Number(sz) || 20);
+      window._trAffiliateState.page = 1;
+      window._trAffiliateState.viewAll = false;
+      window.renderAffiliateReferralsTable();
+    };
+    window.toggleAffiliateViewAll = function() {
+      window._trAffiliateState.viewAll = !window._trAffiliateState.viewAll;
+      window._trAffiliateState.page = 1;
+      window.renderAffiliateReferralsTable();
+    };
+    window.refreshAffiliateCurrencyUI = function() {
+      const totalRefCoins = document.getElementById('desk-total-ref-coins');
+      const totalEarnedRefCoins = (typeof userData?.referralCommissionEarned === 'number')
+        ? userData.referralCommissionEarned
+        : 0;
+      if (totalRefCoins && typeof window.formatAppCurrencyFromCoins === 'function') {
+        totalRefCoins.innerText = window.formatAppCurrencyFromCoins(totalEarnedRefCoins);
+      }
+      if (typeof window.renderAffiliate30DayChart === 'function') {
+        window.renderAffiliate30DayChart();
+      }
+    };
 
     // Live Real-Time Referrals Tracker for Current User
-    // Referral listener state hoisted to top of module
     window.ensureMyReferralsListenerStarted = function() {
+      if (typeof window.renderAffiliate30DayChart === 'function') {
+        window.renderAffiliate30DayChart();
+      }
       if (currentUser?.uid && userData?.myInviteCode && userData.myInviteCode !== 'TR-----') {
         listenMyReferrals(currentUser.uid, userData.myInviteCode);
       }
@@ -12794,75 +13077,38 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const loadMyReferrals = async () => {
         try {
           const res = await callSecureWalletAction({ action: "get_my_referrals" });
-          const listContainer = document.getElementById('desk-referral-list-container');
           const activeCountEl = document.getElementById('desk-total-ref-count');
           const pendingCountEl = document.getElementById('desk-pending-ref-count');
           const referrals = Array.isArray(res.referrals) ? res.referrals : [];
 
-        let activeCount = 0;
-        let pendingCount = 0;
-        referrals.forEach((r) => {
-          if (r.referralActivated === true) activeCount++;
-          else pendingCount++;
-        });
+          let activeCount = 0;
+          let pendingCount = 0;
+          referrals.forEach((r) => {
+            if (r.referralActivated === true) activeCount++;
+            else pendingCount++;
+          });
 
-        if (activeCountEl) activeCountEl.innerText = String(activeCount);
-        if (pendingCountEl) pendingCountEl.innerText = String(pendingCount);
+          if (activeCountEl) activeCountEl.innerText = String(activeCount);
+          if (pendingCountEl) pendingCountEl.innerText = String(pendingCount);
 
-        if (!listContainer) return;
+          // Sort Active first, then latest joined
+          referrals.sort((a, b) => {
+            if (Boolean(a.referralActivated) !== Boolean(b.referralActivated)) {
+              return a.referralActivated ? -1 : 1;
+            }
+            const tA = a.createdAtIso ? Date.parse(a.createdAtIso) : ((a.createdAt?.seconds || 0) * 1000);
+            const tB = b.createdAtIso ? Date.parse(b.createdAtIso) : ((b.createdAt?.seconds || 0) * 1000);
+            return (tB || 0) - (tA || 0);
+          });
 
-        if (referrals.length === 0) {
-          listContainer.innerHTML = `
-            <div class="text-center py-6 px-4 bg-[var(--surface-2)] rounded-2xl border border-dashed border-[var(--border)]">
-              <span class="text-3xl block mb-2">👥</span>
-              <p class="text-xs font-bold text-[var(--text)]">এখনও কোনো রেফার্ড বন্ধু নেই</p>
-              <p class="text-[11px] text-[var(--text-3)] mt-1">বন্ধুকে লিংক শেয়ার করুন — সে ১টি অফারওয়াল বা মাইক্রো-টাস্ক কমপ্লিট করলেই Active হবে এবং আপনি পাবেন ১০,০০০ কয়েন + আজীবন ১০% কমিশন!</p>
-            </div>
-          `;
-          return;
-        }
-
-        // Sort Active first, then latest joined
-        referrals.sort((a, b) => {
-          if (Boolean(a.referralActivated) !== Boolean(b.referralActivated)) {
-            return a.referralActivated ? -1 : 1;
+          window._trAffiliateState.referrals = referrals;
+          if (Array.isArray(res.last30Days) && res.last30Days.length === 30) {
+            window._trAffiliateState.last30Days = res.last30Days;
+            window._trAffiliateState.last30DaysTotalCoins = Number(res.last30DaysTotalCoins || 0);
           }
-          const tA = a.createdAt?.seconds || 0;
-          const tB = b.createdAt?.seconds || 0;
-          return tB - tA;
-        });
 
-        listContainer.innerHTML = referrals.map((r) => {
-          const name = r.name || 'ইউজার';
-          const avatar = r.photoURL || window.getCustomDefaultAvatar(r.id);
-          let dateStr = 'সম্প্রতি';
-          if (r.createdAt && r.createdAt.seconds) {
-            const d = new Date(r.createdAt.seconds * 1000);
-            dateStr = d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'short' });
-          }
-          const isActive = r.referralActivated === true;
-
-          return `
-            <div class="bg-[var(--surface-2)] p-3 rounded-2xl border border-[var(--border)] flex items-center justify-between gap-3">
-              <div class="flex items-center gap-2.5 min-w-0">
-                <img src="${avatar}" class="w-10 h-10 rounded-full border ${isActive ? 'border-emerald-400' : 'border-amber-300'} object-cover flex-shrink-0" />
-                <div class="truncate">
-                  <div class="font-bold text-xs text-[var(--text)] truncate">${name}</div>
-                  <div class="text-[10px] text-[var(--text-3)]">জয়েন: ${dateStr}</div>
-                </div>
-              </div>
-              <div class="text-right flex-shrink-0">
-                ${isActive
-                  ? `<span class="inline-block bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">✓ Active (+১০k &amp; ১০%)</span>`
-                  : `<span class="inline-block bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">⏳ Pending (১ম কাজ বাকি)</span>`
-                }
-                <div class="text-[10px] font-bold ${isActive ? 'text-emerald-600 dark:text-emerald-400' : 'text-[var(--text-3)]'}">
-                  ${isActive ? 'প্রতিটি কাজে ১০% কমিশন চালু' : '১টি টাস্ক করলেই আনলক হবে'}
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
+          window.renderAffiliate30DayChart();
+          window.renderAffiliateReferralsTable();
         } catch (err) {
           console.warn("My Referrals fetch error:", err);
         }
