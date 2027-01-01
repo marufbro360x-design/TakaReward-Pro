@@ -1640,7 +1640,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           </div>
         </aside>
 
-        <main class="flex-1 overflow-y-auto overflow-x-hidden px-3.5 sm:px-8 pt-2.5 pb-5 sm:py-8 space-y-6 sm:space-y-8 w-full max-w-full min-w-0">
+        <main class="flex-1 overflow-y-auto overflow-x-hidden px-3.5 sm:px-8 pt-2.5 pb-5 sm:pt-4 sm:pb-8 space-y-6 sm:space-y-8 w-full max-w-full min-w-0">
 
           <section id="desk-view-dashboard" class="space-y-6 hidden">
             
@@ -2289,8 +2289,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           <section id="desk-view-browsing" class="space-y-5 hidden">
             <div class="flex items-center justify-between">
               <div>
-                <h3 class="text-[17px] sm:text-[19px] font-extrabold text-[var(--text)] flex items-center gap-2">
-                  <span>🖱️</span> Browsing &amp; Traffic Tasks
+                <h3 class="text-[17px] sm:text-[19px] font-extrabold text-[var(--text)] flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-orange-50 dark:bg-orange-950/40 border border-orange-200/70 dark:border-orange-800/40 text-[#f97316] inline-flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9l5 12 1.8-5.2L21 14 9 9z"/><path d="M7.2 2.2L8 5.1"/><path d="M5.1 8l-2.9-.8"/><path d="M14 4.1L12 6"/><path d="M6 12l-1.9 2"/></svg>
+                  </span>
+                  <span>Browsing &amp; Traffic Tasks</span>
                 </h3>
                 <p class="text-xs text-[var(--text-3)] mt-0.5">Visit sponsored websites and earn instant coins when the timer completes</p>
               </div>
@@ -2310,13 +2313,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
           <section id="desk-view-challenge" class="space-y-4 sm:space-y-5 hidden">
 
-            <div class="grid grid-cols-2 gap-2.5 sm:gap-3">
-              <div class="bg-white dark:bg-[var(--surface)] border border-slate-200/80 dark:border-[var(--border)] rounded-xl px-3 py-2.5 flex items-center justify-center gap-2 shadow-2xs min-w-0">
-                <span class="text-sm shrink-0">🏆</span>
-                <span class="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 truncate">Total Prizes: <strong id="rj-chal-total-prizes" class="text-slate-900 dark:text-white font-extrabold">$0.00</strong></span>
+            <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+              <div class="bg-white dark:bg-[var(--surface)] border border-slate-200/80 dark:border-[var(--border)] rounded-lg px-3.5 py-2 inline-flex items-center gap-2 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+                <svg class="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <ellipse cx="12" cy="6" rx="7" ry="2.6"/>
+                  <path d="M5 9.2v2.4c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V9.2c-1.5 1.1-4.1 1.7-7 1.7s-5.5-.6-7-1.7z"/>
+                  <path d="M5 14v2.6c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V14c-1.5 1.1-4.1 1.7-7 1.7s-5.5-.6-7-1.7z"/>
+                </svg>
+                <span class="text-xs sm:text-[13px] font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">Total Prizes: <strong id="rj-chal-total-prizes" class="text-slate-900 dark:text-white font-bold">$0.00</strong></span>
                 <span id="rj-chal-awards-count" class="hidden">0</span>
               </div>
-              <button type="button" onclick="openRjChallengeStatsModal()" class="bg-white hover:bg-[#fff3eb] dark:bg-[var(--surface)] dark:hover:bg-orange-950/30 text-[#f97316] border border-[#f97316]/60 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition cursor-pointer shadow-2xs truncate">
+              <button type="button" onclick="openRjChallengeStatsModal()" class="bg-white hover:bg-[#fff3eb] dark:bg-[var(--surface)] dark:hover:bg-orange-950/30 text-[#f97316] border border-[#f97316]/70 rounded-lg px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-semibold transition cursor-pointer shadow-[0_1px_2px_rgba(15,23,42,0.04)] whitespace-nowrap">
                 View Rules &amp; Stats
               </button>
             </div>
@@ -6839,6 +6846,38 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       return window.getAllBrowsingTasksForAdmin().filter(t => t.isActive !== false);
     };
 
+    function getBrowsingTaskIconHtml(t, isDoneToday) {
+      if (isDoneToday) {
+        return `<div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>`;
+      }
+      const hay = `${t.title || ''} ${t.clickUrl || ''} ${t.provider || ''}`.toLowerCase();
+      if (hay.includes('facebook') || hay.includes('fb.com')) {
+        return `<div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/40 border border-blue-200/70 dark:border-blue-800/40 text-[#1877F2] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+        </div>`;
+      }
+      if (hay.includes('telegram') || hay.includes('t.me')) {
+        return `<div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200/70 dark:border-sky-800/40 text-[#0088CC] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+        </div>`;
+      }
+      if (hay.includes('youtube') || hay.includes('youtu.be')) {
+        return `<div class="w-10 h-10 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-200/70 dark:border-red-800/40 text-[#FF0000] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </div>`;
+      }
+      if (hay.includes('instagram')) {
+        return `<div class="w-10 h-10 rounded-xl bg-pink-50 dark:bg-pink-950/40 border border-pink-200/70 dark:border-pink-800/40 text-[#E1306C] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </div>`;
+      }
+      return `<div class="w-10 h-10 rounded-xl bg-orange-50/80 dark:bg-orange-950/40 border border-orange-200/70 dark:border-orange-800/40 text-[#f97316] flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/></svg>
+      </div>`;
+    }
+
     // Render Browsing & Traffic Tasks
     window.renderOfferwallGGBrowsingTasks = function() {
       const container = document.getElementById('rj-browsing-tasks-list');
@@ -6849,7 +6888,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (countBadge) countBadge.innerText = String(tasks.length);
 
       if (tasks.length === 0) {
-        container.innerHTML = `<div class="card p-8 text-center text-xs text-slate-400">বর্তমানে কোনো ব্রাউজিং টাস্ক অ্যাক্টিভ নেই।</div>`;
+        container.innerHTML = `<div class="card p-8 text-center text-xs text-slate-400">No browsing tasks active right now.</div>`;
         return;
       }
 
@@ -6862,26 +6901,34 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const safeId = String(t.id || 'br_task').replace(/'/g, "\\'");
         const safeTitle = String(t.title || 'Browsing Task').replace(/'/g, "\\'");
         const isDoneToday = window.isBrowsingTaskOnCooldown && window.isBrowsingTaskOnCooldown(t.id);
+        const iconBox = getBrowsingTaskIconHtml(t, isDoneToday);
         return `
-          <div onclick="startSurfAd('${url}', ${sec}, ${coins}, '${safeId}', '${safeTitle}')" class="card p-4 bg-[var(--surface)] border border-[var(--border)] rounded-2xl flex items-center justify-between gap-4 cursor-pointer hover:border-orange-400 transition ${isDoneToday ? 'opacity-70' : ''}">
-            <div class="flex items-start gap-3.5 min-w-0">
-              <div class="w-10 h-10 rounded-xl ${isDoneToday ? 'bg-emerald-500/10 border-emerald-500/20' : 'bg-orange-500/10 border-orange-500/20'} border flex items-center justify-center text-lg shrink-0">
-                ${isDoneToday ? '✅' : '🌐'}
-              </div>
+          <div onclick="startSurfAd('${url}', ${sec}, ${coins}, '${safeId}', '${safeTitle}')" class="card p-3.5 sm:p-4 bg-[var(--surface)] border border-[var(--border)] rounded-2xl flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:border-orange-400 transition ${isDoneToday ? 'opacity-70' : ''}">
+            <div class="flex items-center gap-3 sm:gap-3.5 min-w-0">
+              ${iconBox}
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[10px] font-extrabold px-2 py-0.2 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">${provider}</span>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">${provider}</span>
                   <h4 class="font-bold text-xs sm:text-sm text-[var(--text)] leading-snug truncate">${t.title}</h4>
                 </div>
-                <div class="flex items-center gap-3 text-[11px] font-bold text-slate-400 mt-1.5 flex-wrap">
-                  <span class="text-[#f97316] font-extrabold text-xs flex items-center gap-1">🪙 ${coins.toLocaleString()} Coins <span class="text-[10px] text-slate-400 font-semibold">(${formattedPrice})</span></span>
-                  <span>🕒 ${sec}s</span>
-                  <span>📌 Frameless</span>
+                <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-400 mt-1.5 flex-wrap">
+                  <span class="text-[#f97316] font-extrabold text-xs inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" opacity="0.2"/><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor">$</text></svg>
+                    ${coins.toLocaleString()} Coins <span class="text-[10px] text-slate-400 font-semibold">(${formattedPrice})</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+                    ${sec}s
+                  </span>
+                  <span class="inline-flex items-center gap-1">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    Frameless
+                  </span>
                 </div>
               </div>
             </div>
-            <button type="button" class="${isDoneToday ? 'bg-emerald-600/20 text-emerald-500 border border-emerald-500/30' : 'bg-[#f97316] hover:bg-orange-600 text-white'} font-bold text-xs px-4 py-2 rounded-xl shrink-0 cursor-pointer transition">
-              ${isDoneToday ? '✓ সম্পন্ন' : 'Start'}
+            <button type="button" class="${isDoneToday ? 'bg-emerald-600/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30' : 'bg-[#f97316] hover:bg-[#ea580c] text-white'} font-semibold text-xs px-4 py-2 rounded-xl shrink-0 cursor-pointer transition">
+              ${isDoneToday ? '✓ Done' : 'Start'}
             </button>
           </div>
         `;
@@ -13041,20 +13088,20 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
         return `
           <tr class="border-b border-slate-100/80 dark:border-slate-800/80 last:border-b-0 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
-            <td class="py-3 pr-2 sm:pr-3">
-              <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                <img src="${avatar}" alt="" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0" loading="lazy" />
-                <span class="text-xs sm:text-[13px] font-semibold text-[var(--text)] truncate max-w-[105px] sm:max-w-[220px]">${name}</span>
+            <td class="py-2.5 sm:py-3 pr-1.5 sm:pr-3 max-w-0 w-[40%] sm:w-auto">
+              <div class="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
+                <img src="${avatar}" alt="" class="w-6 h-6 sm:w-8 sm:h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0" loading="lazy" />
+                <span class="text-[11px] sm:text-[13px] font-semibold text-[var(--text)] truncate block">${name}</span>
               </div>
             </td>
-            <td class="py-3 pr-2 sm:pr-3 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${dateStr}</td>
-            <td class="py-3 pr-2 sm:pr-3 whitespace-nowrap">
+            <td class="py-2.5 sm:py-3 pr-1.5 sm:pr-3 text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${dateStr}</td>
+            <td class="py-2.5 sm:py-3 pr-1.5 sm:pr-3 whitespace-nowrap">
               ${isActive
-                ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">Active</span>`
-                : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">Pending</span>`
+                ? `<span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9.5px] sm:text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">Active</span>`
+                : `<span class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[9.5px] sm:text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">Pending</span>`
               }
             </td>
-            <td class="py-3 text-right whitespace-nowrap text-xs sm:text-[13px] font-bold ${earnedCoins > 0 ? 'text-[#f97316]' : 'text-slate-400 dark:text-slate-500'}">
+            <td class="py-2.5 sm:py-3 text-right whitespace-nowrap text-[11px] sm:text-[13px] font-bold ${earnedCoins > 0 ? 'text-[#f97316]' : 'text-slate-400 dark:text-slate-500'}">
               ${earnedDisplay}
             </td>
           </tr>
@@ -13062,13 +13109,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }).join('');
 
       listContainer.innerHTML = `
-        <table class="w-full text-left border-collapse">
+        <table class="w-full text-left border-collapse table-fixed sm:table-auto">
           <thead>
-            <tr class="text-[11px] sm:text-xs font-medium text-slate-400 border-b border-slate-100 dark:border-slate-800">
-              <th class="pb-3 pr-2 sm:pr-3 font-medium">Username</th>
-              <th class="pb-3 pr-2 sm:pr-3 font-medium">Registered</th>
-              <th class="pb-3 pr-2 sm:pr-3 font-medium">Status</th>
-              <th class="pb-3 font-medium text-right">You Got</th>
+            <tr class="text-[10.5px] sm:text-xs font-medium text-slate-400 border-b border-slate-100 dark:border-slate-800">
+              <th class="pb-2.5 sm:pb-3 pr-1.5 sm:pr-3 font-medium w-[40%] sm:w-auto">Username</th>
+              <th class="pb-2.5 sm:pb-3 pr-1.5 sm:pr-3 font-medium w-[19%] sm:w-auto">Registered</th>
+              <th class="pb-2.5 sm:pb-3 pr-1.5 sm:pr-3 font-medium w-[20%] sm:w-auto">Status</th>
+              <th class="pb-2.5 sm:pb-3 font-medium text-right w-[21%] sm:w-auto whitespace-nowrap">You Got</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
