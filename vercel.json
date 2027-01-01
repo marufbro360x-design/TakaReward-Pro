@@ -19,6 +19,15 @@
       ]
     },
     {
+      "source": "/dashboard/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
       "source": "/api/(.*)",
       "headers": [
         {
@@ -86,6 +95,14 @@
     {
       "source": "/api/pixylabs-postback",
       "destination": "/api/postback?net=pixylabs"
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dashboard/:path*",
+      "destination": "/index.html"
     }
   ]
 }

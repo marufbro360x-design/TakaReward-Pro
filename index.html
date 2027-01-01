@@ -99,7 +99,7 @@
   <meta name="twitter:image" content="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg" />
 
   <link rel="icon" href="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg">
-  <link rel="manifest" href="./manifest.json">
+  <link rel="manifest" href="/manifest.json">
   <link rel="apple-touch-icon" href="https://i.ibb.co.com/wZSwySgh/Whats-App-Image-2026-09-08-at-8-13-28-AM.jpg">
   <meta name="apple-mobile-web-app-title" content="TakaReward Pro">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2099,15 +2099,15 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <div class="h-0.5 bg-slate-200 dark:bg-slate-700 w-full relative flex items-center justify-between">
                   <span class="w-3.5 h-3.5 rounded-full bg-[#f97316] ring-4 ring-orange-500/20 shrink-0"></span>
                   <div class="flex flex-col items-center -mt-3">
-                    <img src="./assets/gift-bonus.png" alt="Day 3 Bonus Gift" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-contain shadow-sm hover:scale-110 transition-transform duration-200"  loading="lazy" decoding="async" />
+                    <img src="/assets/gift-bonus.png" alt="Day 3 Bonus Gift" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-contain shadow-sm hover:scale-110 transition-transform duration-200"  loading="lazy" decoding="async" />
                     <span class="text-[11px] font-extrabold text-slate-600 dark:text-slate-300 mt-1">3</span>
                   </div>
                   <div class="flex flex-col items-center -mt-3">
-                    <img src="./assets/gift-bonus.png" alt="Day 12 Bonus Gift" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-contain shadow-sm hover:scale-110 transition-transform duration-200"  loading="lazy" decoding="async" />
+                    <img src="/assets/gift-bonus.png" alt="Day 12 Bonus Gift" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-contain shadow-sm hover:scale-110 transition-transform duration-200"  loading="lazy" decoding="async" />
                     <span class="text-[11px] font-extrabold text-slate-600 dark:text-slate-300 mt-1">12</span>
                   </div>
                   <div class="flex flex-col items-center -mt-3">
-                    <img src="./assets/gift-bonus.png" alt="Day 21 Bonus Gift" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-contain shadow-sm hover:scale-110 transition-transform duration-200"  loading="lazy" decoding="async" />
+                    <img src="/assets/gift-bonus.png" alt="Day 21 Bonus Gift" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-contain shadow-sm hover:scale-110 transition-transform duration-200"  loading="lazy" decoding="async" />
                     <span class="text-[11px] font-extrabold text-slate-600 dark:text-slate-300 mt-1">21</span>
                   </div>
                 </div>
@@ -4265,9 +4265,71 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
 
-    window.desktopSwitchTab = function(tabName) {
+    window.TR_DASHBOARD_ROUTES = {
+      offers:    { path: '/dashboard/offers',           title: 'Offers | TakaReward Pro' },
+      surveys:   { path: '/dashboard/surveys',          title: 'Surveys | TakaReward Pro' },
+      myoffers:  { path: '/dashboard/offers/my-offers', title: 'My Offers | TakaReward Pro' },
+      browsing:  { path: '/dashboard/browsing',         title: 'Browsing | TakaReward Pro' },
+      challenge: { path: '/dashboard/leaderboard',      title: 'Leaderboard | TakaReward Pro' },
+      affiliate: { path: '/dashboard/referrals',        title: 'Referrals | TakaReward Pro' },
+      withdraw:  { path: '/dashboard/cashout',          title: 'Cashout | TakaReward Pro' },
+      dashboard: { path: '/dashboard/overview',         title: 'Dashboard | TakaReward Pro' },
+      profile:   { path: '/dashboard/profile',          title: 'Profile | TakaReward Pro' }
+    };
+
+    window.resolveTabFromPath = function(pathname) {
+      const clean = String(pathname || '/').replace(/\/+$/, '').toLowerCase() || '/';
+      if (clean === '/dashboard/offers' || clean === '/dashboard') return 'offers';
+      if (clean === '/dashboard/surveys') return 'surveys';
+      if (clean === '/dashboard/offers/my-offers' || clean === '/dashboard/my-offers' || clean === '/dashboard/myoffers') return 'myoffers';
+      if (clean === '/dashboard/browsing') return 'browsing';
+      if (clean === '/dashboard/leaderboard' || clean === '/dashboard/challenge') return 'challenge';
+      if (clean === '/dashboard/referrals' || clean === '/dashboard/affiliate') return 'affiliate';
+      if (clean === '/dashboard/cashout' || clean === '/dashboard/withdraw') return 'withdraw';
+      if (clean === '/dashboard/overview' || clean === '/dashboard/home') return 'dashboard';
+      if (clean === '/dashboard/profile') return 'profile';
+      return null;
+    };
+
+    window.syncDashboardUrlForTab = function(tabName, opts = {}) {
+      try {
+        const route = window.TR_DASHBOARD_ROUTES[tabName] || window.TR_DASHBOARD_ROUTES.offers;
+        if (!route) return;
+        document.title = route.title;
+        if (opts.skipHistory) return;
+        const curPath = window.location.pathname.replace(/\/+$/, '') || '/';
+        if (curPath === route.path) return;
+        if (opts.replaceHistory) {
+          window.history.replaceState({ tab: tabName }, '', route.path);
+        } else {
+          window.history.pushState({ tab: tabName }, '', route.path);
+        }
+      } catch (e) {}
+    };
+
+    window._trInitialRouteApplied = false;
+    window.applyInitialDashboardRoute = function() {
+      if (window._trInitialRouteApplied) return;
+      window._trInitialRouteApplied = true;
+      const fromPath = window.resolveTabFromPath(window.location.pathname);
+      const targetTab = fromPath || 'offers';
+      window.desktopSwitchTab(targetTab, { replaceHistory: true });
+    };
+
+    if (!window._trPopstateBound) {
+      window._trPopstateBound = true;
+      window.addEventListener('popstate', () => {
+        const fromPath = window.resolveTabFromPath(window.location.pathname);
+        if (fromPath) {
+          window.desktopSwitchTab(fromPath, { skipHistory: true });
+        }
+      });
+    }
+
+    window.desktopSwitchTab = function(tabName, routeOpts = {}) {
       window.desktopActiveTab = tabName;
       window.closeMobileRjDrawer();
+      window.syncDashboardUrlForTab(tabName, routeOpts);
 
       const tabs = ['dashboard', 'offers', 'surveys', 'myoffers', 'browsing', 'affiliate', 'challenge', 'profile', 'withdraw'];
       tabs.forEach(t => {
@@ -7548,7 +7610,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           localStorage.removeItem('tr_cached_is_admin');
         } catch(e) {}
         await signOut(auth);
-        window.location.reload();
+        window.location.href = '/';
       } catch (e) {
         console.error("Logout error:", e);
       }
@@ -8723,6 +8785,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
 
         // 1. Instantly show the app screen with cached balance & tasks
         syncDesktopUI(userData, typeof user !== 'undefined' ? user : currentUser);
+        if (typeof window.applyInitialDashboardRoute === 'function') window.applyInitialDashboardRoute();
 
         // 2. Admin Check (cache admin flag for 0ms header stability + silently prefetch Admin HTML)
         if (user.email && user.email.toLowerCase() === MASTER_ADMIN_EMAIL.toLowerCase()) {
