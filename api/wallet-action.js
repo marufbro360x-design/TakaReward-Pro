@@ -741,7 +741,7 @@ async function handleBrowsingClaim(uid, body, adminToken, clientIp) {
 }
 
 // =========================================================================
-// ACTION 3: APPLY REFERRAL CODE (+30,000 to user, +10,000 to referrer, once ever)
+// ACTION 3: APPLY REFERRAL CODE (+30,000 signup bonus to user; referrer earns 10% lifetime commission)
 // =========================================================================
 async function handleApplyReferral(uid, body, adminToken, clientIp) {
   const ipRep = await checkIpReputation(clientIp);
@@ -803,15 +803,6 @@ async function handleApplyReferral(uid, body, adminToken, clientIp) {
         ]
       }
     },
-    {
-      transform: {
-        document: docPath(`users/${referrer.id}`),
-        fieldTransforms: [
-          { fieldPath: "coins", increment: { integerValue: "10000" } },
-          { fieldPath: "referralCount", increment: { integerValue: "1" } }
-        ]
-      }
-    }
   ]);
 
   return {
@@ -820,7 +811,7 @@ async function handleApplyReferral(uid, body, adminToken, clientIp) {
       success: true,
       coinsAdded: 30000,
       referredBy: code,
-      message: "🎉 Congratulations! +30,000 Coins have been added to your account and your referrer received +10,000 Coins!"
+      message: "🎉 Congratulations! Referral code applied and +30,000 Coins have been added to your account!"
     }
   };
 }
@@ -1296,7 +1287,11 @@ async function handleGetMyReferrals(uid, adminToken) {
     return { status: 200, body: { success: true, referrals: [] } };
   }
 
-  const hits = await queryFirestoreEq(adminToken, "users", "referredBy", myInviteCode, 200);
+  const [hits, notifHits] = await Promise.all([
+    queryFirestoreEq(adminToken, "users", "referredBy", myInviteCode, 200),
+    queryFirestoreEq(adminToken, "notifications", "userId", uid, 300).catch(() => [])
+  ]);
+
   const referrals = hits.map(d => {
     const f = d.fields || {};
     const createdAtTs = (f.createdAt && f.createdAt.timestampValue) ? f.createdAt.timestampValue : null;
@@ -1310,7 +1305,62 @@ async function handleGetMyReferrals(uid, adminToken) {
     };
   });
 
-  return { status: 200, body: { success: true, referrals } };
+  // Build Last 30-Day affiliate commission series (UTC+6 BD calendar days)
+  const dayBuckets = new Map();
+  const orderedDays = [];
+  const nowMs = Date.now();
+  const BD_OFFSET_MS = 6 * 3600 * 1000;
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(nowMs - i * 86400000 + BD_OFFSET_MS);
+    const y = d.getUTCFullYear();
+    const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+    const day = String(d.getUTCDate()).padStart(2, "0");
+    const key = `${y}-${m}-${day}`;
+    const label = `${m}/${day}`;
+    dayBuckets.set(key, 0);
+    orderedDays.push({ key, label });
+  }
+
+  let last30DaysTotalCoins = 0;
+  for (const n of (notifHits || [])) {
+    const nf = n.fields || {};
+    const nType = getFieldString(nf, "type", "").toLowerCase();
+    if (nType !== "referral") continue;
+    const tsIso = (nf.createdAt && nf.createdAt.timestampValue) ? nf.createdAt.timestampValue : "";
+    if (!tsIso) continue;
+    const tsMs = Date.parse(tsIso);
+    if (!Number.isFinite(tsMs)) continue;
+    const d = new Date(tsMs + BD_OFFSET_MS);
+    const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+    if (!dayBuckets.has(key)) continue;
+
+    let cCoins = getFieldNumber(nf, "commissionCoins", 0);
+    if (cCoins <= 0) {
+      const msg = getFieldString(nf, "message", "");
+      const m = msg.match(/Earned\s*\+?([\d,]+)\s*Coins/i);
+      if (m) cCoins = parseInt(m[1].replace(/,/g, ""), 10) || 0;
+    }
+    if (cCoins > 0) {
+      dayBuckets.set(key, (dayBuckets.get(key) || 0) + cCoins);
+      last30DaysTotalCoins += cCoins;
+    }
+  }
+
+  const last30Days = orderedDays.map(d => ({
+    key: d.key,
+    label: d.label,
+    coins: dayBuckets.get(d.key) || 0
+  }));
+
+  return {
+    status: 200,
+    body: {
+      success: true,
+      referrals,
+      last30Days,
+      last30DaysTotalCoins
+    }
+  };
 }
 
 // 4. Daily & Weekly Challenge Leaderboard -> returns ONLY safe public leaderboard fields
