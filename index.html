@@ -2517,11 +2517,11 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <i data-lucide="copy" class="w-4 h-4"></i>
                   </button>
                 </div>
-                <div class="grid grid-cols-2 sm:flex items-center gap-2.5 shrink-0">
-                  <button type="button" onclick="copyOnlyCode()" class="px-3.5 sm:px-4 py-2.5 rounded-xl border border-[#f97316] text-[#f97316] hover:bg-orange-50 dark:hover:bg-orange-950/30 text-xs sm:text-[13px] font-semibold transition whitespace-nowrap cursor-pointer text-center">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+                  <button type="button" onclick="copyOnlyCode()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-[#f97316] text-[#f97316] hover:bg-orange-50 dark:hover:bg-orange-950/30 text-[13px] font-semibold transition whitespace-nowrap cursor-pointer text-center">
                     Code: <span id="desk-my-invite-code" class="font-mono font-bold">TR-----</span>
                   </button>
-                  <button type="button" onclick="shareDeskReferral('native')" class="px-4 sm:px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-xs sm:text-[13px] font-semibold shadow-xs transition whitespace-nowrap cursor-pointer text-center">
+                  <button type="button" onclick="shareDeskReferral('native')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#f97316] hover:bg-[#ea580c] text-white text-[13px] font-semibold shadow-xs transition whitespace-nowrap cursor-pointer text-center">
                     Share promo link
                   </button>
                 </div>
@@ -2579,7 +2579,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                 <p class="text-xs text-[var(--text-3)] text-center py-8">Loading referrals...</p>
               </div>
               <div id="desk-ref-pagination" class="hidden pt-4 mt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-center gap-3 text-xs text-slate-500 dark:text-slate-400">
-                <div class="flex items-center gap-2">
+                <div class="hidden sm:flex items-center gap-2">
                   <span>Rows per page:</span>
                   <select id="desk-ref-page-size" onchange="changeAffiliatePageSize(this.value)" class="bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg px-2 py-1 text-xs font-semibold text-[var(--text)] outline-none cursor-pointer">
                     <option value="10">10</option>
@@ -2587,7 +2587,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                     <option value="50">50</option>
                   </select>
                 </div>
-                <div id="desk-ref-page-controls" class="flex items-center gap-1.5"></div>
+                <div id="desk-ref-page-controls" class="flex items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-center"></div>
               </div>
             </div>
           </section>
@@ -7402,17 +7402,38 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     };
 
 
+    window.showAffiliateToast = function(msg) {
+      let toast = document.getElementById('tr-affiliate-toast');
+      if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'tr-affiliate-toast';
+        toast.className = 'fixed top-20 right-4 sm:right-6 z-[9999] bg-[#f97316] text-white font-semibold text-xs sm:text-[13px] px-4 py-3 rounded-lg shadow-[0_8px_24px_rgba(249,115,22,0.32)] flex items-center gap-2 pointer-events-none transition-all duration-200 opacity-0 -translate-y-2';
+        document.body.appendChild(toast);
+      }
+      toast.innerHTML = `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg><span>${String(msg || 'Copied successfully!')}</span>`;
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', '-translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+      });
+      clearTimeout(window._trAffToastTimer);
+      window._trAffToastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2600);
+    };
+
     window.copyDeskReferralLink = function() {
       const el = document.getElementById('desk-referral-link');
       if (!el || !el.value) return;
+      const onCopied = () => window.showAffiliateToast('Referral link copied successfully!');
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(el.value).then(() => {
-          if (typeof window.showRjSuccessToast === 'function') {
-            window.showRjSuccessToast('Referral link copied!');
-          } else {
-            alert('Referral link copied!');
-          }
-        }).catch(() => {});
+        navigator.clipboard.writeText(el.value).then(onCopied).catch(() => {
+          el.select();
+          try { document.execCommand('copy'); onCopied(); } catch (e) {}
+        });
+      } else {
+        el.select();
+        try { document.execCommand('copy'); onCopied(); } catch (e) {}
       }
     };
 
@@ -7439,10 +7460,8 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         }
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(promoText);
-          if (typeof window.showRjSuccessToast === 'function') {
-            window.showRjSuccessToast('Promo message & referral link copied!');
-          } else {
-            alert('Promo message & referral link copied!');
+          if (typeof window.showAffiliateToast === 'function') {
+            window.showAffiliateToast('Promo message & referral link copied!');
           }
         }
       } catch (e) {}
@@ -10294,9 +10313,15 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                   const refUpdates = {};
                   if (isFirstActivation) {
                     refUpdates.referralCount = increment(1);
-                    await updateDoc(uRef, {
+                    const userRefPatch = {
                       referralActivated: true,
                       referralActivatedAt: serverTimestamp()
+                    };
+                    if (commissionCoins > 0) userRefPatch.referralCommissionGeneratedByMe = increment(commissionCoins);
+                    await updateDoc(uRef, userRefPatch);
+                  } else if (commissionCoins > 0) {
+                    await updateDoc(uRef, {
+                      referralCommissionGeneratedByMe: increment(commissionCoins)
                     });
                   }
                   if (totalReferrerCredit > 0) {
@@ -10321,6 +10346,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
                       message: msgParts.join(" "),
                       type: "referral",
                       commissionCoins: commissionCoins,
+                      fromUserId: userId,
                       read: false,
                       createdAt: serverTimestamp()
                     });
@@ -12802,14 +12828,13 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
     window.copyOnlyCode = function() {
       const code = userData?.myInviteCode || document.getElementById('desk-my-invite-code')?.innerText || '';
       if (!code || code === 'TR-----') return;
+      const onCopied = () => {
+        if (typeof window.showAffiliateToast === 'function') {
+          window.showAffiliateToast(`Invite code ${code} copied successfully!`);
+        }
+      };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(code).then(() => {
-          if (typeof window.showRjSuccessToast === 'function') {
-            window.showRjSuccessToast(`Invite code ${code} copied!`);
-          } else {
-            alert(`Invite code ${code} copied!`);
-          }
-        }).catch(() => {});
+        navigator.clipboard.writeText(code).then(onCopied).catch(() => {});
       }
     };
 
@@ -12818,7 +12843,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       last30Days: [],
       last30DaysTotalCoins: 0,
       page: 1,
-      pageSize: 20,
+      pageSize: (typeof window !== 'undefined' && window.innerWidth < 640) ? 10 : 20,
       viewAll: false
     };
 
@@ -12855,18 +12880,20 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       if (totalEl) totalEl.innerText = fmtVal(totalCoins);
 
       const maxCoins = Math.max(...series.map(d => Number(d.coins || 0)), 0);
-      // Clean Y-axis scale (default to ~1.2 USD equivalent when 0, matching RewardJoy)
       const defaultMaxCoins = 1440000;
       const yMax = maxCoins > 0 ? Math.ceil((maxCoins * 1.2) / 1000) * 1000 : defaultMaxCoins;
 
-      const W = 760;
-      const H = 175;
-      const padL = 56;
-      const padR = 16;
+      const isMobile = window.innerWidth < 640;
+      const measuredW = chartHost.clientWidth || (isMobile ? 320 : 720);
+      const W = Math.max(290, Math.round(measuredW));
+      const H = isMobile ? 195 : 185;
+      const padL = isMobile ? 48 : 56;
+      const padR = isMobile ? 14 : 18;
       const padT = 14;
       const padB = 28;
       const plotW = W - padL - padR;
       const plotH = H - padT - padB;
+      const fontSz = isMobile ? 10 : 11;
 
       const ySteps = [0, 0.25, 0.5, 0.75, 1];
       const gridLines = ySteps.map(frac => {
@@ -12875,7 +12902,7 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         const lbl = fmtVal(val);
         return `
           <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="currentColor" class="text-slate-100 dark:text-slate-800" stroke-width="1" />
-          <text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" class="fill-slate-400 text-[10px] font-medium">${lbl}</text>
+          <text x="${padL - 8}" y="${(Number(y) + 3.5).toFixed(1)}" text-anchor="end" font-size="${fontSz}" class="fill-slate-400 font-medium">${lbl}</text>
         `;
       }).join('');
 
@@ -12888,21 +12915,22 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       const polyPoints = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
       const areaPoints = `${padL},${padT + plotH} ${polyPoints} ${(W - padR).toFixed(1)},${padT + plotH}`;
 
-      const xTickIdx = [0, 5, 10, 15, 20, 25, 29];
-      const xTicks = xTickIdx.map(i => {
+      const xTickIdx = isMobile ? [0, 6, 12, 18, 24, 29] : [0, 5, 10, 15, 20, 25, 29];
+      const xTicks = xTickIdx.map((i, pos) => {
         const p = pts[i];
         if (!p) return '';
-        return `<text x="${p.x.toFixed(1)}" y="${H - 8}" text-anchor="middle" class="fill-slate-400 text-[10px] font-medium">${p.label}</text>`;
+        const anchor = pos === 0 ? 'start' : (pos === xTickIdx.length - 1 ? 'end' : 'middle');
+        return `<text x="${p.x.toFixed(1)}" y="${H - 7}" text-anchor="${anchor}" font-size="${fontSz}" class="fill-slate-400 font-medium">${p.label}</text>`;
       }).join('');
 
       const dots = pts.map(p => `
-        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.7" fill="#ffffff" stroke="#f97316" stroke-width="1.6">
+        <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${isMobile ? '2.5' : '2.8'}" fill="#ffffff" stroke="#f97316" stroke-width="1.7">
           <title>${p.label}: ${fmtVal(p.coins)}</title>
         </circle>
       `).join('');
 
       chartHost.innerHTML = `
-        <svg viewBox="0 0 ${W} ${H}" class="w-full h-[165px] sm:h-[185px] overflow-visible" preserveAspectRatio="none">
+        <svg width="100%" height="${H}" viewBox="0 0 ${W} ${H}" class="block overflow-visible">
           <defs>
             <linearGradient id="trAffGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#f97316" stop-opacity="0.14"/>
@@ -12918,30 +12946,53 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       `;
     };
 
+    if (!window._trAffResizeBound) {
+      window._trAffResizeBound = true;
+      window.addEventListener('resize', () => {
+        clearTimeout(window._trAffResizeTimer);
+        window._trAffResizeTimer = setTimeout(() => {
+          const affSec = document.getElementById('desk-view-affiliate');
+          if (affSec && !affSec.classList.contains('hidden')) {
+            if (typeof window.renderAffiliate30DayChart === 'function') window.renderAffiliate30DayChart();
+            if (typeof window.renderAffiliateReferralsTable === 'function') window.renderAffiliateReferralsTable();
+          }
+        }, 160);
+      });
+    }
+
     window.renderAffiliateReferralsTable = function() {
       const listContainer = document.getElementById('desk-referral-list-container');
       const pagWrap = document.getElementById('desk-ref-pagination');
       const pagControls = document.getElementById('desk-ref-page-controls');
+      const pageSizeSel = document.getElementById('desk-ref-page-size');
       const viewAllBtn = document.getElementById('desk-ref-view-all-btn');
       if (!listContainer) return;
 
       const st = window._trAffiliateState;
+      const isMobile = window.innerWidth < 640;
       const referrals = Array.isArray(st.referrals) ? st.referrals : [];
 
       if (viewAllBtn) {
         viewAllBtn.innerText = st.viewAll ? 'Show paged' : 'View all';
       }
 
+      const fmtVal = (coins) => {
+        if (typeof window.formatAppCurrencyFromCoins === 'function') {
+          return window.formatAppCurrencyFromCoins(coins);
+        }
+        return '৳' + (coins / 10000).toFixed(2);
+      };
+
       if (referrals.length === 0) {
         if (pagWrap) pagWrap.classList.add('hidden');
         listContainer.innerHTML = `
-          <table class="w-full text-left border-collapse min-w-[420px]">
+          <table class="w-full text-left border-collapse">
             <thead>
               <tr class="text-[11px] sm:text-xs font-medium text-slate-400 border-b border-slate-100 dark:border-slate-800">
                 <th class="pb-3 font-medium">Username</th>
                 <th class="pb-3 font-medium">Registered</th>
                 <th class="pb-3 font-medium">Status</th>
-                <th class="pb-3 font-medium text-right">Commission</th>
+                <th class="pb-3 font-medium text-right">You Got</th>
               </tr>
             </thead>
           </table>
@@ -12953,13 +13004,17 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         return;
       }
 
-      const pageSize = st.viewAll ? referrals.length : Math.max(1, Number(st.pageSize) || 20);
-      const totalPages = Math.max(1, Math.ceil(referrals.length / pageSize));
+      const effectivePageSize = st.viewAll
+        ? referrals.length
+        : (isMobile ? 10 : Math.max(1, Number(st.pageSize) || 20));
+      if (pageSizeSel && !isMobile) pageSizeSel.value = String(st.pageSize || 20);
+
+      const totalPages = Math.max(1, Math.ceil(referrals.length / effectivePageSize));
       if (st.page > totalPages) st.page = totalPages;
       if (st.page < 1) st.page = 1;
 
-      const startIdx = (st.page - 1) * pageSize;
-      const slice = referrals.slice(startIdx, startIdx + pageSize);
+      const startIdx = (st.page - 1) * effectivePageSize;
+      const slice = referrals.slice(startIdx, startIdx + effectivePageSize);
 
       const escHtml = (s) => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -12970,44 +13025,50 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
         if (r.createdAtIso) {
           const d = new Date(r.createdAtIso);
           if (!Number.isNaN(d.getTime())) {
-            dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+            dateStr = d.toLocaleDateString('en-US', isMobile
+              ? { month: 'short', day: 'numeric' }
+              : { month: 'short', day: 'numeric', year: 'numeric' });
           }
         } else if (r.createdAt && r.createdAt.seconds) {
           const d = new Date(r.createdAt.seconds * 1000);
-          dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+          dateStr = d.toLocaleDateString('en-US', isMobile
+            ? { month: 'short', day: 'numeric' }
+            : { month: 'short', day: 'numeric', year: 'numeric' });
         }
         const isActive = r.referralActivated === true;
+        const earnedCoins = Number(r.commissionGeneratedCoins || 0);
+        const earnedDisplay = fmtVal(earnedCoins);
 
         return `
           <tr class="border-b border-slate-100/80 dark:border-slate-800/80 last:border-b-0 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
-            <td class="py-3 pr-3">
-              <div class="flex items-center gap-2.5 min-w-0">
+            <td class="py-3 pr-2 sm:pr-3">
+              <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
                 <img src="${avatar}" alt="" class="w-7 h-7 sm:w-8 sm:h-8 rounded-full object-cover border border-slate-200 dark:border-slate-700 shrink-0" loading="lazy" />
-                <span class="text-xs sm:text-[13px] font-semibold text-[var(--text)] truncate max-w-[130px] sm:max-w-[220px]">${name}</span>
+                <span class="text-xs sm:text-[13px] font-semibold text-[var(--text)] truncate max-w-[105px] sm:max-w-[220px]">${name}</span>
               </div>
             </td>
-            <td class="py-3 pr-3 text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${dateStr}</td>
-            <td class="py-3 pr-3 whitespace-nowrap">
+            <td class="py-3 pr-2 sm:pr-3 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap">${dateStr}</td>
+            <td class="py-3 pr-2 sm:pr-3 whitespace-nowrap">
               ${isActive
-                ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">Active</span>`
-                : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">Pending</span>`
+                ? `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">Active</span>`
+                : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] sm:text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400">Pending</span>`
               }
             </td>
-            <td class="py-3 text-right whitespace-nowrap text-xs sm:text-[13px] font-bold ${isActive ? 'text-[#f97316]' : 'text-slate-400'}">
-              ${isActive ? '10% Active' : '0% (1st task left)'}
+            <td class="py-3 text-right whitespace-nowrap text-xs sm:text-[13px] font-bold ${earnedCoins > 0 ? 'text-[#f97316]' : 'text-slate-400 dark:text-slate-500'}">
+              ${earnedDisplay}
             </td>
           </tr>
         `;
       }).join('');
 
       listContainer.innerHTML = `
-        <table class="w-full text-left border-collapse min-w-[440px]">
+        <table class="w-full text-left border-collapse">
           <thead>
             <tr class="text-[11px] sm:text-xs font-medium text-slate-400 border-b border-slate-100 dark:border-slate-800">
-              <th class="pb-3 pr-3 font-medium">Username</th>
-              <th class="pb-3 pr-3 font-medium">Registered</th>
-              <th class="pb-3 pr-3 font-medium">Status</th>
-              <th class="pb-3 font-medium text-right">Commission</th>
+              <th class="pb-3 pr-2 sm:pr-3 font-medium">Username</th>
+              <th class="pb-3 pr-2 sm:pr-3 font-medium">Registered</th>
+              <th class="pb-3 pr-2 sm:pr-3 font-medium">Status</th>
+              <th class="pb-3 font-medium text-right">You Got</th>
             </tr>
           </thead>
           <tbody>${rowsHtml}</tbody>
@@ -13021,11 +13082,19 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
           pagWrap.classList.remove('hidden');
           const prevDisabled = st.page <= 1;
           const nextDisabled = st.page >= totalPages;
-          pagControls.innerHTML = `
-            <button type="button" ${prevDisabled ? 'disabled' : ''} onclick="goAffiliatePage(${st.page - 1})" class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center ${prevDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer'}">&lsaquo;</button>
-            <span class="min-w-[28px] h-7 px-2 rounded-lg bg-[#f97316] text-white font-bold flex items-center justify-center">${st.page}</span>
-            <button type="button" ${nextDisabled ? 'disabled' : ''} onclick="goAffiliatePage(${st.page + 1})" class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center ${nextDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer'}">&rsaquo;</button>
-          `;
+          if (isMobile) {
+            pagControls.innerHTML = `
+              <button type="button" ${prevDisabled ? 'disabled' : ''} onclick="goAffiliatePage(${st.page - 1})" class="w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 text-[#f97316] flex items-center justify-center text-base font-bold ${prevDisabled ? 'opacity-35 cursor-not-allowed' : 'hover:bg-orange-50 cursor-pointer'}">&lsaquo;</button>
+              <span class="text-sm font-semibold text-[var(--text)] tracking-wide">${st.page} / ${totalPages}</span>
+              <button type="button" ${nextDisabled ? 'disabled' : ''} onclick="goAffiliatePage(${st.page + 1})" class="w-9 h-9 rounded-lg bg-slate-50 dark:bg-slate-800 text-[#f97316] flex items-center justify-center text-base font-bold ${nextDisabled ? 'opacity-35 cursor-not-allowed' : 'hover:bg-orange-50 cursor-pointer'}">&rsaquo;</button>
+            `;
+          } else {
+            pagControls.innerHTML = `
+              <button type="button" ${prevDisabled ? 'disabled' : ''} onclick="goAffiliatePage(${st.page - 1})" class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center ${prevDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer'}">&lsaquo;</button>
+              <span class="min-w-[28px] h-7 px-2 rounded-lg bg-[#f97316] text-white font-bold flex items-center justify-center">${st.page}</span>
+              <button type="button" ${nextDisabled ? 'disabled' : ''} onclick="goAffiliatePage(${st.page + 1})" class="w-7 h-7 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center ${nextDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer'}">&rsaquo;</button>
+            `;
+          }
         }
       }
     };
@@ -13055,6 +13124,9 @@ select.input{ appearance:none; background-image:url("data:image/svg+xml,%3Csvg x
       }
       if (typeof window.renderAffiliate30DayChart === 'function') {
         window.renderAffiliate30DayChart();
+      }
+      if (typeof window.renderAffiliateReferralsTable === 'function') {
+        window.renderAffiliateReferralsTable();
       }
     };
 
